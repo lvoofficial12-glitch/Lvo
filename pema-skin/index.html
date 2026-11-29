@@ -309,7 +309,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:84px}
 @keyframes mIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .tabs button{transition:background .35s,color .35s,border-color .35s,transform .25s}.tabs button:hover{transform:translateY(-2px)}
 .qa button{transition:color .3s}.qa button:hover{color:var(--deep)}
-@media(prefers-reduced-motion:reduce){.sprog{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 .two-h{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
 @media(max-width:860px){.two-h{grid-template-columns:1fr}}
 
@@ -820,10 +820,10 @@ document.getElementById('links').addEventListener('click',e=>{if(e.target.closes
 
 /* smooth scroll */
 let lenis=null;
-if(window.Lenis&&fine&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{lenis=new Lenis({duration:1.2,smoothWheel:true});
+if(window.Lenis){try{lenis=new Lenis({duration:1.2,smoothWheel:true});
   lenis.on('scroll',e=>{onScroll(e.scroll);if(ST)ST.update()});
   if(G){G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-book'))return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-book')||a.getAttribute('href').length<2)return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}});
 }catch(e){lenis=null}}
 if(!lenis)addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
 {const sp=document.getElementById('sprog');let q=0;const up=()=>{q=0;const m=document.documentElement.scrollHeight-innerHeight;sp.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(up)}},{passive:true});up()}
@@ -991,11 +991,10 @@ if(window.THREE){
    void main(){vec2 p=u*vec2(res.x/res.y,1.)*2.;float q=fbm(p+vec2(t*.03,t*.02));float r=fbm(p+q*2.+vec2(-t*.02,t*.025));
    vec3 c=mix(vec3(1.,.93,.95),vec3(.98,.78,.83),smoothstep(.35,.8,r));gl_FragColor=vec4(c,smoothstep(.4,.85,r)*.55);}`});
   bs.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),bm));
-  const LITE=!fine||innerWidth<860,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SC=LITE?.22:.4;
-  const bsize=()=>{br.setSize(Math.ceil(innerWidth*SC),Math.ceil(innerHeight*SC),false);bm.uniforms.res.value.set(innerWidth,innerHeight)};bsize();addEventListener('resize',bsize);
+  const bsize=()=>{br.setSize(Math.ceil(innerWidth*.4),Math.ceil(innerHeight*.4),false);bm.uniforms.res.value.set(innerWidth,innerHeight)};bsize();addEventListener('resize',bsize);
 
   const t0=performance.now();
-  let fr=0;const loop=()=>{if(RM){br.render(bs,bc);return}requestAnimationFrame(loop);if(document.hidden)return;if(LITE&&(fr++%3))return;bm.uniforms.t.value=(performance.now()-t0)/1000;br.render(bs,bc)};loop();
+  const loop=()=>{requestAnimationFrame(loop);if(document.hidden)return;bm.uniforms.t.value=(performance.now()-t0)/1000;br.render(bs,bc)};loop();
  }catch(err){console.warn(err);['gl','bg'].forEach(id=>{const c=document.getElementById(id);if(c)c.remove()})}
 }
 }
