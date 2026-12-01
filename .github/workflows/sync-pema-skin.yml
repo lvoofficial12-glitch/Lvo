@@ -1,0 +1,58 @@
+# Copie de présentation du site Pema Skin (hébergé sur Base44) vers GitHub Pages : /Lvo/pema-skin/
+# Pour republier après une modification du site : onglet Actions → « Synchroniser Pema Skin » → Run workflow.
+name: Synchroniser Pema Skin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-pema-skin.yml
+      - pema-skin/.synchro
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-pema-skin
+  cancel-in-progress: false
+
+jobs:
+  synchro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Télécharger la dernière version du site
+        env:
+          SRC: https://pema-skin-montreal-c912c464.base44.app
+        run: |
+          set -euo pipefail
+          mkdir -p pema-skin/img
+          curl -fsSL --retry 3 "$SRC/" -o pema-skin/index.html
+          # Images : celles écrites dans la page + celles des cartes de soins (noms construits en JavaScript)
+          LISTE="$(grep -oE 'img/[A-Za-z0-9._-]+\.(webp|jpg|jpeg|png|svg)' pema-skin/index.html | sort -u)"
+          for n in bulles cou creme detente fleurs front goutte hero lumiere magenta mains masque mousse pinceau poster poster-m profil rouleau serums serums2 serviette studio; do
+            LISTE="$LISTE img/$n.webp"
+          done
+          for f in $(echo $LISTE | tr ' ' '\n' | sort -u); do
+            curl -fsSL --retry 3 "$SRC/$f" -o "pema-skin/$f" || echo "Absent : $f"
+          done
+          # La réservation passe par le serveur Base44 (adresses /api/ rendues absolues)
+          sed -i "s#'/api/#'$SRC/api/#g" pema-skin/index.html
+          # Pas d'indexation de la copie par Google (le vrai site reste la référence)
+          sed -i 's#<meta content="index,follow" name="robots"/>#<meta content="noindex,nofollow" name="robots"/>#' pema-skin/index.html
+          grep -c "$SRC/api/" pema-skin/index.html
+          ls -la pema-skin pema-skin/img
+
+      - name: Publier sur GitHub Pages
+        run: |
+          git config user.name "LVO (synchro)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pema-skin
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Pema Skin : synchronisation depuis Base44"
+            git push
+          fi
