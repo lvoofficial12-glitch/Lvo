@@ -52,22 +52,20 @@ def page_index(p):
   <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a></div>
  </div>'''
     slides = [('h-quartz', t('Quartz blanc', 'White quartz'), t('Îlot · cuisine moderne', 'Island · modern kitchen')),
-              ('h-granit', t('Granit naturel', 'Natural granite'), t('Îlot avec plaque de cuisson', 'Island with cooktop')),
-              ('h-dekton', t('Surface noire veinée', 'Veined black surface'), t('Comptoir et dosseret', 'Counter & backsplash')),
               ('h-marbre', t('Quartz en cascade', 'Waterfall quartz'), t('Îlot à chants tombants', 'Waterfall-edge island'))]
     MQ = json.load(open(os.path.join(ROOT, 'img', 'masques.json')))
-    SW = {'h-quartz': 'calacatta,granit-blanc', 'h-marbre': 'statuario,dekton-noir'}
+    SW = {'h-quartz': 'calacatta,granit-blanc', 'h-marbre': 'dekton-noir,calacatta'}
     def sattr(k):
         if k not in MQ: return ''
         return f' data-mask="{a}img/{k}-m.png" data-h="{",".join(f"{v:.6f}" for v in MQ[k]["H"])}" data-w="{MQ[k]["white"]}" data-mats="{SW[k]}"'
     sl = ''.join(f'<i data-src="{a}img/{k}.jpg" data-n="{esc(n)}" data-d="{esc(d)}"{sattr(k)}></i>' for k, n, d in slides)
-    hero = f'''<section class="hero3d photo" id="hero3d"><div class="stick"><div class="hslides" id="hslides" hidden>{sl}</div><div class="hfall" id="hfall" style="background-image:url({a}img/h-quartz.jpg)"></div>
+    hero = f'''<section class="hero3d photo" id="hero3d"><div class="stick"><div class="hcard" id="hcard"><div class="hslides" id="hslides" hidden>{sl}</div><div class="hfall" id="hfall" style="background-image:url({a}img/h-quartz.jpg)"></div>
  <canvas id="hgl" aria-label="{t('Photos de cuisines réalisées avec différents comptoirs', 'Kitchen photos with different countertops')}"></canvas>
  <div class="hshade"></div>
  {hero_intro}
- <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 04</span><span class="v" id="hmatv"></span><span class="d" id="hmatd"></span></div>
- <div class="hprog" id="hprog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
- <div class="scrollhint" id="shint">{t('Défiler', 'Scroll')}<i></i></div>
+ <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 06</span><span class="row"><span class="sw base" id="hmats"></span><span class="v" id="hmatv"></span></span><span class="d" id="hmatd"></span></div>
+ <div class="hprog pills" id="hprog">{''.join(f'<i class="pill{" base" if k is None else ""}" style="{"" if k is None else f"background-image:url({a}tex/{k}.jpg)"}"></i>' for k in [None, 'calacatta', 'granit-blanc', None, 'dekton-noir', 'calacatta'])}</div>
+ <div class="scrollhint" id="shint">{t('Défiler', 'Scroll')}<i></i></div></div>
  <div class="loader" id="loader"><div class="lin"><span class="logo"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>{t('Centre de coupe', 'Cutting centre')}</small></span></span><div class="lbar"><i id="lbar"></i></div><span class="lpct" id="lpct">0</span></div></div>
 </div></section>'''
     tk = ticker(p, [
