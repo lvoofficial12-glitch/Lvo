@@ -55,7 +55,12 @@ def page_index(p):
               ('h-granit', t('Granit naturel', 'Natural granite'), t('Îlot avec plaque de cuisson', 'Island with cooktop')),
               ('h-dekton', t('Surface noire veinée', 'Veined black surface'), t('Comptoir et dosseret', 'Counter & backsplash')),
               ('h-marbre', t('Quartz en cascade', 'Waterfall quartz'), t('Îlot à chants tombants', 'Waterfall-edge island'))]
-    sl = ''.join(f'<i data-src="{a}img/{k}.jpg" data-n="{esc(n)}" data-d="{esc(d)}"></i>' for k, n, d in slides)
+    MQ = json.load(open(os.path.join(ROOT, 'img', 'masques.json')))
+    SW = {'h-quartz': 'calacatta,granit-blanc', 'h-marbre': 'statuario,dekton-noir'}
+    def sattr(k):
+        if k not in MQ: return ''
+        return f' data-mask="{a}img/{k}-m.png" data-h="{",".join(f"{v:.6f}" for v in MQ[k]["H"])}" data-w="{MQ[k]["white"]}" data-mats="{SW[k]}"'
+    sl = ''.join(f'<i data-src="{a}img/{k}.jpg" data-n="{esc(n)}" data-d="{esc(d)}"{sattr(k)}></i>' for k, n, d in slides)
     hero = f'''<section class="hero3d photo" id="hero3d"><div class="stick"><div class="hslides" id="hslides" hidden>{sl}</div><div class="hfall" id="hfall" style="background-image:url({a}img/h-quartz.jpg)"></div>
  <canvas id="hgl" aria-label="{t('Photos de cuisines réalisées avec différents comptoirs', 'Kitchen photos with different countertops')}"></canvas>
  <div class="hshade"></div>
@@ -225,6 +230,41 @@ def page_index(p):
     reviews = f'''<section class="revsec2 sec"><div class="wrap rv2head">
  <div><span class="eyebrow" data-reveal>{t('Avis clients', 'Reviews')}</span><h2 data-split style="margin-top:18px">{t('Ils nous ont <em>fait confiance.</em>', 'They <em>trusted us.</em>')}</h2></div>
  <div class="rvcard" data-reveal><div class="rvn">5,0</div><div><div class="st">★★★★★</div><span>{t('Note moyenne de nos clients', 'Average client rating')}</span></div></div>
+</div>
+ <div class="rvmq"><div class="trk l"><div class="row">{r1}</div><div class="row" aria-hidden="true">{r1}</div></div></div>
+ <div class="rvmq"><div class="trk r"><div class="row">{r2}</div><div class="row" aria-hidden="true">{r2}</div></div></div>
+ <div class="wrap"><span class="note-ex">{t('Avis d’exemple : vos vrais avis Google et Facebook s’afficheront ici.', 'Sample reviews: your real Google and Facebook reviews will appear here.')}</span></div>
+</section>'''
+    # ======== v5 ========
+    creds = [('cal', t('Depuis 2008', 'Since 2008'), t('Entreprise sherbrookoise', 'Sherbrooke-owned business')),
+             ('shield', t('Licence RBQ', 'RBQ licence'), '56805682'),
+             ('house', t('Membre APCHQ', 'APCHQ member'), t('Association des professionnels de la construction', 'Quebec home builders association')),
+             ('swatch', t('+500 échantillons', '500+ samples'), t('En salle de montre', 'In the showroom')),
+             ('clock', t('Ouvert le soir', 'Open evenings'), t('Jeudi et vendredi jusqu’à 20 h', 'Thursday & Friday until 8 pm')),
+             ('ruler', t('Mesure et installation', 'Measuring & installation'), t('Par notre équipe', 'By our team')),
+             ('saw', t('Centre de coupe', 'Cutting centre'), t('Coupe sur plan', 'Cut to plan')),
+             ('check', t('Soumission gratuite', 'Free quote'), t('Sans engagement', 'No obligation'))]
+    cr = ''.join(f'<div class="cred">{ico(i)}<div><b>{h}</b><span>{d}</span></div></div>' for i, h, d in creds)
+    about = f'''<section class="about sec" id="about"><div class="wrap">
+ <div class="ahead"><span class="eyebrow" data-reveal>Multi Comptoirs</span>
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rp">{ring}{ring}</textPath></text></svg><span class="mk"><i></i><i></i><i></i><i></i></span></div></div>
+ <p class="stmt" data-fill>{stmt}</p>
+ <div class="creds"><div class="crhead"><span class="rbq">{ico('shield')}<span><small>{t('Licence RBQ', 'RBQ licence')}</small><b>56805682</b></span></span><span class="crtx">{t('Entrepreneur reconnu, membre de l’APCHQ. Votre projet est entre bonnes mains.', 'Licensed contractor and APCHQ member. Your project is in good hands.')}</span></div><div class="crgrid">{cr}</div></div>
+ <div class="sgrid">{st}</div>
+</div></section>'''
+    cards5 = ''.join(f'''<div class="pcard5" style="--i:{i}"><div class="pin5">
+  <div class="p5tx"><div class="p5top"><span class="p5n">0{i + 1}</span><span class="p5of">/ 04</span></div><h3>{h}</h3><p>{d}</p><div class="pills">{"".join(f"<span>{x}</span>" for x in tags)}</div></div>
+  <div class="p5ph"><img src="{a}img/{im}.jpg" alt="" loading="lazy"></div></div></div>''' for i, (im, h, d, tags) in enumerate(proc))
+    process = f'''<section class="how5 sec" id="process"><div class="wrap">
+ <div class="hwhead"><div><span class="eyebrow" data-reveal>{t('Comment ça marche', 'How it works')}</span><h2 data-split style="margin-top:18px">{t('De l’idée à la pose, <em>en quatre étapes.</em>', 'From idea to install, <em>in four steps.</em>')}</h2></div>
+ <a class="btn ghost" data-reveal href="{p.u('soumission')}">{t('Commencer ma soumission', 'Start my quote')} {ARROW}</a></div>
+ <div class="pstack5">{cards5}</div>
+</div></section>'''
+    spot = ''.join(f'<figure class="spq{" on" if k == 0 else ""}"><blockquote>« {q} »</blockquote><figcaption><b>{w}</b> · {d}</figcaption></figure>' for k, (q, w, d) in enumerate(revs[:6]))
+    reviews = f'''<section class="rev5 dark" id="avis"><div class="wrap">
+ <div class="r5head"><span class="eyebrow" data-reveal>{t('Avis clients', 'Reviews')}</span>
+  <div class="r5score" data-reveal><b>5,0</b><span class="st">★★★★★</span><span class="r5l">{t('Note moyenne de nos clients', 'Average client rating')}</span></div></div>
+ <div class="spot" id="spot">{spot}<div class="spdots">{''.join(f'<i{" class=on" if k == 0 else ""}></i>' for k in range(6))}</div></div>
 </div>
  <div class="rvmq"><div class="trk l"><div class="row">{r1}</div><div class="row" aria-hidden="true">{r1}</div></div></div>
  <div class="rvmq"><div class="trk r"><div class="row">{r2}</div><div class="row" aria-hidden="true">{r2}</div></div></div>

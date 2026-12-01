@@ -161,123 +161,183 @@
 
   const doorTxt = k => (FR ? 'Portes ' : 'Doors: ') + MC.doors[k].n.toLowerCase();
 
-  /* ===== Héros : vraies photos + transitions WebGL au défilement ===== */
+  /* ===== Héros : vraies photos, mouvements de drone et changement de matériau sur le vrai comptoir ===== */
   const hero = $('#hero3d');
   if (hero) {
     const canvas = $('#hgl'), loader = $('#loader'), fall = $('#hfall');
-    const slides = $$('#hslides i').map(i => ({ src: i.dataset.src, n: i.dataset.n, d: i.dataset.d }));
+    const slides = $$('#hslides i').map(i => ({ src: i.dataset.src, n: i.dataset.n, d: i.dataset.d, mask: i.dataset.mask, H: i.dataset.h ? i.dataset.h.split(',').map(Number) : null, w: +i.dataset.w || 0.93, mats: i.dataset.mats ? i.dataset.mats.split(',') : [] }));
     const N = slides.length;
+    // mouvements de caméra (zoom, décalage x, décalage y, rotation en degrés) au début et à la fin de chaque photo
+    const CAM = [
+      [[1.03, 0.00, 0.00, 0.0], [1.34, 0.07, 0.05, -0.9]],
+      [[1.28, -0.09, 0.02, 0.6], [1.06, 0.06, -0.01, -0.3]],
+      [[1.08, 0.07, -0.03, 0.5], [1.36, -0.05, 0.05, -0.5]],
+      [[1.42, 0.13, 0.07, -0.6], [1.03, 0.00, 0.00, 0.0]],
+    ];
     const matV = $('#hmatv'), matD = $('#hmatd'), matK = $('#hmatk');
-    let shownMat = -1;
-    const setMat = (i, anim) => {
-      if (i === shownMat) return; shownMat = i;
+    let shownKey = '';
+    const labelOf = (i, st) => { const s = slides[i]; if (!s.mats.length || st < 0.5) return [s.n, s.d]; const k = s.mats[st < 1.5 ? 0 : 1]; return [MC.counters[k].n, s.d]; };
+    const setMat = (i, st, anim) => {
+      const [n, d] = labelOf(i, st); const key = i + n; if (key === shownKey) return; shownKey = key;
       matK.textContent = `0${i + 1} / 0${N}`;
-      matV.innerHTML = slides[i].n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-      matD.textContent = slides[i].d;
+      matV.innerHTML = n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+      matD.textContent = d;
       if (anim && hasG) {
         gsap.fromTo($$('.ch', matV), { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.02 });
         gsap.fromTo([matK, matD], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 });
       }
     };
-    setMat(0, false);
+    setMat(0, 0, false);
 
-    // --- WebGL ---
-    let gl = null, prog, U = {}, texs = [], disp = null, ready = false;
-    try { gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false }) || canvas.getContext('webgl', { antialias: false }); } catch (e) { gl = null; }
+    let gl = null, prog, U = {};
+    try { gl = canvas.getContext('webgl2', { antialias: false }) || canvas.getContext('webgl', { antialias: false }); } catch (e) { gl = null; }
     const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
     const FS = `precision highp float; varying vec2 vUv;
-      uniform sampler2D uA, uB, uD; uniform vec2 uRes, uSA, uSB, uMouse; uniform float uP, uZA, uZB, uT, uIn;
-      vec2 cover(vec2 uv, vec2 img, float z, vec2 pan){ vec2 s = uRes / img; float sc = max(s.x, s.y); vec2 size = img * sc; vec2 off = (uRes - size) * 0.5;
-        vec2 q = (uv * uRes - off) / size; q = (q - 0.5) / z + 0.5 + pan; return vec2(q.x, 1.0 - q.y); }
+      uniform sampler2D uA, uB, uD, uM, uT1, uT2;
+      uniform vec2 uRes, uSA, uSB, uMouse; uniform float uP, uIn, uSt, uHasM, uWh, uTS, uTime;
+      uniform vec4 uCA, uCB; uniform mat3 uH;
+      vec2 cover(vec2 uv, vec2 img, vec4 cam, vec2 pan){
+        vec2 s = uRes / img; float sc = max(s.x, s.y); vec2 size = img * sc; vec2 off = (uRes - size) * 0.5;
+        vec2 q = (uv * uRes - off) / size;
+        vec2 c = q - 0.5; float asp = size.x / size.y; c.x *= asp;
+        float r = radians(cam.w); c = mat2(cos(r), -sin(r), sin(r), cos(r)) * c; c.x /= asp;
+        q = c / cam.x + 0.5 + cam.yz + pan; return vec2(q.x, 1.0 - q.y); }
+      float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+      float sw(float t, vec2 uv, float d){ float e = t * 1.5 - 0.25; return 1.0 - smoothstep(e - 0.06, e + 0.06, uv.x * 0.7 + (1.0 - uv.y) * 0.1 + d * 0.3); }
       void main(){
         vec2 uv = vUv;
         float d = texture2D(uD, uv * vec2(1.3, 0.9) + vec2(0.11, 0.23)).r;
-        float v = mix(d, 1.0 - uv.x * 0.7 - uv.y * 0.3, 0.55);
-        float edge = 1.0 - uP * 1.35 + 0.15;
-        float k = smoothstep(edge - 0.10, edge + 0.10, v);
         vec2 pan = uMouse * vec2(0.012, 0.008);
-        vec2 ua = cover(uv + (d - 0.5) * 0.05 * uP, uSA, uZA * (1.0 + (1.0 - uIn) * 0.18), pan);
-        vec2 ub = cover(uv - (d - 0.5) * 0.05 * (1.0 - uP), uSB, uZB, pan);
-        vec3 a = texture2D(uA, ua).rgb, b = texture2D(uB, ub).rgb;
+        float iz = 1.0 + (1.0 - uIn) * 0.18;
+        vec2 ua = cover(uv + (d - 0.5) * 0.05 * uP, uSA, vec4(uCA.x * iz, uCA.yzw), pan);
+        vec2 ub = cover(uv - (d - 0.5) * 0.05 * (1.0 - uP), uSB, uCB, pan);
+        vec3 a = texture2D(uA, ua).rgb;
+        if (uHasM > 0.5 && uSt > 0.001) {
+          float m = texture2D(uM, ua).r;
+          if (m > 0.002) {
+            vec3 h = uH * vec3(ua, 1.0); vec2 pl = h.xy / h.z * uTS + vec2(0.13, 0.21);
+            vec3 t1 = texture2D(uT1, pl).rgb, t2 = texture2D(uT2, pl).rgb;
+            float k1 = sw(clamp(uSt, 0.0, 1.0), uv, d), k2 = sw(clamp(uSt - 1.0, 0.0, 1.0), uv, d);
+            vec3 mat = mix(t1, t2, k2);
+            float L = lum(a); float shade = clamp(L / uWh, 0.0, 1.25);
+            vec3 sw2 = mat * mix(1.0, shade, 0.85) + vec3(max(0.0, L - 0.9) * 2.2);
+            a = mix(a, sw2, m * k1);
+            float e1 = uSt * 1.5 - 0.25, e2 = (uSt - 1.0) * 1.5 - 0.25; float x = uv.x * 0.7 + (1.0 - uv.y) * 0.1 + d * 0.3;
+            float g = exp(-abs(x - (uSt < 1.0 ? e1 : e2)) * 45.0) * (uSt < 1.0 ? step(0.02, uSt) * step(uSt, 0.98) : step(1.02, uSt) * step(uSt, 1.98));
+            a += vec3(1.0, 0.97, 0.9) * g * m * 0.45;
+          }
+        }
+        vec3 b = texture2D(uB, ub).rgb;
+        float v = mix(d, 1.0 - uv.x * 0.7 - uv.y * 0.3, 0.55); float edge = 1.0 - uP * 1.35 + 0.15;
+        float k = smoothstep(edge - 0.10, edge + 0.10, v);
         vec3 c = mix(a, b, k);
-        float glow = exp(-abs(v - edge) * 30.0) * (uP * (1.0 - uP) * 4.0);
-        c += vec3(1.0, 0.97, 0.92) * glow * 0.22;
-        c *= mix(0.0, 1.0, smoothstep(0.0, 0.6, uIn));
+        c += vec3(1.0, 0.97, 0.92) * exp(-abs(v - edge) * 30.0) * (uP * (1.0 - uP) * 4.0) * 0.22;
+        c *= smoothstep(0.0, 0.6, uIn);
         float vig = smoothstep(1.25, 0.35, length((uv - vec2(0.5, 0.55)) * vec2(1.1, 1.3)));
         c *= mix(0.9, 1.0, vig);
         gl_FragColor = vec4(c, 1.0); }`;
-    function mk(type, src) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(sh); return sh; }
-    function texFrom(img) {
+    function mk(type, src) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
+    const isGL2 = () => typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+    function texFrom(img, unit) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       const pot = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
-      const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-      if (isGL2 || pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+      if (isGL2() || pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
       else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      const wrap = pot ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+      const wrap = pot ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
       return t;
     }
     if (gl) {
       try {
-        prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+        prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+        gl.useProgram(prog);
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        ['uA', 'uB', 'uD', 'uRes', 'uSA', 'uSB', 'uMouse', 'uP', 'uZA', 'uZB', 'uT', 'uIn'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
-        gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uD, 2);
+        ['uA', 'uB', 'uD', 'uM', 'uT1', 'uT2', 'uRes', 'uSA', 'uSB', 'uMouse', 'uP', 'uIn', 'uSt', 'uHasM', 'uWh', 'uTS', 'uTime', 'uCA', 'uCB', 'uH'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+        gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uD, 2); gl.uniform1i(U.uM, 3); gl.uniform1i(U.uT1, 4); gl.uniform1i(U.uT2, 5);
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      } catch (e) { gl = null; }
+      } catch (e) { console.warn(e); gl = null; }
     }
-    if (!gl) { H.classList.add('nogl'); }
-    // chargement des photos
-    let loadedN = 0; const total = N + 1; const imgs = [];
-    const bar = $('#lbar'), pct = $('#lpct');
-    const onOne = () => { loadedN++; const f = loadedN / total; if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); if (loadedN === total) start(); };
-    slides.forEach((s, i) => { const im = new Image(); im.decoding = 'async'; im.onload = onOne; im.onerror = onOne; im.src = s.src; imgs[i] = im; });
-    const dimg = new Image(); dimg.onload = onOne; dimg.onerror = onOne; dimg.src = `${MC.base}tex/calacatta-m.jpg`;
+    if (!gl) H.classList.add('nogl');
+
+    // chargement : photos, masques, textures de matériaux
+    const need = [];
+    const load = src => new Promise(ok => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+    const bar = $('#lbar'), pct = $('#lpct'); let done = 0;
+    const track = pr => { need.push(pr); pr.then(() => { done++; const f = done / need.length; if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); }); return pr; };
+    const photoP = slides.map(s => track(load(s.src)));
+    const maskP = slides.map(s => s.mask ? track(load(s.mask)) : Promise.resolve(null));
+    const matKeys = [...new Set(slides.flatMap(s => s.mats))];
+    const matP = {}; matKeys.forEach(k => { matP[k] = track(load(`${MC.base}tex/${k}.jpg`)); });
+    const dispP = track(load(`${MC.base}tex/calacatta-m.jpg`));
 
     let dpr = Math.min(devicePixelRatio || 1, 2);
-    const size = () => { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(2, r.width * dpr | 0); canvas.height = Math.max(2, r.height * dpr | 0); if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); } };
+    const size = () => { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(2, r.width * dpr | 0); canvas.height = Math.max(2, r.height * dpr | 0); if (gl) gl.viewport(0, 0, canvas.width, canvas.height); };
     size(); addEventListener('resize', size);
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-    let pT = 0, pC = 0, intro = 0, introOn = false, visible = true;
+    let pT = 0, pC = 0, intro = 0, introOn = false, visible = true, ready = false;
+    const T = { photo: [], mask: [], mat: {}, disp: null }, imgs = [];
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+    const L = (a, b, t) => a + (b - a) * t;
+    const camAt = (i, t) => { const [s, e] = CAM[i % CAM.length]; const tt = t * t * (3 - 2 * t); return s.map((v, k) => L(v, e[k], tt)); };
 
     function draw(now) {
       requestAnimationFrame(draw);
       if (!ready || !visible) return;
-      pC += (pT - pC) * 0.09;
+      pC += (pT - pC) * 0.085;
       mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
       if (introOn && intro < 1) intro = Math.min(1, intro + 1 / 150);
       const ie = 1 - Math.pow(1 - intro, 3);
-      const seg = pC * (N - 1), i = Math.min(N - 1, Math.floor(seg)), local = seg - i;
-      const t = i >= N - 1 ? 0 : Math.min(1, Math.max(0, (local - 0.5) / 0.42));
-      const te = t * t * (3 - 2 * t);
+      const seg = Math.min(N - 1e-4, pC * N), i = Math.floor(seg), local = seg - i;
+      const t = i >= N - 1 ? 0 : Math.min(1, Math.max(0, (local - 0.6) / 0.38)); const te = t * t * (3 - 2 * t);
       const j = Math.min(N - 1, i + 1);
-      setMat(te > 0.5 ? j : i, true);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[i]);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texs[j]);
+      const s = slides[i];
+      const sm = x => Math.min(1, Math.max(0, x)); const ease = x => x * x * (3 - 2 * x);
+      const st = s.mats.length ? ease(sm((local - 0.05) / 0.2)) + ease(sm((local - 0.32) / 0.2)) : 0;
+      if (te > 0.5) setMat(j, 0, true); else setMat(i, st, true);
+      const breath = Math.sin(now * 0.00025) * 0.01;
+      const ca = camAt(i, local), cb = camAt(j, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.photo[i]);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.photo[j]);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.disp);
+      const hasM = !!(T.mask[i] && s.H && s.mats.length === 2 && T.mat[s.mats[0]] && T.mat[s.mats[1]]);
+      if (hasM) {
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.mask[i]);
+        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[0]]);
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[1]]);
+        gl.uniformMatrix3fv(U.uH, false, s.H);
+      }
+      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); gl.uniform1f(U.uTS, 0.52);
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
       gl.uniform2f(U.uSA, imgs[i].width, imgs[i].height); gl.uniform2f(U.uSB, imgs[j].width, imgs[j].height);
-      const breath = Math.sin(now * 0.00025) * 0.012;
-      gl.uniform1f(U.uZA, 1.05 + local * 0.09 + breath); gl.uniform1f(U.uZB, 1.14 - te * 0.05 + breath);
-      gl.uniform1f(U.uP, te); gl.uniform1f(U.uT, now * 0.001); gl.uniform1f(U.uIn, ie);
+      gl.uniform4f(U.uCA, ca[0] + breath, ca[1], ca[2], ca[3]); gl.uniform4f(U.uCB, cb[0] + breath, cb[1], cb[2], cb[3]);
+      gl.uniform1f(U.uP, te); gl.uniform1f(U.uIn, ie); gl.uniform1f(U.uTime, now * 0.001);
       gl.uniform2f(U.uMouse, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     let started = false;
-    function start() {
+    async function start() {
       if (started) return; started = true;
-      if (gl) {
-        try { imgs.forEach((im, k) => { texs[k] = texFrom(im); }); gl.activeTexture(gl.TEXTURE2); disp = texFrom(dimg); ready = true; requestAnimationFrame(draw); }
-        catch (e) { gl = null; H.classList.add('nogl'); }
-      }
-      if (gl) fall.style.opacity = 0;
+      const photos = await Promise.all(photoP), masks = await Promise.all(maskP), disp = await dispP;
+      const mats = {}; for (const k of matKeys) mats[k] = await matP[k];
+      if (gl && photos.every(Boolean) && disp) {
+        try {
+          photos.forEach((im, k) => { imgs[k] = im; T.photo[k] = texFrom(im, 0); });
+          masks.forEach((im, k) => { if (im) T.mask[k] = texFrom(im, 3); });
+          Object.entries(mats).forEach(([k, im]) => { if (im) T.mat[k] = texFrom(im, 4); });
+          T.disp = texFrom(disp, 2);
+          ready = true; requestAnimationFrame(draw); fall.style.opacity = 0;
+        } catch (e) { console.warn(e); gl = null; H.classList.add('nogl'); }
+      } else { H.classList.add('nogl'); }
       reveal();
     }
-    setTimeout(start, 10000);
+    Promise.all(need).then(start);
+    setTimeout(start, 12000);
     let revealed = false;
     function reveal() {
       if (revealed) return; revealed = true; introOn = true;
@@ -295,10 +355,10 @@
     const update = p => {
       pT = p;
       bars.forEach((b, k) => b.style.transform = `scaleX(${Math.max(0, Math.min(1, p * N - k))})`);
-      const f = Math.min(1, p / 0.08);
+      const f = Math.min(1, p / 0.06);
       introEl.style.opacity = 1 - f; introEl.style.transform = `translate3d(0,${-f * 60}px,0)`; introEl.style.pointerEvents = f > 0.8 ? 'none' : '';
       if (hint) hint.style.opacity = p > 0.02 ? 0 : '';
-      if (!gl) { const k = Math.min(N - 1, Math.round(p * (N - 1))); fall.style.backgroundImage = `url(${slides[k].src})`; setMat(k, true); }
+      if (!gl) { const k = Math.min(N - 1, Math.floor(p * N)); fall.style.backgroundImage = `url(${slides[k].src})`; setMat(k, 0, true); }
     };
     if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });
@@ -451,6 +511,11 @@
     $$('.tdot').forEach((d, i) => gsap.from(d, { scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(2)', scrollTrigger: { trigger: '.tline', start: `top ${80 - i * 10}%`, toggleActions: 'play none none reverse' } }));
     // Cartes génériques en cascade
     ['.wgrid', '.lqgrid', '.lqsteps', '.mtgrid'].forEach(sel => $$(sel).forEach(g => gsap.from(g.children, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } })));
+    // v5 : cartes empilées (la précédente recule quand la suivante arrive)
+    const p5 = $$('.pcard5');
+    p5.forEach((c, i) => { if (i < p5.length - 1) gsap.fromTo($('.pin5', c), { scale: 1 }, { scale: 0.92 + i * 0.015, ease: 'none', scrollTrigger: { trigger: p5[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }); });
+    p5.forEach(c => gsap.from($$('.p5n, h3, p, .pills', c), { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: c, start: 'top 75%', toggleActions: 'play none none reverse' } }));
+    gsap.utils.toArray('.crgrid').forEach(g => gsap.from(g.children, { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } }));
     // v4 : ligne des étapes, mosaïque des réalisations, images des pros
     const hl = $('#hline'); hl && gsap.to(hl, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hsteps', start: 'top 85%', end: 'bottom 55%', scrub: true } });
     $$('.bitem img').forEach(im => gsap.fromTo(im, { scale: 1.2, yPercent: -5 }, { scale: 1.04, yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
@@ -480,6 +545,13 @@
     if (slab && fine && hasG) { slab.addEventListener('pointermove', e => { const r = slab.getBoundingClientRect(); gsap.to(slab, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 8, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 8, transformPerspective: 1200, duration: 0.6 }); }); slab.addEventListener('pointerleave', () => gsap.to(slab, { rotateX: 0, rotateY: 0, duration: 1 })); }
   }
 
+  // Avis vedette qui tourne
+  const spot = $('#spot');
+  if (spot) {
+    const qs = $$('.spq', spot), ds = $$('.spdots i', spot); let si = 0;
+    const show = k => { qs.forEach((q, j) => q.classList.toggle('on', j === k)); ds.forEach((d, j) => { d.classList.remove('on'); if (j === k) { void d.offsetWidth; d.classList.add('on'); } }); };
+    setInterval(() => { si = (si + 1) % qs.length; show(si); }, 6000);
+  }
   // Formulaire compte pro
   const pf = $('#proform');
   if (pf) pf.addEventListener('submit', e => {
