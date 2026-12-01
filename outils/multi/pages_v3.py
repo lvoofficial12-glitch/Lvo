@@ -51,20 +51,14 @@ def page_index(p):
   <p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure.', 'Quartz, granite, marble and Dekton, cut and installed to measure.')}</p>
   <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a></div>
  </div>'''
-    slides = [('h-quartz', t('Quartz blanc', 'White quartz'), t('Îlot · cuisine moderne', 'Island · modern kitchen')),
-              ('h-marbre', t('Quartz en cascade', 'Waterfall quartz'), t('Îlot à chants tombants', 'Waterfall-edge island'))]
-    MQ = json.load(open(os.path.join(ROOT, 'img', 'masques.json')))
-    SW = {'h-quartz': 'calacatta,granit-blanc', 'h-marbre': 'dekton-noir,calacatta'}
-    def sattr(k):
-        if k not in MQ: return ''
-        return f' data-mask="{a}img/{k}-m.png" data-h="{",".join(f"{v:.6f}" for v in MQ[k]["H"])}" data-w="{MQ[k]["white"]}" data-mats="{SW[k]}"'
-    sl = ''.join(f'<i data-src="{a}img/{k}.jpg" data-n="{esc(n)}" data-d="{esc(d)}"{sattr(k)}></i>' for k, n, d in slides)
-    hero = f'''<section class="hero3d photo" id="hero3d"><div class="stick"><div class="hcard" id="hcard"><div class="hslides" id="hslides" hidden>{sl}</div><div class="hfall" id="hfall" style="background-image:url({a}img/h-quartz.jpg)"></div>
- <canvas id="hgl" aria-label="{t('Photos de cuisines réalisées avec différents comptoirs', 'Kitchen photos with different countertops')}"></canvas>
+    H360 = ['calacatta', 'granit-blanc', 'dekton-noir']
+    LMJ = open(os.path.join(ROOT, 'k360', 'lm.json')).read() if os.path.exists(os.path.join(ROOT, 'k360', 'lm.json')) else '{}'
+    hero = f'''<section class="hero3d photo h360" id="hero3d" data-lm='{LMJ}' data-mats="{','.join(H360)}"><div class="stick"><div class="hcard" id="hcard"><div class="hfall" id="hfall" style="background-image:url({a}k360/poster.jpg)"></div>
+ <canvas id="hgl" aria-label="{t('Cuisine en 3D : la caméra fait le tour de l’îlot et le comptoir change de matériau', '3D kitchen: the camera circles the island and the countertop changes material')}"></canvas>
  <div class="hshade"></div>
  {hero_intro}
- <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 06</span><span class="row"><span class="sw base" id="hmats"></span><span class="v" id="hmatv"></span></span><span class="d" id="hmatd"></span></div>
- <div class="hprog pills" id="hprog">{''.join(f'<i class="pill{" base" if k is None else ""}" style="{"" if k is None else f"background-image:url({a}tex/{k}.jpg)"}"></i>' for k in [None, 'calacatta', 'granit-blanc', None, 'dekton-noir', 'calacatta'])}</div>
+ <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 03</span><span class="row"><span class="sw base" id="hmats"></span><span class="v" id="hmatv"></span></span><span class="d" id="hmatd"></span></div>
+ <div class="hprog pills" id="hprog">{''.join(f'<i class="pill{" base" if k is None else ""}" style="{"" if k is None else f"background-image:url({a}tex/{k}.jpg)"}"></i>' for k in H360)}</div>
  <div class="scrollhint" id="shint">{t('Défiler', 'Scroll')}<i></i></div></div>
  <div class="loader" id="loader"><div class="lin"><span class="logo"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>{t('Centre de coupe', 'Cutting centre')}</small></span></span><div class="lbar"><i id="lbar"></i></div><span class="lpct" id="lpct">0</span></div></div>
 </div></section>'''
@@ -279,7 +273,7 @@ def page_index(p):
  <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{MAPL}" target="_blank" rel="noopener">{t('Itinéraire', 'Directions')} {ARROW}</a><a class="btn ghost" href="{TELH}">{TEL}</a></div></div>
 </div></section>'''
     body = hero + tk + about + matsec + process + real + pros + f'<div class="brands" aria-label="{t("Marques offertes", "Brands we carry")}"><div class="row">{br}</div><div class="row" aria-hidden="true">{br}</div></div>' + reviews + showroom + cta(p)
-    js = ''
+    js = f'<script src="{a}hero360.min.js?v={V}" defer></script>\n'
     return doc(p, 'index', t('Multi Comptoirs · Comptoirs de quartz, granit et Dekton à Sherbrooke', 'Multi Comptoirs · Quartz, granite & Dekton countertops in Sherbrooke'),
                t('Centre de coupe et salle de montre à Sherbrooke depuis 2008 : comptoirs de quartz, granit, marbre, Dekton, bois et stratifié, portes d’armoires et quincaillerie. Soumission gratuite.', 'Cutting centre and showroom in Sherbrooke since 2008: quartz, granite, marble, Dekton, wood and laminate countertops, cabinet doors and hardware. Free quote.'), body, js)
 

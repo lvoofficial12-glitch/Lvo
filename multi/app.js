@@ -161,25 +161,22 @@
 
   const doorTxt = k => (FR ? 'Portes ' : 'Doors: ') + MC.doors[k].n.toLowerCase();
 
-  /* ===== Héros : orbite lente autour de l'îlot (2 vraies photos + profondeur), matériaux qui changent sur le comptoir ===== */
+  /* ===== Héros 360 : vraie cuisine 3D éclairée d'avance, tour complet de l'îlot au défilement ===== */
   const hero = $('#hero3d');
   if (hero) {
     const canvas = $('#hgl'), loader = $('#loader'), fall = $('#hfall'), card = $('#hcard');
-    const slides = $$('#hslides i').map(i => ({ src: i.dataset.src, depth: i.dataset.src.replace('.jpg', '-d.png'), n: i.dataset.n, d: i.dataset.d, mask: i.dataset.mask, H: i.dataset.h ? i.dataset.h.split(',').map(Number) : null, w: +i.dataset.w || 0.93, mats: i.dataset.mats ? i.dataset.mats.split(',') : [] }));
-    const N = slides.length; // 2
-    // étapes affichées : pour chaque photo, le comptoir d'origine puis ses 2 matériaux
-    const STATES = slides.flatMap((s, i) => [{ i, k: null, n: s.n }, ...s.mats.map(k => ({ i, k, n: MC.counters[k].n }))]);
+    const KEYS = hero.dataset.mats.split(',');
+    let LM = {}; try { LM = JSON.parse(hero.dataset.lm || '{}'); } catch (e) {}
     const pills = $$('#hprog .pill');
     const matV = $('#hmatv'), matD = $('#hmatd'), matK = $('#hmatk'), matS = $('#hmats');
     let shown = -1;
     const setState = (idx, anim) => {
-      if (idx === shown) return; shown = idx; const S = STATES[idx], s = slides[S.i];
-      matK.textContent = `0${idx + 1} / 0${STATES.length}`;
-      matV.innerHTML = S.n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-      matD.textContent = S.k ? MC.counters[S.k].d.split('.')[0] : s.d;
-      matS.style.backgroundImage = S.k ? `url(${MC.base}tex/${S.k}.jpg)` : '';
-      matS.classList.toggle('base', !S.k);
-      pills.forEach((p, k) => { p.classList.toggle('on', k === idx); p.classList.toggle('done', k < idx); });
+      if (idx === shown) return; shown = idx; const k = KEYS[idx];
+      matK.textContent = `0${idx + 1} / 0${KEYS.length}`;
+      matV.innerHTML = MC.counters[k].n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+      matD.textContent = MC.counters[k].d.split('.')[0];
+      matS.style.backgroundImage = `url(${MC.base}tex/${k}.jpg)`; matS.classList.remove('base');
+      pills.forEach((p, j) => { p.classList.toggle('on', j === idx); p.classList.toggle('done', j < idx); });
       if (anim && hasG) {
         gsap.fromTo($$('.ch', matV), { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.022 });
         gsap.fromTo(matS, { scale: 0.4, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1, ease: 'expo.out' });
@@ -187,204 +184,25 @@
       }
     };
     setState(0, false);
-
-    let gl = null, prog, U = {};
-    try { gl = canvas.getContext('webgl2', { antialias: false }) || canvas.getContext('webgl', { antialias: false }); } catch (e) { gl = null; }
-    const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
-    const FS = `precision highp float; varying vec2 vUv;
-      uniform sampler2D uA, uB, uD, uM, uT1, uT2, uZA, uZB;
-      uniform vec2 uRes, uSA, uSB; uniform float uP, uIn, uSt, uHasM, uWh, uTS, uTS2, uBl, uGl, uFlat;
-      uniform vec4 uCA, uCB; uniform vec2 uOA, uOB; uniform mat3 uH;
-      // c = (zoom, x, y, roulis°) ; o = (orbite, hauteur)
-      vec2 cam(vec2 uv, vec2 img, vec4 c, vec2 o, sampler2D dep){
-        vec2 s = uRes / img; float sc = max(s.x, s.y); vec2 size = img * sc; vec2 off = (uRes - size) * 0.5;
-        vec2 q = (uv * uRes - off) / size;
-        vec2 k = q - 0.5; float asp = size.x / size.y; k.x *= asp;
-        float r = radians(c.w); k = mat2(cos(r), -sin(r), sin(r), cos(r)) * k; k.x /= asp;
-        q = k / c.x + 0.5 + c.yz;
-        vec2 t = vec2(q.x, 1.0 - q.y);
-        float d = texture2D(dep, t).r;
-        // orbite : l'avant de l'îlot et le fond glissent en sens opposés autour du comptoir
-        t.x += o.x * 0.05 * (d - 0.55);
-        t.y += o.y * 0.025 * (d - 0.55);
-        float d2 = texture2D(dep, t).r; // 2e passe : bords d'objets plus propres
-        t.x += o.x * 0.012 * (d2 - d);
-        return t; }
-      float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
-      float sw(float t, vec2 uv, float d){ float e = t * 1.5 - 0.25; return 1.0 - smoothstep(e - 0.06, e + 0.06, uv.x * 0.7 + (1.0 - uv.y) * 0.1 + d * 0.3); }
-      vec3 blurShot(sampler2D img, vec2 uv, vec2 sz, vec4 c, vec2 o, sampler2D dep, float bl){
-        vec3 a = vec3(0.0); vec2 dir = vec2(bl * 0.01, 0.0);
-        for (int i = 0; i < 7; i++) { float f = float(i) / 6.0 - 0.5; a += texture2D(img, cam(uv + dir * f, sz, c, o, dep)).rgb; }
-        return a / 7.0; }
-      void main(){
-        vec2 uv = vUv;
-        float n = texture2D(uD, uv * vec2(1.3, 0.9) + vec2(0.11, 0.23)).r;
-        vec4 ca = uCA; ca.x *= 1.0 + (1.0 - uIn) * 0.18;
-        vec2 ta = cam(uv, uSA, ca, uOA, uZA);
-        vec3 a = blurShot(uA, uv, uSA, ca, uOA, uZA, uBl);
-        if (uHasM > 0.5) {
-          float m = texture2D(uM, ta).r;
-          if (m > 0.002) {
-            if (uSt > 0.001) {
-              vec3 h = uH * vec3(ta, 1.0); vec2 pq = h.xy / h.z;
-              // comptoir vu en angle rasant : placage écran avec perspective douce (évite les traînées)
-              if (uFlat > 0.5) pq = vec2(ta.x - 0.5, ta.y * 1.73) * (1.0 + clamp((0.65 - ta.y) / 0.15, 0.0, 1.0) * 0.8);
-              vec3 t1 = texture2D(uT1, pq * uTS + vec2(0.13, 0.21)).rgb, t2 = texture2D(uT2, pq * uTS2 + vec2(0.13, 0.21)).rgb;
-              float k1 = sw(clamp(uSt, 0.0, 1.0), uv, n), k2 = sw(clamp(uSt - 1.0, 0.0, 1.0), uv, n);
-              vec3 mat = mix(t1, t2, k2);
-              float L = lum(a); float shade = clamp(L / uWh, 0.0, 1.25);
-              vec3 s2 = mat * mix(1.0, shade, 0.85) + vec3(max(0.0, L - 0.9) * 2.2);
-              a = mix(a, s2, m * k1);
-              float e = (uSt < 1.0 ? uSt : uSt - 1.0) * 1.5 - 0.25; float x = uv.x * 0.7 + (1.0 - uv.y) * 0.1 + n * 0.3;
-              float act = uSt < 1.0 ? step(0.02, uSt) * step(uSt, 0.98) : step(1.02, uSt) * step(uSt, 1.98);
-              a += vec3(1.0, 0.97, 0.9) * exp(-abs(x - e) * 45.0) * act * m * 0.55;
-            }
-            // reflet de lumière qui glisse sur le comptoir pendant l'orbite
-            float g = uv.x - (0.5 - uOA.x * 0.45) + (uv.y - 0.5) * 0.35;
-            a += vec3(1.0, 0.98, 0.94) * exp(-g * g * 60.0) * m * uGl;
-          }
-        }
-        vec3 c = a;
-        if (uP > 0.001) {
-          vec3 b = blurShot(uB, uv, uSB, uCB, uOB, uZB, uBl);
-          // la 2e cuisine entre par la droite, dans le sens de l'orbite
-          float x = uv.x + (n - 0.5) * 0.18; float edge = 1.25 - uP * 1.55;
-          float k = smoothstep(edge - 0.28, edge + 0.04, x);
-          c = mix(a, b, k);
-          c += vec3(1.0, 0.97, 0.92) * exp(-abs(x - edge + 0.12) * 18.0) * 0.12 * (1.0 - abs(uP - 0.5) * 2.0);
-        }
-        c *= smoothstep(0.0, 0.6, uIn);
-        float vig = smoothstep(1.25, 0.35, length((uv - vec2(0.5, 0.55)) * vec2(1.1, 1.3)));
-        c *= mix(0.86, 1.0, vig);
-        gl_FragColor = vec4(c, 1.0); }`;
-    function mk(type, src) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
-    const isGL2 = () => typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-    function texFrom(img, unit, wrapClamp) {
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      const pot = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
-      if (isGL2() || pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
-      else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      const wrap = pot && !wrapClamp ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
-      // filtrage anisotrope : le matériau reste net même vu en angle rasant
-      const an = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-      if (an && !wrapClamp) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-      return t;
-    }
-    if (gl) {
+    const bar = $('#lbar'), pct = $('#lpct');
+    let H3 = null, revealed = false;
+    const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.85 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4 }].filter(m => KEYS.includes(m.k));
+    const go = () => {
+      if (!window.Hero360) return fail();
       try {
-        prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
-        gl.useProgram(prog);
-        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        ['uA', 'uB', 'uD', 'uM', 'uT1', 'uT2', 'uZA', 'uZB', 'uRes', 'uSA', 'uSB', 'uP', 'uIn', 'uSt', 'uHasM', 'uWh', 'uTS', 'uTS2', 'uFlat', 'uBl', 'uGl', 'uCA', 'uCB', 'uOA', 'uOB', 'uH'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
-        gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uD, 2); gl.uniform1i(U.uM, 3); gl.uniform1i(U.uT1, 4); gl.uniform1i(U.uT2, 5); gl.uniform1i(U.uZA, 6); gl.uniform1i(U.uZB, 7);
-        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      } catch (e) { console.warn(e); gl = null; }
-    }
-    if (!gl) H.classList.add('nogl');
-
-    const need = [];
-    const load = src => new Promise(ok => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-    const bar = $('#lbar'), pct = $('#lpct'); let done = 0;
-    const track = pr => { need.push(pr); pr.then(() => { done++; const f = done / need.length; if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); }); return pr; };
-    const photoP = slides.map(s => track(load(s.src)));
-    const depthP = slides.map(s => track(load(s.depth)));
-    const maskP = slides.map(s => s.mask ? track(load(s.mask)) : Promise.resolve(null));
-    const matKeys = [...new Set(slides.flatMap(s => s.mats))];
-    const matP = {}; matKeys.forEach(k => { matP[k] = track(load(`${MC.base}tex/${k}.jpg`)); });
-    const dispP = track(load(`${MC.base}tex/calacatta-m.jpg`));
-
-    let dpr = Math.min(devicePixelRatio || 1, 1.75);
-    const size = () => { canvas.width = Math.max(2, canvas.offsetWidth * dpr | 0); canvas.height = Math.max(2, canvas.offsetHeight * dpr | 0); if (gl) gl.viewport(0, 0, canvas.width, canvas.height); };
-    size(); addEventListener('resize', size);
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-    addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-    let pT = 0, pC = 0, vel = 0, intro = 0, introOn = false, visible = true, ready = false, last = performance.now(), slowN = 0;
-    const T = { photo: [], depth: [], mask: [], mat: {}, disp: null }, imgs = [];
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
-    const sm = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), io = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    // découpage du scroll : texte | photo 1 | passage | photo 2 | sortie en carte
-    const P0 = 0.03, P1 = 0.45, P2 = 0.57, P3 = 0.92;
-    const flightOf = p => p < P1 ? [0, sm((p - P0) / (P1 - P0)), 0] : p < P2 ? [0, 1, io(sm((p - P1) / (P2 - P1)))] : [1, sm((p - P2) / (P3 - P2)), 0];
-    // caméra le long de l'orbite : zoom, cadrage x/y, roulis, orbite, hauteur
-    const camAt = (i, f) => {
-      const o = -1 + 2 * io(f);                         // de la gauche à la droite de l'îlot
-      const z = 1.24 + Math.sin(f * Math.PI) * 0.1;      // petite avancée au milieu
-      return [z, -o * 0.035, (i ? 0.01 : 0.025) - Math.sin(f * Math.PI) * 0.015, o * 1.6, o, Math.sin(f * Math.PI) * 0.5 - 0.2];
+        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18,
+          onProgress: f => { if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); },
+          onState: i => setState(i, true),
+          onReady: () => { fall.style.opacity = 0; reveal(); } });
+      } catch (e) { console.warn(e); H3 = null; }
+      if (!H3) fail();
     };
-    function draw(now) {
-      requestAnimationFrame(draw);
-      const dt = now - last; last = now;
-      if (!ready || !visible) return;
-      const prev = pC; pC += (pT - pC) * 0.06; vel += (Math.abs(pC - prev) * 60 - vel) * 0.1;
-      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-      if (introOn && intro < 1) intro = Math.min(1, intro + dt / 3000);
-      const ie = 1 - Math.pow(1 - intro, 3);
-      let [i, f, t] = flightOf(pC);
-      const j = Math.min(N - 1, i + 1), s = slides[i];
-      // matériaux : changement à 25 % puis à 62 % du vol
-      const st = s.mats.length ? ease(sm((f - 0.18) / 0.2)) + ease(sm((f - 0.55) / 0.2)) : 0;
-      const stIdx = i * 3 + (st < 0.5 ? 0 : st < 1.5 ? 1 : 2);
-      setState(t > 0.5 ? 3 : stIdx, true);
-      // petit vol d'entrée automatique
-      const introOrb = (1 - ie) * -0.6;
-      const ca = camAt(i, f), cb = camAt(j, 0);
-      // pendant le passage, l'orbite continue : A file vers la droite, B arrive de la gauche
-      const oa = ca[4] + t * 1.1 + introOrb + mouse.x * 0.35, ob = cb[4] - (1 - t) * 1.1 + mouse.x * 0.35;
-      const breathe = Math.sin(now * 0.00035) * 0.006;
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.photo[i]);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.photo[j]);
-      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.disp);
-      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.depth[i]);
-      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, T.depth[j]);
-      const hasM = !!(T.mask[i] && s.H && s.mats.length === 2 && T.mat[s.mats[0]] && T.mat[s.mats[1]]);
-      if (hasM) {
-        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.mask[i]);
-        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[0]]);
-        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[1]]);
-        gl.uniformMatrix3fv(U.uH, false, s.H);
-      }
-      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); const flat = i === 0, tsOf = k => flat ? (k.startsWith('granit') ? 1.6 : 0.55) : (k.startsWith('granit') ? 0.9 : 0.52); gl.uniform1f(U.uFlat, flat ? 1 : 0); gl.uniform1f(U.uTS, tsOf(s.mats[0])); gl.uniform1f(U.uTS2, tsOf(s.mats[1]));
-      gl.uniform1f(U.uBl, Math.min(0.7, vel * 3) + Math.sin(t * Math.PI) * 1.8);
-      gl.uniform1f(U.uGl, 0.14 + Math.min(0.25, vel * 3));
-      gl.uniform2f(U.uRes, canvas.width, canvas.height);
-      gl.uniform2f(U.uSA, imgs[i].width, imgs[i].height); gl.uniform2f(U.uSB, imgs[j].width, imgs[j].height);
-      gl.uniform4f(U.uCA, ca[0] + breathe + t * 0.06, ca[1] - t * 0.04 - mouse.x * 0.008, ca[2] + mouse.y * 0.008, ca[3] + t * 1.8);
-      gl.uniform2f(U.uOA, oa, ca[5] + mouse.y * 0.4);
-      gl.uniform4f(U.uCB, cb[0] + breathe + (1 - t) * 0.06, cb[1] + (1 - t) * 0.04 - mouse.x * 0.008, cb[2] + mouse.y * 0.008, cb[3] - (1 - t) * 1.8);
-      gl.uniform2f(U.uOB, ob, cb[5] + mouse.y * 0.4);
-      gl.uniform1f(U.uP, t); gl.uniform1f(U.uIn, ie);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (dt > 40) { if (++slowN > 60 && dpr > 1) { dpr = 1; size(); slowN = 0; } } else slowN = Math.max(0, slowN - 1);
-    }
-    let started = false;
-    async function start() {
-      if (started) return; started = true;
-      const photos = await Promise.all(photoP), depths = await Promise.all(depthP), masks = await Promise.all(maskP), disp = await dispP;
-      const mats = {}; for (const k of matKeys) mats[k] = await matP[k];
-      if (gl && photos.every(Boolean) && depths.every(Boolean) && disp) {
-        try {
-          photos.forEach((im, k) => { imgs[k] = im; T.photo[k] = texFrom(im, 0, true); });
-          depths.forEach((im, k) => { T.depth[k] = texFrom(im, 6, true); });
-          masks.forEach((im, k) => { if (im) T.mask[k] = texFrom(im, 3, true); });
-          Object.entries(mats).forEach(([k, im]) => { if (im) T.mat[k] = texFrom(im, 4); });
-          T.disp = texFrom(disp, 2);
-          ready = true; requestAnimationFrame(draw); fall.style.opacity = 0;
-        } catch (e) { console.warn(e); gl = null; H.classList.add('nogl'); }
-      } else { H.classList.add('nogl'); }
-      reveal();
-    }
-    Promise.all(need).then(start);
-    setTimeout(start, 12000);
-    let revealed = false;
+    const fail = () => { H.classList.add('nogl'); reveal(); };
+    if (document.readyState === 'complete' || window.Hero360) go(); else addEventListener('load', go);
+    setTimeout(() => { if (!revealed) reveal(); }, 15000);
     function reveal() {
-      if (revealed) return; revealed = true; introOn = true;
-      if (!hasG) { intro = 1; loader && loader.remove(); return; }
+      if (revealed) return; revealed = true;
+      if (!hasG) { loader && loader.remove(); return; }
       lockScroll(false);
       gsap.timeline()
         .to($('.lin', loader), { opacity: 0, y: -12, duration: 0.45, ease: 'power2.in' })
@@ -395,15 +213,15 @@
     }
     if (hasG) lockScroll(true); else loader && loader.remove();
     const introEl = $('#hintro'), hint = $('#shint');
+    const P3 = 0.9;
     const update = p => {
-      pT = p;
-      const f = Math.min(1, p / P0);
+      H3 && H3.setProgress(Math.min(1, p / P3));
+      const f = Math.min(1, p / 0.05);
       introEl.style.opacity = 1 - f; introEl.style.transform = `translate3d(0,${-f * 60}px,0)`; introEl.style.pointerEvents = f > 0.8 ? 'none' : '';
       if (hint) hint.style.opacity = p > 0.01 ? 0 : '';
-      // sortie : le héros rétrécit en carte arrondie
-      const e = ease(sm((p - P3) / (1 - P3)));
-      if (card) { card.style.transform = `scale(${1 - e * 0.14})`; card.style.borderRadius = `${e * 32}px`; }
-      if (!gl) { const k = p < P2 ? 0 : 1; fall.style.backgroundImage = `url(${slides[k].src})`; setState(k * 3, true); }
+      const e = Math.min(1, Math.max(0, (p - P3) / (1 - P3))); const ee = e * e * (3 - 2 * e);
+      if (card) { card.style.transform = `scale(${1 - ee * 0.14})`; card.style.borderRadius = `${ee * 32}px`; }
+      if (!H3) setState(Math.min(KEYS.length - 1, Math.floor(Math.min(1, p / P3) * KEYS.length)), true);
     };
     if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });

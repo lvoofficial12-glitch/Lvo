@@ -967,3 +967,10 @@ body[data-page="index"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255
 .hprog .pill.done { opacity: .85; transform: scale(.85); }
 .hprog .pill.on { opacity: 1; transform: scale(1.25); box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgba(255,255,255,.25); }
 .hprog .pill:nth-child(4) { margin-left: 14px; }
+
+/* ===== v8 : héros 360 (cuisine 3D) ===== */
+.hero3d.photo.h360 { height: 420vh; }
+.h360 .hcard { background: #e9edf2; }
+.h360 #hgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.h360 .hfall { transition: opacity 1.2s; }
+.h360 .hshade { background: linear-gradient(90deg, rgba(20,18,16,.55) 0%, rgba(20,18,16,.25) 34%, rgba(20,18,16,0) 60%), linear-gradient(0deg, rgba(20,18,16,.45) 0%, rgba(20,18,16,0) 30%) !important; }
