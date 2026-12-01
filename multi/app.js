@@ -267,6 +267,9 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       const wrap = pot && !wrapClamp ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+      // filtrage anisotrope : le matériau reste net même vu en angle rasant
+      const an = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+      if (an && !wrapClamp) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       return t;
     }
     if (gl) {
@@ -344,7 +347,7 @@
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[1]]);
         gl.uniformMatrix3fv(U.uH, false, s.H);
       }
-      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); const tsOf = k => k && k.startsWith('granit') ? 1.25 : 0.52; gl.uniform1f(U.uTS, tsOf(s.mats[0])); gl.uniform1f(U.uTS2, tsOf(s.mats[1]));
+      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); const tsOf = k => k && k.startsWith('granit') ? 0.9 : 0.52; gl.uniform1f(U.uTS, tsOf(s.mats[0])); gl.uniform1f(U.uTS2, tsOf(s.mats[1]));
       gl.uniform1f(U.uBl, Math.min(0.7, vel * 3) + Math.sin(t * Math.PI) * 1.8);
       gl.uniform1f(U.uGl, 0.14 + Math.min(0.25, vel * 3));
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
