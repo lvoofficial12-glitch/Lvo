@@ -214,7 +214,7 @@ export function init(canvas, opts = {}) {
   const BZ = -1.52, BH = 0.88, BD = 0.62, CT = 0.03;
   const runX0 = -2.6, runX1 = 2.0;
   const fronts = [];
-  add(new BoxGeometry(runX1 - runX0, 0.1, BD - 0.08), toe, (runX0 + runX1) / 2, 0.05, BZ - 0.04);
+  add(new BoxGeometry(runX1 - runX0, 0.1, 0.6), toe, (runX0 + runX1) / 2, 0.05, -1.54);
   add(new BoxGeometry(runX1 - runX0, BH - CT - 0.1, BD - 0.04), carcass, (runX0 + runX1) / 2, 0.1 + (BH - CT - 0.1) / 2, BZ - 0.03);
   let x = runX0;
   [0.6, 0.9, 0.6, 0.6, 0.9, 0.6, 0.4].forEach((w, i) => {
@@ -265,7 +265,7 @@ export function init(canvas, opts = {}) {
   const sideL = add(rb(T, IH - T + 0.001, IW, 0.003, 4), counterMat, -IL / 2 + T / 2, (IH - T) / 2, 0, island);
   const sideR = add(rb(T, IH - T + 0.001, IW, 0.003, 4), counterMat, IL / 2 - T / 2, (IH - T) / 2, 0, island);
   add(new BoxGeometry(IL - 2 * T - 0.01, IH - T - 0.08, IW - 0.34), carcass, 0, 0.08 + (IH - T - 0.08) / 2, -0.12, island);
-  add(new BoxGeometry(IL - 2 * T - 0.02, 0.08, IW - 0.44), toe, 0, 0.04, -0.12, island);
+  add(new BoxGeometry(IL - 2 * T - 0.004, 0.086, 0.69), toe, 0, 0.043, -0.11, island);
   const iw = (IL - 2 * T) / 3;
   for (let k = 0; k < 3; k++) {
     const cx = -IL / 2 + T + iw * (k + 0.5);
@@ -485,7 +485,7 @@ export function init(canvas, opts = {}) {
     setProgress(p, snap) { progT = Math.max(0, Math.min(1, p)); if (snap) prog = progT; },
     on(e, f) { (listeners[e] || (listeners[e] = [])).push(f); if (e === 'ready' && toLoad && loaded === toLoad) f(); },
     get state() { return { counter: state.counter, door: state.door, handle: state.handle }; },
-    resize: size, camera,
+    resize: size, camera, scene, composer,
     dispose() { running = false; composer.dispose(); renderer.dispose(); }
   };
 }

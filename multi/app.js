@@ -173,6 +173,7 @@
     let K = null;
     const canvas = $('#k3d'), loader = $('#loader');
     try { if (window.Kitchen) K = Kitchen.init(canvas, { base: MC.base, counter: STEPS[0].c, door: STEPS[0].d, handle: STEPS[0].h, intro: hasG, shiftY: -0.16, ao: !/[?&]noao/.test(location.search), dof: !/[?&]nodof/.test(location.search), preload: ['granit-dore', 'dekton-noir', 'statuario'] }); } catch (e) { K = null; }
+    window.__K = K;
     const matV = $('#hmatv'), matD = $('#hmatd'), matK = $('#hmatk');
     const setMat = (i, anim) => {
       const S = STEPS[i];
