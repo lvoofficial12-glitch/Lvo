@@ -28,7 +28,7 @@
  <h2 data-split style="margin-top:18px;max-width:17ch">Try it before <em>you choose.</em></h2>
  <p class="lead" data-reveal style="margin-top:20px">Swap the countertop, doors and pulls, then rotate the kitchen. Your combination carries over to your quote request.</p>
  <div class="viz" data-reveal>
-  <div class="stage"><canvas id="viz3d" aria-label="Interactive 3D kitchen"></canvas>
+  <div class="stage"><canvas id="viz3d" data-cursor="Drag" aria-label="Interactive 3D kitchen"></canvas>
    <div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Drag to rotate · scroll to zoom</div>
    <div class="now"><span>Counter : <b id="nowc"></b></span><span>Doors : <b id="nowd"></b></span><span>Pulls : <b id="nowh"></b></span></div></div>
   <div class="panel">
@@ -72,7 +72,7 @@
 </div></section>
 </main>
 <footer class="ftr"><div class="wrap">
- <div class="big" data-reveal>Come and touch <em>the stone.</em></div>
+ <div class="big" data-split>Come and touch <em>the stone.</em></div>
  <div class="cols">
   <div><a class="logo" href="./"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>Cutting centre · since 2008</small></span></a>
    <p style="margin-top:22px;max-width:34ch;color:rgba(245,242,237,.6)">Countertops, cabinet doors and hardware for homeowners, contractors and dealers across the Eastern Townships.</p></div>
@@ -82,7 +82,7 @@
  </div>
  <div class="bot"><span>© 2026 Multi Comptoirs · APCHQ member · RBQ licence 56805682</span><span class="credit">Concept by LVO · Sherbrooke</span></div>
 </div></footer>
-<div class="curtain" id="curtain"></div>
+<div class="curtain" id="curtain"><span class="mk"><i></i><i></i><i></i><i></i></span></div><div class="sprog" id="sprog"></div>
 <script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
 <script src="../kitchen.min.js" defer></script>
 <script src="../app.js" defer></script>

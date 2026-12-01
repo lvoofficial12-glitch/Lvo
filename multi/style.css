@@ -392,3 +392,58 @@ section { position: relative; }
 .credit { font-size: 12px; }
 .ftr .cols a.logo { display: flex; margin: 0; }
 .gal .ritem img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; background: var(--bg2); }
+
+/* ===== Héros photoréaliste (v2) ===== */
+.hero3d { height: 460vh; background: #d9d3ca; }
+.hero3d .stick { background: #d9d3ca; }
+.hshade { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(120% 80% at 0% 100%, rgba(236, 232, 226, .9) 0%, rgba(236, 232, 226, .55) 34%, rgba(236, 232, 226, 0) 62%); }
+.hintro { position: absolute; left: var(--pad); bottom: clamp(70px, 11vh, 120px); max-width: min(760px, 70vw); will-change: transform, opacity; }
+.hintro .eyebrow { color: var(--ink); }
+.htitle { font-size: clamp(64px, 11.5vw, 196px); line-height: .86; letter-spacing: -.025em; margin: 18px 0 26px; }
+.htitle .mask { display: inline-block; overflow: hidden; padding: 0 .04em .08em 0; margin-bottom: -.08em; vertical-align: top; }
+.htitle .mask > span { display: inline-block; }
+.hsub { font-size: clamp(17px, 1.45vw, 21px); color: #2c2e31; max-width: 40ch; margin: 0 0 30px; }
+.hmat { position: absolute; right: var(--pad); bottom: clamp(70px, 11vh, 120px); text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+.hmat .k { font-size: 12px; letter-spacing: .2em; color: var(--ink2); font-weight: 600; }
+.hmat .v { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 56px); line-height: 1; letter-spacing: -.01em; display: block; overflow: hidden; padding-bottom: .08em; }
+.hmat .v .ch { display: inline-block; will-change: transform; }
+.hmat .d { font-size: 14px; color: #3d3f42; }
+.hero3d .hprog { bottom: 40px; }
+.hero3d .scrollhint { bottom: 26px; }
+.loader { position: absolute; inset: 0; z-index: 5; background: var(--bg); display: grid; place-items: center; }
+.loader .lin { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.loader .logo { transform: scale(1.25); }
+.loader .lbar { width: 180px; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+.loader .lbar i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.loader .lpct { font-size: 12px; letter-spacing: .18em; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.calme .loader, .noanim .loader { display: none; }
+.nogl .hero3d { height: auto; }
+.nogl .hero3d .stick { position: relative; height: 100vh; min-height: 640px; background: url(img/hero-ilot.jpg) center/cover; }
+.nogl .loader, .nogl .hmat, .nogl .hprog, .nogl .scrollhint { display: none; }
+@media (max-width: 860px) {
+  .hshade { background: linear-gradient(0deg, rgba(236, 232, 226, .95) 0%, rgba(236, 232, 226, .7) 30%, rgba(236, 232, 226, 0) 55%); }
+  .hintro { bottom: 138px; max-width: none; right: var(--pad); }
+  .htitle { font-size: clamp(58px, 17vw, 96px); margin: 14px 0 16px; }
+  .hsub { margin-bottom: 20px; }
+  .hmat { left: var(--pad); right: auto; bottom: 28px; text-align: left; align-items: flex-start; }
+  .hmat .v { font-size: 30px; }
+}
+
+/* ===== Animations globales (v2) ===== */
+.sprog { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; z-index: 60; pointer-events: none; }
+.cur { position: fixed; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); pointer-events: none; z-index: 120; mix-blend-mode: difference; background: #fff; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), opacity .3s; display: grid; place-items: center; }
+.cur span { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: #000; opacity: 0; transition: opacity .25s; white-space: nowrap; }
+.cur.big { width: 74px; height: 74px; margin: -37px 0 0 -37px; }
+.cur.big span { opacity: 1; }
+.cur.link { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.cur.hide { opacity: 0; }
+@media (pointer: coarse) { .cur { display: none; } }
+.rv-img { clip-path: inset(10% 6% 10% 6% round 18px); }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.curtain { display: grid; place-items: center; }
+.curtain .mk { width: 34px; height: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; transform: rotate(45deg); opacity: 0; }
+.curtain .mk i { background: var(--bg); border-radius: 2px; }
+.curtain .mk i:nth-child(2) { background: var(--accent2); }
+.ftr .big .mask { padding-bottom: .1em; }
+.brands .row { animation: none; }

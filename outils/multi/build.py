@@ -62,6 +62,10 @@ REAL = [  # fichier, miniature?, titre FR, titre EN, catégorie, étiquette FR, 
 ]
 def thumb(f):
     b, e = f.rsplit('.', 1); return f'{UP}{b}-460x295.{e}'
+def hq(f, w=1200):
+    return f'https://wsrv.nl/?url=multicomptoirs.com/wp-content/uploads/{f}&w={w}&output=webp&q=78'
+def img(f, alt, w=1200, lazy=True):
+    return f'<img{" loading=lazy" if lazy else ""} src="{hq(f, w)}" data-fallback="{UP}{f}" alt="{esc(alt)}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){{this.src=this.dataset.fallback}}">'
 
 PAGES = [('index', 'Accueil', 'Home'), ('comptoirs', 'Comptoirs', 'Countertops'), ('portes', 'Portes & quincaillerie', 'Doors & hardware'),
          ('realisations', 'Réalisations', 'Projects'), ('pros', 'Pros', 'Trade'), ('liquidations', 'Liquidations', 'Clearance'), ('soumission', 'Nous joindre', 'Contact')]
@@ -100,7 +104,7 @@ def footer(p):
     t = p.t
     links = ''.join(f'<a href="{p.u(k)}">{t(fr, en)}</a>' for k, fr, en in PAGES)
     return f'''<footer class="ftr"><div class="wrap">
- <div class="big" data-reveal>{t('Venez toucher <em>la pierre.</em>', 'Come and touch <em>the stone.</em>')}</div>
+ <div class="big" data-split>{t('Venez toucher <em>la pierre.</em>', 'Come and touch <em>the stone.</em>')}</div>
  <div class="cols">
   <div><a class="logo" href="{p.u('index')}"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>{t('Centre de coupe · depuis 2008', 'Cutting centre · since 2008')}</small></span></a>
    <p style="margin-top:22px;max-width:34ch;color:rgba(245,242,237,.6)">{t('Comptoirs, portes d’armoires et quincaillerie pour particuliers, entrepreneurs et revendeurs de l’Estrie.', 'Countertops, cabinet doors and hardware for homeowners, contractors and dealers across the Eastern Townships.')}</p></div>
@@ -137,7 +141,7 @@ def doc(p, cur, title, desc, body, extra_js=''):
 {body}
 </main>
 {footer(p)}
-<div class="curtain" id="curtain"></div>
+<div class="curtain" id="curtain"><span class="mk"><i></i><i></i><i></i><i></i></span></div><div class="sprog" id="sprog"></div>
 <script src="{p.a}vendor/gsap.min.js" defer></script><script src="{p.a}vendor/ScrollTrigger.min.js" defer></script><script src="{p.a}vendor/lenis.min.js" defer></script>
 {extra_js}<script src="{p.a}app.js" defer></script>
 </body></html>'''
@@ -164,19 +168,12 @@ def phero(p, eyebrow, h1, lead, img, crumb):
 # ---------- Accueil ----------
 def page_index(p):
     t = p.t; a = p.a
-    steps = [
-        (t('Sherbrooke · depuis 2008', 'Sherbrooke · since 2008'), f'<h1 data-split>{t("Le comptoir de vos rêves, <em>coupé sur mesure.</em>", "Your dream countertop, <em>cut to measure.</em>")}</h1>',
-         t('Quartz, granit, marbre, Dekton, bois : le centre de coupe de l’Estrie conçoit, façonne et installe vos comptoirs de cuisine et de salle de bain.', 'Quartz, granite, marble, Dekton, wood: the Eastern Townships’ cutting centre designs, fabricates and installs your kitchen and bathroom countertops.'),
-         f'<div class="ctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a><a class="btn ghost" href="{p.u("comptoirs")}#visualiseur">{t("Essayer le visualiseur 3D", "Try the 3D visualizer")}</a></div>'),
-        (t('Plus de 500 échantillons', '500+ samples'), f'<h2>{t("Touchez, comparez, <em>choisissez.</em>", "Touch, compare, <em>choose.</em>")}</h2>',
-         t('Notre salle de montre est ouverte au public. Des conseillers qualifiés vous guident parmi des centaines de couleurs, selon vos besoins et votre budget.', 'Our showroom is open to the public. Qualified advisors guide you through hundreds of colours to fit your needs and budget.'), ''),
-        (t('Coupe · finition · pose', 'Cutting · finishing · install'), f'<h2>{t("Chaque chant, <em>chaque joint.</em>", "Every edge, <em>every seam.</em>")}</h2>',
-         t('Îlot en cascade, chant droit ou arrondi, découpe d’évier : on s’occupe de tout, de la prise de mesure jusqu’à l’installation.', 'Waterfall islands, square or rounded edges, sink cut-outs: we handle it all, from measuring to installation.'), ''),
-        (t('Tout au même endroit', 'All under one roof'), f'<h2>{t("Portes, poignées, éviers : <em>l’ensemble.</em>", "Doors, pulls, sinks: <em>the full picture.</em>")}</h2>',
-         t('Portes d’armoires en bois, thermoplastique ou polyester, quincaillerie Richelieu, éviers Blanco. Agencez toute la cuisine en une seule visite.', 'Wood, thermofoil or polyester cabinet doors, Richelieu hardware, Blanco sinks. Coordinate the whole kitchen in a single visit.'),
-         f'<div class="ctas"><a class="btn" href="{p.u("comptoirs")}#visualiseur">{t("Créer ma combinaison", "Build my combination")} {ARROW}</a></div>'),
-    ]
-    sh = ''.join(f'<div class="step{" on" if i == 0 else ""}" data-step="{i}"><span class="eyebrow">{e}</span>{h}<p class="lead">{l}</p>{c}</div>' for i, (e, h, l, c) in enumerate(steps))
+    hero_intro = f'''<div class="hintro" id="hintro">
+  <span class="eyebrow hl">{t('Sherbrooke · depuis 2008', 'Sherbrooke · since 2008')}</span>
+  <h1 class="htitle"><span class="mask"><span>Multi</span></span> <span class="mask"><span><em>Comptoirs</em></span></span></h1>
+  <p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure.', 'Quartz, granite, marble and Dekton, cut and installed to measure.')}</p>
+  <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a></div>
+ </div>'''
     trust = [
         ('<path d="M12 3v18M3 12h18" />', t('Depuis 2008', 'Since 2008'), t('Entreprise sherbrookoise', 'Sherbrooke-owned')),
         ('<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>', t('Membre APCHQ', 'APCHQ member'), t('Licence RBQ 56805682', 'RBQ licence 56805682')),
@@ -210,7 +207,7 @@ def page_index(p):
     pr = ''.join(f'<div class="pstep" data-reveal><div class="dot">{i+1}</div><h3>{h}</h3><p>{d}</p></div>' for i, (h, d) in enumerate(proc))
     home_real = REAL[:5]
     cls = ['a', 'b', 'c', 'd', 'e']
-    rg = ''.join(f'<a class="ritem {cls[i]}" data-reveal href="{p.u("realisations")}"><img loading="lazy" src="{UP}{f}" alt="{esc(t(tf, te))}"><span class="cap"><span><small>{t(lf, le)}</small>{t(tf, te)}</span></span></a>' for i, (f, th, tf, te, c, lf, le) in enumerate(home_real))
+    rg = ''.join(f'<a class="ritem {cls[i]}" data-reveal data-cursor="{t('Voir', 'View')}" href="{p.u("realisations")}">{img(f, t(tf, te), 1300)}<span class="cap"><span><small>{t(lf, le)}</small>{t(tf, te)}</span></span></a>' for i, (f, th, tf, te, c, lf, le) in enumerate(home_real))
     brands = ['<span class="u">Prémoulé</span>', '<span>Silestone</span>', '<span class="s">Caesarstone</span>', '<span class="u">Dekton</span>', '<span>Hanstone</span>', '<span class="s">Viatera</span>', '<span>Vicostone</span>', '<span class="u">Technistone</span>', '<span class="s">Quantra</span>', '<span>Richelieu</span>', '<span class="u">Blanco</span>', '<span class="s">Slabica</span>', '<span>Cosentino</span>']
     br = ''.join(brands)
     revs = [
@@ -221,12 +218,13 @@ def page_index(p):
     rv = ''.join(f'<div class="rev" data-reveal><div class="st">★★★★★</div><q>{q}</q><div class="who"><i>{w[0]}</i><span><b style="color:var(--ink);font-weight:600">{w}</b><br>{d}</span></div></div>' for q, w, d in revs)
     body = f'''
 <section class="hero3d" id="hero3d"><div class="stick">
- <canvas id="k3d" aria-label="{t('Cuisine 3D dont les matériaux changent au défilement', '3D kitchen whose materials change as you scroll')}"></canvas>
- <div class="grad"></div>
- <div class="steps">{sh}</div>
- <div class="chip3d" id="chip3d"><span class="sw" id="chipsw"></span><div><b id="chipc"></b><span id="chipd"></span></div></div>
+ <canvas id="k3d" aria-label="{t('Îlot de cuisine en 3D dont le comptoir change de matériau au défilement', '3D kitchen island whose countertop changes material as you scroll')}"></canvas>
+ <div class="hshade"></div>
+ {hero_intro}
+ <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 04</span><span class="v" id="hmatv"></span><span class="d" id="hmatd"></span></div>
  <div class="hprog" id="hprog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
  <div class="scrollhint" id="shint">{t('Défiler', 'Scroll')}<i></i></div>
+ <div class="loader" id="loader"><div class="lin"><span class="logo"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>{t('Centre de coupe', 'Cutting centre')}</small></span></span><div class="lbar"><i id="lbar"></i></div><span class="lpct" id="lpct">0</span></div></div>
 </div></section>
 <section class="trust"><div class="wrap"><div class="in">{tr}</div></div></section>
 <section class="sec statement"><div class="wrap">
@@ -288,7 +286,7 @@ def page_comptoirs(p):
  <h2 data-split style="margin-top:18px;max-width:17ch">{t('Essayez avant <em>de choisir.</em>', 'Try it before <em>you choose.</em>')}</h2>
  <p class="lead" data-reveal style="margin-top:20px">{t('Changez le comptoir, les portes et les poignées, puis faites pivoter la cuisine. Votre combinaison suit dans la demande de soumission.', 'Swap the countertop, doors and pulls, then rotate the kitchen. Your combination carries over to your quote request.')}</p>
  <div class="viz" data-reveal>
-  <div class="stage"><canvas id="viz3d" aria-label="{t('Cuisine 3D interactive', 'Interactive 3D kitchen')}"></canvas>
+  <div class="stage"><canvas id="viz3d" data-cursor="{t('Glisser', 'Drag')}" aria-label="{t('Cuisine 3D interactive', 'Interactive 3D kitchen')}"></canvas>
    <div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>{t('Glissez pour pivoter · molette pour zoomer', 'Drag to rotate · scroll to zoom')}</div>
    <div class="now"><span>{t('Comptoir', 'Counter')} : <b id="nowc"></b></span><span>{t('Portes', 'Doors')} : <b id="nowd"></b></span><span>{t('Poignées', 'Pulls')} : <b id="nowh"></b></span></div></div>
   <div class="panel">
@@ -404,8 +402,7 @@ def page_realisations(p):
     fl = ''.join(f'<button class="{"on" if k == "all" else ""}" data-f="{k}">{n}</button>' for k, n in cats)
     items = ''
     for i, (f, th, tf, te, c, lf, le) in enumerate(REAL):
-        src = thumb(f) if th else UP + f
-        items += f'<a class="ritem" data-cat="{c}" href="{UP}{f}" data-full="{UP}{f}" data-cap="{esc(t(tf, te))}"><img loading="lazy" src="{src}" alt="{esc(t(tf, te))}"><span class="cap"><span><small>{t(lf, le)}</small>{t(tf, te)}</span></span></a>'
+        items += f'<a class="ritem" data-cursor="{t('Agrandir', 'Enlarge')}" data-cat="{c}" href="{UP}{f}" data-full="{hq(f, 2000)}" data-cap="{esc(t(tf, te))}">{img(f, t(tf, te), 900)}<span class="cap"><span><small>{t(lf, le)}</small>{t(tf, te)}</span></span></a>'
     body = phero(p, t('Réalisations', 'Projects'), t('Nos <em>réalisations.</em>', 'Our <em>projects.</em>'),
                  t('Quartz, granit, bois, Dekton, salles de bain et petits détails de finition : un aperçu de projets réalisés pour nos clients de l’Estrie.', 'Quartz, granite, wood, Dekton, bathrooms and finishing details: a glimpse of projects completed for our Eastern Townships clients.'), 'cuisine-luxe', t('Réalisations', 'Projects')) + f'''
 <section class="sec-sm"><div class="wrap">

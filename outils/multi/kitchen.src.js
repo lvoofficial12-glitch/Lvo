@@ -1,422 +1,482 @@
-/* LVO — Multi Comptoirs : cuisine 3D procédurale (aucun modèle externe)
-   Matériaux de comptoir et de portes changeables avec un balayage animé. */
+/* LVO — Multi Comptoirs : îlot photoréaliste (three.js + postprocessing + N8AO)
+   Aucun modèle externe : géométrie procédurale, textures de pierre/bois réelles,
+   éclairage par HDRI d'intérieur, ombres douces, occlusion ambiante, flou de profondeur. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, MeshPhysicalMaterial,
-  MeshBasicMaterial, BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, TorusGeometry,
-  Color, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, CanvasTexture, TextureLoader,
-  SRGBColorSpace, ACESFilmicToneMapping, RepeatWrapping, MirroredRepeatWrapping, PCFSoftShadowMap,
-  MathUtils, PointLight, DoubleSide
+  MeshBasicMaterial, BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, LatheGeometry, TorusGeometry,
+  Color, Vector2, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, PointLight, RectAreaLight,
+  CanvasTexture, TextureLoader, SRGBColorSpace, NoColorSpace, RepeatWrapping, MirroredRepeatWrapping,
+  VSMShadowMap, HalfFloatType, NoToneMapping, Fog, DoubleSide, EquirectangularReflectionMapping, BufferAttribute
 } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import {
+  EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect, VignetteEffect,
+  NoiseEffect, ToneMappingEffect, ToneMappingMode, BlendFunction, BrightnessContrastEffect, HueSaturationEffect
+} from 'postprocessing';
+import { N8AOPostPass } from 'n8ao';
 
 export const COUNTERS = {
-  calacatta:     { tex: 'calacatta', scale: 0.32, rough: 0.16, cc: 0.7 },
-  statuario:     { tex: 'statuario', scale: 0.32, rough: 0.16, cc: 0.7 },
-  carrara:       { tex: 'carrara', scale: 0.38, rough: 0.2, cc: 0.5 },
-  'granit-blanc':{ tex: 'granit-blanc', scale: 0.9, rough: 0.22, cc: 0.6 },
-  'granit-dore': { tex: 'granit-dore', scale: 0.4, rough: 0.2, cc: 0.6 },
-  'granit-brun': { tex: 'granit-brun', scale: 0.7, rough: 0.22, cc: 0.6 },
-  'quartz-sable':{ tex: 'quartz-sable', scale: 1.1, rough: 0.25, cc: 0.4 },
-  'dekton-noir': { tex: 'dekton-noir', scale: 0.3, rough: 0.3, cc: 0.25 },
-  'dekton-beton':{ tex: 'dekton-beton', scale: 0.7, rough: 0.55, cc: 0 },
-  chene:         { tex: 'chene', scale: 0.55, rough: 0.55, cc: 0.1 },
-  noyer:         { tex: 'noyer', scale: 0.6, rough: 0.5, cc: 0.15 },
-  'stratifie':   { color: '#e9e6e1', rough: 0.55, cc: 0 },
-  'acrylique':   { color: '#f5f4f1', rough: 0.32, cc: 0.3 }
+  calacatta:     { tex: 'calacatta', scale: 0.36, rough: 1, cc: 0.85, nrm: 0.15 },
+  statuario:     { tex: 'statuario', scale: 0.36, rough: 1, cc: 0.85, nrm: 0.15 },
+  carrara:       { tex: 'carrara', scale: 0.42, rough: 1, cc: 0.7, nrm: 0.2 },
+  'quartz-sable':{ tex: 'quartz-sable', scale: 0.9, rough: 1, cc: 0.6, nrm: 0.25 },
+  'granit-blanc':{ tex: 'granit-blanc', scale: 0.7, rough: 1, cc: 0.75, nrm: 0.3 },
+  'granit-dore': { tex: 'granit-dore', scale: 0.42, rough: 1, cc: 0.75, nrm: 0.3 },
+  'granit-brun': { tex: 'granit-brun', scale: 0.6, rough: 1, cc: 0.75, nrm: 0.3 },
+  'dekton-noir': { tex: 'dekton-noir', scale: 0.34, rough: 1, cc: 0.35, nrm: 0.25 },
+  'dekton-beton':{ tex: 'dekton-beton', scale: 0.6, rough: 1, cc: 0, nrm: 0.6 },
+  chene:         { tex: 'chene', scale: 0.55, rough: 1, cc: 0.15, nrm: 0.5 },
+  noyer:         { tex: 'noyer', scale: 0.6, rough: 1, cc: 0.2, nrm: 0.5 },
+  stratifie:     { color: '#e8e5e0', rough: 0.5, cc: 0.05 },
+  acrylique:     { color: '#f4f3f0', rough: 0.3, cc: 0.35 }
 };
 export const DOORS = {
-  blanc:  { color: '#f1efea', rough: 0.55 },
-  greige: { color: '#cdc5ba', rough: 0.6 },
-  sauge:  { color: '#a3ae9c', rough: 0.6 },
-  marine: { color: '#27354a', rough: 0.5 },
-  noir:   { color: '#252628', rough: 0.55 },
-  chene:  { tex: 'chene', scale: 0.7, rough: 0.6 },
-  noyer:  { tex: 'noyer', scale: 0.8, rough: 0.55 }
+  blanc:  { color: '#ecebe6', rough: 0.42 },
+  greige: { color: '#c9c0b4', rough: 0.45 },
+  sauge:  { color: '#9aa694', rough: 0.45 },
+  marine: { color: '#243146', rough: 0.4 },
+  noir:   { color: '#222325', rough: 0.45 },
+  chene:  { tex: 'chene', scale: 0.8, rough: 1, nrm: 0.45 },
+  noyer:  { tex: 'noyer', scale: 0.9, rough: 1, nrm: 0.45 }
 };
 export const HANDLES = {
-  noir:   { color: '#1b1b1c', metal: 0.4, rough: 0.45 },
-  laiton: { color: '#c9a868', metal: 1, rough: 0.32 },
-  inox:   { color: '#c9ccd0', metal: 1, rough: 0.25 }
+  noir:   { color: '#1a1a1b', metal: 0.5, rough: 0.42 },
+  laiton: { color: '#c7a565', metal: 1, rough: 0.28 },
+  inox:   { color: '#d2d5d8', metal: 1, rough: 0.22 }
 };
 
-function solidTex(hex) {
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const x = c.getContext('2d'); x.fillStyle = hex; x.fillRect(0, 0, 64, 64);
-  // très léger grain pour éviter un aplat « numérique »
-  const img = x.getImageData(0, 0, 64, 64);
-  for (let i = 0; i < img.data.length; i += 4) { const n = (Math.random() - 0.5) * 5; img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n; }
-  x.putImageData(img, 0, 0);
-  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = RepeatWrapping; return t;
-}
-function radialTex(stops, size = 256) {
-  const c = document.createElement('canvas'); c.width = c.height = size;
-  const x = c.getContext('2d'); const g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  stops.forEach(([o, s]) => g.addColorStop(o, s)); x.fillStyle = g; x.fillRect(0, 0, size, size);
-  return new CanvasTexture(c);
+/* UV en mètres, projetées selon la face. « fold » fait couler le motif du dessus sur les chants
+   (veinage continu, comme une vraie dalle en cascade). « vert » met le fil du bois à la verticale. */
+function worldUV(mesh, { fold = null, vert = false } = {}) {
+  mesh.updateWorldMatrix(true, false);
+  const g = mesh.geometry, pos = g.attributes.position, nor = g.attributes.normal;
+  const uv = new Float32Array(pos.count * 2);
+  const p = new Vector3(), n = new Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+    n.fromBufferAttribute(nor, i).transformDirection(mesh.matrixWorld);
+    const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+    const isTop = ay >= ax && ay >= az;
+    let u, v;
+    if (isTop) { u = p.x; v = p.z; }
+    else if (ax >= az) {
+      if (fold != null) { u = p.x + Math.sign(n.x) * (fold - p.y); v = p.z; } else { u = p.z; v = p.y; }
+    } else {
+      if (fold != null) { u = p.x; v = p.z + Math.sign(n.z) * (fold - p.y); } else { u = p.x; v = p.y; }
+    }
+    if (vert && !isTop) { const t = u; u = v; v = t; }
+    uv[i * 2] = u; uv[i * 2 + 1] = v;
+  }
+  g.setAttribute('uv', new BufferAttribute(uv, 2));
 }
 
-/* Matériau à projection monde + balayage entre deux textures */
-function sweepMaterial(opts) {
-  const m = new MeshPhysicalMaterial({ color: 0xffffff, roughness: opts.rough ?? 0.4, metalness: 0, clearcoat: opts.cc ?? 0, clearcoatRoughness: 0.12 });
-  const u = {
-    uMapB: { value: null }, uScaleA: { value: 0.5 }, uScaleB: { value: 0.5 },
-    uSweep: { value: 1 }, uX0: { value: opts.x0 ?? -3.2 }, uX1: { value: opts.x1 ?? 3.2 }, uVert: { value: opts.vert ? 1 : 0 }
-  };
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new CanvasTexture(c); if (srgb) t.colorSpace = SRGBColorSpace; return t;
+}
+
+/* Matériau avec balayage entre deux couleurs/textures (relief et rugosité basculent à mi-course) */
+function sweepMaterial(base) {
+  const m = new MeshPhysicalMaterial(Object.assign({ color: 0xffffff, roughness: 0.4, metalness: 0, clearcoatRoughness: 0.06 }, base));
+  const u = { uMapA: { value: null }, uMapB: { value: null }, uSA: { value: 1 }, uSB: { value: 1 }, uSweep: { value: 0 }, uX0: { value: -3.4 }, uX1: { value: 3.4 } };
   m.userData.u = u;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWN = normalize(mat3(modelMatrix) * objectNormal);');
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vM;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vM = uv;');
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vWP; varying vec3 vWN;
-uniform sampler2D uMapB; uniform float uScaleA; uniform float uScaleB; uniform float uSweep; uniform float uX0; uniform float uX1; uniform float uVert;
-vec2 projUV(){ vec3 an = abs(vWN);
-  if (an.y > max(an.x, an.z)) return vWP.xz;
-  if (an.x > an.z) return uVert > 0.5 ? vWP.yz : vWP.zy;
-  return uVert > 0.5 ? vWP.yx : vWP.xy; }`)
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec2 vM;\nuniform sampler2D uMapA; uniform sampler2D uMapB; uniform float uSA; uniform float uSB; uniform float uSweep; uniform float uX0; uniform float uX1;')
       .replace('#include <map_fragment>', `
-#ifdef USE_MAP
-  vec2 puv = projUV();
-  vec4 cA = texture2D(map, puv * uScaleA + vec2(0.37, 0.11));
-  vec4 cB = texture2D(uMapB, puv * uScaleB + vec2(0.37, 0.11));
+  vec4 cA = texture2D(uMapA, vM * uSA + vec2(0.31, 0.17));
+  vec4 cB = texture2D(uMapB, vM * uSB + vec2(0.31, 0.17));
   float edge = mix(uX0, uX1, uSweep);
-  float k = smoothstep(edge - 0.18, edge + 0.18, vWP.x + vWP.y * 0.25);
-  diffuseColor *= mix(cA, cB, k);
-  float glow = 1.0 - abs(k - 0.5) * 2.0;
-  totalEmissiveRadiance += vec3(0.10, 0.09, 0.08) * glow * step(0.001, uSweep) * step(uSweep, 0.999);
-#endif`);
+  float k = smoothstep(edge - 0.25, edge + 0.25, vWP.x + vWP.z * 0.35 + vWP.y * 0.2);
+  diffuseColor *= mix(cB, cA, k);
+  float rim = (1.0 - abs(k - 0.5) * 2.0) * step(0.0005, uSweep) * step(uSweep, 0.9995);
+  totalEmissiveRadiance += vec3(0.95, 0.9, 0.82) * pow(rim, 3.0) * 0.55;`);
   };
+  m.customProgramCacheKey = () => 'sweep';
   return m;
 }
 
 export function init(canvas, opts = {}) {
   const base = opts.base || '';
-  const mobile = opts.mobile ?? matchMedia('(max-width: 760px)').matches;
+  const mobile = opts.mobile ?? (matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches);
   let renderer;
-  try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  try { renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, depth: true }); }
   catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  let maxDpr = mobile ? 1.5 : 1.8;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr));
-  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
-  renderer.setClearColor(0x000000, 0);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.enabled = !mobile;
+  let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.4 : 1.6);
+  renderer.setPixelRatio(dpr);
+  renderer.toneMapping = NoToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
+  RectAreaLightUniformsLib.init();
 
-  let needRender = 4;
+  let needRender = 6;
+  const listeners = {};
+  const emit = (e, d) => (listeners[e] || []).forEach(f => f(d));
+
   const scene = new Scene();
-  const pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.62;
-  const camera = new PerspectiveCamera(32, 1, 0.1, 80);
+  const BG = new Color(opts.bg || '#d9d3ca');
+  scene.background = BG; scene.fog = new Fog(BG, 9, 22);
+  const camera = new PerspectiveCamera(30, 1, 0.05, 60);
 
-  /* Textures */
+  /* Chargement suivi (pour l'écran d'intro) */
+  let toLoad = 0, loaded = 0;
+  const track = () => { toLoad++; let fired = false; return () => { if (fired) return; fired = true; loaded++; needRender = 4; emit('progress', loaded / toLoad); if (loaded === toLoad) emit('ready'); }; };
+
+  const pm = new PMREMGenerator(renderer);
+  const doneEnv = track();
+  new EXRLoader().load(base + 'tex/piece.exr', t => {
+    t.mapping = EquirectangularReflectionMapping;
+    scene.environment = pm.fromEquirectangular(t).texture; t.dispose(); doneEnv();
+  }, undefined, () => doneEnv());
+  scene.environmentIntensity = 0.5;
+  scene.environmentRotation.y = 2.2;
+
   const loader = new TextureLoader();
   const texCache = {};
-  function getTex(def) {
-    const key = def.tex || def.color;
-    if (texCache[key]) return texCache[key];
-    let t;
-    if (def.tex) {
-      t = loader.load(base + 'tex/' + def.tex + '.jpg', () => { needRender = 3; });
-      t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = MirroredRepeatWrapping;
-      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    } else t = solidTex(def.color);
-    texCache[key] = t; return t;
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  function tex(name, color = true) {
+    if (texCache[name]) return texCache[name];
+    const done = track();
+    const t = loader.load(base + 'tex/' + name + '.jpg', done, undefined, done);
+    t.colorSpace = color ? SRGBColorSpace : NoColorSpace; t.wrapS = t.wrapT = MirroredRepeatWrapping; t.anisotropy = aniso;
+    return texCache[name] = t;
   }
+  const solidCache = {};
+  const solid = hex => solidCache[hex] || (solidCache[hex] = canvasTex(8, 8, (x, w, h) => { x.fillStyle = hex; x.fillRect(0, 0, w, h); }));
+  const flatN = canvasTex(4, 4, (x, w, h) => { x.fillStyle = 'rgb(128,128,255)'; x.fillRect(0, 0, w, h); }, false);
+  const colorOf = d => d.tex ? tex(d.tex + (mobile ? '-m' : '')) : solid(d.color);
 
   /* Matériaux */
-  const counterMat = sweepMaterial({ rough: 0.18, cc: 0.6 });
-  const doorMat = sweepMaterial({ rough: 0.55, vert: true });
-  const handleMat = new MeshStandardMaterial({ color: 0x1b1b1c, metalness: 0.4, roughness: 0.45 });
-  const carcass = new MeshStandardMaterial({ color: 0x2b2a28, roughness: 0.9 });
-  const wallMat = new MeshStandardMaterial({ color: 0xe9e4dc, roughness: 0.95 });
-  const floorMat = new MeshStandardMaterial({ color: 0xd8cab6, roughness: 0.7, transparent: true });
-  floorMat.map = loader.load(base + 'tex/chene.jpg', () => { needRender = 3; });
-  floorMat.map.colorSpace = SRGBColorSpace; floorMat.map.wrapS = floorMat.map.wrapT = MirroredRepeatWrapping; floorMat.map.repeat.set(5, 5);
-  floorMat.alphaMap = radialTex([[0, '#fff'], [0.55, '#fff'], [1, '#000']]);
-  const steel = new MeshStandardMaterial({ color: 0xbfc3c7, metalness: 1, roughness: 0.22 });
-  const blackM = new MeshStandardMaterial({ color: 0x1d1d1f, roughness: 0.5, metalness: 0.2 });
-  const glassDark = new MeshPhysicalMaterial({ color: 0x0c0d0e, roughness: 0.08, metalness: 0.3, clearcoat: 1 });
-  const fabric = new MeshStandardMaterial({ color: 0xd9d2c6, roughness: 0.95 });
-  const oakLeg = new MeshStandardMaterial({ color: 0xb98d5e, roughness: 0.6 });
-  const plantM = new MeshStandardMaterial({ color: 0x5b6e4c, roughness: 0.8 });
-  const potM = new MeshStandardMaterial({ color: 0xe8e2d8, roughness: 0.7 });
-  const bulbM = new MeshBasicMaterial({ color: 0xfff1d6 });
+  const counterMat = sweepMaterial({ clearcoat: 0.8 });
+  const doorMat = sweepMaterial({ clearcoat: 0.05 });
+  const handleMat = new MeshStandardMaterial({ color: 0x1a1a1b, metalness: 0.5, roughness: 0.4 });
+  const carcass = new MeshStandardMaterial({ color: 0x1e1d1c, roughness: 0.85 });
+  const toe = new MeshStandardMaterial({ color: 0x141414, roughness: 0.9 });
+  const sinkMat = new MeshStandardMaterial({ color: 0x2a2a2b, roughness: 0.35, metalness: 0.2 });
+  const ceramic = new MeshPhysicalMaterial({ color: 0xf2efe9, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  const ceramicDark = new MeshPhysicalMaterial({ color: 0x3b3833, roughness: 0.55, clearcoat: 0.3 });
+  const oak = new MeshStandardMaterial({ map: tex('chene-m'), roughness: 0.6, color: 0xf2e6d4 });
+  const leather = new MeshPhysicalMaterial({ color: 0x4f2d1b, roughness: 0.48, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new Color(0xd9b38c) });
+  const blackMetal = new MeshStandardMaterial({ color: 0x1b1b1c, roughness: 0.38, metalness: 0.8 });
+  const lemonM = new MeshPhysicalMaterial({ color: 0xe9c22a, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4 });
+  const leafM = new MeshStandardMaterial({ color: 0x55663f, roughness: 0.6, side: DoubleSide });
+  const glassM = new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.06, transmission: 1, thickness: 0.02, ior: 1.45 });
+  const bulbM = new MeshBasicMaterial({ color: new Color(4, 3.3, 2.4) }); bulbM.toneMapped = false;
+  const floorMat = new MeshStandardMaterial({ map: tex('plancher'), roughnessMap: tex('plancher-r', false), normalMap: tex('plancher-n', false), roughness: 1, color: 0xbdb5aa });
+  [floorMat.map, floorMat.roughnessMap, floorMat.normalMap].forEach(t => { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(5, 5); });
+  floorMat.normalScale.set(0.25, 0.25);
+  const wallMat = new MeshStandardMaterial({ map: tex('mur'), normalMap: tex('mur-n', false), roughness: 0.95, color: 0xddd7ce });
+  [wallMat.map, wallMat.normalMap].forEach(t => { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(4, 2); });
+  wallMat.normalScale.set(0.4, 0.4);
 
-  function setSweepPair(mat, defA, defB, t) {
+  function applyDef(mat, d) {
+    if (d.tex) {
+      const n = tex(d.tex + '-n', false), r = tex(d.tex + '-r', false);
+      [n, r].forEach(t => { t.repeat.set(d.scale, d.scale); t.offset.set(0.31, 0.17); });
+      mat.normalMap = n; mat.roughnessMap = r; mat.normalScale.set(d.nrm, d.nrm);
+    } else { mat.normalMap = flatN; mat.roughnessMap = null; mat.normalScale.set(0, 0); }
+    mat.roughness = d.rough;
+    if (d.cc != null) mat.clearcoat = d.cc;
+    mat.needsUpdate = true;
+  }
+  function setPair(mat, a, b, t) {
     const u = mat.userData.u;
-    mat.map = getTex(defA); u.uScaleA.value = defA.scale || 1;
-    u.uMapB.value = getTex(defB); u.uScaleB.value = defB.scale || 1;
-    u.uSweep.value = t; mat.needsUpdate = true;
+    u.uMapA.value = colorOf(a); u.uSA.value = a.scale || 1;
+    u.uMapB.value = colorOf(b); u.uSB.value = b.scale || 1;
+    u.uSweep.value = t;
   }
 
+  /* Scène */
   const root = new Group(); scene.add(root);
-  const add = (geo, mat, x, y, z, parent = root, cast = true) => {
-    const m = new Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
+  const add = (geo, mat, x, y, z, parent = root, cast = true, recv = true) => {
+    const m = new Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = recv; parent.add(m); return m;
   };
-  const rbox = (w, h, d, r = 0.006) => new RoundedBoxGeometry(w, h, d, 2, r);
+  const rb = (w, h, d, r = 0.004, s = 3) => new RoundedBoxGeometry(w, h, d, s, r);
 
-  /* Sol + mur */
-  const floor = add(new PlaneGeometry(16, 16), floorMat, 0, 0, 0, root, false); floor.rotation.x = -Math.PI / 2;
-  const wall = add(new PlaneGeometry(9, 3.2), wallMat, 0.2, 1.6, -1.86, root, false);
-  wall.material = wallMat.clone(); wall.material.transparent = true;
-  wall.material.alphaMap = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 4; const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, '#000'); g.addColorStop(0.12, '#fff'); g.addColorStop(0.88, '#fff'); g.addColorStop(1, '#000');
-    x.fillStyle = g; x.fillRect(0, 0, 256, 4); return new CanvasTexture(c); })();
+  // Sol et murs
+  const floor = add(new PlaneGeometry(30, 30), floorMat, 0, 0, 0, root, false); floor.rotation.x = -Math.PI / 2;
+  add(new PlaneGeometry(14, 3.4), wallMat, 0.6, 1.7, -1.86, root, false);
+  // mur de gauche avec grande fenêtre (lumière et reflets sur la pierre)
+  const leftWall = new Group(); leftWall.position.set(-3.6, 0, 0); leftWall.rotation.y = Math.PI / 2; root.add(leftWall);
+  [[-2.75, 1.7, 2.9, 3.4], [3.05, 1.7, 2.9, 3.4], [0.15, 0.22, 2.9, 0.44], [0.15, 3.17, 2.9, 0.46]].forEach(([x, y, w, h]) => add(new PlaneGeometry(w, h), wallMat, x, y, 0, leftWall, false));
+  const skyM = new MeshBasicMaterial({ color: new Color(1.7, 1.66, 1.6) }); skyM.toneMapped = false;
+  add(new PlaneGeometry(3.0, 2.6), skyM, 0.15, 1.7, -0.4, leftWall, false, false);
+  [[0.15, 1.7, 0.04, 2.5], [0.15, 1.7, 2.9, 0.04]].forEach(([x, y, w, h]) => add(new BoxGeometry(w, h, 0.06), blackMetal, x, y, -0.02, leftWall, true, false));
 
-  /* Rangée du fond : armoires basses */
-  const BZ = -1.5, BH = 0.87, BD = 0.6, CT = 0.04;
-  const runX0 = -2.9, runX1 = 1.9;
-  add(new BoxGeometry(runX1 - runX0, 0.1, BD - 0.06), carcass, (runX0 + runX1) / 2, 0.05, BZ - 0.03); // plinthe
-  const doorsW = [0.6, 0.6, 0.9, 0.6, 0.6, 0.9, 0.6];
+  /* Rangée du fond (floue grâce à la profondeur de champ) */
+  const BZ = -1.52, BH = 0.88, BD = 0.62, CT = 0.03;
+  const runX0 = -2.6, runX1 = 2.0;
+  const fronts = [];
+  add(new BoxGeometry(runX1 - runX0, 0.1, BD - 0.08), toe, (runX0 + runX1) / 2, 0.05, BZ - 0.04);
+  add(new BoxGeometry(runX1 - runX0, BH - CT - 0.1, BD - 0.04), carcass, (runX0 + runX1) / 2, 0.1 + (BH - CT - 0.1) / 2, BZ - 0.03);
   let x = runX0;
-  const handleGeoV = new CylinderGeometry(0.007, 0.007, 0.32, 10);
-  const handleGeoH = new CylinderGeometry(0.007, 0.007, 0.42, 10);
-  doorsW.forEach((w, i) => {
-    const cx = x + w / 2;
-    if (w > 0.8) { // tiroirs
-      [[0.1, 0.24], [0.36, 0.24], [0.62, 0.24]].forEach(([y0, h]) => {
-        add(rbox(w - 0.006, h - 0.006, 0.02), doorMat, cx, y0 + h / 2 + 0.01, BZ + BD / 2 - 0.01);
-        const hd = add(handleGeoH, handleMat, cx, y0 + h - 0.04, BZ + BD / 2 + 0.018); hd.rotation.z = Math.PI / 2;
+  [0.6, 0.9, 0.6, 0.6, 0.9, 0.6, 0.4].forEach((w, i) => {
+    const cx = x + w / 2, fz = BZ + BD / 2 - 0.01;
+    if (w > 0.8) {
+      [[0.1, 0.26], [0.36, 0.26], [0.62, 0.23]].forEach(([y0, h]) => {
+        fronts.push(add(rb(w - 0.004, h - 0.004, 0.019, 0.002), doorMat, cx, y0 + h / 2, fz));
+        add(rb(w * 0.55, 0.012, 0.012, 0.004), handleMat, cx, y0 + h - 0.045, fz + 0.022);
       });
     } else {
-      add(rbox(w - 0.006, BH - 0.106, 0.02), doorMat, cx, 0.1 + (BH - 0.1) / 2, BZ + BD / 2 - 0.01);
-      add(handleGeoV, handleMat, cx + (i % 2 ? -1 : 1) * (w / 2 - 0.05), BH - 0.2, BZ + BD / 2 + 0.018);
+      fronts.push(add(rb(w - 0.004, BH - CT - 0.104, 0.019, 0.002), doorMat, cx, 0.1 + (BH - CT - 0.1) / 2, fz));
+      add(rb(0.012, 0.22, 0.012, 0.004), handleMat, cx + (i % 2 ? -1 : 1) * (w / 2 - 0.045), BH - 0.2, fz + 0.022);
     }
     x += w;
   });
-  add(new BoxGeometry(runX1 - runX0, BH - 0.1, BD - 0.04), carcass, (runX0 + runX1) / 2, 0.1 + (BH - 0.1) / 2, BZ - 0.04, root);
-  // comptoir arrière
-  const backTop = add(rbox(runX1 - runX0 + 0.04, CT, BD + 0.03, 0.004), counterMat, (runX0 + runX1) / 2, BH + CT / 2, BZ + 0.015);
-  // dosseret pleine dalle
-  add(new BoxGeometry(runX1 - runX0 + 0.04, 0.62, 0.02), counterMat, (runX0 + runX1) / 2, BH + CT + 0.31, -1.84);
-  // évier + robinet
-  add(rbox(0.62, 0.012, 0.4, 0.004), steel, -0.7, BH + CT + 0.002, BZ + 0.05, root, false);
-  add(new BoxGeometry(0.56, 0.01, 0.34), blackM, -0.7, BH + CT + 0.005, BZ + 0.05, root, false);
-  const fauc = new Group(); fauc.position.set(-0.7, BH + CT, BZ - 0.2); root.add(fauc);
-  add(new CylinderGeometry(0.018, 0.022, 0.36, 16), handleMat, 0, 0.18, 0, fauc);
-  const arc = add(new TorusGeometry(0.1, 0.014, 10, 24, Math.PI), handleMat, 0, 0.36, 0.1, fauc); arc.rotation.y = Math.PI / 2;
-  add(new CylinderGeometry(0.014, 0.014, 0.08, 12), handleMat, 0, 0.32, 0.2, fauc);
-  // plaque de cuisson + hotte
-  add(rbox(0.76, 0.008, 0.5, 0.003), glassDark, 1.1, BH + CT + 0.004, BZ + 0.02, root, false);
-  [[-0.18, -0.1], [0.18, -0.1], [-0.18, 0.12], [0.18, 0.12]].forEach(([a, b]) => {
-    const r = add(new TorusGeometry(0.075, 0.003, 6, 40), new MeshBasicMaterial({ color: 0x3a3a3c }), 1.1 + a, BH + CT + 0.009, BZ + 0.02 + b, root, false); r.rotation.x = Math.PI / 2;
-  });
-  add(rbox(0.9, 0.5, 0.48, 0.01), doorMat, 1.1, 2.12, -1.62);
-  add(new BoxGeometry(0.86, 0.02, 0.44), blackM, 1.1, 1.86, -1.6, root, false);
+  const backTop = add(rb(runX1 - runX0 + 0.02, CT, BD + 0.02, 0.003), counterMat, (runX0 + runX1) / 2, BH - CT / 2, BZ + 0.01);
+  const splash = add(new BoxGeometry(runX1 - runX0 + 0.02, 0.84, 0.015), counterMat, (runX0 + runX1) / 2, BH + 0.42, -1.845);
+  add(new BoxGeometry(0.62, 0.004, 0.4), sinkMat, -0.55, BH + 0.0005, BZ + 0.04, root, false);
+  const fauc = new Group(); fauc.position.set(-0.55, BH, BZ - 0.21); root.add(fauc);
+  add(new CylinderGeometry(0.017, 0.021, 0.34, 24), handleMat, 0, 0.17, 0, fauc);
+  const arc = add(new TorusGeometry(0.11, 0.014, 16, 40, Math.PI), handleMat, 0, 0.34, 0.11, fauc); arc.rotation.y = Math.PI / 2;
+  add(new CylinderGeometry(0.014, 0.012, 0.07, 16), handleMat, 0, 0.305, 0.22, fauc);
+  add(rb(0.78, 0.006, 0.52, 0.002), new MeshPhysicalMaterial({ color: 0x0b0b0c, roughness: 0.06, clearcoat: 1 }), 1.15, BH + 0.003, BZ + 0.02, root, false);
+  // armoires hautes + DEL dessous
+  add(new BoxGeometry(runX1 - runX0, 0.72, 0.36), carcass, (runX0 + runX1) / 2, 2.1, -1.68);
+  x = runX0; for (let k = 0; k < 9; k++) { const w = (runX1 - runX0) / 9; fronts.push(add(rb(w - 0.004, 0.716, 0.019, 0.002), doorMat, x + w / 2, 2.1, -1.49)); x += w; }
+  add(new BoxGeometry(runX1 - runX0, 0.03, 0.34), new MeshStandardMaterial({ color: 0x1b1a19, roughness: 0.7 }), (runX0 + runX1) / 2, 1.73, -1.68, root, false);
+  const ledM = new MeshBasicMaterial({ color: new Color(3.2, 2.7, 2.1) }); ledM.toneMapped = false;
+  add(new BoxGeometry(runX1 - runX0 - 0.1, 0.006, 0.02), ledM, (runX0 + runX1) / 2, 1.714, -1.56, root, false, false);
+  const ledL = new RectAreaLight(0xffe2bd, 3.2, runX1 - runX0, 0.05); ledL.position.set((runX0 + runX1) / 2, 1.71, -1.6); ledL.lookAt((runX0 + runX1) / 2, 0, -1.6); root.add(ledL);
+  // colonne + frigo encastré
+  const colX = 2.36;
+  add(new BoxGeometry(0.72, 2.46, 0.64), carcass, colX, 1.23, -1.53);
+  fronts.push(add(rb(0.714, 1.6, 0.019, 0.002), doorMat, colX, 0.9, -1.2));
+  fronts.push(add(rb(0.714, 0.74, 0.019, 0.002), doorMat, colX, 2.08, -1.2));
+  add(rb(0.012, 0.6, 0.012, 0.004), handleMat, colX - 0.3, 1.05, -1.17);
+  add(new BoxGeometry(0.8, 2.46, 0.64), carcass, colX + 0.76, 1.23, -1.53);
+  fronts.push(add(rb(0.794, 2.34, 0.019, 0.002), doorMat, colX + 0.76, 1.21, -1.2));
+  add(rb(0.012, 0.9, 0.012, 0.004), handleMat, colX + 0.42, 1.2, -1.17);
+  const vasePts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; vasePts.push(new Vector2(0.045 + Math.sin(t * Math.PI) * 0.035 - t * 0.01, t * 0.24)); }
+  add(new LatheGeometry(vasePts, 40), ceramicDark, -1.75, BH, BZ - 0.12);
+  [[-1.6, 0.18], [-1.49, 0.12]].forEach(([px, h]) => add(new CylinderGeometry(0.05, 0.05, h, 32), ceramic, px, BH + h / 2, BZ - 0.15));
 
-  /* Armoires hautes */
-  [[-2.9, -1.4], [-0.1, 0.6]].forEach(([a, b]) => {
-    const w = b - a; const n = Math.round(w / 0.5);
-    add(new BoxGeometry(w, 0.78, 0.34), carcass, (a + b) / 2, 1.97, -1.68);
-    for (let k = 0; k < n; k++) {
-      const dw = w / n, cx = a + dw * (k + 0.5);
-      add(rbox(dw - 0.006, 0.78 - 0.006, 0.02), doorMat, cx, 1.97, -1.5);
-      add(handleGeoV, handleMat, cx + (k % 2 ? -1 : 1) * (dw / 2 - 0.045), 1.66, -1.48).scale.y = 0.6;
-    }
-  });
-  // tablette ouverte entre les hautes
-  add(rbox(1.2, 0.04, 0.26, 0.004), counterMat, -0.75, 1.72, -1.72);
-  const vase = add(new CylinderGeometry(0.06, 0.05, 0.2, 20), potM, -1.05, 1.84, -1.72);
-  add(new SphereGeometry(0.11, 12, 10), plantM, -1.05, 2.0, -1.72);
-  [[-0.65, 0.18], [-0.5, 0.14], [-0.36, 0.1]].forEach(([px, h]) => add(new CylinderGeometry(0.055, 0.055, h, 24), potM, px, 1.74 + h / 2, -1.72));
-
-  /* Colonne garde-manger + frigo */
-  const colX = 2.25;
-  add(new BoxGeometry(0.7, 2.3, 0.62), carcass, colX, 1.15, -1.53);
-  add(rbox(0.694, 1.5, 0.02), doorMat, colX, 0.86, -1.21);
-  add(rbox(0.694, 0.68, 0.02), doorMat, colX, 1.96, -1.21);
-  add(new CylinderGeometry(0.007, 0.007, 0.9, 10), handleMat, colX - 0.3, 1.0, -1.18);
-  add(new BoxGeometry(0.76, 2.3, 0.64), new MeshStandardMaterial({ color: 0xd5d3cf, metalness: 0.9, roughness: 0.3 }), colX + 0.73, 1.15, -1.52);
-  add(new CylinderGeometry(0.009, 0.009, 1.1, 10), steel, colX + 0.42, 1.2, -1.17);
-
-  /* Îlot en cascade */
-  const IL = 2.7, IW = 1.05, IH = 0.91, IZ = 0.15, T = 0.05;
-  const island = new Group(); island.position.set(-0.1, 0, IZ); root.add(island);
-  add(rbox(IL, T, IW, 0.004), counterMat, 0, IH - T / 2, 0, island);
-  add(rbox(T, IH - T, IW, 0.004), counterMat, -IL / 2 + T / 2, (IH - T) / 2, 0, island);
-  add(rbox(T, IH - T, IW, 0.004), counterMat, IL / 2 - T / 2, (IH - T) / 2, 0, island);
-  add(new BoxGeometry(IL - 2 * T, IH - T - 0.1, IW - 0.36), carcass, 0, 0.1 + (IH - T - 0.1) / 2, -0.1, island);
-  // façade côté cuisine (vers le mur) : tiroirs
+  /* L'îlot en cascade */
+  const IL = 2.8, IW = 1.05, IH = 0.92, IZ = 0.25, T = 0.03;
+  const island = new Group(); island.position.set(-0.15, 0, IZ); root.add(island);
+  const top = add(rb(IL, T, IW, 0.003, 4), counterMat, 0, IH - T / 2, 0, island);
+  const sideL = add(rb(T, IH - T + 0.001, IW, 0.003, 4), counterMat, -IL / 2 + T / 2, (IH - T) / 2, 0, island);
+  const sideR = add(rb(T, IH - T + 0.001, IW, 0.003, 4), counterMat, IL / 2 - T / 2, (IH - T) / 2, 0, island);
+  add(new BoxGeometry(IL - 2 * T - 0.01, IH - T - 0.08, IW - 0.34), carcass, 0, 0.08 + (IH - T - 0.08) / 2, -0.12, island);
+  add(new BoxGeometry(IL - 2 * T - 0.02, 0.08, IW - 0.44), toe, 0, 0.04, -0.12, island);
   const iw = (IL - 2 * T) / 3;
   for (let k = 0; k < 3; k++) {
     const cx = -IL / 2 + T + iw * (k + 0.5);
-    [[0.1, 0.36], [0.47, 0.34]].forEach(([y0, h]) => {
-      add(rbox(iw - 0.006, h - 0.006, 0.02), doorMat, cx, y0 + h / 2, -IW / 2 + 0.07, island);
-      const hd = add(handleGeoH, handleMat, cx, y0 + h - 0.05, -IW / 2 + 0.05, island); hd.rotation.z = Math.PI / 2;
+    [[0.085, 0.4], [0.488, 0.4]].forEach(([y0, h]) => {
+      fronts.push(add(rb(iw - 0.004, h - 0.004, 0.019, 0.002), doorMat, cx, y0 + h / 2, -IW / 2 + 0.05, island));
+      add(rb(iw * 0.5, 0.012, 0.012, 0.004), handleMat, cx, y0 + h - 0.045, -IW / 2 + 0.03, island);
     });
   }
-  // côté salle : panneau de portes (dos de l'îlot)
-  add(rbox(IL - 2 * T - 0.01, IH - T - 0.12, 0.02), doorMat, 0, 0.1 + (IH - T - 0.1) / 2, IW / 2 - 0.27, island);
-  add(new BoxGeometry(IL - 2 * T, 0.1, IW - 0.4), carcass, 0, 0.05, -0.12, island);
+  fronts.push(add(rb(IL - 2 * T - 0.006, IH - T - 0.09, 0.019, 0.002), doorMat, 0, 0.085 + (IH - T - 0.09) / 2, -0.12 + (IW - 0.34) / 2 + 0.011, island));
 
-  /* Tabourets */
+  /* Tabourets (chêne + cuir) */
   for (let k = -1; k <= 1; k++) {
-    const s = new Group(); s.position.set(k * 0.72, 0, IW / 2 + 0.28); island.add(s);
-    add(new CylinderGeometry(0.19, 0.18, 0.06, 32), fabric, 0, 0.66, 0, s);
-    add(new CylinderGeometry(0.17, 0.17, 0.02, 32), fabric, 0, 0.7, 0.0, s).scale.set(1, 1, 1);
+    const s = new Group(); s.position.set(k * 0.78, 0, IW / 2 + 0.26); s.rotation.y = k * 0.07; island.add(s);
+    add(new CylinderGeometry(0.185, 0.17, 0.05, 48), leather, 0, 0.68, 0, s);
+    add(new CylinderGeometry(0.19, 0.19, 0.012, 48), oak, 0, 0.65, 0, s);
     for (let a = 0; a < 4; a++) {
       const ang = a * Math.PI / 2 + Math.PI / 4;
-      const leg = add(new CylinderGeometry(0.014, 0.012, 0.66, 8), oakLeg, Math.cos(ang) * 0.13, 0.32, Math.sin(ang) * 0.13, s);
+      const leg = add(new CylinderGeometry(0.016, 0.013, 0.66, 12), oak, Math.cos(ang) * 0.13, 0.32, Math.sin(ang) * 0.13, s);
       leg.rotation.z = Math.cos(ang) * 0.09; leg.rotation.x = -Math.sin(ang) * 0.09;
     }
-    const ring = add(new TorusGeometry(0.15, 0.008, 8, 32), oakLeg, 0, 0.26, 0, s); ring.rotation.x = Math.PI / 2;
+    const ring = add(new TorusGeometry(0.152, 0.008, 10, 48), blackMetal, 0, 0.25, 0, s); ring.rotation.x = Math.PI / 2;
   }
 
-  /* Luminaires suspendus */
+  /* Objets sur l'îlot */
+  const bowlPts = [];
+  for (let i = 0; i <= 24; i++) { const t = i / 24; bowlPts.push(new Vector2(Math.sin(t * Math.PI / 2) * 0.17 + 0.0001, (1 - Math.cos(t * Math.PI / 2)) * 0.085)); }
+  for (let i = 24; i >= 0; i--) { const t = i / 24; bowlPts.push(new Vector2(Math.sin(t * Math.PI / 2) * 0.163 + 0.0001, (1 - Math.cos(t * Math.PI / 2)) * 0.085 + 0.006)); }
+  add(new LatheGeometry(bowlPts, 64), ceramic, 0.52, IH, -0.06, island);
+  [[0.48, -0.08, 0], [0.56, -0.03, 1], [0.53, -0.13, 2], [0.53, -0.07, 3]].forEach(([px, pz, i]) => {
+    const l = add(new SphereGeometry(0.038, 24, 18), lemonM, px, IH + 0.04 + (i === 3 ? 0.045 : 0), pz, island); l.scale.set(1, 0.92, 1.18); l.rotation.y = i;
+  });
+  const board = add(rb(0.46, 0.022, 0.28, 0.008), oak, -0.72, IH + 0.011, 0.05, island); board.rotation.y = 0.18;
+  const v2 = []; for (let i = 0; i <= 24; i++) { const t = i / 24; v2.push(new Vector2(0.03 + Math.sin(t * Math.PI * 0.9) * 0.055, t * 0.3)); }
+  add(new LatheGeometry(v2, 48), ceramic, -0.15, IH, -0.22, island);
+  const twig = new MeshStandardMaterial({ color: 0x4a3a2c, roughness: 0.9 });
+  for (let b = 0; b < 5; b++) {
+    const br = new Group(); br.position.set(-0.15, IH + 0.25, -0.22); br.rotation.set((b - 2) * 0.16, b * 1.3, (b % 2 ? 1 : -1) * 0.2); island.add(br);
+    add(new CylinderGeometry(0.003, 0.005, 0.55, 6), twig, 0, 0.27, 0, br, true, false);
+    for (let l = 0; l < 6; l++) { const lf = add(new SphereGeometry(0.022, 8, 6), leafM, Math.sin(l * 2.1) * 0.03, 0.18 + l * 0.06, Math.cos(l * 2.1) * 0.03, br, true, false); lf.scale.set(1, 0.25, 0.55); lf.rotation.z = l; }
+  }
+
+  /* Luminaires globes en verre */
   const pendants = [];
-  for (let k = -1; k <= 1; k++) {
-    const p = new Group(); p.position.set(-0.1 + k * 0.82, 0, IZ); root.add(p);
-    add(new CylinderGeometry(0.003, 0.003, 1.0, 6), blackM, 0, 2.55, 0, p, false);
-    const dome = add(new SphereGeometry(0.14, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new MeshStandardMaterial({ color: 0xece8e1, roughness: 0.5, side: DoubleSide }), 0, 1.98, 0, p);
-    add(new SphereGeometry(0.045, 16, 12), bulbM, 0, 1.97, 0, p, false);
+  for (let k = -1; k <= 1; k += 2) {
+    const p = new Group(); p.position.set(-0.15 + k * 0.62, 0, IZ); root.add(p);
+    add(new CylinderGeometry(0.003, 0.003, 1.2, 6), blackMetal, 0, 2.62, 0, p, false, false);
+    add(new CylinderGeometry(0.03, 0.03, 0.05, 20), blackMetal, 0, 2.0, 0, p, false, false);
+    add(new SphereGeometry(0.15, 40, 28), glassM, 0, 1.85, 0, p, false, false);
+    add(new SphereGeometry(0.035, 20, 14), bulbM, 0, 1.86, 0, p, false, false);
+    const pl = new PointLight(0xffd5a0, 0.6, 2.6, 2); pl.position.set(0, 1.8, 0); p.add(pl);
     pendants.push(p);
   }
-  // déco îlot
-  add(new CylinderGeometry(0.16, 0.13, 0.05, 32), potM, 0.55, IH + 0.025, IZ - 0.05);
-  [0.48, 0.58, 0.62].forEach((px, i) => add(new SphereGeometry(0.045, 14, 10), new MeshStandardMaterial({ color: [0xd9a441, 0x96b24c, 0xc75b3c][i], roughness: 0.5 }), px, IH + 0.07, IZ - 0.05 + (i - 1) * 0.04));
-  const board = add(rbox(0.42, 0.025, 0.26, 0.006), oakLeg, -0.8, IH + 0.013, IZ + 0.05); board.rotation.y = 0.25;
-
-  /* Ombres de contact (fiables sur tous les appareils) */
-  const shTex = radialTex([[0, 'rgba(0,0,0,0.55)'], [0.5, 'rgba(0,0,0,0.25)'], [1, 'rgba(0,0,0,0)']]);
-  const shMat = new MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false });
-  const contact = (w, d, x, z, o = 1) => { const m = new Mesh(new PlaneGeometry(w, d), shMat.clone()); m.material.opacity = o; m.rotation.x = -Math.PI / 2; m.position.set(x, 0.002, z); root.add(m); };
-  contact(IL + 0.5, IW + 0.55, -0.1, IZ, 0.9);
-  contact(runX1 - runX0 + 0.6, 1.0, (runX0 + runX1) / 2, BZ + 0.05, 0.8);
-  contact(1.9, 1.0, colX + 0.35, -1.5, 0.8);
-  for (let k = -1; k <= 1; k++) contact(0.55, 0.55, -0.1 + k * 0.72, IZ + IW / 2 + 0.28, 0.7);
 
   /* Lumières */
-  scene.add(new HemisphereLight(0xffffff, 0xe6ddd0, 0.9));
-  const sun = new DirectionalLight(0xfff4e4, 2.1);
-  sun.position.set(4.5, 6.5, 4); sun.castShadow = true;
-  sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
-  sun.shadow.radius = 6; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+  scene.add(new HemisphereLight(0xfbf6ef, 0xb9ad9c, 0.18));
+  const win = new RectAreaLight(0xfff6ea, 6, 2.8, 2.4); win.position.set(-3.5, 1.7, 0.4); win.lookAt(0, 1.0, 0.4); root.add(win);
+  const sun = new DirectionalLight(0xffeed6, 3.2);
+  sun.position.set(-6, 5.2, 2.2); sun.target.position.set(0, 0, 0); scene.add(sun.target);
+  sun.castShadow = true;
+  const sm = mobile ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 4, bottom: -4, near: 1, far: 18 });
+  sun.shadow.radius = 4; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.015;
   scene.add(sun);
-  const fill = new DirectionalLight(0xe8eefc, 0.5); fill.position.set(-5, 3, 2); scene.add(fill);
-  const warm = new PointLight(0xffd9a0, 1.2, 3.2, 2); warm.position.set(-0.1, 1.75, IZ); scene.add(warm);
+  const fill = new DirectionalLight(0xe8eefc, 0.35); fill.position.set(5, 3, 6); scene.add(fill);
 
-  /* États des matériaux */
-  const state = {
-    counter: opts.counter || 'calacatta', door: opts.door || 'blanc', handle: opts.handle || 'noir',
-    cTween: null, dTween: null
-  };
-  setSweepPair(counterMat, COUNTERS[state.counter], COUNTERS[state.counter], 0);
-  setSweepPair(doorMat, DOORS[state.door], DOORS[state.door], 0);
-  applyCounterProps(COUNTERS[state.counter]); applyDoorProps(DOORS[state.door]); applyHandle(state.handle);
+  // UV en mètres, motif continu sur les chants de l'îlot
+  root.updateMatrixWorld(true);
+  [top, sideL, sideR].forEach(m => worldUV(m, { fold: IH }));
+  worldUV(backTop, { fold: BH }); worldUV(splash);
+  fronts.forEach(m => worldUV(m, { vert: true }));
 
-  function applyCounterProps(d) { counterMat.roughness = d.rough; counterMat.clearcoat = d.cc; }
-  function applyDoorProps(d) { doorMat.roughness = d.rough; }
-  function applyHandle(k) { const h = HANDLES[k]; handleMat.color.set(h.color); handleMat.metalness = h.metal; handleMat.roughness = h.rough; needRender = 2; }
+  /* États */
+  const state = { counter: opts.counter || 'calacatta', door: opts.door || 'blanc', handle: opts.handle || 'noir', tw: [] };
+  setPair(counterMat, COUNTERS[state.counter], COUNTERS[state.counter], 0); applyDef(counterMat, COUNTERS[state.counter]);
+  setPair(doorMat, DOORS[state.door], DOORS[state.door], 0); applyDef(doorMat, DOORS[state.door]);
+  const applyHandle = k => { const h = HANDLES[k]; handleMat.color.set(h.color); handleMat.metalness = h.metal; handleMat.roughness = h.rough; needRender = 3; };
+  applyHandle(state.handle);
+  const preload = () => (opts.preload || []).forEach(k => { const d = COUNTERS[k] || DOORS[k]; if (d && d.tex) { colorOf(d); tex(d.tex + '-n', false); tex(d.tex + '-r', false); } });
 
-  function tweenSweep(mat, fromDef, toDef, apply, key, dur = 1.15) {
-    setSweepPair(mat, fromDef, toDef, 0);
-    const t0 = performance.now();
-    const tw = { mat, done: false };
+  function sweep(mat, from, to, dur = 1.5) {
+    setPair(mat, from, to, 0);
+    const t0 = performance.now(); const tw = { done: false, applied: false };
     tw.step = now => {
-      const p = Math.min(1, (now - t0) / (dur * 1000));
-      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const p = Math.min(1, (now - t0) / (dur * 1000)); const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       mat.userData.u.uSweep.value = e;
-      if (e > 0.5 && !tw.applied) { apply(toDef); tw.applied = true; }
-      if (p >= 1) { setSweepPair(mat, toDef, toDef, 0); tw.done = true; }
+      if (e > 0.5 && !tw.applied) { applyDef(mat, to); tw.applied = true; }
+      if (p >= 1) { setPair(mat, to, to, 0); tw.done = true; }
     };
-    return tw;
+    state.tw.push(tw);
   }
-  function setCounter(k) {
-    if (!COUNTERS[k] || k === state.counter) return;
-    const from = COUNTERS[state.counter]; state.counter = k;
-    state.cTween = tweenSweep(counterMat, from, COUNTERS[k], applyCounterProps);
-  }
-  function setDoor(k) {
-    if (!DOORS[k] || k === state.door) return;
-    const from = DOORS[state.door]; state.door = k;
-    state.dTween = tweenSweep(doorMat, from, DOORS[k], applyDoorProps);
-  }
-  function setHandle(k) { if (HANDLES[k]) { state.handle = k; applyHandle(k); } }
+  const setCounter = k => { if (!COUNTERS[k] || k === state.counter) return; const f = COUNTERS[state.counter]; state.counter = k; sweep(counterMat, f, COUNTERS[k]); };
+  const setDoor = k => { if (!DOORS[k] || k === state.door) return; const f = DOORS[state.door]; state.door = k; sweep(doorMat, f, DOORS[k]); };
+  const setHandle = k => { if (HANDLES[k]) { state.handle = k; applyHandle(k); } };
 
-  /* Caméra */
-  const target = new Vector3(), camPos = new Vector3();
-  const KEYS = opts.keys || [
-    { p: [4.6, 2.5, 5.4], t: [-0.1, 0.95, -0.5], fov: 32 },
-    { p: [-3.4, 1.9, 3.6], t: [-0.2, 0.85, -0.2], fov: 30 },
-    { p: [3.0, 1.4, 2.6], t: [0.8, 0.8, 0.05], fov: 30 },
-    { p: [-1.6, 2.3, 4.8], t: [0.2, 0.95, -0.6], fov: 32 }
-  ];
-  let prog = 0, progT = 0;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  function camAt(p) {
-    const n = KEYS.length - 1; const f = Math.min(n - 1e-6, Math.max(0, p * n)); const i = Math.floor(f); let t = f - i;
-    t = t * t * (3 - 2 * t);
-    const A = KEYS[i], B = KEYS[i + 1];
-    camPos.set(MathUtils.lerp(A.p[0], B.p[0], t), MathUtils.lerp(A.p[1], B.p[1], t), MathUtils.lerp(A.p[2], B.p[2], t));
-    target.set(MathUtils.lerp(A.t[0], B.t[0], t), MathUtils.lerp(A.t[1], B.t[1], t), MathUtils.lerp(A.t[2], B.t[2], t));
-    camera.fov = MathUtils.lerp(A.fov, B.fov, t);
+  /* Post-traitement : occlusion, flou de profondeur, halo, tonalité AgX, vignette, grain */
+  const composer = new EffectComposer(renderer, { frameBufferType: HalfFloatType, multisampling: mobile ? 0 : 4 });
+  composer.addPass(new RenderPass(scene, camera));
+  let ao = null;
+  if (!mobile && opts.ao !== false) {
+    ao = new N8AOPostPass(scene, camera, 2, 2);
+    Object.assign(ao.configuration, { aoRadius: 0.55, distanceFalloff: 0.9, intensity: 3.2, aoSamples: 16, denoiseSamples: 8, denoiseRadius: 10, halfRes: true, gammaCorrection: false });
+    composer.addPass(ao);
   }
+  const dof = new DepthOfFieldEffect(camera, { focusDistance: 4, focusRange: 1.6, bokehScale: mobile ? 2 : 3.2, resolutionScale: 0.5 });
+  const bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.25, intensity: 0.55, mipmapBlur: true, radius: 0.7 });
+  const vign = new VignetteEffect({ offset: 0.32, darkness: 0.42 });
+  const grain = new NoiseEffect({ premultiply: true, blendFunction: BlendFunction.SCREEN }); grain.blendMode.opacity.value = 0.035;
+  const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
+  const effects = [];
+  if (opts.dof !== false) effects.push(dof);
+  effects.push(bloom, tone, new BrightnessContrastEffect({ brightness: -0.015, contrast: 0.14 }), new HueSaturationEffect({ saturation: 0.08 }), vign);
+  if (!mobile) effects.push(grain);
+  composer.addPass(new EffectPass(camera, ...effects));
+
+  /* Caméra : images clés (position, cible, point net, intensité du flou) */
+  const KEYS = opts.keys || [
+    { p: [3.4, 1.55, 3.9], t: [-0.25, 0.85, -0.1], f: [1.25, 0.92, 0.55], fov: 30, b: 2.6 },
+    { p: [2.15, 1.02, 1.32], t: [-0.6, 0.92, 0.25], f: [0.7, 0.92, 0.45], fov: 30, b: 4.2 },
+    { p: [2.75, 1.25, 2.3], t: [1.05, 0.72, 0.55], f: [1.25, 0.9, 0.78], fov: 26, b: 4.2 },
+    { p: [-2.4, 2.25, 4.6], t: [0.1, 0.9, -0.5], f: [-0.1, 0.92, 0.2], fov: 32, b: 2.2 }
+  ];
+  const camPos = new Vector3(), target = new Vector3(), focus = new Vector3();
+  let bokeh = 3;
+  function camAt(p) {
+    const n = Math.max(1, KEYS.length - 1); const f = Math.min(n - 1e-6, Math.max(0, p * n)); const i = Math.floor(f); let t = f - i;
+    t = t * t * (3 - 2 * t);
+    const A = KEYS[i], B = KEYS[i + 1] || KEYS[i], L = (a, b) => a + (b - a) * t;
+    camPos.set(L(A.p[0], B.p[0]), L(A.p[1], B.p[1]), L(A.p[2], B.p[2]));
+    target.set(L(A.t[0], B.t[0]), L(A.t[1], B.t[1]), L(A.t[2], B.t[2]));
+    focus.set(L(A.f[0], B.f[0]), L(A.f[1], B.f[1]), L(A.f[2], B.f[2]));
+    camera.fov = L(A.fov, B.fov); bokeh = L(A.b, B.b);
+  }
+  const intro = { t: opts.intro === false ? 1 : 0, on: false };
 
   let controls = null;
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   if (opts.orbit) {
-    camAt(0);
-    camera.position.copy(camPos);
+    camAt(0); camera.position.copy(camPos);
     controls = new OrbitControls(camera, canvas);
-    controls.target.copy(target); controls.enableDamping = true; controls.dampingFactor = 0.08;
-    controls.enablePan = false; controls.minDistance = 2.4; controls.maxDistance = 9;
-    controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.48;
-    controls.minAzimuthAngle = -1.25; controls.maxAzimuthAngle = 1.35;
-    controls.addEventListener('change', () => { needRender = 2; });
+    controls.target.copy(target); controls.enableDamping = true; controls.dampingFactor = 0.07;
+    controls.enablePan = false; controls.minDistance = 1.6; controls.maxDistance = 8;
+    controls.minPolarAngle = 0.4; controls.maxPolarAngle = 1.5; controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.35;
+    controls.zoomSpeed = 0.6; controls.rotateSpeed = 0.6; controls.enableZoom = opts.zoom !== false;
+    controls.addEventListener('change', () => { needRender = 3; });
     controls.update();
-  } else if (opts.pointer !== false) {
-    addEventListener('pointermove', e => { mouse.tx = (e.clientX / innerWidth - 0.5); mouse.ty = (e.clientY / innerHeight - 0.5); }, { passive: true });
+  } else {
+    addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   }
 
-  /* Rendu */
-  let visible = true, running = true, slowFrames = 0, lastT = performance.now();
+  let prog = 0, progT = 0, visible = true, running = true, lastT = performance.now(), slow = 0, level = 2;
   function size() {
-    const r = canvas.getBoundingClientRect(); const w = Math.max(1, r.width), h = Math.max(1, r.height);
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    // recule un peu sur écran étroit pour garder l'îlot entier
-    camera.zoom = w / h < 0.8 ? 0.6 : (w / h < 1.2 ? 0.78 : (opts.shift ? 0.9 : 1));
-    if (opts.shift && w / h > 1.2) camera.setViewOffset(w, h, -w * opts.shift, 0, w, h); else camera.clearViewOffset();
-    if (opts.shiftY && w / h < 1.2) camera.setViewOffset(w, h, 0, -h * opts.shiftY, w, h);
-    camera.updateProjectionMatrix(); needRender = 2;
+    const r = canvas.getBoundingClientRect(); const w = Math.max(2, r.width | 0), h = Math.max(2, r.height | 0);
+    renderer.setSize(w, h, false); composer.setSize(w, h, false); camera.aspect = w / h;
+    const a = w / h;
+    camera.zoom = a < 0.75 ? 0.6 : a < 1.15 ? 0.76 : 1;
+    if (opts.shift && a > 1.15) camera.setViewOffset(w, h, -w * opts.shift, 0, w, h);
+    else if (opts.shiftY && a <= 1.15) camera.setViewOffset(w, h, 0, -h * opts.shiftY, w, h);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix(); needRender = 3;
   }
   size(); addEventListener('resize', size);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '120px' }).observe(canvas);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(canvas);
+
+  function degrade() {
+    if (level === 2 && ao) { ao.enabled = false; level = 1; }
+    else if (level >= 1) { dpr = Math.max(0.85, dpr * 0.75); renderer.setPixelRatio(dpr); size(); level = 0; }
+  }
 
   function frame(now) {
     if (!running) return;
     requestAnimationFrame(frame);
-    const dt = now - lastT; lastT = now;
+    const dt = Math.min(100, now - lastT); lastT = now;
     if (!visible) return;
     let active = needRender > 0;
-    [state.cTween, state.dTween].forEach(t => { if (t && !t.done) { t.step(now); active = true; } });
+    state.tw.forEach(t => { if (!t.done) { t.step(now); active = true; } });
+    state.tw = state.tw.filter(t => !t.done);
     if (!controls) {
-      prog += (progT - prog) * 0.08;
-      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-      if (Math.abs(progT - prog) > 1e-4 || Math.abs(mouse.tx - mouse.x) > 1e-4 || Math.abs(mouse.ty - mouse.y) > 1e-4) active = true;
+      prog += (progT - prog) * (1 - Math.exp(-dt / 260));
+      mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
       camAt(prog);
-      camera.position.set(camPos.x + mouse.x * 0.35, camPos.y - mouse.y * 0.18, camPos.z);
-      camera.lookAt(target); camera.updateProjectionMatrix();
-    } else { controls.update(); }
-    pendants.forEach((p, i) => { p.rotation.z = Math.sin(now * 0.0006 + i) * 0.012; });
-    if (!controls) active = true; // léger balancement des luminaires
+      if (intro.on && intro.t < 1) intro.t = Math.min(1, intro.t + dt / 3400);
+      const ie = 1 - Math.pow(1 - intro.t, 3);
+      const drift = Math.sin(now * 0.00018) * 0.05;
+      camera.position.set(camPos.x + mouse.x * 0.2 + drift + (1 - ie) * 1.1, camPos.y - mouse.y * 0.1 + (1 - ie) * 0.3, camPos.z + (1 - ie) * 1.5);
+      camera.lookAt(target);
+      camera.updateProjectionMatrix();
+      const fd = camera.position.distanceTo(focus);
+      dof.cocMaterial.focusDistance = fd * (1 - (1 - ie) * 0.55);
+      dof.cocMaterial.focusRange = Math.max(0.3, fd * 0.2);
+      dof.bokehScale = bokeh * (mobile ? 0.45 : 1) * (1 + (1 - ie) * 1.8);
+      active = true;
+    } else {
+      controls.update();
+      const fd = camera.position.distanceTo(controls.target);
+      dof.cocMaterial.focusDistance = fd; dof.cocMaterial.focusRange = Math.max(1.4, fd * 0.5); dof.bokehScale = 1.4;
+    }
+    pendants.forEach((p, i) => { p.rotation.z = Math.sin(now * 0.0005 + i * 2) * 0.006; });
     if (active) {
-      renderer.render(scene, camera); needRender = Math.max(0, needRender - 1);
-      // si l'appareil peine, on baisse la résolution
-      if (dt > 34) { if (++slowFrames > 40 && maxDpr > 1) { maxDpr = 1; renderer.setPixelRatio(1); size(); } } else slowFrames = Math.max(0, slowFrames - 1);
+      composer.render(dt / 1000); needRender = Math.max(0, needRender - 1);
+      if (dt > 40) { if (++slow > 40) { slow = 0; degrade(); } } else slow = Math.max(0, slow - 1);
     }
   }
   requestAnimationFrame(frame);
 
   return {
-    setCounter, setDoor, setHandle,
-    setProgress(p) { progT = Math.max(0, Math.min(1, p)); },
+    setCounter, setDoor, setHandle, preload,
+    start() { intro.on = true; needRender = 4; },
+    setProgress(p, snap) { progT = Math.max(0, Math.min(1, p)); if (snap) prog = progT; },
+    on(e, f) { (listeners[e] || (listeners[e] = [])).push(f); if (e === 'ready' && toLoad && loaded === toLoad) f(); },
     get state() { return { counter: state.counter, door: state.door, handle: state.handle }; },
-    resize: size,
-    dispose() { running = false; renderer.dispose(); }
+    resize: size, camera,
+    dispose() { running = false; composer.dispose(); renderer.dispose(); }
   };
 }
