@@ -80,15 +80,15 @@
 
   if (hasG) {
     $$('[data-split]').forEach(el => {
-      gsap.from($$('.mask > span', el), { yPercent: 115, rotate: 4, duration: 1.2, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: el, start: 'top 88%' } });
+      gsap.from($$('.mask > span', el), { yPercent: 115, rotate: 4, duration: 1.2, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
     });
     $$('[data-reveal]').forEach(el => {
-      gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+      gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none reverse' } });
     });
     // images : ouverture en rideau + léger zoom arrière
     $$('.media, .phero .ban, .card.img .ph, .rgrid .ritem, .mcard .tx').forEach(el => {
       const inner = el.querySelector('img');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%' } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
       tl.fromTo(el, { clipPath: 'inset(14% 10% 14% 10% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.6, ease: 'expo.out' });
       if (inner) tl.fromTo(inner, { scale: 1.32 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0);
     });
@@ -109,7 +109,7 @@
     const end = +el.dataset.count;
     if (!hasG) { el.textContent = end; return; }
     const o = { v: 0 };
-    gsap.to(o, { v: end, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => { el.textContent = Math.round(o.v); } });
+    gsap.fromTo(o, { v: 0 }, { v: end, duration: 2.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'restart none restart none' }, onUpdate: () => { el.textContent = Math.round(o.v); } });
   });
 
   /* Matériaux en défilement horizontal */
@@ -152,7 +152,7 @@
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3.out' }); });
       b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)' }));
     });
-    $$('.mcard, .cards .card, .rev, .cbox').forEach(c => {
+    $$('.mcard, .cards .card, .rev, .cbox, .wcard, .scard').forEach(c => {
       c.classList.add('tilt');
       c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; gsap.to(c, { rotateY: x * 7, rotateX: -y * 7, transformPerspective: 900, duration: 0.5, ease: 'power3.out' }); });
       c.addEventListener('pointerleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: 0.9, ease: 'power3.out' }));
@@ -298,6 +298,7 @@
     let st = 0;
     const go = i => {
       st = i; panes.forEach((p, j) => p.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j <= i));
+      $$('.qnames li').forEach((l, j) => { l.classList.toggle('on', j === i); l.classList.toggle('done', j < i); });
       prev.style.visibility = i > 0 && i < 4 ? 'visible' : 'hidden'; next.innerHTML = i === 3 ? sendLbl : nextLbl;
       if (i === 4) { prev.style.display = next.style.display = 'none'; hasG && gsap.from('.qdone .ck', { scale: 0, rotate: -90, duration: 0.9, ease: 'back.out(2)' }); }
       if (hasG && i < 4) gsap.from($$('.opt, .fld', panes[i]), { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.035 });
@@ -327,8 +328,89 @@
       go(4);
     });
     prev.addEventListener('click', () => go(Math.max(0, st - 1)));
+    const texOf = { quartz: 'calacatta', granit: 'granit-blanc', marbre: 'carrara', dekton: 'dekton-noir', bois: 'chene' };
+    const rc = () => {
+      const set = (id, v) => { const el = $('#' + id); if (!el) return; v = v || '—'; if (el.textContent !== v) { el.textContent = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
+      set('rc-type', lbl('type')); set('rc-mat', lbl('mat')); set('rc-combo', $('#combo').value);
+      set('rc-pi', $('#pi').value ? $('#pi').value + (FR ? ' pi²' : ' sq ft') : ''); set('rc-quand', $('#quand').value);
+      const m = ($('input[name=mat]:checked', form) || {}).value; const bg = $('#rcbg');
+      if (bg) bg.style.backgroundImage = texOf[m] ? `url(${MC.base}tex/${texOf[m]}-m.jpg)` : `url(${MC.base}img/hero-ilot.jpg)`;
+    };
+    form.addEventListener('input', rc); form.addEventListener('change', rc); rc();
     $$('input', form).forEach(el => el.addEventListener('input', () => el.parentElement.classList.remove('bad')));
   }
+
+
+  /* ===== v3 : sections de l'accueil et pages refaites ===== */
+  if (hasG) {
+    // Énoncé : les mots se remplissent et les pastilles s'ouvrent avec le défilement (dans les deux sens)
+    $$('[data-fill]').forEach(p => {
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const f = D.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(D.createTextNode(w)); else { const s = D.createElement('span'); s.className = 'w'; s.textContent = w; f.appendChild(s); } });
+          n.replaceWith(f);
+        } else if (n.nodeType === 1 && !n.classList.contains('pill')) walk(n);
+      });
+      walk(p);
+      const ws = $$('.w', p), pills = $$('.pill', p);
+      ScrollTrigger.create({ trigger: p, start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: st => {
+        const k = Math.round(st.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < k));
+      } });
+      pills.forEach((pl, i) => gsap.fromTo(pl, { width: 0 }, { width: '1.9em', ease: 'none', scrollTrigger: { trigger: p, start: `top ${78 - i * 8}%`, end: `top ${50 - i * 8}%`, scrub: 0.6 } }));
+    });
+    // Cartes de chiffres : entrée en cascade (rejouée)
+    gsap.utils.toArray('.sgrid').forEach(g => gsap.from($$('.scard', g), { y: 80, opacity: 0, rotate: 2, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } }));
+    // Réalisations : colonnes qui défilent à des vitesses différentes
+    $$('.rcol').forEach(c => gsap.fromTo(c, { yPercent: -(+c.dataset.speed) / 2 }, { yPercent: +c.dataset.speed, ease: 'none', scrollTrigger: { trigger: '.rcols', start: 'top bottom', end: 'bottom top', scrub: 0.5 } }));
+    // Comment ça marche : la carte précédente recule quand la suivante arrive
+    const pcs = $$('.pcard');
+    pcs.forEach((c, i) => { if (i < pcs.length - 1) gsap.to($('.pin', c), { scale: 0.9 + i * 0.02, filter: 'brightness(.92)', ease: 'none', scrollTrigger: { trigger: pcs[i + 1], start: 'top bottom', end: 'top 120px', scrub: true } }); });
+    // Ligne de temps (pros)
+    const tb = $('#tbar'); tb && gsap.to(tb, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.tline', start: 'top 80%', end: 'bottom 55%', scrub: true } });
+    $$('.tdot').forEach((d, i) => gsap.from(d, { scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(2)', scrollTrigger: { trigger: '.tline', start: `top ${80 - i * 10}%`, toggleActions: 'play none none reverse' } }));
+    // Cartes génériques en cascade
+    ['.wgrid', '.lqgrid', '.lqsteps', '.mtgrid'].forEach(sel => $$(sel).forEach(g => gsap.from(g.children, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } })));
+    // Héros pros : léger zoom au défilement
+    const phb = $('.phbg'); phb && gsap.to(phb, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.prohero', start: 'top top', end: 'bottom top', scrub: true } });
+    // Liquidations : le titre glisse au défilement
+    const lqt = $('.lqtitle'); lqt && gsap.to(lqt, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.lqhero', start: 'top top', end: 'bottom top', scrub: true } });
+  } else { $$('.pill').forEach(p => p.style.width = '1.9em'); $$('.stmt .w').forEach(w => w.classList.add('on')); }
+
+  // Nos matériaux : la dalle change selon l'élément actif
+  const mxl = $$('.mitem');
+  if (mxl.length) {
+    const layers = $$('.mlayer'), dots = $$('#mxdots i'), name = $('#mxname'); let act = 0;
+    const setA = i => {
+      if (i === act) return; layers.forEach(l => l.classList.remove('out')); layers[act].classList.add('out'); layers[act].classList.remove('on'); layers[i].classList.add('on');
+      mxl.forEach((m, j) => m.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i));
+      name.textContent = $('h3', mxl[i]).textContent;
+      if (hasG) gsap.fromTo(name, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out' });
+      act = i;
+    };
+    if (hasG) mxl.forEach((m, i) => ScrollTrigger.create({ trigger: m, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) setA(i); } }));
+    else mxl.forEach(m => m.classList.add('on'));
+    const slab = $('.mxslab');
+    if (slab && fine && hasG) { slab.addEventListener('pointermove', e => { const r = slab.getBoundingClientRect(); gsap.to(slab, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 8, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 8, transformPerspective: 1200, duration: 0.6 }); }); slab.addEventListener('pointerleave', () => gsap.to(slab, { rotateX: 0, rotateY: 0, duration: 1 })); }
+  }
+
+  // Formulaire compte pro
+  const pf = $('#proform');
+  if (pf) pf.addEventListener('submit', e => {
+    e.preventDefault(); let ok = true;
+    [['pe', v => v.trim().length > 1], ['pn', v => v.trim().length > 1], ['ptel', v => v.replace(/\D/g, '').length >= 10], ['pc', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]].forEach(([id, fn]) => { const el = $('#' + id); const g = fn(el.value); el.parentElement.classList.toggle('bad', !g); if (!g && ok) { el.focus(); ok = false; } });
+    if (!ok) return;
+    const f = new FormData(pf);
+    const body = (FR ? [`Entreprise : ${f.get('ent')}`, `Type : ${f.get('type')}`, `Nom : ${f.get('nom')}`, `Téléphone : ${f.get('tel')}`, `Courriel : ${f.get('cour')}`, '', f.get('msg') || ''] : [`Company: ${f.get('ent')}`, `Type: ${f.get('type')}`, `Name: ${f.get('nom')}`, `Phone: ${f.get('tel')}`, `Email: ${f.get('cour')}`, '', f.get('msg') || '']).join('\n');
+    location.href = `mailto:${MC.mail}?subject=${encodeURIComponent((FR ? 'Compte pro – ' : 'Trade account – ') + f.get('ent'))}&body=${encodeURIComponent(body)}`;
+    $('.okmsg', pf).hidden = false;
+  });
+  // Liquidations : filtres
+  $$('[data-lf]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-lf]').forEach(x => x.classList.toggle('on', x === b));
+    $$('.lqcard').forEach(c => { const sh = b.dataset.lf === 'all' || c.dataset.cat === b.dataset.lf; if (sh && c.classList.contains('hid')) { c.classList.remove('hid'); hasG && gsap.fromTo(c, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }); } else if (!sh) c.classList.add('hid'); });
+    hasG && ScrollTrigger.refresh();
+  }));
 
   addEventListener('load', () => { hasG && ScrollTrigger.refresh(); });
 })();

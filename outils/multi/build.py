@@ -513,6 +513,7 @@ def page_soumission(p):
     return doc(p, 'soumission', t('Soumission gratuite et nous joindre · Multi Comptoirs Sherbrooke', 'Free quote & contact · Multi Comptoirs Sherbrooke'),
                t('Demandez une soumission gratuite pour vos comptoirs ou portes d’armoires. 4035, boul. Industriel, Sherbrooke · 819 564-0008.', 'Request a free quote for your countertops or cabinet doors. 4035 boul. Industriel, Sherbrooke · 819 564-0008.'), body)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_v3.py'), encoding='utf-8').read())
 BUILD = {'index': page_index, 'comptoirs': page_comptoirs, 'portes': page_portes, 'realisations': page_realisations, 'pros': page_pros, 'liquidations': page_liquidations, 'soumission': page_soumission}
 for lang in ('fr', 'en'):
     p = P(lang)

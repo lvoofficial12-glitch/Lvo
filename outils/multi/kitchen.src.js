@@ -135,7 +135,7 @@ export function init(canvas, opts = {}) {
     t.mapping = EquirectangularReflectionMapping;
     scene.environment = pm.fromEquirectangular(t).texture; t.dispose(); doneEnv();
   }, undefined, () => doneEnv());
-  scene.environmentIntensity = 0.5;
+  scene.environmentIntensity = 0.62;
   scene.environmentRotation.y = 2.2;
 
   const loader = new TextureLoader();
@@ -163,7 +163,7 @@ export function init(canvas, opts = {}) {
   const ceramic = new MeshPhysicalMaterial({ color: 0xf2efe9, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const ceramicDark = new MeshPhysicalMaterial({ color: 0x3b3833, roughness: 0.55, clearcoat: 0.3 });
   const oak = new MeshStandardMaterial({ map: tex('chene-m'), roughness: 0.6, color: 0xf2e6d4 });
-  const leather = new MeshPhysicalMaterial({ color: 0x4f2d1b, roughness: 0.48, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new Color(0xd9b38c) });
+  const leather = new MeshPhysicalMaterial({ color: 0x5a3320, roughness: 0.42, sheen: 0.3, sheenRoughness: 0.5, sheenColor: new Color(0xd9b38c) });
   const blackMetal = new MeshStandardMaterial({ color: 0x1b1b1c, roughness: 0.38, metalness: 0.8 });
   const lemonM = new MeshPhysicalMaterial({ color: 0xe9c22a, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4 });
   const leafM = new MeshStandardMaterial({ color: 0x55663f, roughness: 0.6, side: DoubleSide });
@@ -174,7 +174,7 @@ export function init(canvas, opts = {}) {
   floorMat.normalScale.set(0.25, 0.25);
   const wallMat = new MeshStandardMaterial({ map: tex('mur'), normalMap: tex('mur-n', false), roughness: 0.95, color: 0xddd7ce });
   [wallMat.map, wallMat.normalMap].forEach(t => { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(4, 2); });
-  wallMat.normalScale.set(0.4, 0.4);
+  wallMat.normalScale.set(0.4, 0.4); wallMat.shadowSide = DoubleSide;
 
   function applyDef(mat, d) {
     if (d.tex) {
@@ -205,7 +205,7 @@ export function init(canvas, opts = {}) {
   add(new PlaneGeometry(14, 3.4), wallMat, 0.6, 1.7, -1.86, root, false);
   // mur de gauche avec grande fenêtre (lumière et reflets sur la pierre)
   const leftWall = new Group(); leftWall.position.set(-3.6, 0, 0); leftWall.rotation.y = Math.PI / 2; root.add(leftWall);
-  [[-2.75, 1.7, 2.9, 3.4], [3.05, 1.7, 2.9, 3.4], [0.15, 0.22, 2.9, 0.44], [0.15, 3.17, 2.9, 0.46]].forEach(([x, y, w, h]) => add(new PlaneGeometry(w, h), wallMat, x, y, 0, leftWall, false));
+  [[-2.75, 1.7, 2.9, 3.4], [3.05, 1.7, 2.9, 3.4], [0.15, 0.22, 2.9, 0.44], [0.15, 3.17, 2.9, 0.46]].forEach(([x, y, w, h]) => add(new PlaneGeometry(w, h), wallMat, x, y, 0, leftWall, true, true));
   const skyM = new MeshBasicMaterial({ color: new Color(1.7, 1.66, 1.6) }); skyM.toneMapped = false;
   add(new PlaneGeometry(3.0, 2.6), skyM, 0.15, 1.7, -0.4, leftWall, false, false);
   [[0.15, 1.7, 0.04, 2.5], [0.15, 1.7, 2.9, 0.04]].forEach(([x, y, w, h]) => add(new BoxGeometry(w, h, 0.06), blackMetal, x, y, -0.02, leftWall, true, false));
@@ -279,7 +279,9 @@ export function init(canvas, opts = {}) {
   /* Tabourets (chêne + cuir) */
   for (let k = -1; k <= 1; k++) {
     const s = new Group(); s.position.set(k * 0.78, 0, IW / 2 + 0.26); s.rotation.y = k * 0.07; island.add(s);
-    add(new CylinderGeometry(0.185, 0.17, 0.05, 48), leather, 0, 0.68, 0, s);
+    const cushion = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI / 2; cushion.push(new Vector2(0.155 + Math.sin(a) * 0.03, 0.03 + Math.cos(a) * 0.03)); }
+    cushion.unshift(new Vector2(0, 0.06)); cushion.push(new Vector2(0.185, 0), new Vector2(0, 0));
+    add(new LatheGeometry(cushion, 56), leather, 0, 0.655, 0, s);
     add(new CylinderGeometry(0.19, 0.19, 0.012, 48), oak, 0, 0.65, 0, s);
     for (let a = 0; a < 4; a++) {
       const ang = a * Math.PI / 2 + Math.PI / 4;
@@ -329,9 +331,9 @@ export function init(canvas, opts = {}) {
   for (let k = -1; k <= 1; k++) contact(shTex, 0.5, 0.5, -0.15 + k * 0.78, IZ + IW / 2 + 0.26, 0.6);
 
   /* Lumières */
-  scene.add(new HemisphereLight(0xfbf6ef, 0xb9ad9c, 0.18));
+  scene.add(new HemisphereLight(0xfbf6ef, 0xb9ad9c, 0.32));
   const win = new RectAreaLight(0xfff6ea, 6, 2.8, 2.4); win.position.set(-3.5, 1.7, 0.4); win.lookAt(0, 1.0, 0.4); root.add(win);
-  const sun = new DirectionalLight(0xffeed6, 3.2);
+  const sun = new DirectionalLight(0xffe7c8, 4.2);
   sun.position.set(-6, 5.2, 2.2); sun.target.position.set(0, 0, 0); scene.add(sun.target);
   sun.castShadow = true;
   const sm = mobile ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
@@ -379,7 +381,7 @@ export function init(canvas, opts = {}) {
     composer.addPass(ao);
   }
   const dof = new DepthOfFieldEffect(camera, { focusDistance: 4, focusRange: 1.6, bokehScale: mobile ? 2 : 3.2, resolutionScale: 0.5 });
-  const bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.25, intensity: 0.55, mipmapBlur: true, radius: 0.7 });
+  const bloom = new BloomEffect({ luminanceThreshold: 1.35, luminanceSmoothing: 0.3, intensity: 0.6, mipmapBlur: true, radius: 0.7 });
   const vign = new VignetteEffect({ offset: 0.32, darkness: 0.42 });
   const grain = new NoiseEffect({ premultiply: true, blendFunction: BlendFunction.SCREEN }); grain.blendMode.opacity.value = 0.035;
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
