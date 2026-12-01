@@ -202,11 +202,13 @@ def page_index(p):
     bento = [REAL[6], REAL[1], REAL[5], REAL[7], REAL[4], REAL[8], REAL[0], REAL[2]]
     bcls = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
     bt = ''.join(f'<a class="bitem {c}" href="{p.u("realisations")}" data-cursor="{t("Voir", "View")}">{img(r[0], t(r[2], r[3]), 1600)}<span class="bcap">{t(r[2], r[3])}</span></a>' for c, r in zip(bcls, bento))
+    bento = [REAL[6], REAL[1], REAL[5], REAL[7], REAL[4], REAL[8], REAL[0], REAL[2]]
+    bt = ''.join(f'<a class="bitem {c}" href="{p.u("realisations")}" data-cursor="{t("Voir", "View")}">{img(r[0], t(r[2], r[3]), 2000)}<span class="bcap">{t(r[2], r[3])}</span></a>' for c, r in zip(bcls, bento))
     real = f'''<section class="rsec2 sec" id="real"><div class="wrap">
  <div class="hwhead"><div><span class="eyebrow" data-reveal>{t('Réalisations', 'Projects')}</span><h2 data-split style="margin-top:18px">{t('Nos <em>réalisations.</em>', 'Our <em>projects.</em>')}</h2></div>
- <a class="btn ghost" data-reveal href="{p.u('realisations')}">{t('Tout voir', 'See all')} {ARROW}</a></div>
- <div class="bento">{bt}</div>
-</div></section>'''
+ <a class="btn ghost" data-reveal href="{p.u('realisations')}">{t('Tout voir', 'See all')} {ARROW}</a></div></div>
+ <div class="bento full">{bt}</div>
+</section>'''
     feats2 = [(t('Coupe sur plan', 'Cut to plan'), t('Envoyez votre plan, on coupe au millimètre.', 'Send your plan, we cut to the millimetre.')),
               (t('Tous les matériaux', 'Every material'), t('Stratifié Prémoulé, quartz, granit, Dekton, bois.', 'Prémoulé laminate, quartz, granite, Dekton, wood.')),
               (t('Portes et quincaillerie', 'Doors & hardware'), t('En volume pour les fabricants d’armoires.', 'In volume for cabinet makers.')),
@@ -249,7 +251,8 @@ def page_index(p):
  <div class="ahead"><span class="eyebrow" data-reveal>Multi Comptoirs</span>
   <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rp">{ring}{ring}</textPath></text></svg><span class="mk"><i></i><i></i><i></i><i></i></span></div></div>
  <p class="stmt" data-fill>{stmt}</p>
- <div class="creds"><div class="crhead"><span class="rbq">{ico('shield')}<span><small>{t('Licence RBQ', 'RBQ licence')}</small><b>56805682</b></span></span><span class="crtx">{t('Entrepreneur reconnu, membre de l’APCHQ. Votre projet est entre bonnes mains.', 'Licensed contractor and APCHQ member. Your project is in good hands.')}</span></div><div class="crgrid">{cr}</div></div>
+ <div class="facts"><div class="fact"><small>{t('Licence RBQ', 'RBQ licence')}</small><b data-type>56805682</b><span>{t('Entrepreneur licencié au Québec', 'Licensed Quebec contractor')}</span></div><div class="fact"><small>{t('Membre de', 'Member of')}</small><b data-type>APCHQ</b><span>{t('Association des professionnels de la construction et de l’habitation', 'Quebec home builders association')}</span></div><div class="fact"><small>{t('En affaires depuis', 'In business since')}</small><b data-type>2008</b><span>{t('Une entreprise d’ici, à Sherbrooke', 'A local Sherbrooke business')}</span></div><div class="fact"><small>{t('Fabriqué', 'Made')}</small><b data-type>{t('Ici', 'Here')}</b><span>{t('Coupe et finition dans notre atelier du boul. Industriel', 'Cut and finished in our Boul. Industriel shop')}</span></div></div>
+ <p class="factline">{t('Mesure et installation par notre équipe', 'Measuring & installation by our team')}<i></i>{t('Centre de coupe sur plan', 'Cut-to-plan centre')}<i></i>{t('Ouvert jeudi et vendredi jusqu’à 20 h', 'Open Thursday & Friday until 8 pm')}<i></i>{t('Soumission gratuite, sans engagement', 'Free quote, no obligation')}</p>
  <div class="sgrid">{st}</div>
 </div></section>'''
     cards5 = ''.join(f'''<div class="pcard5" style="--i:{i}"><div class="pin5">
