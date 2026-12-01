@@ -6,7 +6,7 @@ import {
   MeshBasicMaterial, BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, LatheGeometry, TorusGeometry,
   Color, Vector2, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, PointLight, RectAreaLight,
   CanvasTexture, TextureLoader, SRGBColorSpace, NoColorSpace, RepeatWrapping, MirroredRepeatWrapping,
-  VSMShadowMap, HalfFloatType, NoToneMapping, Fog, DoubleSide, EquirectangularReflectionMapping, BufferAttribute
+  PCFShadowMap, HalfFloatType, NoToneMapping, Fog, DoubleSide, EquirectangularReflectionMapping, BufferAttribute
 } from 'three';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -113,7 +113,7 @@ export function init(canvas, opts = {}) {
   let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.4 : 1.6);
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = NoToneMapping;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   RectAreaLightUniformsLib.init();
 
   let needRender = 6;
@@ -327,7 +327,7 @@ export function init(canvas, opts = {}) {
   sun.castShadow = true;
   const sm = mobile ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
   Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 4, bottom: -4, near: 1, far: 18 });
-  sun.shadow.radius = 4; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.015;
+  sun.shadow.radius = 3; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.02;
   scene.add(sun);
   const fill = new DirectionalLight(0xe8eefc, 0.35); fill.position.set(5, 3, 6); scene.add(fill);
 
