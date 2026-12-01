@@ -51,8 +51,13 @@ def page_index(p):
   <p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure.', 'Quartz, granite, marble and Dekton, cut and installed to measure.')}</p>
   <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a></div>
  </div>'''
-    hero = f'''<section class="hero3d" id="hero3d"><div class="stick">
- <canvas id="k3d" aria-label="{t('Îlot de cuisine en 3D dont le comptoir change de matériau au défilement', '3D kitchen island whose countertop changes material as you scroll')}"></canvas>
+    slides = [('h-quartz', t('Quartz blanc', 'White quartz'), t('Îlot · cuisine moderne', 'Island · modern kitchen')),
+              ('h-granit', t('Granit naturel', 'Natural granite'), t('Îlot avec plaque de cuisson', 'Island with cooktop')),
+              ('h-dekton', t('Surface noire veinée', 'Veined black surface'), t('Comptoir et dosseret', 'Counter & backsplash')),
+              ('h-marbre', t('Quartz en cascade', 'Waterfall quartz'), t('Îlot à chants tombants', 'Waterfall-edge island'))]
+    sl = ''.join(f'<i data-src="{a}img/{k}.jpg" data-n="{esc(n)}" data-d="{esc(d)}"></i>' for k, n, d in slides)
+    hero = f'''<section class="hero3d photo" id="hero3d"><div class="stick"><div class="hslides" id="hslides" hidden>{sl}</div><div class="hfall" id="hfall" style="background-image:url({a}img/h-quartz.jpg)"></div>
+ <canvas id="hgl" aria-label="{t('Photos de cuisines réalisées avec différents comptoirs', 'Kitchen photos with different countertops')}"></canvas>
  <div class="hshade"></div>
  {hero_intro}
  <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 04</span><span class="v" id="hmatv"></span><span class="d" id="hmatd"></span></div>
@@ -169,6 +174,62 @@ def page_index(p):
  <div class="rvmq"><div class="trk l"><div class="row">{r1}</div><div class="row" aria-hidden="true">{r1}</div></div></div>
  <div class="rvmq"><div class="trk r"><div class="row">{r2}</div><div class="row" aria-hidden="true">{r2}</div></div></div>
 </section>'''
+    # ======== v4 : versions retravaillées ========
+    rib = [('calacatta', t('Quartz Calacatta', 'Calacatta quartz')), ('granit-blanc', t('Granit', 'Granite')), ('carrara', t('Marbre Carrara', 'Carrara marble')),
+           ('dekton-noir', 'Dekton'), ('chene', t('Bois massif', 'Solid wood')), ('statuario', t('Quartz Statuario', 'Statuario quartz')), ('granit-dore', t('Granit doré', 'Golden granite')),
+           ('noyer', t('Noyer', 'Walnut')), ('quartz-sable', t('Quartz sable', 'Sand quartz')), ('dekton-beton', t('Dekton béton', 'Concrete Dekton'))]
+    rrow = ''.join(f'<span class="rbi"><i style="background-image:url({a}tex/{k}-s.jpg)"></i>{n}</span>' for k, n in rib)
+    tk = f'''<div class="ribbon" aria-label="{t('Matériaux offerts', 'Materials we offer')}"><div class="rbl">{t('En salle de montre', 'In our showroom')}</div><div class="rbm"><div class="trk"><div class="row">{rrow}</div><div class="row" aria-hidden="true">{rrow}</div></div></div></div>'''
+    proc2 = [
+        ('hero-ilot', t('Consultation', 'Consultation'), t('On écoute votre projet, vos goûts et votre budget.', 'We listen to your project, taste and budget.')),
+        ('echantillons', t('Choix en salle de montre', 'Showroom selection'), t('Plus de 500 échantillons à toucher et comparer.', '500+ samples to touch and compare.')),
+        ('atelier-dalles', t('Mesure et coupe', 'Measuring & cutting'), t('Mesure sur place, coupe dans notre centre.', 'On-site measuring, cut in our centre.')),
+        ('cuisine-luxe', t('Installation', 'Installation'), t('Pose par notre équipe, évier compris.', 'Installed by our team, sink included.')),
+    ]
+    pc = ''.join(f'''<article class="hstep" data-reveal><div class="hsimg"><img src="{a}img/{im}.jpg" alt="" loading="lazy"><span class="hsn">0{i + 1}</span></div>
+  <h3>{h}</h3><p>{d}</p></article>''' for i, (im, h, d) in enumerate(proc2))
+    process = f'''<section class="howsec sec" id="process"><div class="wrap">
+ <div class="hwhead"><div><span class="eyebrow" data-reveal>{t('Comment ça marche', 'How it works')}</span><h2 data-split style="margin-top:18px">{t('De l’idée à la pose, <em>en quatre étapes.</em>', 'From idea to install, <em>in four steps.</em>')}</h2></div>
+ <a class="btn ghost" data-reveal href="{p.u('soumission')}">{t('Commencer ma soumission', 'Start my quote')} {ARROW}</a></div>
+ <div class="hline"><i id="hline"></i></div>
+ <div class="hsteps">{pc}</div>
+</div></section>'''
+    bento = [REAL[6], REAL[1], REAL[5], REAL[7], REAL[4], REAL[8], REAL[0], REAL[2]]
+    bcls = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
+    bt = ''.join(f'<a class="bitem {c}" href="{p.u("realisations")}" data-cursor="{t("Voir", "View")}">{img(r[0], t(r[2], r[3]), 1600)}<span class="bcap">{t(r[2], r[3])}</span></a>' for c, r in zip(bcls, bento))
+    real = f'''<section class="rsec2 sec" id="real"><div class="wrap">
+ <div class="hwhead"><div><span class="eyebrow" data-reveal>{t('Réalisations', 'Projects')}</span><h2 data-split style="margin-top:18px">{t('Nos <em>réalisations.</em>', 'Our <em>projects.</em>')}</h2></div>
+ <a class="btn ghost" data-reveal href="{p.u('realisations')}">{t('Tout voir', 'See all')} {ARROW}</a></div>
+ <div class="bento">{bt}</div>
+</div></section>'''
+    feats2 = [(t('Coupe sur plan', 'Cut to plan'), t('Envoyez votre plan, on coupe au millimètre.', 'Send your plan, we cut to the millimetre.')),
+              (t('Tous les matériaux', 'Every material'), t('Stratifié Prémoulé, quartz, granit, Dekton, bois.', 'Prémoulé laminate, quartz, granite, Dekton, wood.')),
+              (t('Portes et quincaillerie', 'Doors & hardware'), t('En volume pour les fabricants d’armoires.', 'In volume for cabinet makers.')),
+              (t('Ramassage en semaine', 'Weekday pick-up'), t('Lun. – jeu. 8 h – 16 h, ven. 8 h – 11 h.', 'Mon – Thu 8 am – 4 pm, Fri 8 – 11 am.'))]
+    fl2 = ''.join(f'<li data-reveal><span class="fn">0{i + 1}</span><b>{h}</b><span class="fd">{d}</span></li>' for i, (h, d) in enumerate(feats2))
+    pros = f'''<section class="prohome2 dark" id="pros"><div class="wrap">
+ <div class="ph2top"><span class="eyebrow" data-reveal>{t('Pour les pros', 'For the trade')}</span>
+  <h2 data-split>{t('Le partenaire <em>des pros</em> de l’Estrie.', 'The Townships’ <em>trade</em> partner.')}</h2></div>
+ <div class="ph2grid">
+  <div class="ph2imgs"><div class="pi1"><img src="{a}img/atelier-cnc.jpg" alt="" loading="lazy" data-par></div><div class="pi2"><img src="{a}img/atelier-dalles.jpg" alt="" loading="lazy"></div>
+   <span class="phchip"><i class="live"></i>{t('Centre de coupe · Sherbrooke', 'Cutting centre · Sherbrooke')}</span></div>
+  <div class="ph2tx"><p class="lead" data-reveal>{t('Entrepreneurs, revendeurs et fabricants d’armoires : un fournisseur local qui coupe sur plan et suit le rythme de vos chantiers.', 'Contractors, dealers and cabinet makers: a local supplier that cuts to plan and keeps up with your job sites.')}</p>
+   <ul class="ph2list">{fl2}</ul>
+   <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn light" href="{p.u('pros')}">{t('Espace pros', 'Trade services')} {ARROW}</a><a class="btn ghost" href="{p.u('pros')}#compte">{t('Ouvrir un compte pro', 'Open a trade account')}</a></div></div>
+ </div>
+</div>{outline_marquee([t('Entrepreneurs', 'Contractors'), t('Revendeurs', 'Dealers'), t('Fabricants d’armoires', 'Cabinet makers'), t('Centres de rénovation', 'Renovation centres'), t('Designers', 'Designers')], 'onDark')}</section>'''
+    cols = ['#1f4f8f', '#7a5c3e', '#3d5a4a', '#8a3f3f', '#4a4f7a', '#6b6258', '#2f6c7a', '#7a6a2f', '#5a3d6b', '#3f6b52']
+    def rv3(k, q, w, d): return f'''<figure class="rev3"><svg class="qm" viewBox="0 0 40 30"><path d="M0 30V17Q0 5 12 0l2 4Q7 8 7 15h7v15zm22 0V17q0-12 12-17l2 4q-7 4-7 11h7v15z"/></svg>
+  <div class="st">★★★★★</div><blockquote>{q}</blockquote><figcaption><i style="background:{cols[k % len(cols)]}">{w[0]}</i><span><b>{w}</b>{d}</span></figcaption></figure>'''
+    r1 = ''.join(rv3(k, *r) for k, r in enumerate(revs[:5])); r2 = ''.join(rv3(k + 5, *r) for k, r in enumerate(revs[5:]))
+    reviews = f'''<section class="revsec2 sec"><div class="wrap rv2head">
+ <div><span class="eyebrow" data-reveal>{t('Avis clients', 'Reviews')}</span><h2 data-split style="margin-top:18px">{t('Ils nous ont <em>fait confiance.</em>', 'They <em>trusted us.</em>')}</h2></div>
+ <div class="rvcard" data-reveal><div class="rvn">5,0</div><div><div class="st">★★★★★</div><span>{t('Note moyenne de nos clients', 'Average client rating')}</span></div></div>
+</div>
+ <div class="rvmq"><div class="trk l"><div class="row">{r1}</div><div class="row" aria-hidden="true">{r1}</div></div></div>
+ <div class="rvmq"><div class="trk r"><div class="row">{r2}</div><div class="row" aria-hidden="true">{r2}</div></div></div>
+ <div class="wrap"><span class="note-ex">{t('Avis d’exemple : vos vrais avis Google et Facebook s’afficheront ici.', 'Sample reviews: your real Google and Facebook reviews will appear here.')}</span></div>
+</section>'''
     showroom = f'''<section class="sec" style="padding-top:40px"><div class="wrap split">
  <div class="media" data-reveal><img src="{a}img/hero-ilot.jpg" alt="{t('Îlot de cuisine moderne au comptoir blanc', 'Modern kitchen island with white countertop')}" data-par><span class="tag">{t('Salle de montre · 4035, boul. Industriel', 'Showroom · 4035 boul. Industriel')}</span></div>
  <div><span class="eyebrow" data-reveal>{t('Salle de montre', 'Showroom')}</span><h2 data-split style="margin:18px 0 22px">{t('Ouverte au public, <em>même le soir.</em>', 'Open to the public, <em>even evenings.</em>')}</h2>
@@ -177,7 +238,7 @@ def page_index(p):
  <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{MAPL}" target="_blank" rel="noopener">{t('Itinéraire', 'Directions')} {ARROW}</a><a class="btn ghost" href="{TELH}">{TEL}</a></div></div>
 </div></section>'''
     body = hero + tk + about + matsec + process + real + pros + f'<div class="brands" aria-label="{t("Marques offertes", "Brands we carry")}"><div class="row">{br}</div><div class="row" aria-hidden="true">{br}</div></div>' + reviews + showroom + cta(p)
-    js = f'<script src="{a}kitchen.min.js?v={V}" defer></script>\n'
+    js = ''
     return doc(p, 'index', t('Multi Comptoirs · Comptoirs de quartz, granit et Dekton à Sherbrooke', 'Multi Comptoirs · Quartz, granite & Dekton countertops in Sherbrooke'),
                t('Centre de coupe et salle de montre à Sherbrooke depuis 2008 : comptoirs de quartz, granit, marbre, Dekton, bois et stratifié, portes d’armoires et quincaillerie. Soumission gratuite.', 'Cutting centre and showroom in Sherbrooke since 2008: quartz, granite, marble, Dekton, wood and laminate countertops, cabinet doors and hardware. Free quote.'), body, js)
 
@@ -329,6 +390,22 @@ def page_soumission(p):
         if not k: return 'background:conic-gradient(from 90deg,#e9e5df,#cfc6ba,#e9e5df)'
         return tex_bg(k, a, True)
     mo = ''.join(f'<label class="opt mat"><input type="radio" name="mat" value="{k}"{" checked" if k == "nsp" else ""}><span><i class="sw" style="{sws(tx)}"></i><b>{n}</b></span></label>' for k, n, tx in mats)
+    SH = {'droit': '<rect x="3" y="10" width="18" height="5" rx="1"/>', 'l': '<path d="M4 4h5v11h11v5H4z"/>', 'u': '<path d="M3 4h5v11h8V4h5v16H3z"/>', 'ilot': '<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="7" y="13" width="10" height="6" rx="1"/>'}
+    def shp(k): return f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">{SH[k]}</svg>'
+    what = [t('Comptoir de cuisine', 'Kitchen counter'), t('Îlot', 'Island'), t('Dosseret', 'Backsplash'), t('Comptoir lunch', 'Breakfast bar'), t('Vanité', 'Vanity'), t('Autre', 'Other')]
+    chips = ''.join(f'<label class="chip"><input type="checkbox" name="quoi" value="{esc(w)}"{" checked" if i == 0 else ""}><span>{w}</span></label>' for i, w in enumerate(what))
+    shapes = [('droit', t('Droit', 'Straight')), ('l', t('En L', 'L-shaped')), ('u', t('En U', 'U-shaped')), ('ilot', t('Avec îlot', 'With island')), ('nsp', t('Je ne sais pas', 'Not sure'))]
+    so = ''.join(f'<label class="opt shp"><input type="radio" name="forme" value="{esc(n)}"{" checked" if k == "nsp" else ""}><span>{shp(k) if k in SH else ico("chat")}<b>{n}</b></span></label>' for k, n in shapes)
+    sizes = [(t('Petit', 'Small'), t('Vanité, salle de lavage', 'Vanity, laundry')), (t('Moyen', 'Medium'), t('Cuisine standard', 'Standard kitchen')), (t('Grand', 'Large'), t('Grande cuisine ou avec îlot', 'Large kitchen or with island')), (t('Je ne sais pas', 'Not sure'), t('On vérifie sur place', 'We’ll check on site'))]
+    sz = ''.join(f'<label class="opt sz"><input type="radio" name="taille" value="{esc(n)}"{" checked" if i == 3 else ""}><span><b>{n}</b><small>{d}</small></span></label>' for i, (n, d) in enumerate(sizes))
+    sinks = [t('Sous le comptoir', 'Undermount'), t('Posé sur le comptoir', 'Drop-in'), t('Pas d’évier', 'No sink'), t('Je ne sais pas', 'Not sure')]
+    sk = ''.join(f'<label class="chip"><input type="radio" name="evier" value="{esc(n)}"{" checked" if i == 3 else ""}><span>{n}</span></label>' for i, n in enumerate(sinks))
+    old = [t('Oui, à enlever', 'Yes, remove it'), t('Non, construction neuve', 'No, new build'), t('Je ne sais pas', 'Not sure')]
+    ol = ''.join(f'<label class="chip"><input type="radio" name="ancien" value="{esc(n)}"{" checked" if i == 2 else ""}><span>{n}</span></label>' for i, n in enumerate(old))
+    details = f'''<div class="dq"><h4>{t('Qu’est-ce qu’on fait?', 'What are we doing?')} <small>{t('plusieurs choix possibles', 'choose any')}</small></h4><div class="chips">{chips}</div></div>
+   <div class="dq"><h4>{t('Forme du comptoir', 'Counter shape')}</h4><div class="opts shapes">{so}</div></div>
+   <div class="dq"><h4>{t('Grandeur approximative', 'Approximate size')}</h4><div class="opts sizes">{sz}</div></div>
+   <div class="dq two"><div><h4>{t('Évier', 'Sink')}</h4><div class="chips">{sk}</div></div><div><h4>{t('Un ancien comptoir à enlever?', 'Old counter to remove?')}</h4><div class="chips">{ol}</div></div></div>'''
     names = [t('Projet', 'Project'), t('Matériau', 'Material'), t('Détails', 'Details'), t('Coordonnées', 'Contact')]
     steps = ''.join(f'<li class="{"on" if i == 0 else ""}"><i>{i + 1}</i><span>{n}</span></li>' for i, n in enumerate(names))
     body = f'''<section class="qhero"><div class="wrap"><div class="crumbs" data-reveal><a href="{p.u('index')}">{t('Accueil', 'Home')}</a> / {t('Soumission', 'Quote')}</div>
@@ -342,11 +419,12 @@ def page_soumission(p):
   <div class="qpane" data-q="1"><h3>{t('Un matériau en tête?', 'A material in mind?')}</h3><p class="muted">{t('Aucun souci si vous hésitez : on vous conseille en salle de montre.', 'No worries if you’re unsure: we’ll guide you in the showroom.')}</p><div class="opts mats">{mo}</div>
    <div class="fld" style="margin-top:18px"><label for="combo">{t('Combinaison du visualiseur', 'Visualizer combination')}</label><input id="combo" name="combo" placeholder="{t('Ex. : Quartz Calacatta, portes vert sauge', 'E.g. Calacatta quartz, sage green doors')}"></div>
    <a class="link" href="{p.u('comptoirs')}" style="margin-top:14px">{t('Essayer le visualiseur 3D', 'Try the 3D visualizer')} {ARROW}</a></div>
-  <div class="qpane" data-q="2"><h3>{t('Les détails', 'The details')}</h3><p class="muted">{t('Mesures approximatives, forme, évier, dosseret… Tout aide.', 'Approximate measurements, shape, sink, backsplash… Everything helps.')}</p>
-   <div class="fields"><div class="fld"><label for="pi">{t('Surface approximative (pi²)', 'Approx. area (sq ft)')}</label><input id="pi" name="pi" inputmode="numeric" placeholder="{t('Ex. : 45', 'E.g. 45')}"></div>
-   <div class="fld"><label for="quand">{t('Échéancier', 'Timeline')}</label><select id="quand" name="quand"><option>{t('Dès que possible', 'As soon as possible')}</option><option>{t('D’ici 1 à 3 mois', 'Within 1–3 months')}</option><option>{t('Plus tard cette année', 'Later this year')}</option><option>{t('Je magasine', 'Just browsing')}</option></select></div>
-   <div class="fld full"><label for="msg">{t('Décrivez votre projet', 'Describe your project')}</label><textarea id="msg" name="msg" placeholder="{t('Ex. : comptoir en L de 10 pi + îlot de 7 pi, évier sous-plan, chant droit…', 'E.g. 10 ft L-shaped counter + 7 ft island, undermount sink, square edge…')}"></textarea></div>
-   <p class="small full" style="margin:0">{t('Vous avez un plan ou des photos? Vous pourrez les joindre au courriel qui s’ouvrira à la fin.', 'Have a plan or photos? You can attach them to the email that opens at the end.')}</p></div></div>
+  <div class="qpane" data-q="2"><h3>{t('Parlez-nous du projet', 'Tell us about the project')}</h3><p class="muted">{t('Pas besoin de mesures : on les prend sur place, gratuitement. Cochez simplement ce qui s’applique.', 'No measurements needed: we take them on site, free. Just tick what applies.')}</p>
+   {details}
+   <div class="fields" style="margin-top:6px"><div class="fld"><label for="quand">{t('Quand aimeriez-vous que ce soit fait?', 'When would you like it done?')}</label><select id="quand" name="quand"><option>{t('Dès que possible', 'As soon as possible')}</option><option>{t('D’ici 1 à 3 mois', 'Within 1–3 months')}</option><option>{t('Plus tard cette année', 'Later this year')}</option><option>{t('Je magasine', 'Just browsing')}</option></select></div>
+   <div class="fld"><label for="ville0">{t('Où est le projet?', 'Where is the project?')}</label><input id="ville0" name="lieu" placeholder="{t('Ex. : Sherbrooke, Magog…', 'E.g. Sherbrooke, Magog…')}"></div>
+   <div class="fld full"><label for="msg">{t('Autre chose à nous dire? (facultatif)', 'Anything else? (optional)')}</label><textarea id="msg" name="msg" placeholder="{t('Ex. : on veut un îlot plus grand, on hésite entre deux couleurs…', 'E.g. we want a bigger island, torn between two colours…')}"></textarea></div>
+   <p class="small full" style="margin:0">{t('Vous avez un plan ou des photos de votre cuisine? Vous pourrez les joindre au courriel qui s’ouvrira à la fin.', 'Have a plan or photos of your kitchen? You can attach them to the email that opens at the end.')}</p></div></div>
   <div class="qpane" data-q="3"><h3>{t('Vos coordonnées', 'Your details')}</h3><p class="muted">{t('Pour vous envoyer votre soumission.', 'So we can send your quote.')}</p>
    <div class="fields"><div class="fld full"><label for="nom">{t('Nom complet', 'Full name')} *</label><input id="nom" name="nom" autocomplete="name" required><div class="err">{t('Votre nom, s’il vous plaît.', 'Your name, please.')}</div></div>
    <div class="fld"><label for="tel">{t('Téléphone', 'Phone')} *</label><input id="tel" name="tel" type="tel" autocomplete="tel" required><div class="err">{t('Un numéro valide, s’il vous plaît.', 'A valid number, please.')}</div></div>
@@ -357,7 +435,7 @@ def page_soumission(p):
  </form>
  <aside class="qside">
   <div class="recap" id="recap"><div class="rcbg" id="rcbg"></div><div class="rcin"><span class="eyebrow">{t('Votre demande', 'Your request')}</span>
-   <dl><div><dt>{t('Projet', 'Project')}</dt><dd id="rc-type">—</dd></div><div><dt>{t('Matériau', 'Material')}</dt><dd id="rc-mat">—</dd></div><div><dt>{t('Combinaison', 'Combination')}</dt><dd id="rc-combo">—</dd></div><div><dt>{t('Surface', 'Area')}</dt><dd id="rc-pi">—</dd></div><div><dt>{t('Échéancier', 'Timeline')}</dt><dd id="rc-quand">—</dd></div></dl></div></div>
+   <dl><div><dt>{t('Projet', 'Project')}</dt><dd id="rc-type">—</dd></div><div><dt>{t('Matériau', 'Material')}</dt><dd id="rc-mat">—</dd></div><div><dt>{t('Éléments', 'Items')}</dt><dd id="rc-quoi">—</dd></div><div><dt>{t('Forme', 'Shape')}</dt><dd id="rc-forme">—</dd></div><div><dt>{t('Grandeur', 'Size')}</dt><dd id="rc-taille">—</dd></div><div><dt>{t('Échéancier', 'Timeline')}</dt><dd id="rc-quand">—</dd></div></dl></div></div>
   <div class="cbox"><h4>{t('Et ensuite?', 'What’s next?')}</h4><ol class="next"><li><b>{t('On vous répond', 'We reply')}</b>{t('avec des questions ou un premier prix.', 'with questions or a first price.')}</li><li><b>{t('Visite en salle de montre', 'Showroom visit')}</b>{t('pour choisir la couleur exacte.', 'to pick the exact colour.')}</li><li><b>{t('Mesure et installation', 'Measuring & installation')}</b>{t('par notre équipe.', 'by our team.')}</li></ol></div>
   <div class="cbox"><h4>{t('Salle de montre', 'Showroom')}</h4><p><b>Multi Comptoirs</b></p><p>{ADDR}<br>{CITY}</p><p style="margin-top:12px"><a class="link" href="{TELH}">{TEL}</a></p><p style="margin-top:8px"><a class="link" href="mailto:{MAIL}">{MAIL}</a></p></div>
   <div class="cbox"><h4>{t('Heures d’ouverture', 'Opening hours')}</h4>{hours(p)}</div>

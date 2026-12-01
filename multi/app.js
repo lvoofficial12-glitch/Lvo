@@ -29,7 +29,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const burger = $('#burger');
   burger && burger.addEventListener('click', () => {
-    const o = D.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); lockScroll(o);
+    const o = D.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); lockScroll(o); hdr.classList.toggle('scrolled', o || scrollY > 30);
     if (o && hasG) gsap.from($$('.mnav a.big'), { yPercent: 60, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.05, delay: 0.15 });
   });
 
@@ -161,65 +161,144 @@
 
   const doorTxt = k => (FR ? 'Portes ' : 'Doors: ') + MC.doors[k].n.toLowerCase();
 
-  /* ===== Héros photoréaliste ===== */
+  /* ===== Héros : vraies photos + transitions WebGL au défilement ===== */
   const hero = $('#hero3d');
   if (hero) {
-    const STEPS = [
-      { c: 'calacatta', d: 'chene', h: 'noir' },
-      { c: 'granit-blanc', d: 'noir', h: 'laiton' },
-      { c: 'dekton-noir', d: 'greige', h: 'inox' },
-      { c: 'statuario', d: 'sauge', h: 'laiton' }
-    ];
-    let K = null;
-    const canvas = $('#k3d'), loader = $('#loader');
-    try { if (window.Kitchen) K = Kitchen.init(canvas, { base: MC.base, counter: STEPS[0].c, door: STEPS[0].d, handle: STEPS[0].h, intro: hasG, shiftY: -0.16, ao: !/[?&]noao/.test(location.search), dof: !/[?&]nodof/.test(location.search), preload: ['granit-blanc', 'dekton-noir', 'statuario'] }); } catch (e) { K = null; }
-    window.__K = K;
+    const canvas = $('#hgl'), loader = $('#loader'), fall = $('#hfall');
+    const slides = $$('#hslides i').map(i => ({ src: i.dataset.src, n: i.dataset.n, d: i.dataset.d }));
+    const N = slides.length;
     const matV = $('#hmatv'), matD = $('#hmatd'), matK = $('#hmatk');
+    let shownMat = -1;
     const setMat = (i, anim) => {
-      const S = STEPS[i];
-      matK.textContent = `0${i + 1} / 04`;
-      matV.innerHTML = MC.counters[S.c].n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-      matD.textContent = doorTxt(S.d);
+      if (i === shownMat) return; shownMat = i;
+      matK.textContent = `0${i + 1} / 0${N}`;
+      matV.innerHTML = slides[i].n.split('').map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+      matD.textContent = slides[i].d;
       if (anim && hasG) {
-        gsap.fromTo($$('.ch', matV), { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.022 });
+        gsap.fromTo($$('.ch', matV), { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.02 });
         gsap.fromTo([matK, matD], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 });
       }
     };
     setMat(0, false);
+
+    // --- WebGL ---
+    let gl = null, prog, U = {}, texs = [], disp = null, ready = false;
+    try { gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false }) || canvas.getContext('webgl', { antialias: false }); } catch (e) { gl = null; }
+    const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+    const FS = `precision highp float; varying vec2 vUv;
+      uniform sampler2D uA, uB, uD; uniform vec2 uRes, uSA, uSB, uMouse; uniform float uP, uZA, uZB, uT, uIn;
+      vec2 cover(vec2 uv, vec2 img, float z, vec2 pan){ vec2 s = uRes / img; float sc = max(s.x, s.y); vec2 size = img * sc; vec2 off = (uRes - size) * 0.5;
+        vec2 q = (uv * uRes - off) / size; q = (q - 0.5) / z + 0.5 + pan; return vec2(q.x, 1.0 - q.y); }
+      void main(){
+        vec2 uv = vUv;
+        float d = texture2D(uD, uv * vec2(1.3, 0.9) + vec2(0.11, 0.23)).r;
+        float v = mix(d, 1.0 - uv.x * 0.7 - uv.y * 0.3, 0.55);
+        float edge = 1.0 - uP * 1.35 + 0.15;
+        float k = smoothstep(edge - 0.10, edge + 0.10, v);
+        vec2 pan = uMouse * vec2(0.012, 0.008);
+        vec2 ua = cover(uv + (d - 0.5) * 0.05 * uP, uSA, uZA * (1.0 + (1.0 - uIn) * 0.18), pan);
+        vec2 ub = cover(uv - (d - 0.5) * 0.05 * (1.0 - uP), uSB, uZB, pan);
+        vec3 a = texture2D(uA, ua).rgb, b = texture2D(uB, ub).rgb;
+        vec3 c = mix(a, b, k);
+        float glow = exp(-abs(v - edge) * 30.0) * (uP * (1.0 - uP) * 4.0);
+        c += vec3(1.0, 0.97, 0.92) * glow * 0.22;
+        c *= mix(0.0, 1.0, smoothstep(0.0, 0.6, uIn));
+        float vig = smoothstep(1.25, 0.35, length((uv - vec2(0.5, 0.55)) * vec2(1.1, 1.3)));
+        c *= mix(0.9, 1.0, vig);
+        gl_FragColor = vec4(c, 1.0); }`;
+    function mk(type, src) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(sh); return sh; }
+    function texFrom(img) {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      const pot = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
+      const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+      if (isGL2 || pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+      else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      const wrap = pot ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+      return t;
+    }
+    if (gl) {
+      try {
+        prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        ['uA', 'uB', 'uD', 'uRes', 'uSA', 'uSB', 'uMouse', 'uP', 'uZA', 'uZB', 'uT', 'uIn'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+        gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uD, 2);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      } catch (e) { gl = null; }
+    }
+    if (!gl) { H.classList.add('nogl'); }
+    // chargement des photos
+    let loadedN = 0; const total = N + 1; const imgs = [];
+    const bar = $('#lbar'), pct = $('#lpct');
+    const onOne = () => { loadedN++; const f = loadedN / total; if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); if (loadedN === total) start(); };
+    slides.forEach((s, i) => { const im = new Image(); im.decoding = 'async'; im.onload = onOne; im.onerror = onOne; im.src = s.src; imgs[i] = im; });
+    const dimg = new Image(); dimg.onload = onOne; dimg.onerror = onOne; dimg.src = `${MC.base}tex/calacatta-m.jpg`;
+
+    let dpr = Math.min(devicePixelRatio || 1, 2);
+    const size = () => { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(2, r.width * dpr | 0); canvas.height = Math.max(2, r.height * dpr | 0); if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); } };
+    size(); addEventListener('resize', size);
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+    let pT = 0, pC = 0, intro = 0, introOn = false, visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+
+    function draw(now) {
+      requestAnimationFrame(draw);
+      if (!ready || !visible) return;
+      pC += (pT - pC) * 0.09;
+      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+      if (introOn && intro < 1) intro = Math.min(1, intro + 1 / 150);
+      const ie = 1 - Math.pow(1 - intro, 3);
+      const seg = pC * (N - 1), i = Math.min(N - 1, Math.floor(seg)), local = seg - i;
+      const t = i >= N - 1 ? 0 : Math.min(1, Math.max(0, (local - 0.5) / 0.42));
+      const te = t * t * (3 - 2 * t);
+      const j = Math.min(N - 1, i + 1);
+      setMat(te > 0.5 ? j : i, true);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[i]);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texs[j]);
+      gl.uniform2f(U.uRes, canvas.width, canvas.height);
+      gl.uniform2f(U.uSA, imgs[i].width, imgs[i].height); gl.uniform2f(U.uSB, imgs[j].width, imgs[j].height);
+      const breath = Math.sin(now * 0.00025) * 0.012;
+      gl.uniform1f(U.uZA, 1.05 + local * 0.09 + breath); gl.uniform1f(U.uZB, 1.14 - te * 0.05 + breath);
+      gl.uniform1f(U.uP, te); gl.uniform1f(U.uT, now * 0.001); gl.uniform1f(U.uIn, ie);
+      gl.uniform2f(U.uMouse, mouse.x, mouse.y);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    let started = false;
+    function start() {
+      if (started) return; started = true;
+      if (gl) {
+        try { imgs.forEach((im, k) => { texs[k] = texFrom(im); }); gl.activeTexture(gl.TEXTURE2); disp = texFrom(dimg); ready = true; requestAnimationFrame(draw); }
+        catch (e) { gl = null; H.classList.add('nogl'); }
+      }
+      if (gl) fall.style.opacity = 0;
+      reveal();
+    }
+    setTimeout(start, 10000);
     let revealed = false;
-    const reveal = () => {
-      if (revealed) return; revealed = true;
-      K && K.start();
-      if (!hasG) { loader && loader.remove(); return; }
+    function reveal() {
+      if (revealed) return; revealed = true; introOn = true;
+      if (!hasG) { intro = 1; loader && loader.remove(); return; }
       lockScroll(false);
-      const tl = gsap.timeline();
-      tl.to($('.lin', loader), { opacity: 0, y: -12, duration: 0.45, ease: 'power2.in' })
+      gsap.timeline()
+        .to($('.lin', loader), { opacity: 0, y: -12, duration: 0.45, ease: 'power2.in' })
         .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.25, ease: 'expo.inOut', onComplete: () => loader.remove() }, 0.25)
         .from($$('.htitle .mask > span'), { yPercent: 115, duration: 1.4, ease: 'expo.out', stagger: 0.09 }, 0.95)
         .from($$('.hintro .hl'), { opacity: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 1.15)
-        .add(() => setMat(0, true), 1.3)
-        .from(['#hprog', '#shint'], { opacity: 0, duration: 1 }, 1.5);
-      setTimeout(() => K && K.preload(), 2500);
-    };
-    if (!K) { H.classList.add('nogl'); loader && loader.remove(); }
-    else if (!hasG) { loader && loader.remove(); K.start(); }
-    else {
-      lockScroll(true);
-      const bar = $('#lbar'), pct = $('#lpct'); let shown = 0;
-      K.on('progress', p => { shown = Math.max(shown, p); bar.style.transform = `scaleX(${shown})`; pct.textContent = Math.round(shown * 100); });
-      K.on('ready', () => setTimeout(reveal, 350));
-      setTimeout(reveal, 9000);
+        .from(['#hmat', '#hprog', '#shint'], { opacity: 0, y: 10, duration: 1, stagger: 0.08 }, 1.4);
     }
-    let cur = 0;
-    const bars = $$('#hprog b'), intro = $('#hintro'), hint = $('#shint');
+    if (hasG) lockScroll(true); else loader && loader.remove();
+    const bars = $$('#hprog b'), introEl = $('#hintro'), hint = $('#shint');
     const update = p => {
-      K && K.setProgress(p);
-      const i = Math.min(3, Math.floor(p * 4 * 0.9999));
-      if (i !== cur) { cur = i; const S = STEPS[i]; if (K) { K.setCounter(S.c); K.setDoor(S.d); K.setHandle(S.h); } setMat(i, true); }
-      bars.forEach((b, j) => b.style.transform = `scaleX(${Math.max(0, Math.min(1, p * 4 - j))})`);
-      const f = Math.min(1, p / 0.09);
-      intro.style.opacity = 1 - f; intro.style.transform = `translate3d(0,${-f * 60}px,0)`; intro.style.pointerEvents = f > 0.8 ? 'none' : '';
+      pT = p;
+      bars.forEach((b, k) => b.style.transform = `scaleX(${Math.max(0, Math.min(1, p * N - k))})`);
+      const f = Math.min(1, p / 0.08);
+      introEl.style.opacity = 1 - f; introEl.style.transform = `translate3d(0,${-f * 60}px,0)`; introEl.style.pointerEvents = f > 0.8 ? 'none' : '';
       if (hint) hint.style.opacity = p > 0.02 ? 0 : '';
+      if (!gl) { const k = Math.min(N - 1, Math.round(p * (N - 1))); fall.style.backgroundImage = `url(${slides[k].src})`; setMat(k, true); }
     };
     if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });
@@ -313,26 +392,27 @@
       });
       return ok;
     };
-    const lbl = n => { const r = $(`input[name=${n}]:checked`, form); if (!r) return ''; const sp = r.parentElement.querySelector('span'); return [...sp.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent.trim()).join(' ').trim(); };
+    const lbl = n => { const r = $(`input[name=${n}]:checked`, form); if (!r) return ''; const sp = r.parentElement.querySelector('span'); const bb = sp.querySelector('b'); if (bb) return bb.textContent.trim(); return [...sp.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent.trim()).join(' ').trim(); };
     next.addEventListener('click', () => {
       if (st < 3) return go(st + 1);
       if (!valid()) return;
       const f = new FormData(form);
       const lines = FR ? [
-        `Projet : ${lbl('type')}`, `Matériau : ${lbl('mat')}`, f.get('combo') ? `Combinaison (visualiseur) : ${f.get('combo')}` : null, `Surface approx. : ${f.get('pi') || '-'} pi²`, `Échéancier : ${f.get('quand')}`, '', `${f.get('msg') || ''}`, '',
+        `Projet : ${lbl('type')}`, `Matériau : ${lbl('mat')}`, f.get('combo') ? `Combinaison (visualiseur) : ${f.get('combo')}` : null, `Éléments : ${f.getAll('quoi').join(', ') || '-'}`, `Forme : ${f.get('forme')}`, `Grandeur : ${f.get('taille')}`, `Évier : ${f.get('evier')}`, `Ancien comptoir à enlever : ${f.get('ancien')}`, `Lieu : ${f.get('lieu') || '-'}`, `Échéancier : ${f.get('quand')}`, '', `${f.get('msg') || ''}`, '',
         `Nom : ${f.get('nom')}`, `Téléphone : ${f.get('tel')}`, `Courriel : ${f.get('cour')}`, `Ville : ${f.get('ville') || '-'}`] : [
-        `Project: ${lbl('type')}`, `Material: ${lbl('mat')}`, f.get('combo') ? `Combination (visualizer): ${f.get('combo')}` : null, `Approx. area: ${f.get('pi') || '-'} sq ft`, `Timeline: ${f.get('quand')}`, '', `${f.get('msg') || ''}`, '',
+        `Project: ${lbl('type')}`, `Material: ${lbl('mat')}`, f.get('combo') ? `Combination (visualizer): ${f.get('combo')}` : null, `Items: ${f.getAll('quoi').join(', ') || '-'}`, `Shape: ${f.get('forme')}`, `Size: ${f.get('taille')}`, `Sink: ${f.get('evier')}`, `Old counter to remove: ${f.get('ancien')}`, `Location: ${f.get('lieu') || '-'}`, `Timeline: ${f.get('quand')}`, '', `${f.get('msg') || ''}`, '',
         `Name: ${f.get('nom')}`, `Phone: ${f.get('tel')}`, `Email: ${f.get('cour')}`, `City: ${f.get('ville') || '-'}`];
       const subj = (FR ? 'Demande de soumission – ' : 'Quote request – ') + f.get('nom');
       location.href = `mailto:${MC.mail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.filter(l => l !== null).join('\n'))}`;
       go(4);
     });
     prev.addEventListener('click', () => go(Math.max(0, st - 1)));
+    const vals = n => $$(`input[name=${n}]:checked`, form).map(x => x.value);
     const texOf = { quartz: 'calacatta', granit: 'granit-blanc', marbre: 'carrara', dekton: 'dekton-noir', bois: 'chene' };
     const rc = () => {
       const set = (id, v) => { const el = $('#' + id); if (!el) return; v = v || '—'; if (el.textContent !== v) { el.textContent = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
-      set('rc-type', lbl('type')); set('rc-mat', lbl('mat')); set('rc-combo', $('#combo').value);
-      set('rc-pi', $('#pi').value ? $('#pi').value + (FR ? ' pi²' : ' sq ft') : ''); set('rc-quand', $('#quand').value);
+      set('rc-type', lbl('type')); set('rc-mat', lbl('mat'));
+      set('rc-quoi', vals('quoi').join(', ')); set('rc-forme', vals('forme')[0]); set('rc-taille', vals('taille')[0]); set('rc-quand', $('#quand').value);
       const m = ($('input[name=mat]:checked', form) || {}).value; const bg = $('#rcbg');
       if (bg) bg.style.backgroundImage = texOf[m] ? `url(${MC.base}tex/${texOf[m]}-m.jpg)` : `url(${MC.base}img/hero-ilot.jpg)`;
     };
@@ -371,6 +451,12 @@
     $$('.tdot').forEach((d, i) => gsap.from(d, { scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(2)', scrollTrigger: { trigger: '.tline', start: `top ${80 - i * 10}%`, toggleActions: 'play none none reverse' } }));
     // Cartes génériques en cascade
     ['.wgrid', '.lqgrid', '.lqsteps', '.mtgrid'].forEach(sel => $$(sel).forEach(g => gsap.from(g.children, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } })));
+    // v4 : ligne des étapes, mosaïque des réalisations, images des pros
+    const hl = $('#hline'); hl && gsap.to(hl, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hsteps', start: 'top 85%', end: 'bottom 55%', scrub: true } });
+    $$('.bitem img').forEach(im => gsap.fromTo(im, { scale: 1.2, yPercent: -5 }, { scale: 1.04, yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('.bento .bitem').forEach((b, i) => gsap.from(b, { clipPath: 'inset(18% 12% 18% 12% round 22px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%', toggleActions: 'play none none reverse' } }));
+    const pi2 = $('.pi2'); pi2 && gsap.fromTo(pi2, { yPercent: 20 }, { yPercent: -20, ease: 'none', scrollTrigger: { trigger: '.ph2imgs', start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('.hstep .hsimg').forEach(h => gsap.from(h, { clipPath: 'inset(100% 0 0 0 round 20px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: h, start: 'top 88%', toggleActions: 'play none none reverse' } }));
     // Héros pros : léger zoom au défilement
     const phb = $('.phbg'); phb && gsap.to(phb, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.prohero', start: 'top top', end: 'bottom top', scrub: true } });
     // Liquidations : le titre glisse au défilement
