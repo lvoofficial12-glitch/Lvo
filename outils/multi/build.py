@@ -11,6 +11,8 @@ FB = 'https://www.facebook.com/Multicomptoirs/'
 MAPQ = 'https://maps.google.com/maps?q=4035+Boulevard+Industriel+Sherbrooke+QC+J1L+2S7&z=15&output=embed'
 MAPL = 'https://maps.google.com/?q=4035+Boulevard+Industriel+Sherbrooke+QC+J1L+2S7'
 
+import time
+V = str(int(time.time()))
 def esc(s): return html.escape(s, quote=True)
 
 # ---------- Données ----------
@@ -133,7 +135,7 @@ def doc(p, cur, title, desc, body, extra_js=''):
 <meta property="og:image" content="{p.a}img/hero-ilot.jpg"><link rel="alternate" hreflang="{t('en', 'fr')}" href="{alt}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='6' y='6' width='9' height='9' rx='1.5' fill='%2317191c'/%3E%3Crect x='17' y='6' width='9' height='9' rx='1.5' fill='%231f4f8f'/%3E%3Crect x='6' y='17' width='9' height='9' rx='1.5' fill='%2317191c'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1.5' fill='%2317191c'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="{p.a}fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p.a}style.css">
+<link rel="stylesheet" href="{p.a}style.css?v={V}">
 <script>document.documentElement.classList.add('js');if(/[?&]calme/.test(location.search))document.documentElement.classList.add('calme');window.MC={json.dumps(data, ensure_ascii=False)};</script>
 </head><body data-page="{cur}">
 {header(p, cur)}
@@ -143,7 +145,7 @@ def doc(p, cur, title, desc, body, extra_js=''):
 {footer(p)}
 <div class="curtain" id="curtain"><span class="mk"><i></i><i></i><i></i><i></i></span></div><div class="sprog" id="sprog"></div>
 <script src="{p.a}vendor/gsap.min.js" defer></script><script src="{p.a}vendor/ScrollTrigger.min.js" defer></script><script src="{p.a}vendor/lenis.min.js" defer></script>
-{extra_js}<script src="{p.a}app.js" defer></script>
+{extra_js}<script src="{p.a}app.js?v={V}" defer></script>
 </body></html>'''
 
 def split(text): return f'<span data-split>{text}</span>'
@@ -266,7 +268,7 @@ def page_index(p):
  <span class="note-ex">{t('Avis d’exemple : vos vrais avis Google et Facebook s’afficheront ici.', 'Sample reviews: your real Google and Facebook reviews will appear here.')}</span>
 </div></section>
 {cta(p)}'''
-    js = f'<script src="{a}kitchen.min.js" defer></script>\n'
+    js = f'<script src="{a}kitchen.min.js?v={V}" defer></script>\n'
     return doc(p, 'index', t('Multi Comptoirs · Comptoirs de quartz, granit et Dekton à Sherbrooke', 'Multi Comptoirs · Quartz, granite & Dekton countertops in Sherbrooke'),
                t('Centre de coupe et salle de montre à Sherbrooke depuis 2008 : comptoirs de quartz, granit, marbre, Dekton, bois et stratifié, portes d’armoires et quincaillerie. Soumission gratuite.', 'Cutting centre and showroom in Sherbrooke since 2008: quartz, granite, marble, Dekton, wood and laminate countertops, cabinet doors and hardware. Free quote.'), body, js)
 
@@ -351,7 +353,7 @@ def page_comptoirs(p):
  <p class="small">{t('Indications générales. Nos conseillers précisent selon la couleur et la gamme choisies.', 'General guidance only. Our advisors will confirm based on the colour and range you choose.')}</p>
 </div></section>
 {cta(p)}'''
-    js = f'<script src="{a}kitchen.min.js" defer></script>\n'
+    js = f'<script src="{a}kitchen.min.js?v={V}" defer></script>\n'
     return doc(p, 'comptoirs', t('Comptoirs de quartz, granit, marbre, Dekton et bois · Multi Comptoirs Sherbrooke', 'Quartz, granite, marble, Dekton & wood countertops · Multi Comptoirs Sherbrooke'),
                t('Visualiseur 3D et guide des matériaux : quartz, granit Sensa, marbre, Dekton, bois Slabica, acrylique et stratifié Prémoulé. Centre de coupe à Sherbrooke.', '3D visualizer and materials guide: quartz, Sensa granite, marble, Dekton, Slabica wood, acrylic and Prémoulé laminate. Cutting centre in Sherbrooke.'), body, js)
 

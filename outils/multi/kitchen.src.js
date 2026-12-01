@@ -319,6 +319,15 @@ export function init(canvas, opts = {}) {
     pendants.push(p);
   }
 
+  /* Ombres de contact (ancrent les meubles au sol) */
+  const shTex = canvasTex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.55, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }, false);
+  const boxSh = canvasTex(256, 256, (x, w, h) => { x.filter = 'blur(14px)'; x.fillStyle = 'rgba(0,0,0,0.55)'; x.fillRect(40, 40, w - 80, h - 80); }, false);
+  const contact = (tx, w, d, x, z, o = 1) => { const m = new Mesh(new PlaneGeometry(w, d), new MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: o, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.0015, z); m.renderOrder = 1; root.add(m); };
+  contact(boxSh, IL + 0.32, IW + 0.3, -0.15, IZ, 0.75);
+  contact(boxSh, runX1 - runX0 + 0.3, BD + 0.3, (runX0 + runX1) / 2, BZ - 0.02, 0.7);
+  contact(boxSh, 1.9, 0.95, colX + 0.38, -1.5, 0.7);
+  for (let k = -1; k <= 1; k++) contact(shTex, 0.5, 0.5, -0.15 + k * 0.78, IZ + IW / 2 + 0.26, 0.6);
+
   /* Lumières */
   scene.add(new HemisphereLight(0xfbf6ef, 0xb9ad9c, 0.18));
   const win = new RectAreaLight(0xfff6ea, 6, 2.8, 2.4); win.position.set(-3.5, 1.7, 0.4); win.lookAt(0, 1.0, 0.4); root.add(win);
@@ -327,7 +336,7 @@ export function init(canvas, opts = {}) {
   sun.castShadow = true;
   const sm = mobile ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
   Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 4, bottom: -4, near: 1, far: 18 });
-  sun.shadow.radius = 3; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.02;
+  sun.shadow.radius = 3; sun.shadow.bias = -0.00015; sun.shadow.normalBias = 0.004;
   scene.add(sun);
   const fill = new DirectionalLight(0xe8eefc, 0.35); fill.position.set(5, 3, 6); scene.add(fill);
 
