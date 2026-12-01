@@ -193,7 +193,7 @@
     const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
     const FS = `precision highp float; varying vec2 vUv;
       uniform sampler2D uA, uB, uD, uM, uT1, uT2, uZA, uZB;
-      uniform vec2 uRes, uSA, uSB; uniform float uP, uIn, uSt, uHasM, uWh, uTS, uTS2, uBl, uGl;
+      uniform vec2 uRes, uSA, uSB; uniform float uP, uIn, uSt, uHasM, uWh, uTS, uTS2, uBl, uGl, uFlat;
       uniform vec4 uCA, uCB; uniform vec2 uOA, uOB; uniform mat3 uH;
       // c = (zoom, x, y, roulis°) ; o = (orbite, hauteur)
       vec2 cam(vec2 uv, vec2 img, vec4 c, vec2 o, sampler2D dep){
@@ -227,6 +227,8 @@
           if (m > 0.002) {
             if (uSt > 0.001) {
               vec3 h = uH * vec3(ta, 1.0); vec2 pq = h.xy / h.z;
+              // comptoir vu en angle rasant : placage écran avec perspective douce (évite les traînées)
+              if (uFlat > 0.5) pq = vec2(ta.x - 0.5, ta.y * 1.73) * (1.0 + clamp((0.65 - ta.y) / 0.15, 0.0, 1.0) * 0.8);
               vec3 t1 = texture2D(uT1, pq * uTS + vec2(0.13, 0.21)).rgb, t2 = texture2D(uT2, pq * uTS2 + vec2(0.13, 0.21)).rgb;
               float k1 = sw(clamp(uSt, 0.0, 1.0), uv, n), k2 = sw(clamp(uSt - 1.0, 0.0, 1.0), uv, n);
               vec3 mat = mix(t1, t2, k2);
@@ -279,7 +281,7 @@
         gl.useProgram(prog);
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        ['uA', 'uB', 'uD', 'uM', 'uT1', 'uT2', 'uZA', 'uZB', 'uRes', 'uSA', 'uSB', 'uP', 'uIn', 'uSt', 'uHasM', 'uWh', 'uTS', 'uTS2', 'uBl', 'uGl', 'uCA', 'uCB', 'uOA', 'uOB', 'uH'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+        ['uA', 'uB', 'uD', 'uM', 'uT1', 'uT2', 'uZA', 'uZB', 'uRes', 'uSA', 'uSB', 'uP', 'uIn', 'uSt', 'uHasM', 'uWh', 'uTS', 'uTS2', 'uFlat', 'uBl', 'uGl', 'uCA', 'uCB', 'uOA', 'uOB', 'uH'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
         gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uD, 2); gl.uniform1i(U.uM, 3); gl.uniform1i(U.uT1, 4); gl.uniform1i(U.uT2, 5); gl.uniform1i(U.uZA, 6); gl.uniform1i(U.uZB, 7);
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       } catch (e) { console.warn(e); gl = null; }
@@ -347,7 +349,7 @@
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.mat[s.mats[1]]);
         gl.uniformMatrix3fv(U.uH, false, s.H);
       }
-      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); const tsOf = k => k && k.startsWith('granit') ? 0.9 : 0.52; gl.uniform1f(U.uTS, tsOf(s.mats[0])); gl.uniform1f(U.uTS2, tsOf(s.mats[1]));
+      gl.uniform1f(U.uHasM, hasM ? 1 : 0); gl.uniform1f(U.uSt, st); gl.uniform1f(U.uWh, s.w); const flat = i === 0, tsOf = k => flat ? (k.startsWith('granit') ? 1.6 : 0.55) : (k.startsWith('granit') ? 0.9 : 0.52); gl.uniform1f(U.uFlat, flat ? 1 : 0); gl.uniform1f(U.uTS, tsOf(s.mats[0])); gl.uniform1f(U.uTS2, tsOf(s.mats[1]));
       gl.uniform1f(U.uBl, Math.min(0.7, vel * 3) + Math.sin(t * Math.PI) * 1.8);
       gl.uniform1f(U.uGl, 0.14 + Math.min(0.25, vel * 3));
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
