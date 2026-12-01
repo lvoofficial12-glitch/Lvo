@@ -75,6 +75,14 @@ export function init(canvas, o) {
     const sky = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.55, 2.75) });
     const win = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), sky); win.position.set(-4.12, 1.65, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
     const door = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), sky); door.position.set(-0.1, 1.15, 3.62); door.rotation.y = Math.PI; scene.add(door);
+    // cadres noirs de la fenêtre et de la porte-patio
+    const fm = new THREE.MeshStandardMaterial({ color: '#1b1b1c', roughness: 0.5, emissive: '#2a2a2a' });
+    const bar = (x0, x1, y0, y1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), fm); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); scene.add(m); };
+    const W = 0.05;
+    for (const yb of [-1.6, -0.6, 0.4, 1.4]) bar(-4.09, -4.02, 0.95, 2.35, -yb - W / 2, -yb + W / 2);
+    for (const zz of [0.95, 2.35 - W]) bar(-4.09, -4.02, zz, zz + W, -1.4, 1.6);
+    for (const xb of [-1.7, -0.1, 1.5]) bar(xb - W / 2, xb + W / 2, 0, 2.35, 3.53, 3.6);
+    bar(-1.7, 1.5, 2.35 - W, 2.35, 3.53, 3.6);
   });
   mgr.onLoad = () => {
     // reflets : on photographie la cuisine elle-même depuis l'îlot
