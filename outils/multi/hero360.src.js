@@ -16,7 +16,7 @@ export function init(canvas, o) {
   const MATS = o.mats; // [{k, rough, nscale, rep}]
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = o.exposure || 1.0;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#e9edf2');
@@ -182,7 +182,7 @@ export function init(canvas, o) {
     requestAnimationFrame(frame);
     if (!ready || !visible) return;
     const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
-    pC += (pT - pC) * (1 - Math.pow(0.0008, dt));
+    pC += (pT - pC) * (1 - Math.pow(0.00005, dt));
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
     intro = Math.min(1, intro + dt / 2.6); const ie = 1 - Math.pow(1 - intro, 3);
     // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
@@ -203,7 +203,7 @@ export function init(canvas, o) {
       onState(target);
     }
     if (sweeping) {
-      sweepT = Math.min(1, sweepT + dt / 3.2);
+      sweepT = Math.min(1, sweepT + dt / 1.5);
       const e = sweepT < 0.5 ? 4 * sweepT ** 3 : 1 - Math.pow(-2 * sweepT + 2, 3) / 2;
       sweepU.uS.value = e * 1.1;
       if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; }
