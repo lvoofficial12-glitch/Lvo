@@ -20,9 +20,10 @@
   /* En-tête */
   const hdr = $('#hdr'); let lastY = 0;
   const onScroll = () => {
-    const y = scrollY;
-    hdr.classList.toggle('scrolled', y > 30);
-    if (y > 500 && y > lastY + 4 && !D.body.classList.contains('menu-open')) hdr.classList.add('hide');
+    const y = scrollY, hz = $('#hero3d'), inHero = hz && y < hz.offsetTop + hz.offsetHeight - innerHeight * 0.5;
+    hdr.classList.toggle('scrolled', y > 30 || !!inHero); hdr.classList.toggle('solid', !!inHero);
+    if (inHero) hdr.classList.remove('hide');
+    else if (y > 500 && y > lastY + 4 && !D.body.classList.contains('menu-open')) hdr.classList.add('hide');
     if (y < lastY - 4) hdr.classList.remove('hide');
     lastY = y;
   };
@@ -126,14 +127,18 @@
 
   /* Marques : défilement qui accélère avec le défilement de la page */
   const brands = $('.brands');
-  if (brands && hasG) {
-    const rows = $$('.row', brands); let off = 0, vel = 0, lastS = scrollY;
-    gsap.ticker.add((t, dt) => {
+  if (brands) {
+    const rows = $$('.row', brands); let off = 0, vel = 0, lastS = scrollY, w = rows[0].offsetWidth || 1, last = performance.now();
+    addEventListener('resize', () => { w = rows[0].offsetWidth || 1; });
+    const step = now => {
+      const dt = Math.min(50, now - last); last = now;
       const s = scrollY; vel += ((s - lastS) - vel) * 0.1; lastS = s;
-      const w = rows[0].offsetWidth || 1;
-      off = (off + (0.04 + Math.min(1.2, Math.abs(vel) * 0.02)) * dt) % w;
-      rows.forEach(r => { r.style.transform = `translate3d(${-off}px,0,0)`; });
-    });
+      off = (off + (0.045 + Math.min(0.8, Math.abs(vel) * 0.015)) * dt) % w;
+      const x = -Math.round(off * 10) / 10;
+      rows.forEach(r => { r.style.transform = `translate3d(${x}px,0,0)`; });
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   /* Curseur, boutons magnétiques, cartes inclinables (ordinateur) */
@@ -402,6 +407,27 @@
     }
     // v9 : mur d'avis — entrée en cascade
     $$('.r6wall .wcol').forEach((c, i) => gsap.from(c, { y: 120, opacity: 0, duration: 1.4, ease: 'expo.out', delay: i * 0.12, scrollTrigger: { trigger: '.r6wall', start: 'top 85%', toggleActions: 'play none none reverse' } }));
+    // v10 : page Portes — configurateur de porte et rangées
+    const ds = $('#dstage');
+    if (ds) {
+      const doors = $$('.door', ds), cab = $('.cab', ds);
+      gsap.from(doors, { rotateY: (i) => i ? -95 : 95, duration: 1.8, ease: 'expo.out', stagger: 0.12, delay: 0.5 });
+      $$('.dsw').forEach(b => b.addEventListener('click', () => {
+        $$('.dsw').forEach(x => x.classList.toggle('on', x === b));
+        doors.forEach(d => { if (b.dataset.tex) { d.style.setProperty('--c', '#c8a77e'); d.style.backgroundImage = `url(${b.dataset.tex})`; } else { d.style.backgroundImage = 'none'; d.style.setProperty('--c', b.dataset.c); } });
+        $('#dn').textContent = b.dataset.n; $('#dd').textContent = b.dataset.d;
+        gsap.fromTo(doors, { rotateY: (i) => i ? -24 : 24 }, { rotateY: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06 });
+      }));
+      $$('.hsw').forEach(b => b.addEventListener('click', () => { $$('.hsw').forEach(x => x.classList.toggle('on', x === b)); doors.forEach(d => d.style.setProperty('--h', b.dataset.h)); $('#hn').textContent = b.dataset.n; }));
+      if (fine) ds.addEventListener('pointermove', e => { const r = ds.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; gsap.to(cab, { rotateY: -14 + x * 22, rotateX: 4 - y * 10, duration: 0.9, ease: 'power3.out' }); });
+    }
+    $$('.prow').forEach(r => {
+      const st = { trigger: r, start: 'top 85%', toggleActions: 'play none none reverse' };
+      gsap.from($('.ln', r), { scaleX: 0, duration: 1.2, ease: 'expo.inOut', scrollTrigger: st });
+      gsap.from([$('.pn', r), $('.pt', r)], { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: st });
+      gsap.fromTo($('.pimg', r), { clipPath: 'inset(0 0 0 100% round 16px)' }, { clipPath: 'inset(0 0 0 0% round 16px)', duration: 1.3, ease: 'expo.inOut', delay: 0.1, scrollTrigger: st });
+    });
+    gsap.utils.toArray('.hwc').forEach((c, i) => gsap.from(c, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', delay: i * 0.1, scrollTrigger: { trigger: '.hwgrid', start: 'top 85%', toggleActions: 'play none none reverse' } }));
     // v5 : cartes empilées (la précédente recule quand la suivante arrive)
     const p5 = $$('.pcard5');
     p5.forEach((c, i) => { if (i < p5.length - 1) gsap.fromTo($('.pin5', c), { scale: 1 }, { scale: 0.92 + i * 0.015, ease: 'none', scrollTrigger: { trigger: p5[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }); });

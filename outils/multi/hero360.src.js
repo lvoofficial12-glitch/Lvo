@@ -16,7 +16,7 @@ export function init(canvas, o) {
   const MATS = o.mats; // [{k, rough, nscale, rep}]
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = o.exposure || 1.0;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#e9edf2');
@@ -33,8 +33,14 @@ export function init(canvas, o) {
   const stone = k => { if (stoneTex[k]) return stoneTex[k]; const r = 1 / (MATS.find(m => m.k === k).size || 1.4); return (stoneTex[k] = { map: tex(`${base}tex/${k}.jpg`, true, r), normalMap: tex(`${base}tex/${k}-n.jpg`, false, r) }); };
   const MAT = {
     sol: std('sol', { map: tex(`${base}tex/chene.jpg`, true, 1 / 0.62), color: '#d8c2a6', roughness: 0.5 }),
-    murs: std('murs', { color: '#efebe5', roughness: 1 }),
-    plafond: std('plafond', { color: '#f6f4f0', roughness: 1 }),
+    murs: std('murs', { map: tex(`${base}k360/platre.jpg`, true, 0.5), color: '#f6f1ea', roughness: 1 }),
+    plafond: std('plafond', { map: tex(`${base}k360/platre.jpg`, true, 0.5), color: '#fbf9f6', roughness: 1 }),
+    plante: std('plante', { color: '#55743d', roughness: 0.55, side: THREE.DoubleSide }),
+    pot: std('pot', { color: '#d9d1c5', roughness: 0.75 }),
+    vaisselle: std('vaisselle', { color: '#f3f0ea', roughness: 0.12 }),
+    livre: std('livre', { color: '#3c5563', roughness: 0.75 }),
+    tapis: std('tapis', { map: tex(`${base}k360/tapis.jpg`, true, 1 / 1.1), roughness: 1 }),
+    led: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.8, 2.1) }),
     armoires: std('armoires', { color: '#f1efeb', roughness: 0.32 }),
     bois: std('bois', { map: tex(`${base}tex/chene.jpg`, true, 1 / 1.2), roughness: 0.55 }),
     noir: std('noir', { color: '#1d1d1f', roughness: 0.35, metalness: 0.5 }),
@@ -78,9 +84,10 @@ export function init(canvas, o) {
     scene.add(g.scene);
     meshB = meshA.clone(); meshB.material = counterMat(MATS[0].k, true); meshB.visible = false; meshB.renderOrder = 2; meshA.parent.add(meshB);
     // ciel derrière la fenêtre et la porte-patio
-    const sky = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 2.0, 2.15) });
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), sky); win.position.set(-4.12, 1.65, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
-    const door = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), sky); door.position.set(-0.1, 1.15, 3.62); door.rotation.y = Math.PI; scene.add(door);
+    // vraie vue sur le jardin (un peu floue et lumineuse, comme une photo d'intérieur)
+    const view = (img, w, h) => new THREE.MeshBasicMaterial({ map: tex(`${base}k360/${img}`, true, 1), color: new THREE.Color(1.35, 1.35, 1.35) });
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.72), view('jardin.jpg')); win.position.set(-4.45, 1.62, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.85), view('jardin-p.jpg')); door.position.set(-0.1, 1.25, 3.95); door.rotation.y = Math.PI; scene.add(door);
     // cadres noirs de la fenêtre et de la porte-patio
     const fm = new THREE.MeshStandardMaterial({ color: '#1b1b1c', roughness: 0.5, emissive: '#2a2a2a' });
     const bar = (x0, x1, y0, y1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), fm); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); scene.add(m); };
@@ -128,8 +135,8 @@ export function init(canvas, o) {
   mgr.onLoad = () => {
     // reflets : on photographie la cuisine elle-même depuis l'îlot
     const pm = new THREE.PMREMGenerator(renderer);
-    const env = pm.fromScene(scene, 0.01, 0.05, 40, { size: 512, position: new THREE.Vector3(0, 1.3, -0.1) }).texture;
-    const glossy = { armoires: 0.45, noir: 0.8, dosseret: 0.7, electro: 1, inox: 1, sol: 0.3, citron: 0.4 };
+    const env = pm.fromScene(scene, 0.01, 0.05, 40, { size: 1024, position: new THREE.Vector3(0, 1.3, -0.1) }).texture;
+    const glossy = { armoires: 0.45, noir: 0.8, dosseret: 0.7, electro: 1, inox: 1, sol: 0.3, citron: 0.4, vaisselle: 0.8, plante: 0.3 };
     for (const [k, v] of Object.entries(glossy)) { MAT[k].envMap = env; MAT[k].envMapIntensity = v; MAT[k].needsUpdate = true; }
     scene.userData.env = env;
     [meshA, meshB].forEach(m => { m.material.envMap = env; m.material.envMapIntensity = 1.0; m.material.needsUpdate = true; });
@@ -139,11 +146,13 @@ export function init(canvas, o) {
   // caméra
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   // points de passage : plan large → gros plan rasant sur le comptoir → arrière de l'îlot → gros plan → côté fenêtre → tabourets → plan large
-  const KP = [[V(3.3, 2.15, 2.7), V(0, 0.8, 0)], [V(2.45, 1.35, 1.75), V(0.2, 0.9, 0.1)], [V(2.25, 1.22, 0.75), V(-0.6, 0.88, 0.05)], [V(2.35, 1.38, -1.15), V(-0.3, 0.86, 0.1)],
-    [V(1.5, 1.65, -2.05), V(0, 0.85, 0.15)], [V(-0.3, 1.55, -2.25), V(0, 0.9, 0.3)], [V(-1.85, 1.25, -1.2), V(-0.2, 0.88, 0.15)], [V(-2.55, 1.0, -0.1), V(0.1, 0.92, 0.15)],
-    [V(-2.7, 1.25, 1.5), V(0, 0.88, 0)], [V(-1.0, 1.55, 2.75), V(0, 0.85, 0)], [V(1.6, 1.95, 3.05), V(0, 0.8, 0)]];
+  const KP = [[V(3.3, 2.15, 2.7), V(0, 0.8, 0)], [V(2.45, 1.38, 1.7), V(0.2, 0.9, 0.1)],
+    [V(2.2, 1.2, 0.8), V(-0.5, 0.88, 0.05)], [V(2.05, 1.14, 0.4), V(-0.8, 0.88, 0.0)],
+    [V(2.35, 1.45, -1.25), V(-0.3, 0.86, 0.1)], [V(0.6, 1.6, -2.2), V(0, 0.88, 0.25)],
+    [V(-1.75, 1.22, -1.25), V(-0.1, 0.88, 0.15)], [V(-2.1, 1.16, -0.75), V(0.2, 0.88, 0.15)],
+    [V(-2.7, 1.1, 0.4), V(0.1, 0.92, 0.1)], [V(-2.3, 1.35, 2.0), V(0, 0.88, 0)], [V(-0.4, 1.6, 2.9), V(0, 0.85, 0)], [V(1.7, 1.95, 3.05), V(0, 0.8, 0)]];
   const PATH = new THREE.CatmullRomCurve3(KP.map(k => k[0]), false, 'centripetal'), TGT = new THREE.CatmullRomCurve3(KP.map(k => k[1]), false, 'centripetal');
-  const FOVK = [2, 0, -9, -6, 0, 1, -8, -6, -2, 0, 2];
+  const FOVK = [2, 0, -8, -10, -2, 1, -8, -10, -3, -1, 0, 2];
   const fovAt = u => { const f = u * (FOVK.length - 1), i = Math.floor(f), t = f - i; const a = FOVK[i], b = FOVK[Math.min(FOVK.length - 1, i + 1)]; return a + (b - a) * t * t * (3 - 2 * t); };
   let pT = 0, pC = 0, intro = 0, t0 = performance.now();
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -168,7 +177,7 @@ export function init(canvas, o) {
   size(); addEventListener('resize', size);
   let visible = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
-  const stateOf = p => p < 0.27 ? 0 : p < 0.6 ? 1 : 2;
+  const stateOf = p => p < 0.19 ? 0 : p < 0.56 ? 1 : 2;
   function frame(now) {
     requestAnimationFrame(frame);
     if (!ready || !visible) return;
@@ -178,7 +187,7 @@ export function init(canvas, o) {
     intro = Math.min(1, intro + dt / 2.6); const ie = 1 - Math.pow(1 - intro, 3);
     // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
     const u = Math.max(0, Math.min(0.9999, pC));
-    const pos = PATH.getPointAt(u), tgt = TGT.getPointAt(u);
+    const pos = PATH.getPoint(u), tgt = TGT.getPoint(u);
     pos.y += (1 - ie) * 0.35; pos.x += (1 - ie) * 0.4;
     pos.y += Math.sin(now * 0.0005) * 0.012; pos.x += Math.sin(now * 0.00037) * 0.015;
     cam.position.copy(pos);
@@ -194,7 +203,7 @@ export function init(canvas, o) {
       onState(target);
     }
     if (sweeping) {
-      sweepT = Math.min(1, sweepT + dt / 1.8);
+      sweepT = Math.min(1, sweepT + dt / 3.2);
       const e = sweepT < 0.5 ? 4 * sweepT ** 3 : 1 - Math.pow(-2 * sweepT + 2, 3) / 2;
       sweepU.uS.value = e * 1.1;
       if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; }

@@ -40,6 +40,12 @@ M = {
   'toile': mat('toile', srgb('#d8cdbd'), 0.9),
   'vitre': mat('vitre', (1, 1, 1), 1.0, 0, (0.9, 0.95, 1.0), 0.0),
   'lum': mat('lum', (1, 1, 1), 1.0, 0, (1.0, 0.86, 0.68), 25.0),
+  'plante': mat('plante', srgb('#4a6b35'), 0.6),
+  'pot': mat('pot', srgb('#d8d0c4'), 0.7),
+  'vaisselle': mat('vaisselle', srgb('#f2efe9'), 0.15),
+  'livre': mat('livre', srgb('#3c5563'), 0.7),
+  'tapis': mat('tapis', srgb('#c9bba6'), 0.95),
+  'led': mat('led', (1, 1, 1), 1.0, 0, (1.0, 0.85, 0.65), 12.0),
 }
 
 def add(obj, part):
@@ -73,7 +79,9 @@ def cyl(part, x, y, z0, z1, r, seg=32, axis='Z', smooth=True):
 def sphere(part, x, y, z, r, half=False, sx=1, sy=1, sz=1, seg=32):
     me = bpy.data.meshes.new(part); bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=r)
-    if half:
+    if half == 'bas':
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 1e-4], context='VERTS')
+    elif half:
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context='VERTS')
     for v in bm.verts: v.co.x = x + v.co.x * sx; v.co.y = y + v.co.y * sy; v.co.z = z + v.co.z * sz
     bm.to_mesh(me); bm.free()
@@ -206,7 +214,7 @@ CTOP = IH + 0.04
 box('comptoir', -IX - 0.06, IX + 0.06, IY0 - 0.28, IY1 + 0.06, IH, CTOP, 0.004)
 # déco : planche + citrons + bol
 box('bois', -0.95, -0.45, -0.25, 0.05, CTOP, CTOP + 0.025, 0.008)
-sphere('noir', 0.55, 0.15, CTOP + 0.0, 0.14, half=True, sz=-0.45)
+sphere('vaisselle', 0.55, 0.15, CTOP + 0.075, 0.15, half='bas', sz=0.5)
 for (dx, dy) in [(0, 0), (0.07, 0.05), (-0.06, 0.06), (0.03, -0.07), (-0.05, -0.04)]:
     sphere('citron', 0.55 + dx, 0.15 + dy, CTOP + 0.05, 0.038, sx=1.25, sz=0.95, seg=20)
 
@@ -238,6 +246,81 @@ for x in (-2.4, 0.0, 2.4):
 # ---------- mur de droite : grande toile ----------
 box('noir', XW - 0.04, XW, -2.2, -0.3, 0.95, 2.15, 0.004)
 box('toile', XW - 0.05, XW - 0.035, -2.15, -0.35, 1.0, 2.1, 0.002)
+
+
+# ---------- vie : plantes, vaisselle, livres, tapis, éclairage sous les armoires ----------
+import random
+random.seed(7)
+def leaf(x, y, z, L, W, yaw, pitch, part='plante'):
+    me = bpy.data.meshes.new(part); bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
+    for v in bm.verts:
+        v.co.x *= L / 2; v.co.y *= W / 2; v.co.z *= 0.012 + 0.04 * (v.co.x / 1.0) ** 2 * 0
+        v.co.z += 0.18 * L * (v.co.x * L / 2 / L) ** 2  # légère courbure
+        v.co.x += L / 2
+    R = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(-pitch, 3, 'Y')
+    for v in bm.verts: v.co = R @ v.co; v.co.x += x; v.co.y += y; v.co.z += z
+    bm.to_mesh(me); bm.free()
+    for f in me.polygons: f.use_smooth = True
+    o = bpy.data.objects.new(part, me); S.collection.objects.link(o); return add(o, part)
+def figuier(px, py, h=1.75):
+    cyl('pot', px, py, 0.0, 0.46, 0.24, seg=40)
+    cyl('noir', px, py, 0.40, 0.44, 0.215, seg=40)
+    cyl('bois', px, py, 0.44, h - 0.2, 0.02, seg=10)
+    for k in range(46):
+        z = 0.85 + (h - 0.85) * (k / 46) ** 0.8 + random.uniform(-0.03, 0.03)
+        a = k * 2.39996 + random.uniform(-0.3, 0.3)
+        leaf(px, py, z, random.uniform(0.24, 0.34), random.uniform(0.16, 0.22), a, random.uniform(-0.35, 0.25))
+def olivier(px, py):
+    cyl('pot', px, py, 0.0, 0.5, 0.26, seg=40)
+    cyl('noir', px, py, 0.44, 0.48, 0.235, seg=40)
+    cyl('bois', px, py, 0.48, 1.35, 0.03, seg=10)
+    for c in range(9):
+        cx = px + random.uniform(-0.38, 0.38); cy = py + random.uniform(-0.38, 0.38); cz = random.uniform(1.25, 2.0)
+        for k in range(22):
+            leaf(cx + random.uniform(-0.18, 0.18), cy + random.uniform(-0.18, 0.18), cz + random.uniform(-0.15, 0.15), random.uniform(0.07, 0.1), 0.022, random.uniform(0, 6.28), random.uniform(-0.6, 0.6))
+figuier(-3.55, 2.25)
+olivier(3.45, -2.95)
+# fines herbes sur le comptoir du fond
+for hx in (-2.75, -2.45):
+    cyl('pot', hx, BY0 + 0.28, 0.92, 1.05, 0.065, seg=24)
+    for k in range(26):
+        leaf(hx + random.uniform(-0.04, 0.04), BY0 + 0.28 + random.uniform(-0.04, 0.04), 1.05 + random.uniform(0, 0.12), 0.05, 0.03, random.uniform(0, 6.28), random.uniform(-0.9, 0.2))
+# vaisselle sur les tablettes ouvertes
+def plates(x, y, z, n, r=0.12):
+    for i in range(n): cyl('vaisselle', x, y, z + i * 0.018, z + i * 0.018 + 0.014, r, seg=36)
+plates(-1.78, YW - 0.14, 1.715, 6); plates(-1.5, YW - 0.14, 1.715, 4, 0.1)
+for k, x in enumerate([-1.2, -1.02, -0.84]):
+    cyl('vaisselle', x, YW - 0.14, 1.715, 1.815, 0.042, seg=24)
+for x in (-1.8, -1.5):
+    sphere('vaisselle', x, YW - 0.14, 2.155, 0.09, half='bas', sz=0.55, seg=24)
+cyl('pot', -1.15, YW - 0.14, 2.085, 2.33, 0.06, seg=24)
+for k in range(5):
+    cyl('bois', -1.15 + random.uniform(-0.02, 0.02), YW - 0.14 + random.uniform(-0.02, 0.02), 2.3, 2.6, 0.004, seg=6)
+    for j in range(6):
+        leaf(-1.15 + random.uniform(-0.12, 0.12), YW - 0.14 + random.uniform(-0.06, 0.06), 2.38 + random.uniform(0, 0.25), 0.06, 0.035, random.uniform(0, 6.28), random.uniform(-0.4, 0.4))
+# livres de recettes + huile + pot à ustensiles
+box('livre', -2.2, -1.95, BY0 + 0.15, BY0 + 0.45, 0.92, 0.955, 0.004)
+box('vaisselle', -2.18, -1.97, BY0 + 0.17, BY0 + 0.43, 0.955, 0.985, 0.004)
+cyl('noir', 1.5, BY0 + 0.3, 0.92, 1.18, 0.03, seg=16)
+cyl('pot', 0.25, BY0 + 0.45, 0.92, 1.08, 0.06, seg=24)
+for k in range(4): cyl('bois', 0.25 + random.uniform(-0.025, 0.025), BY0 + 0.45 + random.uniform(-0.025, 0.025), 1.0, 1.32, 0.008, seg=6)
+# sur l'îlot : pommes vertes, tasses, vase d'eucalyptus
+for (dx, dy) in [(0.07, -0.05), (-0.07, 0.02)]:
+    sphere('plante', 0.55 + dx, 0.15 + dy, CTOP + 0.1, 0.038, seg=16)
+for x in (-0.15, -0.02):
+    cyl('vaisselle', x, -0.35, CTOP, CTOP + 0.09, 0.04, seg=24)
+cyl('pot', 1.05, 0.25, CTOP, CTOP + 0.24, 0.07, seg=28)
+for k in range(7):
+    a = random.uniform(0, 6.28)
+    cyl('bois', 1.05, 0.25, CTOP + 0.2, CTOP + 0.55, 0.003, seg=5)
+    for j in range(5):
+        leaf(1.05 + 0.08 * math.cos(a) * j / 5, 0.25 + 0.08 * math.sin(a) * j / 5, CTOP + 0.3 + j * 0.05, 0.05, 0.04, a + j, random.uniform(-0.3, 0.3))
+# tapis devant le comptoir du fond
+box('tapis', -2.7, 0.6, 1.55, 2.4, 0.0, 0.012, 0.004)
+# éclairage sous les armoires du haut (bande + lumière douce sur le dosseret)
+for (a, b) in [(-3.15, -1.95), (-0.6, 1.65)]:
+    box('led', a, b, UY0 + 0.05, UY0 + 0.07, UZ0 - 0.012, UZ0 - 0.004, 0)
 
 # retire l'objet anneau sans matériau (tabourets : simplifié)
 for o in list(S.objects):
@@ -289,6 +372,9 @@ for x in (-0.95, 0.0, 0.95):
     l = bpy.data.lights.new('susp', 'POINT'); l.energy = 18; l.shadow_soft_size = 0.08; l.color = (1.0, 0.83, 0.62)
     o = bpy.data.objects.new('susp', l); S.collection.objects.link(o); o.location = (x, 0.04, 1.69)
 
+for (a, b) in [(-3.15, -1.95), (-0.6, 1.65)]:
+    l = bpy.data.lights.new('led', 'AREA'); l.shape = 'RECTANGLE'; l.size = b - a; l.size_y = 0.03; l.energy = 30; l.color = (1.0, 0.85, 0.66)
+    o = bpy.data.objects.new('led', l); S.collection.objects.link(o); o.location = ((a + b) / 2, UY0 + 0.1, UZ0 - 0.02)
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'None'
 

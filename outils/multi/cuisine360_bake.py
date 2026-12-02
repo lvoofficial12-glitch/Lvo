@@ -7,7 +7,7 @@ S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'
 SAMPLES = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 48
 S.cycles.samples = SAMPLES; S.cycles.use_denoising = False
 S.render.bake.margin = 8; S.render.bake.use_pass_direct = True; S.render.bake.use_pass_indirect = True; S.render.bake.use_pass_color = False
-RES = {'sol': 2048, 'murs': 2048, 'plafond': 1024, 'armoires': 2048, 'comptoir': 2048, 'bois': 1024, 'noir': 1024, 'dosseret': 1024,
+RES = {'sol': 3072, 'murs': 3072, 'plafond': 1024, 'armoires': 3072, 'comptoir': 3072, 'bois': 1024, 'noir': 1024, 'dosseret': 1024, 'plante': 1024, 'pot': 512, 'vaisselle': 1024, 'livre': 256, 'tapis': 1024,
        'electro': 512, 'inox': 512, 'tissu': 512, 'citron': 256, 'toile': 256}
 meshes = [o for o in S.objects if o.type == 'MESH']
 # retire les faces invisibles (côté mur, dessous) pour donner plus de pixels aux faces vues
@@ -20,7 +20,7 @@ for o in meshes:
     bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(o.data); bm.free()
 # UV1 : carte de lumière
 for o in meshes:
-    if o.name == 'lum': continue
+    if o.name in ('lum', 'led'): continue
     if 'Lightmap' not in o.data.uv_layers: o.data.uv_layers.new(name='Lightmap')
     o.data.uv_layers['Lightmap'].active = True
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o

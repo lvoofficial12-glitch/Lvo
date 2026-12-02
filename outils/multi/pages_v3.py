@@ -273,7 +273,7 @@ def page_index(p):
  <div data-reveal>{hours(p)}</div>
  <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{MAPL}" target="_blank" rel="noopener">{t('Itinéraire', 'Directions')} {ARROW}</a><a class="btn ghost" href="{TELH}">{TEL}</a></div></div>
 </div></section>'''
-    body = hero + tk + about + matsec + process + real + pros + f'<div class="brands" aria-label="{t("Marques offertes", "Brands we carry")}"><div class="row">{br}</div><div class="row" aria-hidden="true">{br}</div></div>' + reviews + showroom + cta(p)
+    body = hero + tk + about + matsec + process + real + pros + f'<div class="brands dk" aria-label="{t("Marques offertes", "Brands we carry")}"><span class="bl">{t("Les marques qu’on fournit", "Brands we supply")}</span><div class="bvp"><div class="row">{br}</div><div class="row" aria-hidden="true">{br}</div></div></div>' + reviews + showroom + cta(p)
     js = f'<script src="{a}hero360.min.js?v={V}" defer></script>\n'
     return doc(p, 'index', t('Multi Comptoirs · Comptoirs de quartz, granit et Dekton à Sherbrooke', 'Multi Comptoirs · Quartz, granite & Dekton countertops in Sherbrooke'),
                t('Centre de coupe et salle de montre à Sherbrooke depuis 2008 : comptoirs de quartz, granit, marbre, Dekton, bois et stratifié, portes d’armoires et quincaillerie. Soumission gratuite.', 'Cutting centre and showroom in Sherbrooke since 2008: quartz, granite, marble, Dekton, wood and laminate countertops, cabinet doors and hardware. Free quote.'), body, js)
@@ -480,3 +480,55 @@ def page_soumission(p):
 <section class="sec-sm" style="padding-top:0"><div class="wrap"><div class="mapw big" data-reveal><iframe src="{MAPQ}" loading="lazy" title="{t('Carte', 'Map')}" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>'''
     return doc(p, 'soumission', t('Soumission gratuite et nous joindre · Multi Comptoirs Sherbrooke', 'Free quote & contact · Multi Comptoirs Sherbrooke'),
                t('Demandez une soumission gratuite pour vos comptoirs ou portes d’armoires. 4035, boul. Industriel, Sherbrooke · 819 564-0008.', 'Request a free quote for your countertops or cabinet doors. 4035 boul. Industriel, Sherbrooke · 819 564-0008.'), body)
+
+
+# ======== v10 : page Portes et quincaillerie refaite ========
+def page_portes(p):
+    t = p.t; a = p.a
+    sw = ''.join(f'<button class="dsw{" on" if i == 0 else ""}" data-c="{g if not g.startswith("tex:") else ""}" data-tex="{a + "tex/" + g[4:] + ".jpg" if g.startswith("tex:") else ""}" data-n="{t(fr, en)}" data-d="{t(dfr, den)}" style="{("background:" + g) if not g.startswith("tex:") else ("background-image:url(" + a + "tex/" + g[4:] + "-s.jpg)")}" aria-label="{t(fr, en)}"></button>' for i, (k, fr, en, dfr, den, g) in enumerate(DOORS))
+    hs = ''.join(f'<button class="hsw{" on" if i == 0 else ""}" data-h="{g}" data-n="{t(fr, en)}" style="background:{g}" aria-label="{t(fr, en)}"></button>' for i, (k, fr, en, g) in enumerate(HANDLES))
+    ranges = [
+        (t('Bois massif', 'Solid wood'), t('Conçue selon vos besoins, avec un vaste choix de moulures. Brut, vernis, teint ou huilé.', 'Built to your needs with a wide choice of mouldings. Raw, varnished, stained or oiled.'),
+         [t('Chêne', 'Oak'), t('Érable', 'Maple'), t('Merisier', 'Birch'), t('Frêne blanc', 'White ash'), t('Cerisier', 'Cherry'), t('Noyer noir', 'Black walnut')], 'img/cuisine-chaude.jpg'),
+        (t('Thermoplastique', 'Thermofoil'), t('Porte monocoque sans joint. Toutes les couleurs dans tous les modèles, garantie exclusive de 10 ans.', 'Seamless one-piece door. Every colour in every style, exclusive 10-year warranty.'),
+         ['Karisma', 'Velour Touch', t('Garantie 10 ans', '10-year warranty')], 'img/cuisine-blanche.jpg'),
+        (t('Polyester PurTflex', 'PurTflex polyester'), t('Porte 5 morceaux qui résiste à la chaleur, à l’abrasion et aux produits chimiques. Verrières et moulures assorties.', '5-piece door that resists heat, abrasion and chemicals. Matching glass inserts and mouldings.'),
+         [t('4 modèles', '4 styles'), t('Verrières', 'Glass inserts'), t('Facile d’entretien', 'Easy care')], 'img/portes-sombres.jpg'),
+        (t('Polyester et mélamine Avanti', 'Avanti polyester & melamine'), t('Portes 5 pièces de première qualité, couleurs et textures tendance, à prix abordable.', 'Premium 5-piece doors in on-trend colours and textures, at an affordable price.'),
+         ['Allegra', 'Delfino', 'Fusion', 'Shaker 90°', t('Panneau uni', 'Flat panel')], 'img/cuisine-lumiere.jpg'),
+    ]
+    rg = ''.join(f'''<li class="prow"><i class="ln"></i><span class="pn">0{i + 1}</span><div class="pt"><h3>{n}</h3><p>{d}</p><div class="pills">{"".join(f"<span>{x}</span>" for x in tags)}</div></div>
+  <div class="pimg"><img src="{a}{im}" alt="" loading="lazy"></div></li>''' for i, (n, d, tags, im) in enumerate(ranges))
+    hw = [
+        ('poignees', t('Poignées et quincaillerie', 'Pulls & hardware'), t('Poignées Richelieu et Rocheleau, charnières et coulisses à fermeture douce.', 'Richelieu and Rocheleau pulls, soft-close hinges and slides.'), ['Richelieu', 'Rocheleau', t('Fermeture douce', 'Soft close')]),
+        ('salle-bain', t('Éviers et robinets', 'Sinks & faucets'), t('Éviers sous-plan, semi-encastrés ou vasques, coupés et installés avec votre comptoir.', 'Undermount, semi-recessed or vessel sinks, cut and installed with your countertop.'), ['Blanco', 'Bristol', 'Gemini']),
+        ('echantillons', t('Et plus encore', 'And more'), t('Poubelles intégrées, accessoires d’armoires et petites touches qui changent le quotidien.', 'Built-in bins, cabinet accessories and small touches that change everyday life.'), [t('Accessoires', 'Accessories'), t('Rangement', 'Storage')]),
+    ]
+    hc = ''.join(f'<a class="hwc" href="{p.u("soumission")}"><div class="hwi"><img src="{a}img/{im}.jpg" alt="" loading="lazy"></div><div class="hwb"><h3>{n}</h3><p>{d}</p><div class="pills">{"".join(f"<span>{x}</span>" for x in tags)}</div></div></a>' for im, n, d, tags in hw)
+    d0 = DOORS[0]; h0 = HANDLES[0]
+    body = f'''<section class="phd"><div class="wrap phdgrid">
+ <div class="phdtx"><span class="eyebrow" data-reveal>{t('Portes et quincaillerie', 'Doors & hardware')}</span>
+  <h1 data-split style="margin:20px 0 24px">{t('Portes, poignées <em>et éviers.</em>', 'Doors, pulls <em>and sinks.</em>')}</h1>
+  <p class="lead" data-reveal>{t('Rafraîchir une cuisine sans tout refaire : changez les portes, la quincaillerie et l’évier, et agencez-les à votre nouveau comptoir.', 'Refresh a kitchen without starting over: change the doors, hardware and sink, and match them to your new countertop.')}</p>
+  <div class="cfg" data-reveal>
+   <div class="cfr"><small>{t('Couleur de porte', 'Door colour')}</small><div class="dsws">{sw}</div></div>
+   <div class="cfr"><small>{t('Poignées', 'Pulls')}</small><div class="hsws">{hs}</div></div>
+   <div class="cfn"><b id="dn">{t(d0[1], d0[2])}</b> · <span id="hn">{t(h0[1], h0[2])}</span><p id="dd">{t(d0[3], d0[4])}</p></div>
+  </div></div>
+ <div class="dstage" id="dstage"><div class="cab">
+   <div class="door l" style="--c:{d0[5]};--h:{h0[3]}"><i class="pn"></i><i class="hd"></i></div>
+   <div class="door r" style="--c:{d0[5]};--h:{h0[3]}"><i class="pn"></i><i class="hd"></i></div>
+  </div><div class="dtop"></div><div class="dshadow"></div></div>
+</div></section>
+<section class="sec-sm"><div class="wrap">
+ <div class="hwhead"><div><span class="eyebrow" data-reveal>{t('Quatre gammes de portes', 'Four door ranges')}</span><h2 data-split style="margin-top:18px">{t('Du bois massif <em>au polyester.</em>', 'From solid wood <em>to polyester.</em>')}</h2></div>
+ <a class="btn ghost" data-reveal href="{p.u('comptoirs')}#visualiseur">{t('Essayer dans le visualiseur 3D', 'Try them in the 3D visualizer')} {ARROW}</a></div>
+ <ol class="prows">{rg}</ol>
+</div></section>
+<section class="sec-sm" style="padding-bottom:120px"><div class="wrap">
+ <span class="eyebrow" data-reveal>{t('Quincaillerie', 'Hardware')}</span><h2 data-split style="margin-top:18px">{t('Les détails <em>qui finissent tout.</em>', 'The details <em>that finish it all.</em>')}</h2>
+ <div class="hwgrid">{hc}</div>
+</div></section>
+{cta(p)}'''
+    return doc(p, 'portes', t('Portes d’armoires, quincaillerie et éviers · Multi Comptoirs Sherbrooke', 'Cabinet doors, hardware & sinks · Multi Comptoirs Sherbrooke'),
+               t('Portes d’armoires en bois, thermoplastique, polyester PurTflex et Avanti; poignées Richelieu, éviers Blanco. Salle de montre à Sherbrooke.', 'Wood, thermofoil, PurTflex and Avanti polyester cabinet doors; Richelieu pulls, Blanco sinks. Showroom in Sherbrooke.'), body)
