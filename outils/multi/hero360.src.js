@@ -33,8 +33,8 @@ export function init(canvas, o) {
   const stone = k => { if (stoneTex[k]) return stoneTex[k]; const r = 1 / (MATS.find(m => m.k === k).size || 1.4); return (stoneTex[k] = { map: tex(`${base}tex/${k}.jpg`, true, r), normalMap: tex(`${base}tex/${k}-n.jpg`, false, r) }); };
   const MAT = {
     sol: std('sol', { map: tex(`${base}tex/chene.jpg`, true, 1 / 0.62), color: '#d8c2a6', roughness: 0.5 }),
-    murs: std('murs', { map: tex(`${base}k360/platre.jpg`, true, 0.5), color: '#f6f1ea', roughness: 1 }),
-    plafond: std('plafond', { map: tex(`${base}k360/platre.jpg`, true, 0.5), color: '#fbf9f6', roughness: 1 }),
+    murs: std('murs', { color: '#f3eee7', roughness: 1 }),
+    plafond: std('plafond', { color: '#f8f6f2', roughness: 1 }),
     plante: std('plante', { color: '#55743d', roughness: 0.55, side: THREE.DoubleSide }),
     pot: std('pot', { color: '#d9d1c5', roughness: 0.75 }),
     vaisselle: std('vaisselle', { color: '#f3f0ea', roughness: 0.12 }),

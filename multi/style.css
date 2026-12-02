@@ -1093,3 +1093,5 @@ body[data-page="pros"] .hdr:not(.scrolled) .lang { color: #fff; border-color: rg
 body[data-page="pros"] .hdr:not(.scrolled) .act .btn { background: #fff; color: var(--ink); border-color: #fff; }
 body[data-page="pros"] .hdr:not(.scrolled) .nav a:hover { background: rgba(255,255,255,.12); }
 body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,255,.4); } body[data-page="pros"] .hdr:not(.scrolled) .burger i { background: #fff; }
+.hdr .nav a { white-space: nowrap; }
+@media (max-width: 1440px) { .hdr .in { gap: 18px; } .hdr .nav a { padding-left: 9px; padding-right: 9px; font-size: 14px; } .hdr .tel { font-size: 14px; } }
