@@ -246,7 +246,7 @@
       const SH = kind === 'photo'
         ? [['img/h-quartz.jpg', 'Quartz'], ['img/h-marbre.jpg', 'Îlot en cascade'], ['img/h-granit.jpg', 'Granit'], ['img/h-dekton.jpg', 'Dekton'], ['img/cuisine-blanche.jpg', 'Coupé sur mesure'], ['img/cuisine-chaude.jpg', 'Installé en Estrie']]
         : [[PX('15887298'), 'Granit', 0], [PX('19227878'), 'Quartz', 1], [PX('3444432'), 'Coupé sur mesure', 0], [PX('19227875'), 'Îlots et comptoirs', 1], [PX('3444430'), 'Installé en Estrie', 0]];
-      const box = document.createElement('div'); box.className = 'mont'; canvas.replaceWith(box);
+      const box = document.createElement('div'); box.className = 'mont'; box.style.zIndex = '0'; box.style.isolation = 'isolate'; canvas.replaceWith(box);
       const cap = document.createElement('div'); cap.className = 'mcap'; hero.querySelector('.hcard').appendChild(cap);
       const dots = document.createElement('div'); dots.className = 'mdots'; dots.innerHTML = SH.map(() => '<i></i>').join(''); hero.querySelector('.hcard').appendChild(dots);
       const DUR = kind === 'photo' ? 4800 : 4600, FADE = 1100;
