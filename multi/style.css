@@ -1095,3 +1095,4 @@ body[data-page="pros"] .hdr:not(.scrolled) .nav a:hover { background: rgba(255,2
 body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,255,.4); } body[data-page="pros"] .hdr:not(.scrolled) .burger i { background: #fff; }
 .hdr .nav a { white-space: nowrap; }
 @media (max-width: 1440px) { .hdr .in { gap: 18px; } .hdr .nav a { padding-left: 9px; padding-right: 9px; font-size: 14px; } .hdr .tel { font-size: 14px; } }
+.h360 .hvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
