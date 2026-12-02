@@ -1,0 +1,47 @@
+# Captures d'écran de contrôle de la page Pema Skin (téléphone et ordinateur), publiées sur la branche « captures ».
+name: Captures Pema Skin
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Synchroniser Pema Skin"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attendre la publication GitHub Pages
+        run: sleep 75
+      - name: Prendre les captures
+        run: |
+          mkdir -p cap && cd cap
+          npm init -y >/dev/null
+          npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cat > c.js <<'EOF'
+          const {chromium,devices}=require('playwright');
+          const URL='https://lvoofficial12-glitch.github.io/Lvo/pema-skin/?v='+Date.now();
+          (async()=>{const b=await chromium.launch();
+           const shoot=async(dev,name,fn)=>{const ctx=await b.newContext({...devices[dev]});const pg=await ctx.newPage();await pg.goto(URL);await fn(pg);await ctx.close()};
+           const at=async(pg,sel,file,wait=1800)=>{await pg.evaluate(s=>{const e=document.querySelector(s);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-70)},sel);await pg.waitForTimeout(wait);await pg.screenshot({path:file,type:'jpeg',quality:70})};
+           await shoot('iPhone 13','m',async pg=>{await pg.waitForTimeout(2300);await pg.screenshot({path:'m0-chargement.jpg',type:'jpeg',quality:70});await pg.waitForTimeout(5500);await pg.screenshot({path:'m1-accueil.jpg',type:'jpeg',quality:70});
+             await at(pg,'#approche','m2-philosophie.jpg');await at(pg,'.about','m3-apropos.jpg');await at(pg,'#soins','m4-soins.jpg',2500);
+             await pg.evaluate(()=>document.querySelector('#tab-tech').click());await pg.waitForTimeout(1200);await pg.screenshot({path:'m5-soins-tech.jpg',type:'jpeg',quality:70});
+             await at(pg,'.final','m6-fin.jpg');await at(pg,'footer .wrap','m7-pied.jpg');
+             await pg.evaluate(()=>document.querySelector('.hero .cta a[data-book]').click());await pg.waitForTimeout(1500);await pg.screenshot({path:'m8-reservation.jpg',type:'jpeg',quality:70})});
+           await shoot('Desktop Chrome','d',async pg=>{await pg.setViewportSize({width:1440,height:900});await pg.waitForTimeout(7500);await pg.screenshot({path:'d1-accueil.jpg',type:'jpeg',quality:70});await at(pg,'#soins','d2-soins.jpg',2500);await at(pg,'.about','d3-apropos.jpg')});
+           await b.close()})();
+          EOF
+          node c.js && ls -la
+      - name: Publier sur la branche captures
+        run: |
+          cd cap
+          mkdir out && mv *.jpg out/ && cd out
+          git init -q && git checkout -q -b captures
+          git config user.name "LVO (captures)" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Captures $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures
