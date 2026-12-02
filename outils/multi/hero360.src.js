@@ -2,6 +2,11 @@
 // la caméra fait le tour de l'îlot au défilement et le comptoir change de matériau.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 
 // l'environnement ne sert qu'aux reflets : la lumière diffuse vient déjà des cartes de lumière
 THREE.ShaderChunk.lights_fragment_maps = THREE.ShaderChunk.lights_fragment_maps.replace(/iblIrradiance \+= getIBLIrradiance\( geometryNormal \);/, '');
@@ -45,7 +50,8 @@ export function init(canvas, o) {
   const sweepU = { uS: { value: -1 }, uDir: { value: 1 } };
   const counterMat = (k, top) => {
     const s = stone(k), c = MATS.find(m => m.k === k);
-    const m = std('comptoir', { map: s.map, normalMap: s.normalMap, normalScale: new THREE.Vector2(c.n, c.n), roughness: c.rough });
+    const m = new THREE.MeshPhysicalMaterial({ map: s.map, normalMap: s.normalMap, normalScale: new THREE.Vector2(c.n, c.n), roughness: c.rough + 0.15, clearcoat: c.cc ?? 1, clearcoatRoughness: c.ccr ?? 0.04 });
+    m.lightMap = lightmap('comptoir'); m.lightMapIntensity = LM.comptoir * Math.PI * K;
     if (top) {
       m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1;
       m.onBeforeCompile = sh => {
@@ -72,7 +78,7 @@ export function init(canvas, o) {
     scene.add(g.scene);
     meshB = meshA.clone(); meshB.material = counterMat(MATS[0].k, true); meshB.visible = false; meshB.renderOrder = 2; meshA.parent.add(meshB);
     // ciel derrière la fenêtre et la porte-patio
-    const sky = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.55, 2.75) });
+    const sky = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 2.0, 2.15) });
     const win = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), sky); win.position.set(-4.12, 1.65, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
     const door = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), sky); door.position.set(-0.1, 1.15, 3.62); door.rotation.y = Math.PI; scene.add(door);
     // cadres noirs de la fenêtre et de la porte-patio
@@ -83,28 +89,86 @@ export function init(canvas, o) {
     for (const zz of [0.95, 2.35 - W]) bar(-4.09, -4.02, zz, zz + W, -1.4, 1.6);
     for (const xb of [-1.7, -0.1, 1.5]) bar(xb - W / 2, xb + W / 2, 0, 2.35, 3.53, 3.6);
     bar(-1.7, 1.5, 2.35 - W, 2.35, 3.53, 3.6);
+    addBeams();
   });
+  // ---------- rayons de soleil par la fenêtre + poussière qui flotte ----------
+  const SUN = new THREE.Vector3(0.749, -0.53, -0.398).normalize();
+  const beamU = { uT: { value: 0 }, uCam: { value: new THREE.Vector3() } };
+  function addBeams() {
+    const geo = new THREE.BufferGeometry(), P = [], UV = [], I = [];
+    const panes = [[-1.4, -0.4], [-0.4, 0.6], [0.6, 1.6]];
+    panes.forEach(([z0, z1], k) => {
+      const q = [[0.98, z0 + 0.04], [0.98, z1 - 0.04], [2.32, z1 - 0.04], [2.32, z0 + 0.04]];
+      const b = P.length / 3;
+      q.forEach(([y, z]) => { P.push(-4.02, y, z); UV.push(0, y); });
+      q.forEach(([y, z]) => { const t = y / -SUN.y; P.push(-4.02 + SUN.x * t, 0.005, z + SUN.z * t); UV.push(1, y); });
+      const f = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+      f.forEach(([a, bq, c, d]) => I.push(b + a, b + bq, b + c, b + a, b + c, b + d));
+    });
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setIndex(I);
+    const bm = new THREE.ShaderMaterial({ uniforms: beamU, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec2 vU; varying vec3 vP; void main(){ vU = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `varying vec2 vU; varying vec3 vP; uniform float uT;
+        uniform vec3 uCam;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+        void main(){ float a = (1.0 - vU.x) * smoothstep(0.0, 0.12, vU.x) ; float s = 0.65 + 0.35 * n(vec2(vP.z * 3.0 + uT * 0.05, vP.y * 2.0));
+          float dc = smoothstep(0.4, 2.2, distance(vP, uCam)); gl_FragColor = vec4(vec3(1.0, 0.9, 0.74) * a * s * 0.016 * dc, 1.0); }` });
+    const beams = new THREE.Mesh(geo, bm); beams.renderOrder = 5; scene.add(beams);
+    // poussière dans la lumière
+    const N = 700, dp = new Float32Array(N * 3), ph = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const y = 0.98 + Math.random() * 1.34, t = Math.random() * (y / -SUN.y); dp[i * 3] = -4.02 + SUN.x * t; dp[i * 3 + 1] = y + SUN.y * t; dp[i * 3 + 2] = -1.4 + Math.random() * 3 + SUN.z * t; ph[i] = Math.random() * 6.28; }
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('ph', new THREE.BufferAttribute(ph, 1));
+    const dm = new THREE.ShaderMaterial({ uniforms: beamU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `attribute float ph; uniform float uT; varying float vA; void main(){ vec3 p = position; p.y += sin(uT * 0.3 + ph) * 0.06; p.x += cos(uT * 0.21 + ph * 1.7) * 0.05; p.z += sin(uT * 0.17 + ph * 2.3) * 0.05;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = (3.0 + 2.0 * fract(ph)) * (2.2 / -mv.z) * ${(Math.min(devicePixelRatio || 1, 1.5)).toFixed(2)}; vA = 0.55 + 0.45 * sin(uT * 0.8 + ph * 3.0); }`,
+      fragmentShader: 'varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.93, 0.8) * smoothstep(0.5, 0.0, d) * vA * 0.9, 1.0); }' });
+    const dust = new THREE.Points(dg, dm); dust.renderOrder = 6; scene.add(dust);
+  }
   mgr.onLoad = () => {
     // reflets : on photographie la cuisine elle-même depuis l'îlot
     const pm = new THREE.PMREMGenerator(renderer);
-    const env = pm.fromScene(scene, 0.015, 0.05, 40, { position: new THREE.Vector3(0, 1.35, -0.1) }).texture;
+    const env = pm.fromScene(scene, 0.01, 0.05, 40, { size: 512, position: new THREE.Vector3(0, 1.3, -0.1) }).texture;
     const glossy = { armoires: 0.45, noir: 0.8, dosseret: 0.7, electro: 1, inox: 1, sol: 0.3, citron: 0.4 };
     for (const [k, v] of Object.entries(glossy)) { MAT[k].envMap = env; MAT[k].envMapIntensity = v; MAT[k].needsUpdate = true; }
     scene.userData.env = env;
-    [meshA, meshB].forEach(m => { m.material.envMap = env; m.material.envMapIntensity = 0.9; m.material.needsUpdate = true; });
+    [meshA, meshB].forEach(m => { m.material.envMap = env; m.material.envMapIntensity = 1.0; m.material.needsUpdate = true; });
     ready = true; o.onReady && o.onReady();
   };
-  const setCounter = (mesh, k, top) => { const nm = counterMat(k, top); nm.envMap = scene.userData.env; nm.envMapIntensity = 0.9; mesh.material.dispose(); mesh.material = nm; };
+  const setCounter = (mesh, k, top) => { const nm = counterMat(k, top); nm.envMap = scene.userData.env; nm.envMapIntensity = 1.0; mesh.material.dispose(); mesh.material = nm; };
   // caméra
-  const C = new THREE.Vector3(0, 0.82, -0.05);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  // points de passage : plan large → gros plan rasant sur le comptoir → arrière de l'îlot → gros plan → côté fenêtre → tabourets → plan large
+  const KP = [[V(3.3, 2.15, 2.7), V(0, 0.8, 0)], [V(2.45, 1.35, 1.75), V(0.2, 0.9, 0.1)], [V(2.25, 1.22, 0.75), V(-0.6, 0.88, 0.05)], [V(2.35, 1.38, -1.15), V(-0.3, 0.86, 0.1)],
+    [V(1.5, 1.65, -2.05), V(0, 0.85, 0.15)], [V(-0.3, 1.55, -2.25), V(0, 0.9, 0.3)], [V(-1.85, 1.25, -1.2), V(-0.2, 0.88, 0.15)], [V(-2.55, 1.0, -0.1), V(0.1, 0.92, 0.15)],
+    [V(-2.7, 1.25, 1.5), V(0, 0.88, 0)], [V(-1.0, 1.55, 2.75), V(0, 0.85, 0)], [V(1.6, 1.95, 3.05), V(0, 0.8, 0)]];
+  const PATH = new THREE.CatmullRomCurve3(KP.map(k => k[0]), false, 'centripetal'), TGT = new THREE.CatmullRomCurve3(KP.map(k => k[1]), false, 'centripetal');
+  const FOVK = [2, 0, -9, -6, 0, 1, -8, -6, -2, 0, 2];
+  const fovAt = u => { const f = u * (FOVK.length - 1), i = Math.floor(f), t = f - i; const a = FOVK[i], b = FOVK[Math.min(FOVK.length - 1, i + 1)]; return a + (b - a) * t * t * (3 - 2 * t); };
   let pT = 0, pC = 0, intro = 0, t0 = performance.now();
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.3 ? 58 : 48; cam.updateProjectionMatrix(); };
+  const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, cam));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(2, 2), 0.2, 0.35, 2.6); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uV: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uV; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){ vec2 d = vUv - 0.5; float r = dot(d, d);
+        vec3 c = vec3(texture2D(tDiffuse, vUv - d * r * 0.006).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv + d * r * 0.006).b);
+        c *= mix(1.0, smoothstep(0.85, 0.15, r * 1.6), 0.32 * uV);
+        c += (h(vUv * 1000.0 + uT) - 0.5) * 0.022;
+        gl_FragColor = vec4(c, 1.0); }` });
+  composer.addPass(fin);
+  let baseFov = 48;
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); cam.aspect = w / h; baseFov = w / h < 1.3 ? 58 : 48; cam.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
   let visible = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
-  const stateOf = p => Math.min(MATS.length - 1, Math.floor(p * MATS.length));
+  const stateOf = p => p < 0.27 ? 0 : p < 0.6 ? 1 : 2;
   function frame(now) {
     requestAnimationFrame(frame);
     if (!ready || !visible) return;
@@ -112,12 +176,16 @@ export function init(canvas, o) {
     pC += (pT - pC) * (1 - Math.pow(0.0008, dt));
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
     intro = Math.min(1, intro + dt / 2.6); const ie = 1 - Math.pow(1 - intro, 3);
-    // un tour complet de l'îlot
-    const a = THREE.MathUtils.degToRad(-62 + pC * 360 - (1 - ie) * 28);
-    const bob = Math.sin(pC * Math.PI * 4) * 0.06;
-    cam.position.set(3.05 * Math.cos(a), 1.52 + bob + (1 - ie) * 0.25, -(2.3 * Math.sin(a) + 0.05));
-    const look = C.clone(); look.x += mouse.x * 0.25; look.y -= mouse.y * 0.15;
-    cam.lookAt(look);
+    // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
+    const u = Math.max(0, Math.min(0.9999, pC));
+    const pos = PATH.getPointAt(u), tgt = TGT.getPointAt(u);
+    pos.y += (1 - ie) * 0.35; pos.x += (1 - ie) * 0.4;
+    pos.y += Math.sin(now * 0.0005) * 0.012; pos.x += Math.sin(now * 0.00037) * 0.015;
+    cam.position.copy(pos);
+    tgt.x += mouse.x * 0.22; tgt.y -= mouse.y * 0.12;
+    cam.lookAt(tgt);
+    cam.fov = baseFov + fovAt(u) * (baseFov / 48); cam.updateProjectionMatrix();
+    beamU.uT.value = now / 1000; beamU.uCam.value.copy(cam.position); fin.uniforms.uT.value = (now % 1000) / 10;
     // matériaux
     const s = stateOf(pC);
     if (s !== target && !sweeping) {
@@ -126,12 +194,12 @@ export function init(canvas, o) {
       onState(target);
     }
     if (sweeping) {
-      sweepT = Math.min(1, sweepT + dt / 1.5);
+      sweepT = Math.min(1, sweepT + dt / 1.8);
       const e = sweepT < 0.5 ? 4 * sweepT ** 3 : 1 - Math.pow(-2 * sweepT + 2, 3) / 2;
       sweepU.uS.value = e * 1.1;
       if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; }
     }
-    renderer.render(scene, cam);
+    composer.render();
   }
   requestAnimationFrame(frame);
   return { setProgress: p => { pT = p; }, renderer };

@@ -186,7 +186,7 @@
     setState(0, false);
     const bar = $('#lbar'), pct = $('#lpct');
     let H3 = null, revealed = false;
-    const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.85 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4 }].filter(m => KEYS.includes(m.k));
+    const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.55 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4, cc: 0.6, ccr: 0.1 }].filter(m => KEYS.includes(m.k));
     const go = () => {
       if (!window.Hero360) return fail();
       try {
@@ -376,9 +376,32 @@
     ['.wgrid', '.lqgrid', '.lqsteps', '.mtgrid'].forEach(sel => $$(sel).forEach(g => gsap.from(g.children, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } })));
     // v6 : les faits s'écrivent lettre par lettre (rejoué à chaque passage)
     $$('[data-type]').forEach((b, k) => {
-      const txt = b.textContent; b.innerHTML = txt.split('').map(c => `<span class="ch2">${c}</span>`).join('');
-      gsap.from($$('.ch2', b), { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, delay: k * 0.08, scrollTrigger: { trigger: '.facts', start: 'top 85%', toggleActions: 'play none none reverse' } });
+      const txt = b.textContent.trim(), st = { trigger: '.facts', start: 'top 85%', toggleActions: 'play none none reverse' };
+      if (/^\d+\+?$/.test(txt)) {
+        // compteur à rouleaux : chaque chiffre défile jusqu'à sa valeur
+        b.classList.add('odo'); b.setAttribute('aria-label', txt);
+        b.innerHTML = txt.split('').map(c => /\d/.test(c) ? `<span class="od" aria-hidden="true"><span class="ods">${'0123456789'.repeat(2).split('').map(d => `<i>${d}</i>`).join('')}<i>${c}</i></span></span>` : `<span class="ch2" aria-hidden="true">${c}</span>`).join('');
+        const cols = $$('.ods', b);
+        gsap.fromTo(cols, { yPercent: 0 }, { yPercent: (i) => -100 * 20 / 21, duration: (i) => 1.6 + i * 0.12, ease: 'expo.out', delay: k * 0.1, scrollTrigger: st });
+        gsap.from(b, { '--u': 0, duration: 1.4, ease: 'expo.inOut', delay: 0.3, scrollTrigger: st });
+      } else {
+        b.innerHTML = txt.split('').map(c => `<span class="ch2">${c}</span>`).join('');
+        gsap.from($$('.ch2', b), { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, delay: k * 0.08, scrollTrigger: st });
+      }
     });
+    // v9 : section Pros — grande image qui s'ouvre, colonnes qui se dessinent
+    const ph3 = $('.ph3stage');
+    if (ph3) {
+      gsap.fromTo($('.ph3frame', ph3), { clipPath: 'inset(9% 14% 9% 14% round 26px)' }, { clipPath: 'inset(0% 0% 0% 0% round 26px)', ease: 'none', scrollTrigger: { trigger: ph3, start: 'top 95%', end: 'top 20%', scrub: 0.6 } });
+      gsap.fromTo($('.ph3frame img', ph3), { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ph3, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      gsap.fromTo($('.ph3float', ph3), { yPercent: 30, rotate: 3 }, { yPercent: -25, rotate: -2, ease: 'none', scrollTrigger: { trigger: ph3, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      gsap.from($('.phchip', ph3), { opacity: 0, y: 20, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: ph3, start: 'top 40%', toggleActions: 'play none none reverse' } });
+      const lis = $$('.ph3cols li');
+      gsap.from($$('.ph3cols .ln'), { scaleX: 0, duration: 1.2, ease: 'expo.inOut', stagger: 0.1, scrollTrigger: { trigger: '.ph3cols', start: 'top 85%', toggleActions: 'play none none reverse' } });
+      gsap.from(lis.map(l => [...l.children].filter(c => !c.classList.contains('ln'))).flat(), { y: 34, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.05, delay: 0.25, scrollTrigger: { trigger: '.ph3cols', start: 'top 85%', toggleActions: 'play none none reverse' } });
+    }
+    // v9 : mur d'avis — entrée en cascade
+    $$('.r6wall .wcol').forEach((c, i) => gsap.from(c, { y: 120, opacity: 0, duration: 1.4, ease: 'expo.out', delay: i * 0.12, scrollTrigger: { trigger: '.r6wall', start: 'top 85%', toggleActions: 'play none none reverse' } }));
     // v5 : cartes empilées (la précédente recule quand la suivante arrive)
     const p5 = $$('.pcard5');
     p5.forEach((c, i) => { if (i < p5.length - 1) gsap.fromTo($('.pin5', c), { scale: 1 }, { scale: 0.92 + i * 0.015, ease: 'none', scrollTrigger: { trigger: p5[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }); });

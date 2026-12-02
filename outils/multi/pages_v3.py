@@ -206,17 +206,17 @@ def page_index(p):
               (t('Portes et quincaillerie', 'Doors & hardware'), t('En volume pour les fabricants d’armoires.', 'In volume for cabinet makers.')),
               (t('Ramassage en semaine', 'Weekday pick-up'), t('Lun. – jeu. 8 h – 16 h, ven. 8 h – 11 h.', 'Mon – Thu 8 am – 4 pm, Fri 8 – 11 am.'))]
     fl2 = ''.join(f'<li data-reveal><span class="fn">0{i + 1}</span><b>{h}</b><span class="fd">{d}</span></li>' for i, (h, d) in enumerate(feats2))
-    pros = f'''<section class="prohome2 dark" id="pros"><div class="wrap">
- <div class="ph2top"><span class="eyebrow" data-reveal>{t('Pour les pros', 'For the trade')}</span>
-  <h2 data-split>{t('Le partenaire <em>des pros</em> de l’Estrie.', 'The Townships’ <em>trade</em> partner.')}</h2></div>
- <div class="ph2grid">
-  <div class="ph2imgs"><div class="pi1"><img src="{a}img/atelier-cnc.jpg" alt="" loading="lazy" data-par></div><div class="pi2"><img src="{a}img/atelier-dalles.jpg" alt="" loading="lazy"></div>
-   <span class="phchip"><i class="live"></i>{t('Centre de coupe · Sherbrooke', 'Cutting centre · Sherbrooke')}</span></div>
-  <div class="ph2tx"><p class="lead" data-reveal>{t('Entrepreneurs, revendeurs et fabricants d’armoires : un fournisseur local qui coupe sur plan et suit le rythme de vos chantiers.', 'Contractors, dealers and cabinet makers: a local supplier that cuts to plan and keeps up with your job sites.')}</p>
-   <ul class="ph2list">{fl2}</ul>
-   <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn light" href="{p.u('pros')}">{t('Espace pros', 'Trade services')} {ARROW}</a><a class="btn ghost" href="{p.u('pros')}#compte">{t('Ouvrir un compte pro', 'Open a trade account')}</a></div></div>
- </div>
-</div>{outline_marquee([t('Entrepreneurs', 'Contractors'), t('Revendeurs', 'Dealers'), t('Fabricants d’armoires', 'Cabinet makers'), t('Centres de rénovation', 'Renovation centres'), t('Designers', 'Designers')], 'onDark')}</section>'''
+    cols3 = ''.join(f'<li><i class="ln"></i><span class="n">0{i + 1}</span><b>{h}</b><p>{d}</p></li>' for i, (h, d) in enumerate(feats2))
+    pros = f'''<section class="prohome3 dark" id="pros"><div class="wrap ph3head">
+ <div><span class="eyebrow" data-reveal>{t('Pour les pros', 'For the trade')}</span><h2 data-split style="margin-top:18px">{t('Le partenaire <em>des pros</em> de l’Estrie.', 'The Townships’ <em>trade</em> partner.')}</h2></div>
+ <div class="ph3intro"><p class="lead" data-reveal>{t('Entrepreneurs, revendeurs et fabricants d’armoires : un fournisseur local qui coupe sur plan et suit le rythme de vos chantiers.', 'Contractors, dealers and cabinet makers: a local supplier that cuts to plan and keeps up with your job sites.')}</p>
+  <div class="ctas" data-reveal><a class="btn light" href="{p.u('pros')}">{t('Espace pros', 'Trade services')} {ARROW}</a><a class="btn ghost" href="{p.u('pros')}#compte">{t('Ouvrir un compte pro', 'Open a trade account')}</a></div></div>
+</div>
+<div class="ph3stage"><div class="ph3frame"><img src="{a}img/atelier-cnc.jpg" alt="{t('Machine de coupe à commande numérique', 'CNC cutting machine')}" loading="lazy"></div>
+ <span class="phchip"><i class="live"></i>{t('Centre de coupe · Sherbrooke', 'Cutting centre · Sherbrooke')}</span>
+ <div class="ph3float"><img src="{a}img/atelier-dalles.jpg" alt="{t('Dalles de pierre en entrepôt', 'Stone slabs in the warehouse')}" loading="lazy"></div></div>
+<div class="wrap"><ol class="ph3cols">{cols3}</ol></div>
+{outline_marquee([t('Entrepreneurs', 'Contractors'), t('Revendeurs', 'Dealers'), t('Fabricants d’armoires', 'Cabinet makers'), t('Centres de rénovation', 'Renovation centres'), t('Designers', 'Designers')], 'onDark')}</section>'''
     cols = ['#1f4f8f', '#7a5c3e', '#3d5a4a', '#8a3f3f', '#4a4f7a', '#6b6258', '#2f6c7a', '#7a6a2f', '#5a3d6b', '#3f6b52']
     def rv3(k, q, w, d): return f'''<figure class="rev3"><svg class="qm" viewBox="0 0 40 30"><path d="M0 30V17Q0 5 12 0l2 4Q7 8 7 15h7v15zm22 0V17q0-12 12-17l2 4q-7 4-7 11h7v15z"/></svg>
   <div class="st">★★★★★</div><blockquote>{q}</blockquote><figcaption><i style="background:{cols[k % len(cols)]}">{w[0]}</i><span><b>{w}</b>{d}</span></figcaption></figure>'''
@@ -256,15 +256,16 @@ def page_index(p):
  <div class="pstack5">{cards5}</div>
 </div></section>'''
     spot = ''.join(f'<figure class="spq{" on" if k == 0 else ""}"><blockquote>« {q} »</blockquote><figcaption><b>{w}</b> · {d}</figcaption></figure>' for k, (q, w, d) in enumerate(revs[:6]))
-    reviews = f'''<section class="rev5 dark" id="avis"><div class="wrap">
- <div class="r5head"><span class="eyebrow" data-reveal>{t('Avis clients', 'Reviews')}</span>
-  <div class="r5score" data-reveal><b>5,0</b><span class="st">★★★★★</span><span class="r5l">{t('Note moyenne de nos clients', 'Average client rating')}</span></div></div>
- <div class="spot" id="spot">{spot}<div class="spdots">{''.join(f'<i{" class=on" if k == 0 else ""}></i>' for k in range(6))}</div></div>
-</div>
- <div class="rvmq"><div class="trk l"><div class="row">{r1}</div><div class="row" aria-hidden="true">{r1}</div></div></div>
- <div class="rvmq"><div class="trk r"><div class="row">{r2}</div><div class="row" aria-hidden="true">{r2}</div></div></div>
- <div class="wrap"><span class="note-ex">{t('Avis d’exemple : vos vrais avis Google et Facebook s’afficheront ici.', 'Sample reviews: your real Google and Facebook reviews will appear here.')}</span></div>
-</section>'''
+    def rw(k, q, w, d): return f'<figure class="rw"><div class="st">★★★★★</div><blockquote>{q}</blockquote><figcaption><i style="background:{cols[k % len(cols)]}">{w[0]}</i><span><b>{w}</b>{d}</span></figcaption></figure>'
+    allr = [rw(k, *r) for k, r in enumerate(revs)]
+    groups = [allr[0::3] + allr[1:2], allr[1::3] + allr[0:1], allr[2::3] + allr[3:4]]
+    wall = ''.join(f'<div class="wcol {"dn" if i == 1 else "up"}" style="--d:{[62, 74, 56][i]}s"><div class="wtrk">{"".join(g)}{"".join(g)}</div></div>' for i, g in enumerate(groups))
+    reviews = f'''<section class="rev6 dark" id="avis"><div class="wrap r6grid">
+ <div class="r6side"><span class="eyebrow" data-reveal>{t('Avis clients', 'Reviews')}</span><h2 data-split style="margin:18px 0 34px">{t('Ils nous ont <em>fait confiance.</em>', 'They <em>trusted us.</em>')}</h2>
+  <div class="r6score" data-reveal><b>5,0</b><div><span class="st">★★★★★</span><span>{t('Note moyenne de nos clients', 'Average client rating')}</span></div></div>
+  <span class="note-ex" data-reveal>{t('Avis d’exemple : vos vrais avis Google et Facebook s’afficheront ici.', 'Sample reviews: your real Google and Facebook reviews will appear here.')}</span></div>
+ <div class="r6wall" aria-label="{t('Avis de clients', 'Client reviews')}">{wall}</div>
+</div></section>'''
     showroom = f'''<section class="sec" style="padding-top:40px"><div class="wrap split">
  <div class="media" data-reveal><img src="{a}img/hero-ilot.jpg" alt="{t('Îlot de cuisine moderne au comptoir blanc', 'Modern kitchen island with white countertop')}" data-par><span class="tag">{t('Salle de montre · 4035, boul. Industriel', 'Showroom · 4035 boul. Industriel')}</span></div>
  <div><span class="eyebrow" data-reveal>{t('Salle de montre', 'Showroom')}</span><h2 data-split style="margin:18px 0 22px">{t('Ouverte au public, <em>même le soir.</em>', 'Open to the public, <em>even evenings.</em>')}</h2>
