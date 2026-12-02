@@ -1097,3 +1097,6 @@ body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,
 @media (max-width: 1440px) { .hdr .in { gap: 18px; } .hdr .nav a { padding-left: 9px; padding-right: 9px; font-size: 14px; } .hdr .tel { font-size: 14px; } }
 .h360 .hvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
 .hero3d.photo.h360 { height: 320vh; }
+.hero3d.photo.h360.hvideo { height: 100vh; }
+.hvideo .hcard { border-radius: 0; transform: none !important; }
+.hvideo .scrollhint { cursor: pointer; }

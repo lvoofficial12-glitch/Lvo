@@ -224,7 +224,21 @@
       requestAnimationFrame(loop);
       return { setProgress: p => { pT = p; } };
     };
+    // vidéo qui joue seule en boucle (rendu photo), le nom du matériau suit la vidéo
+    const autoplay = () => {
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto'; v.className = 'hvid'; v.setAttribute('aria-hidden', 'true');
+      v.src = MC.base + hero.dataset.video; canvas.replaceWith(v);
+      let prog = 0; const tick = setInterval(() => { prog = Math.min(0.9, prog + 0.06); if (bar) bar.style.transform = `scaleX(${prog})`; if (pct) pct.textContent = Math.round(prog * 100); }, 120);
+      const go2 = () => { clearInterval(tick); if (bar) bar.style.transform = 'scaleX(1)'; if (pct) pct.textContent = 100; fall.style.opacity = 0; v.play().catch(() => {}); reveal(); };
+      v.addEventListener('canplaythrough', go2, { once: true }); setTimeout(go2, 6000);
+      const stateOf = u => u < 0.23 ? 0 : u < 0.6 ? 1 : 2; let shown = -1;
+      const loop = () => { requestAnimationFrame(loop); if (!v.duration) return; const st = stateOf(v.currentTime / v.duration); if (st !== shown) { shown = st; setState(st, true); } };
+      requestAnimationFrame(loop);
+      return { setProgress: () => {} };
+    };
     const go = () => {
+      if (hero.dataset.video) { H3 = autoplay(); return; }
+      if (hero.dataset.auto) setTimeout(() => { const T = 44000, t0 = performance.now(); const run = now => { requestAnimationFrame(run); if (H3) H3.setProgress(0.5 - 0.5 * Math.cos(((now - t0) % T) / T * Math.PI * 2)); }; requestAnimationFrame(run); }, 2600);
       if (hero.dataset.film) { H3 = film(); return; }
       if (!window.Hero360) return fail();
       try {
@@ -236,7 +250,7 @@
       if (!H3) fail();
     };
     const fail = () => { H.classList.add('nogl'); reveal(); };
-    if (hero.dataset.film || document.readyState === 'complete' || window.Hero360) go(); else addEventListener('load', go);
+    if (hero.dataset.video || hero.dataset.film || hero.dataset.auto && window.Hero360 || document.readyState === 'complete' || window.Hero360) go(); else addEventListener('load', go);
     setTimeout(() => { if (!revealed) reveal(); }, 15000);
     function reveal() {
       if (revealed) return; revealed = true;
@@ -261,7 +275,15 @@
       if (card) { card.style.transform = `scale(${1 - ee * 0.14})`; card.style.borderRadius = `${ee * 32}px`; }
       if (!H3) setState(Math.min(KEYS.length - 1, Math.floor(Math.min(1, p / P3) * KEYS.length)), true);
     };
-    if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
+    if (hero.dataset.video || hero.dataset.auto) {
+      // un coup de molette vers le bas dans le héros : on glisse directement à la section suivante
+      let jumping = false;
+      const jump = () => { if (jumping || scrollY > hero.offsetHeight * 0.5) return; jumping = true; const y = hero.offsetTop + hero.offsetHeight - 70;
+        if (lenis) lenis.scrollTo(y, { lock: true, force: true, duration: 1.2, easing: x => 1 - Math.pow(1 - x, 4), onComplete: () => { jumping = false; } }); else { scrollTo({ top: y, behavior: 'smooth' }); setTimeout(() => { jumping = false; }, 1200); } };
+      addEventListener('wheel', e => { if (e.deltaY > 0 && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } }, { passive: false });
+      addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' '].includes(e.key) && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } });
+      if (hint) hint.addEventListener('click', jump);
+    } else if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });
   }
 
