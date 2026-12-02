@@ -54,7 +54,7 @@ def page_index(p):
     H360 = ['calacatta', 'dekton-noir', 'granit-dore', 'quartz-sable', 'noyer', 'granit-blanc']
     LMJ = open(os.path.join(ROOT, 'k360', 'lm.json')).read() if os.path.exists(os.path.join(ROOT, 'k360', 'lm.json')) else '{}'
     FD = os.path.join(ROOT, 'k360', 'film'); FILMN = 121 if os.path.exists(os.path.join(FD, 'f000.jpg')) and False else 0  # film désactivé : on garde la 3D en direct (v11)
-    FATTR = ' data-auto="1"'  # héros : la 3D joue seule (aller-retour autour de l'îlot), le scroll passe à la section suivante
+    FATTR = ' data-auto="1" data-vsrc="https://videos.pexels.com/video-files/15887298/15887298-hd_1920_1080_30fps.mp4"'  # héros : la 3D joue seule (aller-retour autour de l'îlot), le scroll passe à la section suivante
     FILMN = 0
     hero = f'''<section class="hero3d photo h360 hvideo" id="hero3d" data-lm='{LMJ}' data-mats="{','.join(H360)}"{FATTR}><div class="stick"><div class="hcard" id="hcard"><div class="hfall" id="hfall" style="background-image:url({a}k360/{'film/f000.jpg' if FILMN else 'poster.jpg'})"></div>
  <canvas id="hgl" aria-label="{t('Cuisine en 3D : la caméra fait le tour de l’îlot et le comptoir change de matériau', '3D kitchen: the camera circles the island and the countertop changes material')}"></canvas>

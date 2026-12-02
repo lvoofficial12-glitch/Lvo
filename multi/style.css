@@ -1114,3 +1114,4 @@ body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,
 .hvideo .hprog { left: auto; right: var(--pad); bottom: 70px; }
 .hvideo .scrollhint { display: none; }
 .hero3d.photo.hvideo .hintro .hctas .btn.hg { background: rgba(20,18,16,.25); color: #f5f2ed; border: 1px solid rgba(245,242,237,.6); backdrop-filter: blur(6px); }
+.realvid .hmat, .realvid .hprog { display: none !important; }

@@ -227,7 +227,7 @@
     // vidéo qui joue seule en boucle (rendu photo), le nom du matériau suit la vidéo
     const autoplay = () => {
       const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto'; v.className = 'hvid'; v.setAttribute('aria-hidden', 'true');
-      v.src = MC.base + hero.dataset.video; canvas.replaceWith(v);
+      v.src = /^https?:/.test(hero.dataset.video) ? hero.dataset.video : MC.base + hero.dataset.video; canvas.replaceWith(v);
       let prog = 0; const tick = setInterval(() => { prog = Math.min(0.9, prog + 0.06); if (bar) bar.style.transform = `scaleX(${prog})`; if (pct) pct.textContent = Math.round(prog * 100); }, 120);
       const go2 = () => { clearInterval(tick); if (bar) bar.style.transform = 'scaleX(1)'; if (pct) pct.textContent = 100; fall.style.opacity = 0; v.play().catch(() => {}); reveal(); };
       v.addEventListener('canplaythrough', go2, { once: true }); setTimeout(go2, 6000);
@@ -237,7 +237,9 @@
       return { setProgress: () => {} };
     };
     // version B (?hero=b) : caméra fixe en gros plan, image affichée tout de suite, aucun écran de chargement
-    const HB = new URLSearchParams(location.search).get('hero') === 'b';
+    const HQ = new URLSearchParams(location.search).get('hero'), HB = HQ === 'b';
+    // par défaut : vraie vidéo de cuisine (Pexels, licence libre). ?hero=3d → cuisine 3D qui tourne, ?hero=b → 3D en gros plan
+    if (!HQ && hero.dataset.vsrc) { hero.dataset.video = hero.dataset.vsrc; hero.classList.add('realvid'); }
     if (HB) { if (loader) loader.style.display = 'none'; fall.style.backgroundImage = `url(${MC.base}k360/poster-b.jpg?v=${hero.dataset.fv || 2})`; fall.style.opacity = 1; fall.style.transition = 'opacity 1.4s'; setTimeout(() => reveal(), 30); }
     const go = () => {
       if (hero.dataset.video) { H3 = autoplay(); return; }
@@ -278,7 +280,7 @@
       if (card) { card.style.transform = `scale(${1 - ee * 0.14})`; card.style.borderRadius = `${ee * 32}px`; }
       if (!H3) setState(Math.min(KEYS.length - 1, Math.floor(Math.min(1, p / P3) * KEYS.length)), true);
     };
-    if (hero.dataset.video) {
+    if (hero.dataset.video && !hero.dataset.vsrc) {
       // un coup de molette vers le bas dans le héros : on glisse directement à la section suivante
       let jumping = false;
       const jump = () => { if (jumping || scrollY > hero.offsetHeight * 0.5) return; jumping = true; const y = hero.offsetTop + hero.offsetHeight - 70;
