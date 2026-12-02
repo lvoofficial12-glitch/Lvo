@@ -5,6 +5,7 @@
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const hasG = !!(window.gsap && window.ScrollTrigger) && !calme;
   const fine = matchMedia('(pointer: fine)').matches;
+  const MOB = matchMedia('(max-width: 760px)').matches;
   if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   if (!hasG) H.classList.add('noanim');
 
@@ -239,7 +240,7 @@
     // version B (?hero=b) : caméra fixe en gros plan, image affichée tout de suite, aucun écran de chargement
     const HQ = new URLSearchParams(location.search).get('hero'), HB = HQ === 'b';
     // par défaut : vraie vidéo de cuisine (Pexels, licence libre). ?hero=3d → cuisine 3D qui tourne, ?hero=b → 3D en gros plan
-    if ((!HQ || HQ === 'photo') && hero.dataset.vsrc) { hero.dataset.video = hero.dataset.vsrc; hero.dataset.mont = HQ === 'photo' ? 'photo' : 'video'; hero.classList.add('realvid'); }
+    if ((!HQ || HQ === 'photo' || HQ === 'video') && hero.dataset.vsrc) { hero.dataset.video = hero.dataset.vsrc; hero.dataset.mont = HQ === 'video' ? 'video' : 'photo'; hero.classList.add('realvid'); }
     // montage : plusieurs plans enchaînés en fondu, léger zoom lent, une légende par plan
     const montage = kind => {
       const PX = id => `https://videos.pexels.com/video-files/${id}/${id}-hd_1920_1080_30fps.mp4`;
@@ -529,7 +530,7 @@
     gsap.utils.toArray('.hwc').forEach((c, i) => gsap.from(c, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', delay: i * 0.1, scrollTrigger: { trigger: '.hwgrid', start: 'top 85%', toggleActions: 'play none none reverse' } }));
     // v5 : cartes empilées (la précédente recule quand la suivante arrive)
     const p5 = $$('.pcard5');
-    p5.forEach((c, i) => { if (i < p5.length - 1) gsap.fromTo($('.pin5', c), { scale: 1 }, { scale: 0.92 + i * 0.015, ease: 'none', scrollTrigger: { trigger: p5[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }); });
+    if (!MOB) p5.forEach((c, i) => { if (i < p5.length - 1) gsap.fromTo($('.pin5', c), { scale: 1 }, { scale: 0.92 + i * 0.015, ease: 'none', scrollTrigger: { trigger: p5[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }); });
     p5.forEach(c => gsap.from($$('.p5n, h3, p, .pills', c), { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: c, start: 'top 75%', toggleActions: 'play none none reverse' } }));
     gsap.utils.toArray('.crgrid').forEach(g => gsap.from(g.children, { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } }));
     // v4 : ligne des étapes, mosaïque des réalisations, images des pros
@@ -555,7 +556,7 @@
       if (hasG) gsap.fromTo(name, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out' });
       act = i;
     };
-    if (hasG) mxl.forEach((m, i) => ScrollTrigger.create({ trigger: m, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) setA(i); } }));
+    if (hasG && !MOB) mxl.forEach((m, i) => ScrollTrigger.create({ trigger: m, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) setA(i); } }));
     else mxl.forEach(m => m.classList.add('on'));
     const slab = $('.mxslab');
     if (slab && fine && hasG) { slab.addEventListener('pointermove', e => { const r = slab.getBoundingClientRect(); gsap.to(slab, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 8, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 8, transformPerspective: 1200, duration: 0.6 }); }); slab.addEventListener('pointerleave', () => gsap.to(slab, { rotateX: 0, rotateY: 0, duration: 1 })); }
@@ -585,6 +586,49 @@
     $$('.lqcard').forEach(c => { const sh = b.dataset.lf === 'all' || c.dataset.cat === b.dataset.lf; if (sh && c.classList.contains('hid')) { c.classList.remove('hid'); hasG && gsap.fromTo(c, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }); } else if (!sh) c.classList.add('hid'); });
     hasG && ScrollTrigger.refresh();
   }));
+
+  /* ===== Version mobile ===== */
+  if (MOB) {
+    D.documentElement.classList.add('mob');
+    // Multi Comptoirs : les faits défilent seuls, à la verticale
+    const facts = $('.facts');
+    if (facts) {
+      const items = $$('.fact', facts), tr = D.createElement('div'); tr.className = 'ftrack';
+      items.forEach(f => tr.appendChild(f));
+      items.forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('[data-type]', c).forEach(b => { b.textContent = b.getAttribute('aria-label') || b.textContent; b.removeAttribute('style'); }); tr.appendChild(c); });
+      facts.appendChild(tr);
+    }
+    // Nos matériaux : carrousel à glisser, la texture en haut de chaque carte
+    const mimgs = $$('.mlayer .mimg');
+    $$('.mitem').forEach((m, i) => { const im = D.createElement('div'); im.className = 'mimgm'; if (mimgs[i]) im.setAttribute('style', mimgs[i].getAttribute('style')); m.prepend(im); m.classList.add('on'); });
+    // Avis : bande horizontale qui défile seule
+    const wall = $('.r6wall');
+    if (wall) {
+      const seen = new Set(), cards = [];
+      $$('.rw', wall).forEach(r => { const k = $('blockquote', r).textContent; if (!seen.has(k)) { seen.add(k); cards.push(r.cloneNode(true)); } });
+      const band = D.createElement('div'), tr = D.createElement('div'); band.className = 'rband'; tr.className = 'rbtrack';
+      cards.forEach(c => tr.appendChild(c)); cards.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); tr.appendChild(d); });
+      band.appendChild(tr); wall.replaceWith(band);
+    }
+    // Bouton Soumission toujours visible
+    if (!/soumission/.test(location.pathname)) {
+      const hb = $('.hdr .btn'), sb = D.createElement('a'); sb.className = 'mcta'; sb.href = hb ? hb.getAttribute('href') : 'soumission.html'; sb.innerHTML = hb ? hb.innerHTML : 'Soumission gratuite';
+      D.body.appendChild(sb);
+      const tg = () => sb.classList.toggle('show', scrollY > innerHeight * 0.55 && scrollY < D.documentElement.scrollHeight - innerHeight * 1.6);
+      addEventListener('scroll', tg, { passive: true }); tg();
+    }
+    // Carrousels : les cartes arrivent en cascade
+    if (hasG) ['.sgrid', '.mxlist', '.pstack5', '.ph3cols', '.hwgrid', '.prows'].forEach(sel => $$(sel).forEach(g => {
+      const kids = [...g.children]; if (!kids.length) return;
+      gsap.from(kids.slice(0, 3), { x: 70, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: g, start: 'top 88%', toggleActions: 'play none none reverse' } });
+    }));
+    // Indicateur de glisse sous chaque carrousel
+    ['.sgrid', '.mxlist', '.pstack5', '.ph3cols'].forEach(sel => $$(sel).forEach(g => {
+      const bar = D.createElement('div'); bar.className = 'swipebar'; bar.innerHTML = '<i></i>'; g.after(bar);
+      const upd = () => { const m = g.scrollWidth - g.clientWidth; bar.firstChild.style.transform = `translateX(${m > 0 ? (g.scrollLeft / m) * 200 : 0}%)`; };
+      g.addEventListener('scroll', upd, { passive: true }); upd();
+    }));
+  }
 
   addEventListener('load', () => { hasG && ScrollTrigger.refresh(); });
 })();
