@@ -53,7 +53,7 @@ def page_index(p):
  </div>'''
     H360 = ['calacatta', 'granit-blanc', 'dekton-noir']
     LMJ = open(os.path.join(ROOT, 'k360', 'lm.json')).read() if os.path.exists(os.path.join(ROOT, 'k360', 'lm.json')) else '{}'
-    FD = os.path.join(ROOT, 'k360', 'film'); FILMN = 121 if os.path.exists(os.path.join(FD, 'f000.jpg')) and len([f for f in os.listdir(FD) if f.endswith('.jpg')]) >= 12 else 0
+    FD = os.path.join(ROOT, 'k360', 'film'); FILMN = 121 if os.path.exists(os.path.join(FD, 'f000.jpg')) and False else 0  # film désactivé : on garde la 3D en direct (v11)
     FATTR = f' data-film="{FILMN}" data-fv="{V}"' if FILMN else ''
     hero = f'''<section class="hero3d photo h360" id="hero3d" data-lm='{LMJ}' data-mats="{','.join(H360)}"{FATTR}><div class="stick"><div class="hcard" id="hcard"><div class="hfall" id="hfall" style="background-image:url({a}k360/{'film/f000.jpg' if FILMN else 'poster.jpg'})"></div>
  <canvas id="hgl" aria-label="{t('Cuisine en 3D : la caméra fait le tour de l’îlot et le comptoir change de matériau', '3D kitchen: the camera circles the island and the countertop changes material')}"></canvas>
