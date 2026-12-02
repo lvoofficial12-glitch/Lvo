@@ -71,6 +71,7 @@ export function init(canvas, o) {
     }
     return m;
   };
+  MATS.forEach(m => stone(m.k));
   let meshA = null, meshB = null, cur = 0, target = 0, sweepT = 1, sweeping = false;
   let ready = false;
   const gl = new GLTFLoader(mgr);
@@ -138,9 +139,17 @@ export function init(canvas, o) {
     for (const [k, v] of Object.entries(glossy)) { MAT[k].envMap = env; MAT[k].envMapIntensity = v; MAT[k].needsUpdate = true; }
     scene.userData.env = env;
     [meshA, meshB].forEach(m => { m.material.envMap = env; m.material.envMapIntensity = 1.0; m.material.needsUpdate = true; });
-    ready = true; tStart = performance.now(); o.onReady && o.onReady();
+    if (o.prep) {
+    // tout préparer d'avance (textures envoyées à la carte graphique, matériaux compilés) : aucune saccade aux changements
+    MATS.forEach(m => { MC_[m.k] = { a: counterMat(m.k, false), b: counterMat(m.k, true) }; [MC_[m.k].a, MC_[m.k].b].forEach(x => { x.envMap = env; x.envMapIntensity = 1.0; }); });
+    const keepA = meshA.material, keepB = meshB.material, vis = meshB.visible; meshB.visible = true;
+    MATS.forEach(m => { const st = stone(m.k); renderer.initTexture(st.map); renderer.initTexture(st.normalMap); meshA.material = MC_[m.k].a; meshB.material = MC_[m.k].b; renderer.compile(scene, cam); });
+    meshA.material = MC_[MATS[0].k].a; meshB.material = MC_[MATS[0].k].b; meshB.visible = vis; keepA.dispose(); keepB.dispose();
+    }
+    ready = true; tStart = performance.now(); lastCh = tStart; o.onReady && o.onReady();
   };
-  const setCounter = (mesh, k, top) => { const nm = counterMat(k, top); nm.envMap = scene.userData.env; nm.envMapIntensity = 1.0; mesh.material.dispose(); mesh.material = nm; };
+  const MC_ = {};
+  const setCounter = (mesh, k, top) => { if (MC_[k]) { mesh.material = top ? MC_[k].b : MC_[k].a; return; } const nm = counterMat(k, top); nm.envMap = scene.userData.env; nm.envMapIntensity = 1.0; mesh.material = nm; };
   // caméra
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   // points de passage : plan large → gros plan rasant sur le comptoir → arrière de l'îlot → gros plan → côté fenêtre → tabourets → plan large
@@ -152,7 +161,7 @@ export function init(canvas, o) {
   const PATH = new THREE.CatmullRomCurve3(KP.map(k => k[0]), false, 'centripetal'), TGT = new THREE.CatmullRomCurve3(KP.map(k => k[1]), false, 'centripetal');
   const FOVK = [2, 0, -8, -10, -2, 1, -8, -10, -3, -1, 0, 2];
   const fovAt = u => { const f = u * (FOVK.length - 1), i = Math.floor(f), t = f - i; const a = FOVK[i], b = FOVK[Math.min(FOVK.length - 1, i + 1)]; return a + (b - a) * t * t * (3 - 2 * t); };
-  let pT = 0, pC = 0, intro = 0, t0 = performance.now(), tStart = 0;
+  let pT = 0, pC = 0, intro = 0, t0 = performance.now(), tStart = 0, lastCh = Infinity, nextS = 0;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
@@ -186,7 +195,11 @@ export function init(canvas, o) {
     // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
     const u = Math.max(0, Math.min(0.9999, pC));
     let pos, tgt;
-    if (o.orbit) {
+    if (o.fixed) {
+      const k = (now - tStart) / 1000;
+      pos = new THREE.Vector3(2.05 + Math.sin(k * 0.35) * 0.22, 1.26 + Math.sin(k * 0.23) * 0.04, 1.3 + Math.cos(k * 0.35) * 0.12);
+      tgt = new THREE.Vector3(-0.35 + Math.sin(k * 0.35) * 0.1, 0.88, -0.05);
+    } else if (o.orbit) {
       // orbite continue autour de l'îlot, cadrée sur le comptoir
       const th = -0.35 + (now - tStart) / 1000 * (Math.PI * 2 / o.orbit);
       pos = new THREE.Vector3(2.65 * Math.cos(th), 1.42 + 0.12 * Math.sin(th * 2), -2.05 * Math.sin(th) + 0.05);
@@ -197,10 +210,11 @@ export function init(canvas, o) {
     cam.position.copy(pos);
     tgt.x += mouse.x * 0.22; tgt.y -= mouse.y * 0.12;
     cam.lookAt(tgt);
-    cam.fov = o.orbit ? baseFov - 2 : baseFov + fovAt(u) * (baseFov / 48); cam.updateProjectionMatrix();
+    cam.fov = o.fixed ? baseFov - 6 : o.orbit ? baseFov - 2 : baseFov + fovAt(u) * (baseFov / 48); cam.updateProjectionMatrix();
     beamU.uT.value = now / 1000; beamU.uCam.value.copy(cam.position); fin.uniforms.uT.value = (now % 1000) / 10;
     // matériaux
-    const s = o.cycle ? Math.floor(Math.max(0, now - tStart) / o.cycle) % MATS.length : stateOf(pC);
+    if (o.cycle && o.prep && !sweeping && now - lastCh >= o.cycle) { lastCh = now; nextS = (cur + 1) % MATS.length; }
+    const s = o.cycle ? (o.prep ? nextS : Math.floor(Math.max(0, now - tStart) / o.cycle) % MATS.length) : stateOf(pC);
     if (s !== target && !sweeping) {
       target = s; sweeping = true; sweepT = 0;
       setCounter(meshB, MATS[target].k, true); meshB.visible = true; sweepU.uDir.value = o.cycle ? 1 : target > cur ? 1 : -1;
@@ -210,7 +224,7 @@ export function init(canvas, o) {
       sweepT = Math.min(1, sweepT + dt / (o.sweep || 1.5));
       const e = sweepT < 0.5 ? 4 * sweepT ** 3 : 1 - Math.pow(-2 * sweepT + 2, 3) / 2;
       sweepU.uS.value = e * 1.1;
-      if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; }
+      if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; lastCh = now; }
     }
     composer.render();
   }

@@ -236,13 +236,16 @@
       requestAnimationFrame(loop);
       return { setProgress: () => {} };
     };
+    // version B (?hero=b) : caméra fixe en gros plan, image affichée tout de suite, aucun écran de chargement
+    const HB = new URLSearchParams(location.search).get('hero') === 'b';
+    if (HB) { if (loader) loader.style.display = 'none'; fall.style.backgroundImage = `url(${MC.base}k360/poster-b.jpg?v=${hero.dataset.fv || 2})`; fall.style.opacity = 1; fall.style.transition = 'opacity 1.4s'; setTimeout(() => reveal(), 30); }
     const go = () => {
       if (hero.dataset.video) { H3 = autoplay(); return; }
       // mode auto : la caméra tourne seule (orbite) et les matériaux changent toutes les 1,9 s
       if (hero.dataset.film) { H3 = film(); return; }
       if (!window.Hero360) return fail();
       try {
-        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18, noWindows: !!hero.dataset.auto, orbit: hero.dataset.auto ? 11 : 0, cycle: hero.dataset.auto ? 1900 : 0, sweep: hero.dataset.auto ? 0.85 : 1.5,
+        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18, noWindows: !!hero.dataset.auto, fixed: HB, prep: HB, orbit: hero.dataset.auto ? 11 : 0, cycle: hero.dataset.auto ? 1900 : 0, sweep: hero.dataset.auto ? 0.85 : 1.5,
           onProgress: f => { if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); },
           onState: i => setState(i, true),
           onReady: () => { fall.style.opacity = 0; reveal(); } });
