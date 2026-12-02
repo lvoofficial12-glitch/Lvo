@@ -238,7 +238,7 @@
     };
     const go = () => {
       if (hero.dataset.video) { H3 = autoplay(); return; }
-      if (hero.dataset.auto) setTimeout(() => { const T = 44000, t0 = performance.now(); const run = now => { requestAnimationFrame(run); if (H3) H3.setProgress(0.5 - 0.5 * Math.cos(((now - t0) % T) / T * Math.PI * 2)); }; requestAnimationFrame(run); }, 2600);
+      if (hero.dataset.auto) setTimeout(() => { const T = 26000, t0 = performance.now() - 1200; const run = now => { requestAnimationFrame(run); const x = ((now - t0) % T) / T, e = x < 0.5 ? x * 2 : 2 - x * 2; if (H3) H3.setProgress(Math.min(1, Math.max(0, e))); }; requestAnimationFrame(run); }, 300);
       if (hero.dataset.film) { H3 = film(); return; }
       if (!window.Hero360) return fail();
       try {

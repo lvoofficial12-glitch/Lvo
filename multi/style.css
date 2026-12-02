@@ -1100,3 +1100,17 @@ body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,
 .hero3d.photo.h360.hvideo { height: 100vh; }
 .hvideo .hcard { border-radius: 0; transform: none !important; }
 .hvideo .scrollhint { cursor: pointer; }
+
+/* ===== v13 : héros auto — titre et sous-titre mieux placés ===== */
+.hvideo .hshade { background: linear-gradient(0deg, rgba(14,13,12,.72) 0%, rgba(14,13,12,.35) 26%, rgba(14,13,12,0) 50%), linear-gradient(90deg, rgba(14,13,12,.28) 0%, rgba(14,13,12,0) 45%) !important; }
+.hvideo .hintro { left: var(--pad); right: var(--pad); bottom: 56px; max-width: none; }
+.hvideo .htitle { font-size: clamp(56px, 7vw, 122px); line-height: .92; margin: 14px 0 22px; white-space: nowrap; }
+.hvideo .hrow { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+.hvideo .hsub { margin: 0; max-width: 40ch; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.5; color: rgba(245,242,237,.9); }
+.hvideo .hctas { display: flex; gap: 12px; }
+.hvideo .hctas .hg { background: transparent; color: #f5f2ed; border-color: rgba(245,242,237,.55); }
+.hvideo .hctas .hg:hover { background: rgba(245,242,237,.12); }
+.hvideo .hmat { bottom: 120px; }
+.hvideo .hprog { left: auto; right: var(--pad); bottom: 70px; }
+.hvideo .scrollhint { display: none; }
+.hero3d.photo.hvideo .hintro .hctas .btn.hg { background: rgba(20,18,16,.25); color: #f5f2ed; border: 1px solid rgba(245,242,237,.6); backdrop-filter: blur(6px); }

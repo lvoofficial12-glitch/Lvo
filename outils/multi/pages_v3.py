@@ -46,10 +46,10 @@ def tex_bg(k, a, small=False):
 def page_index(p):
     t = p.t; a = p.a
     hero_intro = f'''<div class="hintro" id="hintro">
-  <span class="eyebrow hl">{t('Sherbrooke · depuis 2008', 'Sherbrooke · since 2008')}</span>
+  <span class="eyebrow hl">{t('Centre de coupe · Sherbrooke · depuis 2008', 'Cutting centre · Sherbrooke · since 2008')}</span>
   <h1 class="htitle"><span class="mask"><span>Multi</span></span> <span class="mask"><span><em>Comptoirs</em></span></span></h1>
-  <p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure.', 'Quartz, granite, marble and Dekton, cut and installed to measure.')}</p>
-  <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a></div>
+  <div class="hrow"><p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure en Estrie.', 'Quartz, granite, marble and Dekton, cut and installed to measure in the Eastern Townships.')}</p>
+  <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a><a class="btn ghost hg" href="{p.u("comptoirs")}">{t("Voir les matériaux", "See materials")}</a></div></div>
  </div>'''
     H360 = ['calacatta', 'granit-blanc', 'dekton-noir']
     LMJ = open(os.path.join(ROOT, 'k360', 'lm.json')).read() if os.path.exists(os.path.join(ROOT, 'k360', 'lm.json')) else '{}'
