@@ -56,7 +56,7 @@ export function init(canvas, o) {
   const sweepU = { uS: { value: -1 }, uDir: { value: 1 } };
   const counterMat = (k, top) => {
     const s = stone(k), c = MATS.find(m => m.k === k);
-    const m = new THREE.MeshPhysicalMaterial({ map: s.map, normalMap: s.normalMap, normalScale: new THREE.Vector2(c.n, c.n), roughness: c.rough + 0.15, clearcoat: c.cc ?? 1, clearcoatRoughness: c.ccr ?? 0.04 });
+    const m = new THREE.MeshPhysicalMaterial({ map: s.map, normalMap: s.normalMap, normalScale: new THREE.Vector2(c.n ?? 0.3, c.n ?? 0.3), roughness: (c.rough ?? 0.12) + 0.15, clearcoat: c.cc ?? 1, clearcoatRoughness: c.ccr ?? 0.04 });
     m.lightMap = lightmap('comptoir'); m.lightMapIntensity = LM.comptoir * Math.PI * K;
     if (top) {
       m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1;
@@ -138,7 +138,7 @@ export function init(canvas, o) {
     for (const [k, v] of Object.entries(glossy)) { MAT[k].envMap = env; MAT[k].envMapIntensity = v; MAT[k].needsUpdate = true; }
     scene.userData.env = env;
     [meshA, meshB].forEach(m => { m.material.envMap = env; m.material.envMapIntensity = 1.0; m.material.needsUpdate = true; });
-    ready = true; o.onReady && o.onReady();
+    ready = true; tStart = performance.now(); o.onReady && o.onReady();
   };
   const setCounter = (mesh, k, top) => { const nm = counterMat(k, top); nm.envMap = scene.userData.env; nm.envMapIntensity = 1.0; mesh.material.dispose(); mesh.material = nm; };
   // caméra
@@ -152,7 +152,7 @@ export function init(canvas, o) {
   const PATH = new THREE.CatmullRomCurve3(KP.map(k => k[0]), false, 'centripetal'), TGT = new THREE.CatmullRomCurve3(KP.map(k => k[1]), false, 'centripetal');
   const FOVK = [2, 0, -8, -10, -2, 1, -8, -10, -3, -1, 0, 2];
   const fovAt = u => { const f = u * (FOVK.length - 1), i = Math.floor(f), t = f - i; const a = FOVK[i], b = FOVK[Math.min(FOVK.length - 1, i + 1)]; return a + (b - a) * t * t * (3 - 2 * t); };
-  let pT = 0, pC = 0, intro = 0, t0 = performance.now();
+  let pT = 0, pC = 0, intro = 0, t0 = performance.now(), tStart = 0;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
@@ -185,23 +185,29 @@ export function init(canvas, o) {
     intro = Math.min(1, intro + dt / 1.2); const ie = 1 - Math.pow(1 - intro, 3);
     // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
     const u = Math.max(0, Math.min(0.9999, pC));
-    const pos = PATH.getPoint(u), tgt = TGT.getPoint(u);
+    let pos, tgt;
+    if (o.orbit) {
+      // orbite continue autour de l'îlot, cadrée sur le comptoir
+      const th = -0.35 + (now - tStart) / 1000 * (Math.PI * 2 / o.orbit);
+      pos = new THREE.Vector3(2.65 * Math.cos(th), 1.42 + 0.12 * Math.sin(th * 2), -2.05 * Math.sin(th) + 0.05);
+      tgt = new THREE.Vector3(0.25 * Math.cos(th + 0.6), 0.86, 0.05);
+    } else { pos = PATH.getPoint(u); tgt = TGT.getPoint(u); }
     pos.y += (1 - ie) * 0.35; pos.x += (1 - ie) * 0.4;
     pos.y += Math.sin(now * 0.0005) * 0.012; pos.x += Math.sin(now * 0.00037) * 0.015;
     cam.position.copy(pos);
     tgt.x += mouse.x * 0.22; tgt.y -= mouse.y * 0.12;
     cam.lookAt(tgt);
-    cam.fov = baseFov + fovAt(u) * (baseFov / 48); cam.updateProjectionMatrix();
+    cam.fov = o.orbit ? baseFov - 2 : baseFov + fovAt(u) * (baseFov / 48); cam.updateProjectionMatrix();
     beamU.uT.value = now / 1000; beamU.uCam.value.copy(cam.position); fin.uniforms.uT.value = (now % 1000) / 10;
     // matériaux
-    const s = stateOf(pC);
+    const s = o.cycle ? Math.floor(Math.max(0, now - tStart) / o.cycle) % MATS.length : stateOf(pC);
     if (s !== target && !sweeping) {
       target = s; sweeping = true; sweepT = 0;
-      setCounter(meshB, MATS[target].k, true); meshB.visible = true; sweepU.uDir.value = target > cur ? 1 : -1;
+      setCounter(meshB, MATS[target].k, true); meshB.visible = true; sweepU.uDir.value = o.cycle ? 1 : target > cur ? 1 : -1;
       onState(target);
     }
     if (sweeping) {
-      sweepT = Math.min(1, sweepT + dt / 1.5);
+      sweepT = Math.min(1, sweepT + dt / (o.sweep || 1.5));
       const e = sweepT < 0.5 ? 4 * sweepT ** 3 : 1 - Math.pow(-2 * sweepT + 2, 3) / 2;
       sweepU.uS.value = e * 1.1;
       if (sweepT >= 1) { setCounter(meshA, MATS[target].k, false); meshB.visible = false; cur = target; sweeping = false; sweepU.uS.value = -1; }

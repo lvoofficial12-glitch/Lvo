@@ -51,7 +51,7 @@ def page_index(p):
   <div class="hrow"><p class="hl hsub">{t('Quartz, granit, marbre et Dekton, coupés et installés sur mesure en Estrie.', 'Quartz, granite, marble and Dekton, cut and installed to measure in the Eastern Townships.')}</p>
   <div class="hl hctas"><a class="btn" href="{p.u("soumission")}">{t("Soumission gratuite", "Free quote")} {ARROW}</a><a class="btn ghost hg" href="{p.u("comptoirs")}">{t("Voir les matériaux", "See materials")}</a></div></div>
  </div>'''
-    H360 = ['calacatta', 'granit-blanc', 'dekton-noir']
+    H360 = ['calacatta', 'dekton-noir', 'granit-dore', 'quartz-sable', 'noyer', 'granit-blanc']
     LMJ = open(os.path.join(ROOT, 'k360', 'lm.json')).read() if os.path.exists(os.path.join(ROOT, 'k360', 'lm.json')) else '{}'
     FD = os.path.join(ROOT, 'k360', 'film'); FILMN = 121 if os.path.exists(os.path.join(FD, 'f000.jpg')) and False else 0  # film désactivé : on garde la 3D en direct (v11)
     FATTR = ' data-auto="1"'  # héros : la 3D joue seule (aller-retour autour de l'îlot), le scroll passe à la section suivante
@@ -60,7 +60,7 @@ def page_index(p):
  <canvas id="hgl" aria-label="{t('Cuisine en 3D : la caméra fait le tour de l’îlot et le comptoir change de matériau', '3D kitchen: the camera circles the island and the countertop changes material')}"></canvas>
  <div class="hshade"></div>
  {hero_intro}
- <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 03</span><span class="row"><span class="sw base" id="hmats"></span><span class="v" id="hmatv"></span></span><span class="d" id="hmatd"></span></div>
+ <div class="hmat" id="hmat" aria-live="polite"><span class="k" id="hmatk">01 / 06</span><span class="row"><span class="sw base" id="hmats"></span><span class="v" id="hmatv"></span></span><span class="d" id="hmatd"></span></div>
  <div class="hprog pills" id="hprog">{''.join(f'<i class="pill{" base" if k is None else ""}" style="{"" if k is None else f"background-image:url({a}tex/{k}.jpg)"}"></i>' for k in H360)}</div>
  <div class="scrollhint" id="shint">{t('Défiler', 'Scroll')}<i></i></div></div>
  <div class="loader" id="loader"><div class="lin"><span class="logo"><span class="mk"><i></i><i></i><i></i><i></i></span><span class="tx"><b>MULTI COMPTOIRS</b><small>{t('Centre de coupe', 'Cutting centre')}</small></span></span><div class="lbar"><i id="lbar"></i></div><span class="lpct" id="lpct">0</span></div></div>

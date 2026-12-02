@@ -191,7 +191,7 @@
     setState(0, false);
     const bar = $('#lbar'), pct = $('#lpct');
     let H3 = null, revealed = false;
-    const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.55 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4, cc: 0.6, ccr: 0.1 }].filter(m => KEYS.includes(m.k));
+    const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4, cc: 0.6, ccr: 0.1 }, { k: 'granit-dore', rough: 0.14, n: 0.35, size: 0.9 }, { k: 'quartz-sable', rough: 0.16, n: 0.3, size: 1.0 }, { k: 'noyer', rough: 0.35, n: 0.5, size: 1.3, cc: 0.4, ccr: 0.2 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.55 }].filter(m => KEYS.includes(m.k)).sort((a, b) => KEYS.indexOf(a.k) - KEYS.indexOf(b.k));
     // film rendu en qualité photo (Cycles), images intermédiaires calculées → vidéo fluide parcourue au défilement
     const film = () => {
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.className = 'hvid'; v.setAttribute('aria-hidden', 'true');
@@ -238,11 +238,11 @@
     };
     const go = () => {
       if (hero.dataset.video) { H3 = autoplay(); return; }
-      if (hero.dataset.auto) setTimeout(() => { const T = 15000, t0 = performance.now() - 1500; const run = now => { requestAnimationFrame(run); const x = ((now - t0) % T) / T, e = x < 0.5 ? x * 2 : 2 - x * 2; if (H3) H3.setProgress(Math.min(1, Math.max(0, e))); }; requestAnimationFrame(run); }, 0);
+      // mode auto : la caméra tourne seule (orbite) et les matériaux changent toutes les 1,9 s
       if (hero.dataset.film) { H3 = film(); return; }
       if (!window.Hero360) return fail();
       try {
-        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18, noWindows: !!hero.dataset.auto,
+        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18, noWindows: !!hero.dataset.auto, orbit: hero.dataset.auto ? 11 : 0, cycle: hero.dataset.auto ? 1900 : 0, sweep: hero.dataset.auto ? 0.85 : 1.5,
           onProgress: f => { if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); },
           onState: i => setState(i, true),
           onReady: () => { fall.style.opacity = 0; reveal(); } });
@@ -283,7 +283,13 @@
       addEventListener('wheel', e => { if (e.deltaY > 0 && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } }, { passive: false });
       addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' '].includes(e.key) && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } });
       if (hint) hint.addEventListener('click', jump);
-    } else if (hero.dataset.auto) { /* défilement normal */ }
+    } else if (hero.dataset.auto) {
+      // défilement normal, avec une sortie douce : la 3D glisse plus lentement que la page et le texte s'efface
+      if (hasG) {
+        gsap.to(card, { yPercent: 22, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to('#hintro, #hmat, #hprog', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '60% top', scrub: true } });
+      }
+    }
     else if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });
   }

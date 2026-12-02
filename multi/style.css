@@ -1098,7 +1098,7 @@ body[data-page="pros"] .hdr:not(.scrolled) .burger { border-color: rgba(255,255,
 .h360 .hvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
 .hero3d.photo.h360 { height: 320vh; }
 .hero3d.photo.h360.hvideo { height: 100vh; }
-.hvideo .hcard { border-radius: 0; transform: none !important; }
+.hvideo .hcard { border-radius: 0; }
 .hvideo .scrollhint { cursor: pointer; }
 
 /* ===== v13 : héros auto — titre et sous-titre mieux placés ===== */
