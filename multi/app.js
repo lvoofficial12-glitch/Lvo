@@ -192,7 +192,42 @@
     const bar = $('#lbar'), pct = $('#lpct');
     let H3 = null, revealed = false;
     const MATS = [{ k: 'calacatta', rough: 0.12, n: 0.25, size: 1.5 }, { k: 'granit-blanc', rough: 0.14, n: 0.35, size: 0.55 }, { k: 'dekton-noir', rough: 0.22, n: 0.3, size: 1.4, cc: 0.6, ccr: 0.1 }].filter(m => KEYS.includes(m.k));
+    // film rendu en qualité photo (Cycles) : une image par pas de défilement, fondu entre deux images
+    const film = (n) => {
+      const ctx = canvas.getContext('2d'), imgs = new Array(n), ok = new Array(n).fill(false);
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const size = () => { canvas.width = canvas.clientWidth * dpr | 0; canvas.height = canvas.clientHeight * dpr | 0; };
+      size(); addEventListener('resize', size);
+      const order = []; [8, 4, 2, 1].forEach(st => { for (let i = 0; i < n; i += st) if (!order.includes(i)) order.push(i); });
+      if (!order.includes(n - 1)) order.splice(1, 0, n - 1);
+      let loaded = 0, first = order.filter(i => i % 8 === 0 || i === n - 1).length, started = false;
+      const near = i => { for (let d = 0; d < n; d++) { if (i - d >= 0 && ok[i - d]) return i - d; if (i + d < n && ok[i + d]) return i + d; } return -1; };
+      let k = 0; const PAR = 6;
+      const next = () => { if (k >= order.length) return; const i = order[k++]; const im = new Image(); im.decoding = 'async';
+        const done = good => { if (good) { imgs[i] = im; ok[i] = true; } loaded++; if (!started) { const f = Math.min(1, loaded / first); if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); if (loaded >= first) { started = true; fall.style.opacity = 0; reveal(); } } next(); };
+        im.onload = () => done(true); im.onerror = () => done(false); im.src = `${MC.base}k360/film/f${String(i).padStart(3, '0')}.jpg?v=${hero.dataset.fv || 1}`; };
+      for (let j = 0; j < PAR; j++) next();
+      let pT = 0, pC = 0, mx = 0, my = 0, tx = 0, ty = 0, shown = -1;
+      addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+      const cover = (im, a) => { const cw = canvas.width, ch = canvas.height, s = Math.max(cw / im.width, ch / im.height) * 1.04, w = im.width * s, h = im.height * s;
+        ctx.globalAlpha = a; ctx.drawImage(im, (cw - w) / 2 - mx * cw * 0.012, (ch - h) / 2 - my * ch * 0.012, w, h); };
+      const stateOf = p => p < 0.23 ? 0 : p < 0.6 ? 1 : 2;
+      const loop = () => {
+        requestAnimationFrame(loop);
+        pC += (pT - pC) * 0.12; mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+        const f = pC * (n - 1), i0 = Math.floor(f), t = f - i0;
+        const a = near(i0), b = near(Math.min(n - 1, i0 + 1));
+        if (a < 0) return;
+        if (canvas.width !== (canvas.clientWidth * dpr | 0) || canvas.height !== (canvas.clientHeight * dpr | 0)) size();
+        ctx.globalAlpha = 1; cover(imgs[a], 1);
+        if (b >= 0 && b !== a && t > 0.02) cover(imgs[b], b > a ? t : 1 - t);
+        const st = stateOf(pC); if (st !== shown) { shown = st; setState(st, true); }
+      };
+      requestAnimationFrame(loop);
+      return { setProgress: p => { pT = p; } };
+    };
     const go = () => {
+      if (hero.dataset.film) { H3 = film(+hero.dataset.film); return; }
       if (!window.Hero360) return fail();
       try {
         H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18,
@@ -203,7 +238,7 @@
       if (!H3) fail();
     };
     const fail = () => { H.classList.add('nogl'); reveal(); };
-    if (document.readyState === 'complete' || window.Hero360) go(); else addEventListener('load', go);
+    if (hero.dataset.film || document.readyState === 'complete' || window.Hero360) go(); else addEventListener('load', go);
     setTimeout(() => { if (!revealed) reveal(); }, 15000);
     function reveal() {
       if (revealed) return; revealed = true;
