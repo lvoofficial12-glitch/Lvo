@@ -84,19 +84,17 @@ export function init(canvas, o) {
     scene.add(g.scene);
     meshB = meshA.clone(); meshB.material = counterMat(MATS[0].k, true); meshB.visible = false; meshB.renderOrder = 2; meshA.parent.add(meshB);
     // ciel derrière la fenêtre et la porte-patio
-    // vraie vue sur le jardin (un peu floue et lumineuse, comme une photo d'intérieur)
-    const view = (img, w, h) => new THREE.MeshBasicMaterial({ map: tex(`${base}k360/${img}`, true, 1), color: new THREE.Color(1.35, 1.35, 1.35) });
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.72), view('jardin.jpg')); win.position.set(-4.45, 1.62, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
-    const door = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.85), view('jardin-p.jpg')); door.position.set(-0.1, 1.25, 3.95); door.rotation.y = Math.PI; scene.add(door);
-    // cadres noirs de la fenêtre et de la porte-patio
-    const fm = new THREE.MeshStandardMaterial({ color: '#1b1b1c', roughness: 0.5, emissive: '#2a2a2a' });
-    const bar = (x0, x1, y0, y1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), fm); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); scene.add(m); };
-    const W = 0.05;
-    for (const yb of [-1.6, -0.6, 0.4, 1.4]) bar(-4.09, -4.02, 0.95, 2.35, -yb - W / 2, -yb + W / 2);
-    for (const zz of [0.95, 2.35 - W]) bar(-4.09, -4.02, zz, zz + W, -1.4, 1.6);
-    for (const xb of [-1.7, -0.1, 1.5]) bar(xb - W / 2, xb + W / 2, 0, 2.35, 3.53, 3.6);
-    bar(-1.7, 1.5, 2.35 - W, 2.35, 3.53, 3.6);
-    addBeams();
+    // fenêtre et porte-patio retirées : on bouche les ouvertures avec un mur
+    if (!o.noWindows) {
+      const view = img => new THREE.MeshBasicMaterial({ map: tex(`${base}k360/${img}`, true, 1), color: new THREE.Color(1.35, 1.35, 1.35) });
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.72), view('jardin.jpg')); win.position.set(-4.45, 1.62, 0.1); win.rotation.y = Math.PI / 2; scene.add(win);
+      const door = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.85), view('jardin-p.jpg')); door.position.set(-0.1, 1.25, 3.95); door.rotation.y = Math.PI; scene.add(door);
+    } else {
+      const wm = new THREE.MeshBasicMaterial({ color: o.wallColor || '#e3c8ab' });
+      const w1 = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.6), wm); w1.position.set(-3.999, 1.65, 0.1); w1.rotation.y = Math.PI / 2; scene.add(w1);
+      const w2 = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), wm); w2.position.set(-0.1, 1.2, 3.499); w2.rotation.y = Math.PI; scene.add(w2);
+    }
+    if (!o.noWindows) addBeams();
   });
   // ---------- rayons de soleil par la fenêtre + poussière qui flotte ----------
   const SUN = new THREE.Vector3(0.749, -0.53, -0.398).normalize();
@@ -184,7 +182,7 @@ export function init(canvas, o) {
     const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
     pC += (pT - pC) * (1 - Math.pow(0.00005, dt));
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-    intro = Math.min(1, intro + dt / 2.6); const ie = 1 - Math.pow(1 - intro, 3);
+    intro = Math.min(1, intro + dt / 1.2); const ie = 1 - Math.pow(1 - intro, 3);
     // trajectoire de cinéma autour de l'îlot (gros plans au moment des changements de matériau)
     const u = Math.max(0, Math.min(0.9999, pC));
     const pos = PATH.getPoint(u), tgt = TGT.getPoint(u);

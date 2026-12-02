@@ -238,11 +238,11 @@
     };
     const go = () => {
       if (hero.dataset.video) { H3 = autoplay(); return; }
-      if (hero.dataset.auto) setTimeout(() => { const T = 26000, t0 = performance.now() - 1200; const run = now => { requestAnimationFrame(run); const x = ((now - t0) % T) / T, e = x < 0.5 ? x * 2 : 2 - x * 2; if (H3) H3.setProgress(Math.min(1, Math.max(0, e))); }; requestAnimationFrame(run); }, 300);
+      if (hero.dataset.auto) setTimeout(() => { const T = 15000, t0 = performance.now() - 1500; const run = now => { requestAnimationFrame(run); const x = ((now - t0) % T) / T, e = x < 0.5 ? x * 2 : 2 - x * 2; if (H3) H3.setProgress(Math.min(1, Math.max(0, e))); }; requestAnimationFrame(run); }, 0);
       if (hero.dataset.film) { H3 = film(); return; }
       if (!window.Hero360) return fail();
       try {
-        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18,
+        H3 = Hero360.init(canvas, { base: MC.base, lm: LM, mats: MATS, exposure: 1.18, noWindows: !!hero.dataset.auto,
           onProgress: f => { if (bar) bar.style.transform = `scaleX(${f})`; if (pct) pct.textContent = Math.round(f * 100); },
           onState: i => setState(i, true),
           onReady: () => { fall.style.opacity = 0; reveal(); } });
@@ -258,10 +258,10 @@
       lockScroll(false);
       gsap.timeline()
         .to($('.lin', loader), { opacity: 0, y: -12, duration: 0.45, ease: 'power2.in' })
-        .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.25, ease: 'expo.inOut', onComplete: () => loader.remove() }, 0.25)
-        .from($$('.htitle .mask > span'), { yPercent: 115, duration: 1.4, ease: 'expo.out', stagger: 0.09 }, 0.95)
-        .from($$('.hintro .hl'), { opacity: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 1.15)
-        .from(['#hmat', '#hprog', '#shint'], { opacity: 0, y: 10, duration: 1, stagger: 0.08 }, 1.4);
+        .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'expo.inOut', onComplete: () => loader.remove() }, 0.1)
+        .from($$('.htitle .mask > span'), { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 0.45)
+        .from($$('.hintro .hl'), { opacity: 0, y: 22, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.6)
+        .from(['#hmat', '#hprog', '#shint'], { opacity: 0, y: 10, duration: 0.8, stagger: 0.06 }, 0.75);
     }
     if (hasG) lockScroll(true); else loader && loader.remove();
     const introEl = $('#hintro'), hint = $('#shint');
@@ -275,7 +275,7 @@
       if (card) { card.style.transform = `scale(${1 - ee * 0.14})`; card.style.borderRadius = `${ee * 32}px`; }
       if (!H3) setState(Math.min(KEYS.length - 1, Math.floor(Math.min(1, p / P3) * KEYS.length)), true);
     };
-    if (hero.dataset.video || hero.dataset.auto) {
+    if (hero.dataset.video) {
       // un coup de molette vers le bas dans le héros : on glisse directement à la section suivante
       let jumping = false;
       const jump = () => { if (jumping || scrollY > hero.offsetHeight * 0.5) return; jumping = true; const y = hero.offsetTop + hero.offsetHeight - 70;
@@ -283,7 +283,8 @@
       addEventListener('wheel', e => { if (e.deltaY > 0 && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } }, { passive: false });
       addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' '].includes(e.key) && scrollY < hero.offsetHeight * 0.5) { e.preventDefault(); jump(); } });
       if (hint) hint.addEventListener('click', jump);
-    } else if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
+    } else if (hero.dataset.auto) { /* défilement normal */ }
+    else if (hasG) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: st => update(st.progress) });
     else addEventListener('scroll', () => { const r = hero.getBoundingClientRect(); update(Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)))); }, { passive: true });
   }
 
