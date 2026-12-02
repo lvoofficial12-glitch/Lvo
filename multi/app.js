@@ -239,9 +239,41 @@
     // version B (?hero=b) : caméra fixe en gros plan, image affichée tout de suite, aucun écran de chargement
     const HQ = new URLSearchParams(location.search).get('hero'), HB = HQ === 'b';
     // par défaut : vraie vidéo de cuisine (Pexels, licence libre). ?hero=3d → cuisine 3D qui tourne, ?hero=b → 3D en gros plan
-    if (!HQ && hero.dataset.vsrc) { hero.dataset.video = hero.dataset.vsrc; hero.classList.add('realvid'); }
+    if ((!HQ || HQ === 'photo') && hero.dataset.vsrc) { hero.dataset.video = hero.dataset.vsrc; hero.dataset.mont = HQ === 'photo' ? 'photo' : 'video'; hero.classList.add('realvid'); }
+    // montage : plusieurs plans enchaînés en fondu, léger zoom lent, une légende par plan
+    const montage = kind => {
+      const PX = id => `https://videos.pexels.com/video-files/${id}/${id}-hd_1920_1080_30fps.mp4`;
+      const SH = kind === 'photo'
+        ? [['img/h-quartz.jpg', 'Quartz'], ['img/h-marbre.jpg', 'Îlot en cascade'], ['img/h-granit.jpg', 'Granit'], ['img/h-dekton.jpg', 'Dekton'], ['img/cuisine-blanche.jpg', 'Coupé sur mesure'], ['img/cuisine-chaude.jpg', 'Installé en Estrie']]
+        : [[PX('15887298'), 'Granit', 0], [PX('19227878'), 'Quartz', 1], [PX('3444432'), 'Coupé sur mesure', 0], [PX('19227875'), 'Îlots et comptoirs', 1], [PX('3444430'), 'Installé en Estrie', 0]];
+      const box = document.createElement('div'); box.className = 'mont'; canvas.replaceWith(box);
+      const cap = document.createElement('div'); cap.className = 'mcap'; hero.querySelector('.hcard').appendChild(cap);
+      const dots = document.createElement('div'); dots.className = 'mdots'; dots.innerHTML = SH.map(() => '<i></i>').join(''); hero.querySelector('.hcard').appendChild(dots);
+      const DUR = kind === 'photo' ? 4800 : 4600, FADE = 1100;
+      const els = SH.map(([src], i) => {
+        let el;
+        if (kind === 'photo') { el = document.createElement('img'); el.src = (/^https?:/.test(src) ? '' : MC.base) + src; el.decoding = 'async'; }
+        else { el = document.createElement('video'); el.muted = true; el.playsInline = true; el.loop = true; el.preload = i < 2 ? 'auto' : 'metadata'; el.src = src; }
+        el.className = 'mshot'; box.appendChild(el); return el;
+      });
+      let k = -1;
+      const show = () => {
+        const prev = k; k = (k + 1) % SH.length; const el = els[k];
+        if (kind !== 'photo') { try { el.currentTime = 0.3; } catch (e) {} el.play().catch(() => {}); const nx = els[(k + 1) % SH.length]; nx.preload = 'auto'; }
+        el.style.zIndex = 2; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+        if (prev >= 0) { els[prev].style.zIndex = 1; setTimeout(() => { els[prev].classList.remove('on'); if (kind !== 'photo') els[prev].pause(); }, FADE + 50); }
+        cap.innerHTML = `<span>${SH[k][1]}</span>`; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+        $$('i', dots).forEach((d, j) => d.classList.toggle('on', j === k));
+      };
+      const start = () => { fall.style.opacity = 0; reveal(); show(); setInterval(show, DUR); };
+      const first = els[0];
+      if (kind === 'photo') { first.complete ? start() : (first.onload = start, setTimeout(() => { if (k < 0) start(); }, 4000)); }
+      else { first.addEventListener('canplay', () => { if (k < 0) start(); }, { once: true }); setTimeout(() => { if (k < 0) start(); }, 6000); }
+      return { setProgress: () => {} };
+    };
     if (HB) { if (loader) loader.style.display = 'none'; fall.style.backgroundImage = `url(${MC.base}k360/poster-b.jpg?v=${hero.dataset.fv || 2})`; fall.style.opacity = 1; fall.style.transition = 'opacity 1.4s'; setTimeout(() => reveal(), 30); }
     const go = () => {
+      if (hero.dataset.mont) { H3 = montage(hero.dataset.mont); return; }
       if (hero.dataset.video) { H3 = autoplay(); return; }
       // mode auto : la caméra tourne seule (orbite) et les matériaux changent toutes les 1,9 s
       if (hero.dataset.film) { H3 = film(); return; }
