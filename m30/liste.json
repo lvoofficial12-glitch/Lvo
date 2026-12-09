@@ -1,0 +1,272 @@
+[
+ {
+  "slug": "jonathan-leblanc",
+  "nom": "Construction Jonathan Leblanc",
+  "contact": "Jonathan Leblanc",
+  "ville": "Blainville",
+  "tel": "",
+  "courriel": "jonat0157@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "plancher-classique-2000",
+  "nom": "Plancher Classique 2000",
+  "contact": "José Tremblay",
+  "ville": "Blainville",
+  "tel": "450 419-8546",
+  "courriel": "josetremblay41@hotmail.com",
+  "metier": "plancher"
+ },
+ {
+  "slug": "electricite-michel-bouchard",
+  "nom": "Électricité Michel Bouchard",
+  "contact": "Michel Bouchard",
+  "ville": "Blainville",
+  "tel": "450 437-2060",
+  "courriel": "electricitemichelbouchard@hotmail.com",
+  "metier": "electricite"
+ },
+ {
+  "slug": "entreprises-miracle",
+  "nom": "Les Entreprises Miracle",
+  "contact": "Pier-Luc Babin",
+  "ville": "Blainville",
+  "tel": "514 502-4667",
+  "courriel": "lesentreprisesmiracle.inc@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "escalier-sur-mesure",
+  "nom": "Escalier Sur Mesure",
+  "contact": "Marc-André Audet",
+  "ville": "Blainville",
+  "tel": "514 757-7111",
+  "courriel": "escalier.marcandre@hotmail.com",
+  "metier": "escalier"
+ },
+ {
+  "slug": "constructions-rjm",
+  "nom": "Les Constructions RJM",
+  "contact": "Maxime Morin Maheux",
+  "ville": "Blainville",
+  "tel": "514 758-1501",
+  "courriel": "lesconstructionsrjm@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "devsar",
+  "nom": "Devsar Construction",
+  "contact": "Xavier Sarrasin",
+  "ville": "Blainville",
+  "tel": "438 837-9344",
+  "courriel": "devsarconstruction@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "ferrouart",
+  "nom": "Ferrouart",
+  "contact": "Steve Tremblay",
+  "ville": "Chambly",
+  "tel": "514 926-4082",
+  "courriel": "ferronart@hotmail.com",
+  "metier": "fer"
+ },
+ {
+  "slug": "carrelage-beloeil",
+  "nom": "Carrelage Beloeil",
+  "contact": "Stéphane Gagnon",
+  "ville": "Beloeil",
+  "tel": "514 386-4547",
+  "courriel": "carrelagebeloeil@gmail.com",
+  "metier": "ceramique"
+ },
+ {
+  "slug": "habitations-mainville",
+  "nom": "Les Habitations Mainville",
+  "contact": "Marc-André Mainville",
+  "ville": "Chambly",
+  "tel": "",
+  "courriel": "leshabitationsmainville@hotmail.com",
+  "metier": "charpente"
+ },
+ {
+  "slug": "gestion-renovation-sc",
+  "nom": "Gestion et Rénovation SC",
+  "contact": "Sébastien Courchesne",
+  "ville": "Beloeil",
+  "tel": "",
+  "courriel": "gestionrenovationsc@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "construction-ms",
+  "nom": "Construction M.S.",
+  "contact": "Marc Boucher",
+  "ville": "Val-d'Or",
+  "tel": "819 856-9376",
+  "courriel": "marceline97@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "pro-gouttiere-amos",
+  "nom": "Pro Gouttière Amos",
+  "contact": "Carl Charrois",
+  "ville": "Amos",
+  "tel": "819 727-6376",
+  "courriel": "progouttiereamos@hotmail.com",
+  "metier": "gouttiere"
+ },
+ {
+  "slug": "construction-gl",
+  "nom": "Construction GL",
+  "contact": "Gaétan Lapointe",
+  "ville": "Val-d'Or",
+  "tel": "819 825-6466",
+  "courriel": "gate.l@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "maconnerie-amos",
+  "nom": "Maçonnerie Amos",
+  "contact": "Benoît Deshaies",
+  "ville": "Amos",
+  "tel": "819 732-8777",
+  "courriel": "maconnerie.amos@hotmail.com",
+  "metier": "maconnerie"
+ },
+ {
+  "slug": "reno-vision-val-dor",
+  "nom": "Réno-Vision Val-d'Or",
+  "contact": "Maxime Cloutier",
+  "ville": "Val-d'Or",
+  "tel": "819 527-3434",
+  "courriel": "renovision.vd@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "dar-renoplus",
+  "nom": "DAR-Rénoplus",
+  "contact": "Vladimir Stoian",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "514 622-5460",
+  "courriel": "vladimirstoian73@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "entreprises-jsc",
+  "nom": "Les Entreprises J.S.C.",
+  "contact": "Jean-Sébastien Charlebois",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "514 240-4205",
+  "courriel": "entjsc@hotmail.ca",
+  "metier": "general"
+ },
+ {
+  "slug": "toitures-deslauriers",
+  "nom": "Les Toitures Deslauriers",
+  "contact": "Stéphane Deslauriers",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "514 886-9501",
+  "courriel": "lestoituresdeslauriersinc@gmail.com",
+  "metier": "toiture"
+ },
+ {
+  "slug": "renovations-nicolas-rose",
+  "nom": "Les Rénovations Nicolas Rose",
+  "contact": "Nicolas Rose",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "514 884-8431",
+  "courriel": "lespeinturesnrj@hotmail.com",
+  "metier": "peinture"
+ },
+ {
+  "slug": "legros-et-fils",
+  "nom": "Legros et Fils Peintres",
+  "contact": "Francis Legros",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "450 510-4444",
+  "courriel": "legrosetfils@gmail.com",
+  "metier": "peinture"
+ },
+ {
+  "slug": "renovation-andre-provencal",
+  "nom": "Rénovation André Provençal",
+  "contact": "André Provençal",
+  "ville": "Lachute",
+  "tel": "",
+  "courriel": "provencal02@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "construction-r-bedard",
+  "nom": "Construction R. Bédard",
+  "contact": "Richard Bédard",
+  "ville": "Lachute",
+  "tel": "",
+  "courriel": "rbedardinc@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "constructions-theoret",
+  "nom": "Les Constructions Théoret",
+  "contact": "Jean-François Théoret",
+  "ville": "Lachute",
+  "tel": "514 755-3423",
+  "courriel": "constructions.theoret@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "entreprise-jointek",
+  "nom": "Entreprise Jointek",
+  "contact": "Ian Lefebvre",
+  "ville": "Lachute",
+  "tel": "514 823-8397",
+  "courriel": "entreprisejointek@gmail.com",
+  "metier": "joints"
+ },
+ {
+  "slug": "construction-maxime-brunet",
+  "nom": "Construction Maxime Brunet",
+  "contact": "Maxime Brunet",
+  "ville": "Lachute",
+  "tel": "450 512-4702",
+  "courriel": "max_brunet@hotmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "renovation-nouvelle-jeunesse",
+  "nom": "Rénovation Nouvelle Jeunesse",
+  "contact": "Martin Girard",
+  "ville": "Matane",
+  "tel": "418 429-9080",
+  "courriel": "martingirardpersonnel@gmail.com",
+  "metier": "general"
+ },
+ {
+  "slug": "equipe-renovation-2018",
+  "nom": "L'Équipe Rénovation (2018)",
+  "contact": "Patrick St-Gelais",
+  "ville": "Matane",
+  "tel": "418 562-7130",
+  "courriel": "patstgelais@outlook.com",
+  "metier": "general"
+ },
+ {
+  "slug": "construction-4m",
+  "nom": "Construction 4M",
+  "contact": "Luc Plamondon",
+  "ville": "Mashteuiatsh",
+  "tel": "",
+  "courriel": "construction4m@outlook.com",
+  "metier": "general"
+ },
+ {
+  "slug": "constructions-charmi",
+  "nom": "Les Constructions Charmi",
+  "contact": "Jacques Charland",
+  "ville": "Vaudreuil-Dorion",
+  "tel": "450 370-9552",
+  "courriel": "constructioncharmi@hotmail.com",
+  "metier": "general"
+ }
+]
