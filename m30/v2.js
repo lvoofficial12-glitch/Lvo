@@ -29,7 +29,9 @@ if(anim&&W.Lenis){
 }
 
 /* bandeau maquette */
-var demo=d.querySelector('.demo button');if(demo)demo.addEventListener('click',function(){demo.parentNode.remove()});
+var demo=d.querySelector('.demo button');if(demo)demo.addEventListener('click',function(e){e.stopPropagation();demo.parentNode.classList.add('min')});
+var dm=d.querySelector('.demo');if(dm){setTimeout(function(){dm.classList.add('min')},6000);dm.addEventListener('click',function(){if(dm.classList.contains('min')){dm.classList.remove('min');clearTimeout(dm._t);dm._t=setTimeout(function(){dm.classList.add('min')},5000)}})}
+d.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=!q.classList.contains('open');d.querySelectorAll('.qa.open').forEach(function(x){if(x!==q){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')}});q.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');setTimeout(function(){if(window.ScrollTrigger)ScrollTrigger.refresh()},600)})});
 
 /* menu */
 var burger=d.querySelector('.burger');
@@ -121,6 +123,7 @@ if(anim){
   /* cartes qui s'inclinent à la souris */
   if(fine){d.querySelectorAll('.scard').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();G.to(c,{rotateY:((e.clientX-r.left)/r.width-.5)*10,rotateX:-((e.clientY-r.top)/r.height-.5)*10,transformPerspective:800,duration:.4})});c.addEventListener('mouseleave',function(){G.to(c,{rotateX:0,rotateY:0,duration:.6})})})}
   /* ligne des étapes */
+  if(d.querySelector('.qa'))G.from('.qa',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.faq-list',start:'top 85%'}});
   var steps=G.utils.toArray('.step');
   steps.forEach(function(s,i){
     G.from(s,{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 92%'}});
