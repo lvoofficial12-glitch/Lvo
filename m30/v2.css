@@ -293,3 +293,11 @@ form .btn{grid-column:span 2}
 .svc{perspective:1200px}
 .scard{transform-style:preserve-3d}
 @media (max-width:860px){.svc{padding-bottom:70px}.svc-head{margin-bottom:34px}}
+
+/* v4 : étapes en cartes empilées */
+.steps{padding-left:0}
+.steps::before,.steps .bar,.step::before{display:none}
+.step{position:sticky;top:110px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 34px 38px;margin-bottom:26px;box-shadow:0 30px 60px -36px rgba(0,0,0,.35);transform-origin:50% 0}
+.step:nth-child(3){top:126px}.step:nth-child(4){top:142px}.step:nth-child(5){top:158px}
+.step i{margin-bottom:16px}
+@media (max-width:640px){.step{top:84px;padding:26px 22px 30px}.step:nth-child(3){top:96px}.step:nth-child(4){top:108px}.step:nth-child(5){top:120px}}

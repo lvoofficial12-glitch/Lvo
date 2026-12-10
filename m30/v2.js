@@ -121,8 +121,14 @@ if(anim){
   /* cartes qui s'inclinent à la souris */
   if(fine){d.querySelectorAll('.scard').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();G.to(c,{rotateY:((e.clientX-r.left)/r.width-.5)*10,rotateX:-((e.clientY-r.top)/r.height-.5)*10,transformPerspective:800,duration:.4})});c.addEventListener('mouseleave',function(){G.to(c,{rotateX:0,rotateY:0,duration:.6})})})}
   /* ligne des étapes */
-  G.to('.steps .bar',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.steps',start:'top 70%',end:'bottom 60%',scrub:true}});
-  G.utils.toArray('.step').forEach(function(s){G.from(s,{x:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 80%'}})});
+  var steps=G.utils.toArray('.step');
+  steps.forEach(function(s,i){
+    G.from(s,{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 92%'}});
+    var nx=steps[i+1];
+    if(nx)G.to(s,{scale:.93,opacity:.55,ease:'none',scrollTrigger:{trigger:nx,start:'top 85%',end:'top 140px',scrub:true}});
+  });
+  /* héros qui se referme en carte arrondie */
+  G.fromTo('.hero-media',{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(7% 4% 7% 4% round 34px)',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   G.to('.proc-pic img',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.proc-pic',start:'top bottom',end:'bottom top',scrub:true}});
 
   /* galerie : rideau + parallaxe */
