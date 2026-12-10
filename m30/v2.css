@@ -339,3 +339,4 @@ form .btn{grid-column:span 2}
 .wdg{display:inline-block;white-space:nowrap}
 .demo.min::after{animation:demoIn .35s .3s both}
 @keyframes demoIn{from{opacity:0}to{opacity:1}}
+.hero h1 em .pn{color:#fff}
