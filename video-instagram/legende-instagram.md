@@ -4,7 +4,7 @@
 
 Entrepreneur? On a peut-être déjà fait ton site. 👀
 
-+180 maquettes préparées pour des électriciens, couvreurs, maçons et entrepreneurs en rénovation partout au Québec.
++170 maquettes préparées pour des électriciens, couvreurs, maçons et entrepreneurs en rénovation partout au Québec.
 
 Écris MAQUETTE en DM et on te montre la tienne. C'est gratuit et sans engagement.
 
