@@ -267,6 +267,7 @@ HTML = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sites web pour photographes et studios | LVO — The Art of Photography</title>
+<meta name="claude:search" content="Site web immersif et cinématographique pour photographes, studios photo et artistes visuels. On fait défiler la page pour entrer dans un appareil photo 3D, traverser son objectif et découvrir galeries, services, artistes et contact. Ambiance noire de magazine haut de gamme, typographie éditoriale et accent bleu néon. Vitrine d’agence web, portfolio de photographe.">
 <meta name="description" content="LVO conçoit des sites web immersifs pour photographes, studios photo et artistes visuels : portfolio, galeries plein écran, réservation de séances. Sherbrooke, Québec.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050505">
