@@ -13,12 +13,17 @@
 
 <!-- Chargement -->
 <div class="loader" id="loader">
-  <div class="loader__flakes" aria-hidden="true"></div>
-  <div class="loader__inner">
-    <div class="loader__logo"><span>EPOXY</span><b>PB</b></div>
-    <div class="loader__bar"><i id="loadBar"></i></div>
-    <div class="loader__num"><span id="loadNum">0</span>%</div>
-  </div>
+  <svg class="loader__hex" viewBox="0 0 300 120" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+      <path d="M40 20 L70 20 L85 46 L70 72 L40 72 L25 46 Z"/>
+      <path d="M95 46 L125 46 L140 72 L125 98 L95 98 L80 72 Z"/>
+      <path d="M150 20 L180 20 L195 46 L180 72 L150 72 L135 46 Z"/>
+      <path d="M205 46 L235 46 L250 72 L235 98 L205 98 L190 72 Z"/>
+      <path d="M260 20 L290 20 L305 46 L290 72 L260 72 L245 46 Z" transform="translate(-10 0)"/>
+    </g>
+  </svg>
+  <div class="loader__logo"><span>EPOXY</span><b>PB</b></div>
+  <div class="loader__num"><span id="loadNum">0</span>%</div>
 </div>
 
 <div class="cursor" id="cursor"><span></span></div>
@@ -61,28 +66,31 @@
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero__media" id="heroMedia">
-    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="vid/poster.jpg"></video>
+  <div class="hero__stage" id="heroStage">
+    <img src="img/hero.jpg" alt="Garage avec plancher de polyurée lustré" class="hero__fallback" id="heroImg">
+    <canvas id="heroGL"></canvas>
     <div class="hero__shade"></div>
-    <canvas id="flakeCanvas" class="hero__flakes"></canvas>
   </div>
   <div class="hero__content">
-    <div class="hero__kicker reveal-up"><span class="dot"></span>Sherbrooke · Estrie · Polyurée en 1 jour</div>
-    <h1 class="hero__title">
-      <span class="line"><span>Votre garage,</span></span>
-      <span class="line"><span>version <em>salle</em></span></span>
-      <span class="line"><span><em>d'exposition.</em></span></span>
+    <div class="hero__kicker"><span class="dot"></span>Revêtement de plancher · Sherbrooke & Estrie</div>
+    <h1 class="hero__title" id="heroTitle">
+      <span class="ln">Votre garage</span>
+      <span class="ln">mérite de</span>
+      <span class="ln ln--acc">briller.</span>
     </h1>
-    <p class="hero__sub reveal-up">Revêtement de plancher en polyurée posé en une seule journée, avec flocons de vinyle et fini lustré. Garantie écrite de 20 ans sur l'adhérence au béton.</p>
-    <div class="hero__actions reveal-up">
-      <a href="#soumission" class="btn btn--accent btn--lg magnetic"><span>Obtenir ma soumission gratuite</span></a>
-      <a href="tel:+18192127511" class="btn btn--ghost btn--lg magnetic"><span>Appeler · 819-212-7511</span></a>
-    </div>
-    <div class="hero__rating reveal-up">
-      <span class="stars">★★★★★</span><b>5,0</b> sur Google · 5 avis
+    <div class="hero__bottom">
+      <p class="hero__sub hz">Polyurée et flocons de vinyle, posés en une seule journée. Un fini lustré qui résiste au sel, à l'huile et à nos hivers, avec une garantie écrite de 20 ans.</p>
+      <div class="hero__actions hz">
+        <a href="#soumission" class="btn btn--accent btn--lg magnetic"><span>Soumission gratuite</span></a>
+        <a href="tel:+18192127511" class="btn btn--ghost btn--lg magnetic"><span>819-212-7511</span></a>
+      </div>
     </div>
   </div>
-  <div class="hero__scroll"><span>Défilez</span><i></i></div>
+  <a href="#soumission" class="hero__seal hz" aria-label="Soumission gratuite">
+    <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <text><textPath href="#circ">SOUMISSION GRATUITE · SHERBROOKE · ESTRIE · </textPath></text></svg>
+    <span>↘</span>
+  </a>
 </section>
 
 <!-- BANDE -->
@@ -100,57 +108,50 @@
 </section>
 
 <!-- PROCESSUS 3D -->
-<section class="process" id="processus">
-  <div class="process__pin" id="processPin">
-    <div class="process__stage">
-      <canvas id="slabCanvas"></canvas>
-      <div class="process__hud">
-        <span class="hud__label">Coupe du plancher</span>
-        <span class="hud__count"><b id="layerNum">01</b>/06</span>
-      </div>
-      <div class="process__clock" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="fill" id="clockFill"/></svg>
-        <div><b id="clockTxt">7 h</b><small>une journée</small></div>
-      </div>
-    </div>
-    <div class="process__text">
+<section class="proc" id="processus">
+  <div class="proc__pin" id="procPin">
+    <canvas id="procGL"></canvas>
+    <div class="proc__bignum" id="procNum">01</div>
+    <div class="proc__labels" id="procLabels"></div>
+    <div class="proc__head">
       <p class="eyebrow">Le processus</p>
       <h2 class="h2">6 couches.<br><em>1 journée.</em></h2>
-      <ol class="steps" id="steps">
-        <li class="is-on"><span>01</span><div><h3>Préparation de la surface</h3><p>Le béton est meulé pour ouvrir ses pores et assurer une adhérence parfaite.</p></div></li>
-        <li><span>02</span><div><h3>Réparation des fissures</h3><p>Chaque fissure et chaque trou est rempli et nivelé avant la pose.</p></div></li>
-        <li><span>03</span><div><h3>Surfaces verticales</h3><p>Le revêtement remonte sur le bas des murs : plus d'eau ni de sel qui s'infiltre aux joints.</p></div></li>
-        <li><span>04</span><div><h3>Couche de polyurée</h3><p>La couche de base, flexible et ultra résistante, est appliquée sur tout le plancher.</p></div></li>
-        <li><span>05</span><div><h3>Flocons de vinyle</h3><p>Les flocons sont lancés à la main pour un fini texturé, antidérapant, qui cache les saletés.</p></div></li>
-        <li><span>06</span><div><h3>Couche protectrice</h3><p>Une couche finale de polyurée scelle le tout. Fini lustré, prêt à utiliser 3 heures après la pose.</p></div></li>
-      </ol>
     </div>
+    <div class="proc__step" id="procStep">
+      <span class="proc__k" id="procK">Étape 01</span>
+      <h3 id="procT">Préparation de la surface</h3>
+      <p id="procP">Le béton est meulé au diamant pour ouvrir ses pores et assurer une adhérence parfaite.</p>
+    </div>
+    <div class="proc__rail" id="procRail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="proc__clock"><b id="clockTxt">7 h</b><small>une journée de travail</small><div class="proc__bar"><i id="clockBar"></i></div></div>
   </div>
 </section>
 
 <!-- AVANT / APRÈS -->
 <section class="ba" id="avant-apres">
-  <div class="ba__head">
-    <p class="eyebrow">Avant / après</p>
-    <h2 class="h2 split">Le même garage.<br><em>Une autre vie.</em></h2>
-    <p class="ba__lead">Glissez la poignée, puis choisissez un mélange de flocons pour voir le résultat dans ce garage.</p>
-  </div>
-  <div class="ba__wrap" id="baWrap">
-    <img src="img/avant.jpg" alt="Garage avec béton taché et fissuré" class="ba__img" draggable="false">
-    <div class="ba__after" id="baAfter">
-      <img src="img/apres-graphite.jpg" alt="Le même garage avec un plancher de polyurée à flocons" class="ba__img" id="baAfterImg" draggable="false">
+  <div class="ba__pin" id="baPin">
+    <div class="ba__head">
+      <p class="eyebrow">Avant / après</p>
+      <h2 class="h2">Le même garage.<br><em>Une autre vie.</em></h2>
     </div>
-    <div class="ba__handle" id="baHandle"><i></i><span>⟷</span></div>
-    <span class="ba__tag ba__tag--l">Avant</span>
-    <span class="ba__tag ba__tag--r">Après</span>
+    <div class="ba__frame" id="baFrame">
+      <img src="img/ba-avant.jpg" alt="Garage avec béton taché" class="ba__img" draggable="false">
+      <div class="ba__after" id="baAfter">
+        <img src="img/ba-graphite.jpg" alt="Le même garage avec un plancher de polyurée" class="ba__img" id="baAfterImg" draggable="false">
+      </div>
+      <div class="ba__edge" id="baEdge"><i></i><span class="ba__grip">⟷</span><em class="ba__spray"></em></div>
+      <span class="ba__tag ba__tag--l">Avant</span>
+      <span class="ba__tag ba__tag--r">Après</span>
+      <div class="ba__hint" id="baHint">Glissez pour comparer</div>
+    </div>
+    <div class="ba__foot">
+      <div class="blends">
+        <button class="blend is-on" data-b="graphite"><i style="background-image:url(img/ba-graphite.jpg)"></i><span><b>Graphite</b>gris, noir et blanc</span></button>
+        <button class="blend" data-b="granite"><i style="background-image:url(img/ba-granite.jpg)"></i><span><b>Granite</b>beige, brun et crème</span></button>
+      </div>
+      <p class="note">Images de démonstration générées pour cette maquette.</p>
+    </div>
   </div>
-  <div class="blends" id="blends">
-    <button class="blend is-on" data-b="graphite"><i style="--a:#34363a;--b:#9a9ca0;--c:#cfcfcd"></i>Graphite</button>
-    <button class="blend" data-b="granite"><i style="--a:#5a4f45;--b:#9b8c7c;--c:#c4beb0"></i>Granite</button>
-    <button class="blend" data-b="tuxedo"><i style="--a:#18181a;--b:#d3d3d0;--c:#6e6e70"></i>Tuxedo</button>
-    <button class="blend" data-b="nordique"><i style="--a:#2a3240;--b:#8292a2;--c:#c4ccd4"></i>Nordique</button>
-  </div>
-  <p class="note">Simulation créée par LVO à partir d'une photo d'illustration. Les mélanges montrés sont des exemples.</p>
 </section>
 
 <!-- CHIFFRES -->
@@ -166,16 +167,17 @@
   <div class="services__pin" id="servicesPin">
     <div class="services__intro">
       <p class="eyebrow">Services</p>
-      <h2 class="h2">Du plancher<br>aux <em>murs</em>.</h2>
+      <div class="script script--intro" data-w="intro"></div>
+      <h2 class="h2">Tout pour<br>votre <em>garage</em>.</h2>
       <p>Tout pour transformer votre garage, résidentiel ou commercial.</p>
       <div class="services__bar"><i id="servicesBar"></i></div>
     </div>
     <div class="services__track" id="servicesTrack">
-      <article class="card"><div class="card__img"><img src="img/garage-blanc.jpg" alt="" loading="lazy"></div><span class="card__n">01</span><h3>Garage résidentiel</h3><p>Polyurée et flocons de vinyle, posés en une journée. Résiste au sel, à l'huile et aux pneus chauds.</p></article>
-      <article class="card"><div class="card__img"><img src="img/commercial-2.jpg" alt="" loading="lazy"></div><span class="card__n">02</span><h3>Commercial et industriel</h3><p>Ateliers, entrepôts, commerces : un plancher durable, facile à nettoyer et professionnel.</p></article>
-      <article class="card"><div class="card__img"><img src="img/garage-ouvert.jpg" alt="" loading="lazy"></div><span class="card__n">03</span><h3>Balcons et extérieur</h3><p>Des surfaces extérieures protégées contre l'eau, le gel et le dégel de nos hivers.</p></article>
-      <article class="card"><div class="card__img"><img src="img/armoires.jpg" alt="" loading="lazy"></div><span class="card__n">04</span><h3>Armoires sur mesure</h3><p>Des armoires de garage faites pour votre espace. Tout a enfin sa place.</p></article>
-      <article class="card"><div class="card__img"><img src="img/atelier-vide.jpg" alt="" loading="lazy"></div><span class="card__n">05</span><h3>Rangement mural</h3><p>Libérez le plancher : outils, vélos et équipement accrochés au mur.</p></article>
+      <article class="card"><div class="card__img"><img src="img/ba-graphite.jpg" alt="" loading="lazy"></div><span class="card__n">01</span><div class="script script--card" data-w="c1"></div><h3>Garage résidentiel</h3><p>Polyurée et flocons de vinyle, posés en une journée. Résiste au sel, à l'huile et aux pneus chauds.</p></article>
+      <article class="card"><div class="card__img"><img src="img/commercial-2.jpg" alt="" loading="lazy"></div><span class="card__n">02</span><div class="script script--card" data-w="c2"></div><h3>Commercial et industriel</h3><p>Ateliers, entrepôts, commerces : un plancher durable, facile à nettoyer et professionnel.</p></article>
+      <article class="card"><div class="card__img"><img src="img/insp-balcon.jpg" alt="" loading="lazy"></div><span class="card__n">03</span><div class="script script--card" data-w="c3"></div><h3>Balcons et extérieur</h3><p>Des surfaces extérieures protégées contre l'eau, le gel et le dégel de nos hivers.</p></article>
+      <article class="card"><div class="card__img"><img src="img/armoires.jpg" alt="" loading="lazy"></div><span class="card__n">04</span><div class="script script--card" data-w="c4"></div><h3>Armoires sur mesure</h3><p>Des armoires de garage faites pour votre espace. Tout a enfin sa place.</p></article>
+      <article class="card"><div class="card__img"><img src="img/insp-granite.jpg" alt="" loading="lazy"></div><span class="card__n">05</span><div class="script script--card" data-w="c5"></div><h3>Rangement mural</h3><p>Libérez le plancher : outils, vélos et équipement accrochés au mur.</p></article>
     </div>
   </div>
 </section>
@@ -210,38 +212,44 @@
 </section>
 
 <!-- AVIS -->
-<section class="reviews" id="avis">
-  <div class="reviews__score">
-    <b>5,0</b>
-    <span class="stars">★★★★★</span>
-    <p>Note Google · 5 avis</p>
-  </div>
-  <div class="reviews__list">
-    <blockquote class="review">
-      <p>« Superbe réalisation de l'équipe de Époxy PB Zone Garage Estrie. Travail réalisé à la perfection et plein de conseils pertinent pour préserver le fini du plancher. Je recommande sans hésitation! »</p>
-      <cite>Benjamin Chouinard · Google</cite>
-    </blockquote>
-    <blockquote class="review">
-      <p>« Service courtois, professionnel et résultat splendide! Mon garage vient de recevoir un bel upgrade! »</p>
-      <cite>Chris Rime · Google</cite>
-    </blockquote>
+<section class="rev" id="avis">
+  <div class="rev__pin" id="revPin">
+    <div class="rev__glow"></div>
+    <div class="rev__score">
+      <p class="eyebrow">Avis Google</p>
+      <div class="rev__num"><b id="revNum">0,0</b><span>/5</span></div>
+      <div class="rev__stars" id="revStars">
+        <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+      </div>
+      <p class="rev__meta">5 avis · 100 % 5 étoiles</p>
+      <div class="script script--rev" data-w="rev"></div>
+    </div>
+    <div class="rev__ring" id="revRing">
+      <article class="rc"><div class="rc__top"><span class="rc__av">BC</span><div><b>Benjamin Chouinard</b><small>★★★★★ · Google</small></div></div><p>« Superbe réalisation de l'équipe de Époxy PB Zone Garage Estrie. Travail réalisé à la perfection et plein de conseils pertinent pour préserver le fini du plancher. Je recommande sans hésitation! »</p></article>
+      <article class="rc rc--acc"><div class="rc__big">5,0</div><p>Note moyenne sur Google, 5 avis sur 5 à cinq étoiles.</p></article>
+      <article class="rc"><div class="rc__top"><span class="rc__av">CR</span><div><b>Chris Rime</b><small>★★★★★ · Google</small></div></div><p>« Service courtois, professionnel et résultat splendide! Mon garage vient de recevoir un bel upgrade! »</p></article>
+      <article class="rc rc--dark"><div class="rc__quote">“</div><p>Courtois. Professionnel. <em>Splendide.</em></p><small>Ce que disent les clients</small></article>
+      <article class="rc"><div class="rc__top"><span class="rc__av">MH</span><div><b>Marie-Hélène Hébert</b><small>★★★★★ · Google</small></div></div><p>Cinq étoiles sur Google.</p></article>
+      <article class="rc rc--acc2"><div class="rc__big">100 %</div><p>des avis donnent 5 étoiles.</p></article>
+    </div>
   </div>
 </section>
 
 <!-- GALERIE -->
-<section class="gallery">
-  <div class="gallery__head">
+<section class="insp" id="inspiration">
+  <div class="insp__head">
     <p class="eyebrow">Inspiration</p>
-    <h2 class="h2 split">Un plancher qui<br><em>brille</em>.</h2>
+    <h2 class="h2">Des planchers<br>qui <em>brillent</em>.</h2>
   </div>
-  <div class="gallery__grid">
-    <figure class="g g--a"><img src="img/hero-lambo.jpg" alt="" loading="lazy"></figure>
-    <figure class="g g--b"><img src="img/showroom.jpg" alt="" loading="lazy"></figure>
-    <figure class="g g--c"><img src="img/commercial.jpg" alt="" loading="lazy"></figure>
-    <figure class="g g--d"><img src="img/ferrari.jpg" alt="" loading="lazy"></figure>
-    <figure class="g g--e"><img src="img/stationnement.jpg" alt="" loading="lazy"></figure>
+  <div class="insp__grid">
+    <figure class="ig ig--a"><img src="img/insp-3places.jpg" alt="" loading="lazy"><figcaption><b>Garage 3 places</b>Flocons gris, noir et blanc</figcaption></figure>
+    <figure class="ig ig--b"><img src="img/insp-metallique.jpg" alt="" loading="lazy"><figcaption><b>Sous-sol</b>Époxy métallique</figcaption></figure>
+    <figure class="ig ig--c"><img src="img/insp-macro.jpg" alt="" loading="lazy"><figcaption><b>Le détail</b>Flocons sous couche lustrée</figcaption></figure>
+    <figure class="ig ig--d"><img src="img/insp-atelier.jpg" alt="" loading="lazy"><figcaption><b>Commercial</b>Atelier d'esthétique auto</figcaption></figure>
+    <figure class="ig ig--e"><img src="img/insp-granite.jpg" alt="" loading="lazy"><figcaption><b>Garage familial</b>Mélange granite</figcaption></figure>
+    <figure class="ig ig--f"><img src="img/insp-balcon.jpg" alt="" loading="lazy"><figcaption><b>Extérieur</b>Balcon antidérapant</figcaption></figure>
   </div>
-  <p class="note">Photos d'illustration. Le vrai site montrerait vos propres réalisations.</p>
+  <p class="note">Images d'inspiration générées pour cette maquette. Le vrai site montrerait vos propres réalisations.</p>
 </section>
 
 <!-- RÉGION -->
