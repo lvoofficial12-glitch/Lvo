@@ -84,6 +84,10 @@ def page(b):
     B3 = b.get('b3', {})
     b3steps = ''.join(f'<div class="b3-step"><b><i>0{i+1}</i>{E(t)}</b><span>{E(dd)}</span></div>' for i, (t, dd) in enumerate(B3.get('steps', b['steps'])))
     b3 = f'''<section class="b3" data-fx3d="build" data-model="{B3.get('model','house')}"><div class="b3-in"><div><span class="b3-k">{E(B3.get('k','Votre projet, étape par étape'))}</span><h2>{B3.get('h','On bâtit <em>pièce par pièce</em>')}</h2><div class="b3-steps">{b3steps}</div><div class="b3-bar"><i></i></div></div><div class="b3-stage"><span class="b3-hint">Défilez · bougez la souris</span></div></div></section>'''
+    ba = ''
+    if b.get('ba'):
+        A, Bf = b['ba']
+        ba = f'''<section class="light" style="padding:clamp(80px,10vw,130px) 0"><div class="wrap"><span class="eyebrow">Glissez pour comparer</span><h2 class="h2" style="margin-top:14px">Du plan <em>au fini</em></h2><div class="ba"><img src="../m30/img/{A}" alt="Plan"><img class="ba-top" src="../m30/img/{Bf}" alt="Fini"><span class="ba-l" style="left:16px">Plan</span><span class="ba-l" style="right:16px">Fini</span><span class="ba-h"></span><input type="range" min="0" max="100" value="12" aria-label="Comparer avant et après"></div><p style="margin-top:14px;font-size:14px;opacity:.7">Photos d’exemple : elles seront remplacées par vos vrais projets.</p></div></section>'''
     return f'''<!DOCTYPE html>
 <html lang="fr-CA">
 <head>
@@ -146,6 +150,7 @@ def page(b):
 </section>
 
 {b3}
+{ba}
 <section class="light proc" id="approche">
   <div class="wrap proc-grid">
     <div class="proc-side">
@@ -221,7 +226,7 @@ def page(b):
 <script src="../m30/vendor/ScrollTrigger.min.js"></script>
 <script src="../m30/vendor/lenis.min.js"></script>
 <script src="../m30/v2.js"></script>
-<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script>
+<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script><script src="../m60/fx2.js"></script>
 </body>
 </html>
 '''

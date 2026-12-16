@@ -55,3 +55,25 @@
 .b3-hint{position:absolute;right:18px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);z-index:2}
 @media (max-width:900px){.b3{height:300vh}.b3-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;padding:90px 0 24px;align-content:start}.b3-stage{height:52vh}.b3 h2{margin-bottom:14px;font-size:34px}.b3-steps{min-height:110px}}
 .stack .card i{grid-row:span 2;align-self:center}.stack .card h3,.stack .card p{text-align:left;align-self:end}.stack .card p{align-self:start}
+/* lvl5 liquide */
+.hero .liquid{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero.has-liquid .blobs{display:none}
+.hero.has-liquid .grain{opacity:.22}
+/* lvl6 lettres 3D */
+h1.split3d .ln>span{perspective:800px}
+h1.split3d .ch{display:inline-block;font-style:inherit;transform-origin:50% 100%;will-change:transform}
+/* lvl7 */
+.circ{will-change:clip-path}
+/* lvl8 poussière */
+.dust{position:fixed;inset:0;z-index:45;pointer-events:none}
+/* lvl9 inclinaison */
+.tilt{position:relative;transform-style:preserve-3d}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;z-index:3}
+/* avant / après */
+.ba{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;margin-top:40px;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-top{z-index:1}.ba-l{position:absolute;top:16px;z-index:2;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ba-h{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;z-index:2;pointer-events:none}
+.ba-h::after{content:"⟷";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+h1.split3d .w3{display:inline-block;white-space:nowrap}

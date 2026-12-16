@@ -2425,5 +2425,235 @@
    "k": "Dalle, patio, marches",
    "h": "Du béton <em>qui a du style</em>"
   }
+ },
+ {
+  "slug": "construction-nirvana",
+  "ig": "constructionnirvanainc",
+  "name": "Construction Nirvana",
+  "mono": "CN",
+  "activity": "Bois franc et finition",
+  "city": "",
+  "region": "Ottawa-Gatineau",
+  "vid": "plancher",
+  "ac": [
+   "#b8733b",
+   "#fff",
+   "#f6ece3",
+   "#d9a678"
+  ],
+  "h1": [
+   [
+    [
+     "Du",
+     0
+    ],
+    [
+     "bois",
+     0
+    ],
+    [
+     "franc",
+     1
+    ]
+   ],
+   [
+    [
+     "posé",
+     0
+    ],
+    [
+     "comme",
+     0
+    ]
+   ],
+   [
+    [
+     "il",
+     0
+    ],
+    [
+     "se",
+     0
+    ],
+    [
+     "doit.",
+     0
+    ]
+   ]
+  ],
+  "lead": "Expert en installation de bois franc et en finition intérieure, rénovation résidentielle et constructions neuves dans la région d'Ottawa-Gatineau.",
+  "card": [
+   [
+    "layers",
+    "Bois franc"
+   ],
+   [
+    "saw",
+    "Finition intérieure"
+   ],
+   [
+    "pin",
+    "Ottawa-Gatineau"
+   ]
+  ],
+  "marquee": [
+   "Bois franc",
+   "Finition intérieure",
+   "Rénovation",
+   "Construction neuve",
+   "Ottawa-Gatineau"
+  ],
+  "manifest": "Un plancher de bois franc, c'est ce qu'on touche tous les jours. On le pose droit, serré et durable, puis on soigne chaque moulure.",
+  "chips": [
+   [
+    "layers",
+    "Installation de bois franc"
+   ],
+   [
+    "saw",
+    "Finition intérieure"
+   ],
+   [
+    "pin",
+    "Ottawa-Gatineau"
+   ]
+  ],
+  "svc_h": [
+   "Ce qu’on",
+   "fait chez vous"
+  ],
+  "svc_p": "Nos spécialités, de la première planche à la dernière moulure.",
+  "services": [
+   [
+    "Bois franc",
+    "Installation de planchers de bois franc, droits et bien serrés.",
+    "salon.jpg",
+    "layers"
+   ],
+   [
+    "Finition intérieure",
+    "Moulures, plinthes, cadrages et détails soignés.",
+    "escalier-2.jpg",
+    "saw"
+   ],
+   [
+    "Rénovation résidentielle",
+    "Pièces repensées et remises à neuf.",
+    "reno-1.jpg",
+    "house"
+   ],
+   [
+    "Construction neuve",
+    "Finition complète de maisons neuves.",
+    "maison-6.jpg",
+    "hat"
+   ]
+  ],
+  "steps": [
+   [
+    "Appel et visite",
+    "On écoute votre projet et on vient voir les lieux."
+   ],
+   [
+    "Soumission claire",
+    "Les travaux, les matériaux et l'échéancier, par écrit."
+   ],
+   [
+    "Réalisation",
+    "Un chantier propre, et vous savez où on en est."
+   ],
+   [
+    "Visite finale",
+    "On fait le tour avec vous avant de fermer le dossier."
+   ]
+  ],
+  "proc_h": [
+   "Droit, serré,",
+   "durable."
+  ],
+  "proc_p": "Vous savez ce qui sera fait, avec quels matériaux et quand.",
+  "proc_img": "escalier-2.jpg",
+  "badge": [
+   "Construction Nirvana",
+   "pose votre bois franc avec soin."
+  ],
+  "gallery": [
+   [
+    "salon.jpg",
+    "Bois franc"
+   ],
+   [
+    "escalier-2.jpg",
+    "Finition"
+   ],
+   [
+    "reno-1.jpg",
+    "Rénovation"
+   ],
+   [
+    "cuisine.jpg",
+    "Cuisine"
+   ],
+   [
+    "maison-6.jpg",
+    "Construction neuve"
+   ]
+  ],
+  "zone_h": "Ottawa-Gatineau",
+  "zone_p": "On travaille des deux côtés de la rivière, à Ottawa comme à Gatineau.",
+  "towns": [
+   "Gatineau",
+   "Ottawa",
+   "Hull",
+   "Aylmer",
+   "Cantley",
+   "Chelsea"
+  ],
+  "zone_line": "Ottawa-Gatineau",
+  "facts": [
+   [
+    "layers",
+    "Bois franc",
+    "Notre spécialité"
+   ],
+   [
+    "saw",
+    "Finition intérieure",
+    "Moulures et détails"
+   ],
+   [
+    "pin",
+    "Ottawa-Gatineau",
+    "Des deux côtés de la rivière"
+   ]
+  ],
+  "faq": [
+   [
+    "Comment se passe une soumission?",
+    "On regarde la pièce et le bois choisi, puis vous recevez une soumission claire avant les travaux."
+   ],
+   [
+    "Quels secteurs desservez-vous?",
+    "Ottawa et Gatineau, ainsi que les environs."
+   ],
+   [
+    "Posez-vous du bois que j’ai déjà acheté?",
+    "Écrivez-nous avec le type de bois et la superficie, on vous répond rapidement."
+   ],
+   [
+    "Comment vous joindre le plus vite?",
+    "Par message sur Instagram ou avec le formulaire de cette page."
+   ]
+  ],
+  "ftr_p": "Installation de bois franc et finition intérieure à Ottawa-Gatineau.",
+  "b3": {
+   "model": "floor",
+   "k": "Planche par planche",
+   "h": "Votre plancher, <em>rangée par rangée</em>"
+  },
+  "ba": [
+   "escalier-2.jpg",
+   "plans.jpg"
+  ]
  }
 ]

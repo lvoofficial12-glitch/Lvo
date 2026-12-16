@@ -145,6 +145,16 @@ def page(b):
     fx_css = '<link rel="stylesheet" href="../m60/fx.css">' if lvl >= 1 else ''
     fx_js = '<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script><script src="../m60/fx.js"></script>' if lvl >= 1 else ''
     cur = '<div class="blobcur" aria-hidden="true"></div>' if lvl >= 4 else ''
+    hero_cls = ' has-liquid' if lvl >= 5 else ''
+    liquid = '<div class="liquid" data-fx3d="liquid" aria-hidden="true"></div>' if lvl >= 5 else ''
+    h1_cls = ' class="split3d"' if lvl >= 6 else ''
+    circ = ' circ' if lvl >= 7 else ''
+    rip = ' rip' if lvl >= 7 else ''
+    dust = '<div class="dust" data-fx3d="dust" aria-hidden="true"></div>' if lvl >= 8 else ''
+    if lvl >= 9:
+        svc_block = svc_block.replace('class="hs-card"', 'class="hs-card tilt"')
+        tiles = [t.replace('class="tile', 'class="tile tilt') for t in tiles]
+    if lvl >= 5: fx_js = fx_js + '<script src="../m60/fx2.js"></script>'
     return f'''<!DOCTYPE html>
 <html lang="fr-CA">
 <head>
@@ -168,12 +178,12 @@ def page(b):
  <button class="burger" type="button" aria-label="Menu"><span></span></button>
 </div></header>
 <main>
-<section class="hero" id="top">
+<section class="hero{hero_cls}" id="top">{liquid}
  <div class="blobs" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i></div><div class="grain" aria-hidden="true"></div>
  <div class="wrap hero-in">
   <div>
    <span class="eyebrow">{E(b['what'])} · {E(b['city'])}</span>
-   <h1>{h1}</h1>
+   <h1{h1_cls}>{h1}</h1>
    <p class="lead">{E(b['lead'])}</p>
    <div class="cta-row"><a class="btn btn-ac" href="{url}"{ext}>{E(blabel)} {ic('arrow')}</a><a class="btn btn-ghost" href="https://instagram.com/{b['ig']}"{ext}>{ic('ig')}@{E(b['ig'])}</a></div>
    <div class="hero-meta">{pills}</div>
@@ -193,10 +203,10 @@ def page(b):
 </div></section>
 <section class="{steps_cls}"><div class="wrap"><span class="eyebrow rv">Comment ça se passe</span><h2 class="rv">Simple, <em>du début à la fin</em></h2><div class="cards">{cards}</div></div></section>
 <section class="gal-s" id="galerie"><div class="wrap"><span class="eyebrow rv">Galerie</span><h2 class="rv">Vos <em>réalisations</em>, ici</h2>
- <div class="gal">{''.join(tiles)}</div>
+ <div class="gal{rip}">{''.join(tiles)}</div>
  <p class="note">Les photos de cette maquette sont des illustrations. Elles seront remplacées par vos vraies réalisations.</p></div></section>
 <section class="faq" id="faq"><div class="wrap faq-grid"><div><span class="eyebrow rv">Questions</span><h2 class="rv">On vous <em>répond</em></h2></div><div>{faq}</div></div></section>
-<section class="book" id="reserver"><div class="wrap"><h2 class="rv">{b.get('book_h', 'Prête pour <em>votre moment</em>?')}</h2><p class="rv">{E(b.get('book_p', 'Choisissez votre service et votre plage horaire. On s’occupe du reste.'))}</p>
+<section class="book{circ}" id="reserver"><div class="wrap"><h2 class="rv">{b.get('book_h', 'Prête pour <em>votre moment</em>?')}</h2><p class="rv">{E(b.get('book_p', 'Choisissez votre service et votre plage horaire. On s’occupe du reste.'))}</p>
  <a class="bigbtn" href="{url}"{ext}>Réserver</a>
  <div class="book-links"><a class="pill" href="https://instagram.com/{b['ig']}"{ext}>{ic('ig')}@{E(b['ig'])}</a><span class="pill">{ic('pin')}{E(loc)}</span></div></div></section>
 </main>
@@ -207,7 +217,7 @@ def page(b):
 </div></footer>
 <div class="mbar"><a class="btn btn-ac" href="{url}"{ext}>{ic('cal')}{E(blabel)}</a></div>
 <div class="demo" role="note"><i></i><span>Maquette préparée par <b>LVO</b> · aperçu, pas le résultat final</span><button type="button" aria-label="Fermer">×</button></div>
-<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m50/app.js"></script>{fx_js}{cur}
+<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m50/app.js"></script>{fx_js}{cur}{dust}
 </body>
 </html>'''
 
