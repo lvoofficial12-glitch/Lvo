@@ -140,7 +140,7 @@ def page(b):
     zoom = ''
     if lvl >= 3:
         zw = b.get('zoom', b['name'].split()[0])
-        zoom = f'''<section class="zoom" aria-hidden="true"><div class="zoom-in"><div class="zoom-img"><img src="../m50/img/{b.get('pic','studio')}.webp" alt=""></div><div class="zoom-w" style="background-image:url(../m50/img/{b.get('pic','studio')}.webp)">{E(zw)}</div><p class="zoom-cap">{E(b.get('zoom_cap', b['tag']))}</p></div></section>'''
+        zoom = f'''<section class="zoom" aria-hidden="true"><div class="zoom-in"><div class="zoom-img"><img src="../m50/img/{b.get('pic','studio')}.webp" alt=""></div><div class="zoom-w" style="background-image:linear-gradient(color-mix(in srgb,var(--deep) 62%,transparent),color-mix(in srgb,var(--ac) 40%,transparent)),url(../m50/img/{b.get('pic','studio')}.webp)">{E(zw)}</div><p class="zoom-cap">{E(b.get('zoom_cap', b['tag']))}</p></div></section>'''
     steps_cls = 'steps-s stack' if lvl >= 4 else 'steps-s'
     fx_css = '<link rel="stylesheet" href="../m60/fx.css">' if lvl >= 1 else ''
     fx_js = '<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script><script src="../m60/fx.js"></script>' if lvl >= 1 else ''

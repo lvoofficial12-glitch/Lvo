@@ -54,3 +54,4 @@
 .b3-bar i{display:block;height:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
 .b3-hint{position:absolute;right:18px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);z-index:2}
 @media (max-width:900px){.b3{height:300vh}.b3-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;padding:90px 0 24px;align-content:start}.b3-stage{height:52vh}.b3 h2{margin-bottom:14px;font-size:34px}.b3-steps{min-height:110px}}
+.stack .card i{grid-row:span 2;align-self:center}.stack .card h3,.stack .card p{text-align:left;align-self:end}.stack .card p{align-self:start}

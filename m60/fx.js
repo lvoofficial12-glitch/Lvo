@@ -17,12 +17,13 @@ d.querySelectorAll('.zoom').forEach(function(z){
   tl.fromTo(z.querySelector('.zoom-w'),{scale:1},{scale:28,ease:'power2.in',duration:1})
     .to(z.querySelector('.zoom-img'),{opacity:1,duration:.35},.55)
     .fromTo(z.querySelector('.zoom-img img'),{scale:1.25},{scale:1,duration:.45},.55)
+    .to(z.querySelector('.zoom-w'),{opacity:0,duration:.15},.72)
     .to(z.querySelector('.zoom-cap'),{opacity:1,y:-10,duration:.2},.85);
 });
 // 3. cartes empilées
 var sc=d.querySelectorAll('.stack .card');
 sc.forEach(function(c,i){c.style.setProperty('--i',i);if(i===sc.length-1)return;
-  gsap.to(c,{scale:.9-.02*(sc.length-i),filter:'brightness(.92)',ease:'none',scrollTrigger:{trigger:sc[i+1],start:'top 85%',end:'top '+(110+(i+1)*22)+'px',scrub:true}})});
+  gsap.to(c,{scale:.9-.02*(sc.length-i),opacity:.85,ease:'none',scrollTrigger:{trigger:sc[i+1],start:'top 85%',end:'top '+(110+(i+1)*22)+'px',scrub:true}})});
 // 4. curseur blob
 var b=d.querySelector('.blobcur');
 if(b&&matchMedia('(hover:hover)').matches){var qx=gsap.quickTo(b,'x',{duration:.35,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.35,ease:'power3'});

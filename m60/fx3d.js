@@ -112,7 +112,7 @@ function build(host){
   if(model==='pays'){
     house(1,0,.45);
     var pav=new THREE.BoxGeometry(.56,.08,.56),pm=mat(0xa9a29a,{roughness:.8});
-    for(var r=0;r<9;r++)for(var c=0;c<3;c++)part(pav,pm,[-.6+c*.6,.04,D/2+.8+r*.6],.5+r*.03+c*.008,[0,3,0]);
+    for(var ri=0;ri<9;ri++)for(var ci=0;ci<3;ci++)part(pav,pm,[-.6+ci*.6,.04,D/2+.8+ri*.6],.5+ri*.03+ci*.008,[0,3,0]);
     function tree(x,z,ph){var g=new THREE.Group();var tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,.9,8),mat(0x6b4a33));tr.position.y=.45;var cr=new THREE.Mesh(new THREE.ConeGeometry(.7,1.8,10),mat(0x3f7a45));cr.position.y=1.6;g.add(tr,cr);g.position.set(x,0,z);g.scale.setScalar(.001);scene.add(g);trees.push([g,ph])}
     var trees=[];[[-4.6,2.5,.78],[4.4,3.2,.82],[-4,-2.6,.86],[5,-1.6,.9],[2.6,6,.94]].forEach(function(q){tree(q[0],q[1],q[2])});
     host._trees=trees;
@@ -142,7 +142,7 @@ function build(host){
       g.visible=k>0.001;u.mesh.material.transparent=k<1;u.mesh.material.opacity=k;u.ed.material.opacity=.9*(1-k*.75)});
     if(host._trees)host._trees.forEach(function(q){var k=ease((cur-q[1])/.1);q[0].scale.setScalar(Math.max(.001,k));q[0].rotation.y=k*1.5});
     if(host._elec){var E1=host._elec,k2=ease((cur-.62)/.25);E1.wire.geometry.setDrawRange(0,Math.floor(E1.count*k2));var on2=cur>.86;E1.lights.forEach(function(q,i){var kk=ease((cur-.86-i*.03)/.08);q[0].intensity=kk*4;q[1].visible=kk>.05})}
-    var a=-.9+cur*2.1+mouse.x*.25,rad=17-cur*3;
+    var R0=(model==='pays'||model==='beton')?23:17;var a=-.9+cur*2.1+mouse.x*.25,rad=R0-cur*3;
     cam.position.set(Math.sin(a)*rad,6+ (1-cur)*5 - mouse.y*1.5,Math.cos(a)*rad);cam.lookAt(pivot);
     var idx=Math.min(steps.length-1,Math.floor(cur*steps.length*.999));
     steps.forEach(function(s,i){s.classList.toggle('on',i===idx)});
