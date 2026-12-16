@@ -1016,7 +1016,8 @@
     "Écrivez-nous sur Instagram. On vous explique comment prendre vos mesures."
    ]
   ],
-  "ftr": "Studio d’ongles à Drummondville : Gel-X, hard gel et press-on."
+  "ftr": "Studio d’ongles à Drummondville : Gel-X, hard gel et press-on.",
+  "lvl": 1
  },
  {
   "slug": "pro-ongles",
@@ -1366,7 +1367,10 @@
    ]
   ],
   "pic": "profil",
-  "ftr": "Extensions et rehaussement de cils à Saint-Hyacinthe."
+  "ftr": "Extensions et rehaussement de cils à Saint-Hyacinthe.",
+  "lvl": 2,
+  "zoom": "Âme",
+  "zoom_cap": "Un regard qui vous ressemble"
  },
  {
   "slug": "ongles-par-tiffany",
@@ -1631,7 +1635,10 @@
   ],
   "book_h": "Réservez votre <em>date</em>",
   "book_p": "Les samedis d’été partent vite. Écrivez-nous avec la date de votre événement.",
-  "ftr": "Maquillage et ongles à Shawinigan et Trois-Rivières."
+  "ftr": "Maquillage et ongles à Shawinigan et Trois-Rivières.",
+  "lvl": 3,
+  "zoom": "Sonya",
+  "zoom_cap": "Le maquillage de vos grands jours"
  },
  {
   "slug": "les-parfaites-esthetique",
@@ -1702,6 +1709,9 @@
     "C’est un rehaussement qui se fait sans colle, plus doux pour vos cils et vos paupières."
    ]
   ],
-  "ftr": "Cils, lash lift glueless, Gel-X et formations à Trois-Rivières."
+  "ftr": "Cils, lash lift glueless, Gel-X et formations à Trois-Rivières.",
+  "lvl": 4,
+  "zoom": "Parfaites",
+  "zoom_cap": "Formée pour former"
  }
 ]

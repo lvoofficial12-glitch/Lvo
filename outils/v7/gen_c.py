@@ -81,6 +81,9 @@ def page(b):
     svc_list = ''.join(f'<li><a href="#services">{E(t)}</a></li>' for t, *_ in b['services'][:5])
     ac = b['ac']
     big2 = city or region
+    B3 = b.get('b3', {})
+    b3steps = ''.join(f'<div class="b3-step"><b><i>0{i+1}</i>{E(t)}</b><span>{E(dd)}</span></div>' for i, (t, dd) in enumerate(B3.get('steps', b['steps'])))
+    b3 = f'''<section class="b3" data-fx3d="build" data-model="{B3.get('model','house')}"><div class="b3-in"><div><span class="b3-k">{E(B3.get('k','Votre projet, étape par étape'))}</span><h2>{B3.get('h','On bâtit <em>pièce par pièce</em>')}</h2><div class="b3-steps">{b3steps}</div><div class="b3-bar"><i></i></div></div><div class="b3-stage"><span class="b3-hint">Défilez · bougez la souris</span></div></div></section>'''
     return f'''<!DOCTYPE html>
 <html lang="fr-CA">
 <head>
@@ -94,7 +97,7 @@ def page(b):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/m30/vid/{vid}.jpg">
 <link rel="preload" href="../m30/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../m30/v2.css">
+<link rel="stylesheet" href="../m30/v2.css"><link rel="stylesheet" href="../m60/fx.css">
 <style>:root{{--ac:{ac[0]};--ac-ink:{ac[1]};--ac-soft:{ac[2]};--ac-hi:{ac[3]}}}</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -142,6 +145,7 @@ def page(b):
   <div class="svc-progress" aria-hidden="true"><i></i></div>
 </section>
 
+{b3}
 <section class="light proc" id="approche">
   <div class="wrap proc-grid">
     <div class="proc-side">
@@ -217,6 +221,7 @@ def page(b):
 <script src="../m30/vendor/ScrollTrigger.min.js"></script>
 <script src="../m30/vendor/lenis.min.js"></script>
 <script src="../m30/v2.js"></script>
+<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script>
 </body>
 </html>
 '''

@@ -127,6 +127,24 @@ def page(b):
     svc_list = ''.join(f'<li>{E(s[0])}</li>' for s in svcs[:5])
     sparks = '<span class="spark" style="top:14%;left:12%">' + SPARK + '</span><span class="spark" style="top:24%;right:14%;animation-delay:1s">' + SPARK + '</span><span class="spark" style="bottom:22%;left:18%;animation-delay:2s;width:12px;height:12px">' + SPARK + '</span>'
     title = f"{b['name']} · {b['what']} à {b['city']}"
+    lvl = b.get('lvl', 0)
+    k3 = 'ongles' if kind == 'ongles' else 'maquillage' if kind == 'maquillage' else 'cils'
+    art_attr = f' has3d" data-fx3d="beauty" data-kind="{k3}' if lvl >= 1 else ''
+    svc_block = f'''<section class="svc" id="services"><div class="wrap">
+ <div class="svc-head rv"><h2>Les <em>services</em></h2><p>{E(b.get('svc_p', 'Chaque service est fait avec soin, à votre rythme, dans un espace calme.'))}</p></div>
+ <div class="rows">{rows}</div>
+</div><div class="peek" aria-hidden="true"><img alt=""></div></section>'''
+    if lvl >= 2:
+        hcards = ''.join(f'<article class="hs-card"><img src="../m50/img/{sv[2]}.webp" alt="" loading="lazy"><div class="in"><span class="n">{i+1:02d}</span><h3>{E(sv[0])}</h3><p>{E(sv[1])}</p></div></article>' for i, sv in enumerate(svcs))
+        svc_block = f'''<section class="hs" id="services"><div class="wrap hs-head"><h2 class="rv">Les <em>services</em></h2><p class="rv">{E(b.get('svc_p', 'Faites défiler pour découvrir chaque service.'))}</p></div><div class="hs-track">{hcards}</div><div class="hs-prog"><i></i></div></section>'''
+    zoom = ''
+    if lvl >= 3:
+        zw = b.get('zoom', b['name'].split()[0])
+        zoom = f'''<section class="zoom" aria-hidden="true"><div class="zoom-in"><div class="zoom-img"><img src="../m50/img/{b.get('pic','studio')}.webp" alt=""></div><div class="zoom-w" style="background-image:url(../m50/img/{b.get('pic','studio')}.webp)">{E(zw)}</div><p class="zoom-cap">{E(b.get('zoom_cap', b['tag']))}</p></div></section>'''
+    steps_cls = 'steps-s stack' if lvl >= 4 else 'steps-s'
+    fx_css = '<link rel="stylesheet" href="../m60/fx.css">' if lvl >= 1 else ''
+    fx_js = '<script src="../m60/three.min.js"></script><script src="../m60/fx3d.js"></script><script src="../m60/fx.js"></script>' if lvl >= 1 else ''
+    cur = '<div class="blobcur" aria-hidden="true"></div>' if lvl >= 4 else ''
     return f'''<!DOCTYPE html>
 <html lang="fr-CA">
 <head>
@@ -138,7 +156,7 @@ def page(b):
 <meta name="theme-color" content="{p[4]}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/m50/img/{b.get('pic','studio')}.webp">
-<link rel="stylesheet" href="../m50/style.css">
+<link rel="stylesheet" href="../m50/style.css">{fx_css}
 <style>:root{{--bg:{p[0]};--bg2:{p[1]};--ac:{p[2]};--ac2:{p[3]};--deep:{p[4]};--disp:{FONT[b['font']]}}}</style>
 </head>
 <body>
@@ -160,22 +178,20 @@ def page(b):
    <div class="cta-row"><a class="btn btn-ac" href="{url}"{ext}>{E(blabel)} {ic('arrow')}</a><a class="btn btn-ghost" href="https://instagram.com/{b['ig']}"{ext}>{ic('ig')}@{E(b['ig'])}</a></div>
    <div class="hero-meta">{pills}</div>
   </div>
-  <div class="art" aria-hidden="true"><span class="ring"></span>{sparks}<svg class="ill" viewBox="0 0 400 500">{ART[kind]}</svg><span class="art-tag">{E(b['tag'])}</span></div>
+  <div class="art{art_attr}" aria-hidden="true"><span class="ring"></span>{sparks}<svg class="ill" viewBox="0 0 400 500">{ART[kind]}</svg><span class="art-tag">{E(b['tag'])}</span></div>
  </div>
  <div class="cue" aria-hidden="true">Défiler<i></i></div>
 </section>
 <div class="mq" aria-hidden="true"><div class="mq-in">{mq}{mq}</div></div>
 <section class="intro"><div class="wrap"><span class="eyebrow rv">L’approche</span><p>{E(b['manifest'])}</p>
  <div class="intro-foot rv"><a class="btn btn-ac" href="{url}"{ext}>{E(blabel)} {ic('arrow')}</a></div></div></section>
-<section class="svc" id="services"><div class="wrap">
- <div class="svc-head rv"><h2>Les <em>services</em></h2><p>{E(b.get('svc_p', 'Chaque service est fait avec soin, à votre rythme, dans un espace calme.'))}</p></div>
- <div class="rows">{rows}</div>
-</div><div class="peek" aria-hidden="true"><img alt=""></div></section>
+{zoom}
+{svc_block}
 <section class="sig" id="approche"><div class="wrap sig-grid">
  <div class="sig-pic"><img src="../m50/img/{b.get('pic','studio')}.webp" alt="" loading="lazy"></div>
  <div><span class="eyebrow rv">{E(b.get('sig_e', 'Votre moment'))}</span><h2 class="rv">{b['sig_h']}</h2><p class="rv">{E(b['sig_p'])}</p><div class="stats rv">{stats}</div></div>
 </div></section>
-<section class="steps-s"><div class="wrap"><span class="eyebrow rv">Comment ça se passe</span><h2 class="rv">Simple, <em>du début à la fin</em></h2><div class="cards">{cards}</div></div></section>
+<section class="{steps_cls}"><div class="wrap"><span class="eyebrow rv">Comment ça se passe</span><h2 class="rv">Simple, <em>du début à la fin</em></h2><div class="cards">{cards}</div></div></section>
 <section class="gal-s" id="galerie"><div class="wrap"><span class="eyebrow rv">Galerie</span><h2 class="rv">Vos <em>réalisations</em>, ici</h2>
  <div class="gal">{''.join(tiles)}</div>
  <p class="note">Les photos de cette maquette sont des illustrations. Elles seront remplacées par vos vraies réalisations.</p></div></section>
@@ -191,7 +207,7 @@ def page(b):
 </div></footer>
 <div class="mbar"><a class="btn btn-ac" href="{url}"{ext}>{ic('cal')}{E(blabel)}</a></div>
 <div class="demo" role="note"><i></i><span>Maquette préparée par <b>LVO</b> · aperçu, pas le résultat final</span><button type="button" aria-label="Fermer">×</button></div>
-<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m50/app.js"></script>
+<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m50/app.js"></script>{fx_js}{cur}
 </body>
 </html>'''
 

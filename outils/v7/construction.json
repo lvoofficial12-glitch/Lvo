@@ -219,7 +219,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Toitures Trottier vous revient rapidement."
    ]
   ],
-  "ftr_p": "Couvreur : réfection, réparations, toits plats et projets sur mesure."
+  "ftr_p": "Couvreur : réfection, réparations, toits plats et projets sur mesure.",
+  "b3": {
+   "model": "house",
+   "k": "Du solin au faîte",
+   "h": "Votre toit, <em>rang par rang</em>"
+  }
  },
  {
   "slug": "toitures-primus",
@@ -437,7 +442,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Toitures Primus vous revient rapidement."
    ]
   ],
-  "ftr_p": "Couvreur à Saint-Jérôme : toitures plates, toitures en pente et réparations."
+  "ftr_p": "Couvreur à Saint-Jérôme : toitures plates, toitures en pente et réparations.",
+  "b3": {
+   "model": "flat",
+   "k": "Toit plat, étape par étape",
+   "h": "Une membrane <em>bien posée</em>"
+  }
  },
  {
   "slug": "mauricie-construction",
@@ -658,7 +668,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Mauricie Construction vous revient rapidement."
    ]
   ],
-  "ftr_p": "Entrepreneur général en Mauricie, spécialisé en structures de bois de style Timber Frame."
+  "ftr_p": "Entrepreneur général en Mauricie, spécialisé en structures de bois de style Timber Frame.",
+  "b3": {
+   "model": "timber",
+   "k": "Assemblage Timber Frame",
+   "h": "Le bois, <em>pièce par pièce</em>"
+  }
  },
  {
   "slug": "construction-nr-laurentides",
@@ -875,7 +890,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Construction NR Laurentides vous revient rapidement."
    ]
   ],
-  "ftr_p": "Entrepreneur général dans les Laurentides · Licence RBQ 5865-2611-01."
+  "ftr_p": "Entrepreneur général dans les Laurentides · Licence RBQ 5865-2611-01.",
+  "b3": {
+   "model": "house",
+   "k": "De la charpente à la finition",
+   "h": "On bâtit <em>pièce par pièce</em>"
+  }
  },
  {
   "slug": "construction-beauce-elite",
@@ -1100,7 +1120,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Construction Beauce Élite vous revient rapidement."
    ]
   ],
-  "ftr_p": "Construction neuve clé en main ou personnalisée, avec ou sans GCR, en Beauce."
+  "ftr_p": "Construction neuve clé en main ou personnalisée, avec ou sans GCR, en Beauce.",
+  "b3": {
+   "model": "house",
+   "k": "Votre maison neuve",
+   "h": "Du terrain <em>aux clés</em>"
+  }
  },
  {
   "slug": "construction-renovation-lanaudiere",
@@ -1310,7 +1335,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Construction Rénovation Lanaudière vous revient rapidement."
    ]
   ],
-  "ftr_p": "Entrepreneur général dans Lanaudière et les environs."
+  "ftr_p": "Entrepreneur général dans Lanaudière et les environs.",
+  "b3": {
+   "model": "house",
+   "k": "Votre projet, étape par étape",
+   "h": "On bâtit <em>pièce par pièce</em>"
+  }
  },
  {
   "slug": "paysagiste-rm",
@@ -1523,7 +1553,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Paysagiste R.M. vous revient rapidement."
    ]
   ],
-  "ftr_p": "Entretien de pelouse et services paysagers · soumission rapide et gratuite."
+  "ftr_p": "Entretien de pelouse et services paysagers · soumission rapide et gratuite.",
+  "b3": {
+   "model": "pays",
+   "k": "Votre terrain, transformé",
+   "h": "Un terrain <em>qui pousse</em>"
+  }
  },
  {
   "slug": "as-paysagiste",
@@ -1948,7 +1983,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Geva Paysagiste vous revient rapidement."
    ]
   ],
-  "ftr_p": "Pavé-uni, murets de soutènement et asphalte."
+  "ftr_p": "Pavé-uni, murets de soutènement et asphalte.",
+  "b3": {
+   "model": "beton",
+   "k": "Pavé-uni et murets",
+   "h": "Solide <em>dès la base</em>"
+  }
  },
  {
   "slug": "mike-volts-electrique",
@@ -2161,7 +2201,12 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Mike Volts Électrique vous revient rapidement."
    ]
   ],
-  "ftr_p": "Électricien résidentiel et commercial à Montréal."
+  "ftr_p": "Électricien résidentiel et commercial à Montréal.",
+  "b3": {
+   "model": "elec",
+   "k": "Du panneau à la lumière",
+   "h": "On <em>allume</em> votre projet"
+  }
  },
  {
   "slug": "finition-beton-atm",
@@ -2374,6 +2419,11 @@
     "Par message sur Instagram ou avec le formulaire de cette page. Finition de Béton ATM vous revient rapidement."
    ]
   ],
-  "ftr_p": "Finition de béton et béton décoratif · soumission rapide et gratuite."
+  "ftr_p": "Finition de béton et béton décoratif · soumission rapide et gratuite.",
+  "b3": {
+   "model": "beton",
+   "k": "Dalle, patio, marches",
+   "h": "Du béton <em>qui a du style</em>"
+  }
  }
 ]

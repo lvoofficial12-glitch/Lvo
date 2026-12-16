@@ -1,0 +1,56 @@
+/* LVO m60 · effets ajoutés au gabarit beauté m50 */
+.art.has3d{background:radial-gradient(120% 90% at 50% 30%,#fff,var(--bg2) 60%,color-mix(in srgb,var(--ac2) 75%,#fff))}
+.fx3d-c{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.art.has3d svg.ill{display:none}
+.art.has3d .ring{z-index:1}
+/* services en défilement horizontal épinglé */
+.hs{position:relative;padding:clamp(80px,10vw,130px) 0 0;overflow:hidden}
+.hs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.hs-head p{max-width:36ch;color:var(--mute);margin:0}
+.hs-track{display:flex;gap:22px;padding:0 max(24px,calc((100vw - 1240px)/2)) 80px;width:max-content;will-change:transform}
+.hs-card{position:relative;width:min(420px,78vw);aspect-ratio:3/4;border-radius:28px;overflow:hidden;flex:none;background:var(--deep);color:#fff;transform-style:preserve-3d}
+.hs-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transform:scale(1.15);transition:transform 1.2s var(--ease),opacity .6s}
+.hs-card:hover img{transform:scale(1.04);opacity:.9}
+.hs-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--deep) 92%,transparent))}
+.hs-card .in{position:absolute;inset:auto 0 0 0;padding:28px;z-index:2}
+.hs-card .n{font:italic 400 64px/1 var(--disp);color:var(--ac2);display:block;margin-bottom:10px}
+.hs-card h3{font-size:clamp(30px,3vw,40px);margin-bottom:10px}
+.hs-card p{margin:0;color:rgba(255,255,255,.78);font-size:15px}
+.hs-prog{position:absolute;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));bottom:40px;height:2px;background:var(--line)}
+.hs-prog i{display:block;height:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+/* zoom à travers un mot */
+.zoom{position:relative;height:260vh}
+.zoom-in{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--bg)}
+.zoom-img{position:absolute;inset:0;opacity:0}
+.zoom-img img{width:100%;height:100%;object-fit:cover}
+.zoom-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--deep) 55%,transparent))}
+.zoom-w{position:relative;font:400 clamp(90px,24vw,360px)/.85 var(--disp);font-style:italic;letter-spacing:-.03em;color:transparent;background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;white-space:nowrap;will-change:transform}
+.zoom-cap{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;font:400 clamp(26px,3vw,40px)/1.2 var(--disp);opacity:0;padding:0 24px}
+/* étapes empilées */
+.stack{padding:clamp(80px,10vw,130px) 0}
+.stack .cards{display:block;margin-top:50px}
+.stack .card{position:sticky;top:calc(110px + var(--i) * 22px);min-height:300px;margin-bottom:26px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:46px;transform-origin:center top;background:linear-gradient(140deg,#fff,var(--bg2))}
+.stack .card i{margin:0;font-size:110px}
+.stack .card h3{font-size:clamp(32px,3.4vw,48px)}
+/* curseur blob */
+.blobcur{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ac);mix-blend-mode:multiply;pointer-events:none;z-index:90;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s;opacity:0}
+.blobcur.on{opacity:.55}.blobcur.big{width:84px;height:84px;margin:-42px 0 0 -42px;opacity:.25}
+@media (hover:none){.blobcur{display:none}}
+@media (max-width:640px){.stack .card{grid-template-columns:1fr;padding:30px;min-height:240px;gap:6px}.stack .card i{font-size:70px}.zoom{height:200vh}}
+/* construction : maison 3D qui s'assemble */
+.b3{position:relative;height:340vh;background:#0e0f12;color:#fff}
+.b3-in{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:40px;width:min(1280px,100% - 48px);margin-inline:auto}
+.b3-stage{position:relative;height:min(78vh,720px);border-radius:28px;overflow:hidden;background:radial-gradient(90% 80% at 50% 35%,#2a2d33,#0e0f12 75%)}
+.b3-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 100%,color-mix(in srgb,var(--ac) 22%,transparent),transparent)}
+.b3-k{font:600 12px/1 inherit;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);display:block;margin-bottom:18px}
+.b3 h2{font-size:clamp(36px,4.4vw,64px);line-height:1;margin:0 0 30px}
+.b3-steps{position:relative;min-height:150px}
+.b3-step{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+.b3-step.on{opacity:1;transform:none}
+.b3-step b{display:block;font-size:clamp(22px,2vw,28px);margin-bottom:8px}
+.b3-step span{color:rgba(255,255,255,.66);max-width:38ch;display:block}
+.b3-step i{font-style:normal;color:var(--ac);font-weight:700;margin-right:8px}
+.b3-bar{height:2px;background:rgba(255,255,255,.14);margin-top:30px;max-width:340px}
+.b3-bar i{display:block;height:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+.b3-hint{position:absolute;right:18px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);z-index:2}
+@media (max-width:900px){.b3{height:300vh}.b3-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;padding:90px 0 24px;align-content:start}.b3-stage{height:52vh}.b3 h2{margin-bottom:14px;font-size:34px}.b3-steps{min-height:110px}}
