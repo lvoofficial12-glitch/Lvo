@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Epoxy PB · Zone Garage Estrie | Revêtement de plancher de garage à Sherbrooke</title>
+<meta name="description" content="Revêtement de plancher de garage en polyurée posé en une journée à Sherbrooke et en Estrie. Garantie écrite de 20 ans. Soumission gratuite : 819-212-7511.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preload" href="../m30/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Chargement -->
+<div class="loader" id="loader">
+  <div class="loader__flakes" aria-hidden="true"></div>
+  <div class="loader__inner">
+    <div class="loader__logo"><span>EPOXY</span><b>PB</b></div>
+    <div class="loader__bar"><i id="loadBar"></i></div>
+    <div class="loader__num"><span id="loadNum">0</span>%</div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"><span></span></div>
+
+<div class="lvo-pill" id="lvoPill">
+  <span>Maquette préparée par <b>LVO</b> · aperçu, pas le résultat final</span>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<div class="progress"><i id="progress"></i></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand magnetic">
+    <span class="brand__mark"><i></i><i></i><i></i></span>
+    <span class="brand__txt"><b>EPOXY PB</b><small>Zone Garage Estrie</small></span>
+  </a>
+  <nav class="nav__links">
+    <a href="#processus">Processus</a>
+    <a href="#avant-apres">Avant / après</a>
+    <a href="#services">Services</a>
+    <a href="#avis">Avis</a>
+  </nav>
+  <div class="nav__cta">
+    <a href="tel:+18192127511" class="nav__tel">819-212-7511</a>
+    <a href="#soumission" class="btn btn--accent magnetic"><span>Soumission gratuite</span></a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#processus">Processus</a>
+  <a href="#avant-apres">Avant / après</a>
+  <a href="#services">Services</a>
+  <a href="#avis">Avis</a>
+  <a href="#soumission">Soumission</a>
+  <p>110, rue Kennedy Nord, Sherbrooke<br><a href="tel:+18192127511">819-212-7511</a></p>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero__media" id="heroMedia">
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="vid/poster.jpg"></video>
+    <div class="hero__shade"></div>
+    <canvas id="flakeCanvas" class="hero__flakes"></canvas>
+  </div>
+  <div class="hero__content">
+    <div class="hero__kicker reveal-up"><span class="dot"></span>Sherbrooke · Estrie · Polyurée en 1 jour</div>
+    <h1 class="hero__title">
+      <span class="line"><span>Votre garage,</span></span>
+      <span class="line"><span>version <em>salle</em></span></span>
+      <span class="line"><span><em>d'exposition.</em></span></span>
+    </h1>
+    <p class="hero__sub reveal-up">Revêtement de plancher en polyurée posé en une seule journée, avec flocons de vinyle et fini lustré. Garantie écrite de 20 ans sur l'adhérence au béton.</p>
+    <div class="hero__actions reveal-up">
+      <a href="#soumission" class="btn btn--accent btn--lg magnetic"><span>Obtenir ma soumission gratuite</span></a>
+      <a href="tel:+18192127511" class="btn btn--ghost btn--lg magnetic"><span>Appeler · 819-212-7511</span></a>
+    </div>
+    <div class="hero__rating reveal-up">
+      <span class="stars">★★★★★</span><b>5,0</b> sur Google · 5 avis
+    </div>
+  </div>
+  <div class="hero__scroll"><span>Défilez</span><i></i></div>
+</section>
+
+<!-- BANDE -->
+<div class="band" aria-hidden="true">
+  <div class="band__track" id="bandTrack">
+    <span>Polyurée</span><b>✦</b><span>Posé en 1 jour</span><b>✦</b><span>Garantie 20 ans</span><b>✦</b><span>Sans odeur · sans COV</span><b>✦</b><span>Sherbrooke & Estrie</span><b>✦</b>
+    <span>Polyurée</span><b>✦</b><span>Posé en 1 jour</span><b>✦</b><span>Garantie 20 ans</span><b>✦</b><span>Sans odeur · sans COV</span><b>✦</b><span>Sherbrooke & Estrie</span><b>✦</b>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifest">
+  <p class="eyebrow">Le problème</p>
+  <p class="manifest__text" id="manifest">Taches d'huile, fissures, poussière de béton qui revient chaque printemps. Votre plancher de garage travaille fort. Nous le transformons en une surface lustrée, solide et facile à laver, en une seule journée.</p>
+</section>
+
+<!-- PROCESSUS 3D -->
+<section class="process" id="processus">
+  <div class="process__pin" id="processPin">
+    <div class="process__stage">
+      <canvas id="slabCanvas"></canvas>
+      <div class="process__hud">
+        <span class="hud__label">Coupe du plancher</span>
+        <span class="hud__count"><b id="layerNum">01</b>/06</span>
+      </div>
+      <div class="process__clock" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="fill" id="clockFill"/></svg>
+        <div><b id="clockTxt">7 h</b><small>une journée</small></div>
+      </div>
+    </div>
+    <div class="process__text">
+      <p class="eyebrow">Le processus</p>
+      <h2 class="h2">6 couches.<br><em>1 journée.</em></h2>
+      <ol class="steps" id="steps">
+        <li class="is-on"><span>01</span><div><h3>Préparation de la surface</h3><p>Le béton est meulé pour ouvrir ses pores et assurer une adhérence parfaite.</p></div></li>
+        <li><span>02</span><div><h3>Réparation des fissures</h3><p>Chaque fissure et chaque trou est rempli et nivelé avant la pose.</p></div></li>
+        <li><span>03</span><div><h3>Surfaces verticales</h3><p>Le revêtement remonte sur le bas des murs : plus d'eau ni de sel qui s'infiltre aux joints.</p></div></li>
+        <li><span>04</span><div><h3>Couche de polyurée</h3><p>La couche de base, flexible et ultra résistante, est appliquée sur tout le plancher.</p></div></li>
+        <li><span>05</span><div><h3>Flocons de vinyle</h3><p>Les flocons sont lancés à la main pour un fini texturé, antidérapant, qui cache les saletés.</p></div></li>
+        <li><span>06</span><div><h3>Couche protectrice</h3><p>Une couche finale de polyurée scelle le tout. Fini lustré, prêt à utiliser 3 heures après la pose.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section class="ba" id="avant-apres">
+  <div class="ba__head">
+    <p class="eyebrow">Avant / après</p>
+    <h2 class="h2 split">Le même garage.<br><em>Une autre vie.</em></h2>
+    <p class="ba__lead">Glissez la poignée, puis choisissez un mélange de flocons pour voir le résultat dans ce garage.</p>
+  </div>
+  <div class="ba__wrap" id="baWrap">
+    <img src="img/avant.jpg" alt="Garage avec béton taché et fissuré" class="ba__img" draggable="false">
+    <div class="ba__after" id="baAfter">
+      <img src="img/apres-graphite.jpg" alt="Le même garage avec un plancher de polyurée à flocons" class="ba__img" id="baAfterImg" draggable="false">
+    </div>
+    <div class="ba__handle" id="baHandle"><i></i><span>⟷</span></div>
+    <span class="ba__tag ba__tag--l">Avant</span>
+    <span class="ba__tag ba__tag--r">Après</span>
+  </div>
+  <div class="blends" id="blends">
+    <button class="blend is-on" data-b="graphite"><i style="--a:#34363a;--b:#9a9ca0;--c:#cfcfcd"></i>Graphite</button>
+    <button class="blend" data-b="granite"><i style="--a:#5a4f45;--b:#9b8c7c;--c:#c4beb0"></i>Granite</button>
+    <button class="blend" data-b="tuxedo"><i style="--a:#18181a;--b:#d3d3d0;--c:#6e6e70"></i>Tuxedo</button>
+    <button class="blend" data-b="nordique"><i style="--a:#2a3240;--b:#8292a2;--c:#c4ccd4"></i>Nordique</button>
+  </div>
+  <p class="note">Simulation créée par LVO à partir d'une photo d'illustration. Les mélanges montrés sont des exemples.</p>
+</section>
+
+<!-- CHIFFRES -->
+<section class="stats">
+  <div class="stat"><b data-count="1">0</b><span>jour</span><p>pour la pose complète</p></div>
+  <div class="stat"><b data-count="3">0</b><span>heures</span><p>avant de pouvoir l'utiliser</p></div>
+  <div class="stat"><b data-count="20">0</b><span>ans</span><p>de garantie écrite sur l'adhérence</p></div>
+  <div class="stat"><b data-count="0">0</b><span>COV</span><p>travail propre, sans odeur</p></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services__pin" id="servicesPin">
+    <div class="services__intro">
+      <p class="eyebrow">Services</p>
+      <h2 class="h2">Du plancher<br>aux <em>murs</em>.</h2>
+      <p>Tout pour transformer votre garage, résidentiel ou commercial.</p>
+      <div class="services__bar"><i id="servicesBar"></i></div>
+    </div>
+    <div class="services__track" id="servicesTrack">
+      <article class="card"><div class="card__img"><img src="img/garage-blanc.jpg" alt="" loading="lazy"></div><span class="card__n">01</span><h3>Garage résidentiel</h3><p>Polyurée et flocons de vinyle, posés en une journée. Résiste au sel, à l'huile et aux pneus chauds.</p></article>
+      <article class="card"><div class="card__img"><img src="img/commercial-2.jpg" alt="" loading="lazy"></div><span class="card__n">02</span><h3>Commercial et industriel</h3><p>Ateliers, entrepôts, commerces : un plancher durable, facile à nettoyer et professionnel.</p></article>
+      <article class="card"><div class="card__img"><img src="img/garage-ouvert.jpg" alt="" loading="lazy"></div><span class="card__n">03</span><h3>Balcons et extérieur</h3><p>Des surfaces extérieures protégées contre l'eau, le gel et le dégel de nos hivers.</p></article>
+      <article class="card"><div class="card__img"><img src="img/armoires.jpg" alt="" loading="lazy"></div><span class="card__n">04</span><h3>Armoires sur mesure</h3><p>Des armoires de garage faites pour votre espace. Tout a enfin sa place.</p></article>
+      <article class="card"><div class="card__img"><img src="img/atelier-vide.jpg" alt="" loading="lazy"></div><span class="card__n">05</span><h3>Rangement mural</h3><p>Libérez le plancher : outils, vélos et équipement accrochés au mur.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="why">
+  <div class="why__head">
+    <p class="eyebrow">Pourquoi la polyurée</p>
+    <h2 class="h2 split">Plus qu'un <em>époxy</em>.</h2>
+  </div>
+  <div class="why__grid">
+    <div class="why__col why__col--hi">
+      <h3>Polyurée ZG-SHIELD®</h3>
+      <ul>
+        <li><b>1 jour</b> de pose, utilisable 3 heures après</li>
+        <li><b>Flexible</b> : bouge avec le béton au lieu de craquer</li>
+        <li><b>Sans COV</b>, sans odeur, sans poussière</li>
+        <li><b>Garantie écrite de 20 ans</b> sur l'adhérence</li>
+      </ul>
+    </div>
+    <div class="why__col">
+      <h3>Époxy traditionnel</h3>
+      <ul>
+        <li>Souvent plusieurs jours de séchage</li>
+        <li>Plus rigide</li>
+        <li>Odeur pendant la pose</li>
+        <li>Garantie variable</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Caractéristiques du produit selon le fabricant Zone Garage.</p>
+</section>
+
+<!-- AVIS -->
+<section class="reviews" id="avis">
+  <div class="reviews__score">
+    <b>5,0</b>
+    <span class="stars">★★★★★</span>
+    <p>Note Google · 5 avis</p>
+  </div>
+  <div class="reviews__list">
+    <blockquote class="review">
+      <p>« Superbe réalisation de l'équipe de Époxy PB Zone Garage Estrie. Travail réalisé à la perfection et plein de conseils pertinent pour préserver le fini du plancher. Je recommande sans hésitation! »</p>
+      <cite>Benjamin Chouinard · Google</cite>
+    </blockquote>
+    <blockquote class="review">
+      <p>« Service courtois, professionnel et résultat splendide! Mon garage vient de recevoir un bel upgrade! »</p>
+      <cite>Chris Rime · Google</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery">
+  <div class="gallery__head">
+    <p class="eyebrow">Inspiration</p>
+    <h2 class="h2 split">Un plancher qui<br><em>brille</em>.</h2>
+  </div>
+  <div class="gallery__grid">
+    <figure class="g g--a"><img src="img/hero-lambo.jpg" alt="" loading="lazy"></figure>
+    <figure class="g g--b"><img src="img/showroom.jpg" alt="" loading="lazy"></figure>
+    <figure class="g g--c"><img src="img/commercial.jpg" alt="" loading="lazy"></figure>
+    <figure class="g g--d"><img src="img/ferrari.jpg" alt="" loading="lazy"></figure>
+    <figure class="g g--e"><img src="img/stationnement.jpg" alt="" loading="lazy"></figure>
+  </div>
+  <p class="note">Photos d'illustration. Le vrai site montrerait vos propres réalisations.</p>
+</section>
+
+<!-- RÉGION -->
+<section class="region">
+  <div class="region__big" id="regionBig">ESTRIE</div>
+  <div class="region__info">
+    <p class="eyebrow">Région desservie</p>
+    <h2 class="h2">Basés à <em>Sherbrooke</em>.<br>Partout en Estrie.</h2>
+    <div class="badges">
+      <span>Licence RBQ 5739-8794-01</span>
+      <span>Membre APCHQ</span>
+      <span>Soumission gratuite</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOUMISSION -->
+<section class="quote" id="soumission">
+  <div class="quote__bg" id="quoteBg"></div>
+  <div class="quote__inner">
+    <div class="quote__txt">
+      <p class="eyebrow">Soumission gratuite</p>
+      <h2 class="quote__title">Prêt pour<br>un garage <em>neuf</em>?</h2>
+      <p>Décrivez votre projet. Nous vous rappelons pour fixer une visite et vous donner un prix clair.</p>
+      <a href="tel:+18192127511" class="quote__phone magnetic">819-212-7511</a>
+      <a href="mailto:epoxypb@hotmail.com" class="quote__mail">epoxypb@hotmail.com</a>
+    </div>
+    <form class="form" id="form" onsubmit="event.preventDefault();document.getElementById('formMsg').classList.add('is-on')">
+      <div class="seg" id="seg">
+        <button type="button" class="is-on">Garage</button>
+        <button type="button">Commercial</button>
+        <button type="button">Balcon</button>
+        <button type="button">Rangement</button>
+      </div>
+      <label><span>Nom</span><input required placeholder="Votre nom"></label>
+      <label><span>Téléphone</span><input required type="tel" placeholder="819-000-0000"></label>
+      <label><span>Ville</span><input placeholder="Sherbrooke, Magog, Granby…"></label>
+      <label><span>Taille du garage</span>
+        <div class="range"><input type="range" min="1" max="4" value="2" id="size"><output id="sizeOut">Double</output></div>
+      </label>
+      <button class="btn btn--accent btn--lg btn--full magnetic" type="submit"><span>Envoyer ma demande</span></button>
+      <p class="form__msg" id="formMsg">Ceci est un formulaire de démonstration : rien n'a été envoyé.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__brand">EPOXY PB</div>
+  <div class="foot__cols">
+    <div><b>Epoxy PB inc.</b><br>Zone Garage Estrie<br>110, rue Kennedy Nord, # 1<br>Sherbrooke (Québec) J1E 2E6</div>
+    <div><a href="tel:+18192127511">819-212-7511</a><br><a href="mailto:epoxypb@hotmail.com">epoxypb@hotmail.com</a><br>Licence RBQ 5739-8794-01</div>
+    <div>Maquette préparée par <b>LVO</b><br>Aperçu, pas le résultat final</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+18192127511">Appeler</a>
+  <a href="#soumission" class="is-accent">Soumission</a>
+</div>
+
+<script src="../m30/vendor/gsap.min.js"></script>
+<script src="../m30/vendor/ScrollTrigger.min.js"></script>
+<script src="../m30/vendor/lenis.min.js"></script>
+<script src="../m60/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
