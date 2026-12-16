@@ -28,7 +28,7 @@ function beauty(host){
   scene.environment=studioEnv(r,ac2,ac);
   scene.add(new THREE.AmbientLight(0xffffff,.35));
   var key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,5,6);scene.add(key);
-  var glossy=function(c,o){return new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.16,metalness:.05,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.3},o||{}))};
+  var glossy=function(c,o){return new THREE.MeshPhysicalMaterial(Object.assign({color:(c&&c.isColor)?c:new THREE.Color(c).convertSRGBToLinear(),roughness:.16,metalness:.05,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.3},o||{}))};
   var pearl=glossy(0xfff6f0,{roughness:.28,clearcoatRoughness:.15}),gold=new THREE.MeshStandardMaterial({color:0xc79a55,metalness:1,roughness:.28,envMapIntensity:1.2});
   var group=new THREE.Group();scene.add(group);var items=[];
   function add(m,x,y,z,s){m.position.set(x,y,z);m.scale.setScalar(s||1);m.userData={b:m.position.clone(),sp:.3+Math.random()*.6,ph:Math.random()*6.28,rx:(Math.random()-.5)*.01,ry:(Math.random()-.5)*.012};group.add(m);items.push(m);return m}
@@ -67,9 +67,9 @@ function build(host){
   var r=makeRenderer(stage),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,200);
   var ac=col('--ac','#e2711d');
   scene.environment=studioEnv(r,0x999999,ac);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x404040,.7));
-  var sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(8,14,6);scene.add(sun);
-  var mat=function(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o||{}))};
+  scene.add(new THREE.HemisphereLight(0xffffff,0x202020,.45));
+  var sun=new THREE.DirectionalLight(0xfff4e6,1.7);sun.position.set(8,14,6);scene.add(sun);
+  var mat=function(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.7,metalness:0,envMapIntensity:.45},o||{}))};
   var edgeM=new THREE.LineBasicMaterial({color:ac,transparent:true,opacity:.9});
   var parts=[];
   function part(geo,m,pos,phase,from){var g=new THREE.Group();var mesh=new THREE.Mesh(geo,m.clone());g.add(mesh);var ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeM.clone());g.add(ed);
@@ -106,7 +106,7 @@ function build(host){
     }else{
       gable(W+.8,D+.6,1.9,dark,P(.66));
       part(new THREE.BoxGeometry(.5,1.2,.5),mat(0x8d5a44),[1.6,.35+H+1.4,-.6],P(.8),[0,6,0]);
-      part(new THREE.BoxGeometry(W+.9,.1,.14),mat(0xbfc4ca,{metalness:.7,roughness:.3}),[0,.35+H+.02,D/2+.36],P(.86),[0,0,3]);
+      part(new THREE.BoxGeometry(W+.9,.1,.14),mat(0xbfc4ca,{metalness:.7,roughness:.3}),[0,.35+H+.02,D/2+.42],P(.86),[0,0,3]);
     }
   }
   if(model==='pays'){
@@ -141,7 +141,7 @@ function build(host){
       g.position.set(u.b.x+u.from[0]*(1-k),u.b.y+u.from[1]*(1-k),u.b.z+u.from[2]*(1-k));
       g.visible=k>0.001;u.mesh.material.transparent=k<1;u.mesh.material.opacity=k;u.ed.material.opacity=.9*(1-k*.75)});
     if(host._trees)host._trees.forEach(function(q){var k=ease((cur-q[1])/.1);q[0].scale.setScalar(Math.max(.001,k));q[0].rotation.y=k*1.5});
-    if(host._elec){var E1=host._elec,k2=ease((cur-.62)/.25);E1.wire.geometry.setDrawRange(0,Math.floor(E1.count*k2));var on2=cur>.86;E1.lights.forEach(function(q,i){var kk=ease((cur-.86-i*.03)/.08);q[0].intensity=kk*2.2;q[1].visible=kk>.05})}
+    if(host._elec){var E1=host._elec,k2=ease((cur-.62)/.25);E1.wire.geometry.setDrawRange(0,Math.floor(E1.count*k2));var on2=cur>.86;E1.lights.forEach(function(q,i){var kk=ease((cur-.86-i*.03)/.08);q[0].intensity=kk*4;q[1].visible=kk>.05})}
     var a=-.9+cur*2.1+mouse.x*.25,rad=17-cur*3;
     cam.position.set(Math.sin(a)*rad,6+ (1-cur)*5 - mouse.y*1.5,Math.cos(a)*rad);cam.lookAt(pivot);
     var idx=Math.min(steps.length-1,Math.floor(cur*steps.length*.999));
