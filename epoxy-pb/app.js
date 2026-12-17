@@ -20,7 +20,7 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href'); if (id.length < 2) return;
   const el = $(id); if (!el) return; e.preventDefault();
   document.documentElement.classList.remove('menu-open');
-  lenis.scrollTo(el, { offset: id === '#avant-apres' || id === '#services' ? 0 : -60, duration: 1.6 });
+  lenis.scrollTo(el, { offset: id === '#services' ? 0 : -60, duration: 1.6 });
 }));
 
 /* ---------- chargement (court ; sauté si déjà vu ou mouvement réduit) ---------- */
@@ -179,7 +179,6 @@ const nav = $('#nav');
 let lastY = 0;
 lenis.on('scroll', ({ scroll }) => {
   nav.classList.toggle('is-solid', scroll > 60);
-  document.documentElement.classList.toggle('past-hero', scroll > innerHeight * .8);
   nav.classList.toggle('is-hidden', scroll > lastY && scroll > 500 && !document.documentElement.classList.contains('menu-open'));
   lastY = scroll;
 });
@@ -211,142 +210,20 @@ gsap.to($$('.w', man), { opacity: 1, stagger: .05, ease: 'none',
   scrollTrigger: { trigger: man, start: 'top 75%', end: 'bottom 45%', scrub: true } });
 $$('.w', man).forEach((w) => { if (/fissures|Taches|lustrée|journée\./.test(w.textContent)) w.style.color = 'var(--acc)'; });
 
-/* ---------- PROCESSUS sur la photo : les 6 couches s'appliquent au défilement, puis avant / après ---------- */
-const STEPS = [
-  ['Préparation de la surface', 'Le béton est meulé au diamant pour ouvrir ses pores et assurer une adhérence parfaite.'],
-  ['Réparation des fissures', 'Chaque fissure et chaque trou est rempli et nivelé avant la pose.'],
-  ['Surfaces verticales', "Le revêtement remonte sur le bas des murs : l'eau et le sel ne s'infiltrent plus aux joints."],
-  ['Couche de polyurée', 'La couche de base, flexible et ultra résistante, est coulée sur tout le plancher.'],
-  ['Flocons de vinyle', 'Les flocons sont lancés à la main : fini texturé, antidérapant, qui cache les saletés.'],
-  ['Couche protectrice', 'Une couche finale de polyurée scelle le tout. Fini lustré, prêt à utiliser 3 heures après.']
-];
-const seg = (p, a, b) => gsap.utils.clamp(0, 1, (p - a) / (b - a));
-const eo = (x) => 1 - Math.pow(1 - x, 3);
-const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+/* ---------- avant / après : le revêtement s'applique au défilement ---------- */
 const baSec = $('#avant-apres'), baFrame = $('#baFrame'), baAfter = $('#baAfter'), baEdge = $('#baEdge');
-const PS = { s: [0, 0, 0, 0, 0, 0] };
-const baGL = (() => {
-  const cv = $('#baGL');
-  const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
-  if (!gl) { cv.remove(); return null; }
-  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision highp float;varying vec2 v;
-  uniform sampler2D uA,uB,uM;uniform vec2 uRes,uImgRes;uniform float uT,s1,s2,s3,s4,s5,s6;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float wipe(float x,float pos,float w){return 1.-smoothstep(pos-w,pos+w,x);}
-  void main(){
-    float ra=uRes.x/uRes.y, ri=uImgRes.x/uImgRes.y;
-    vec2 s = ra>ri ? vec2(1.,ri/ra) : vec2(ra/ri,1.);
-    vec2 uv=vec2(v.x,1.-v.y), iuv=(uv-.5)*s+vec2(.5,.74*(1.-s.y)+s.y*.5); // = object-position 50% 74%
-    vec3 A=texture2D(uA,iuv).rgb, B=texture2D(uB,iuv).rgb;
-    float m=texture2D(uM,iuv).r, lum=dot(A,vec3(.299,.587,.114));
-    vec3 c=A;
-    // 1 · meulage : une passe claire balaie le plancher, étincelles au front
-    float gx=s1*1.25-.12, on1=step(.001,s1)*step(s1,.999);
-    vec3 ground=mix(A,vec3(lum)*1.1+vec3(.06,.055,.05),.7);
-    c=mix(c,ground,wipe(iuv.x,gx,.03)*step(.001,s1)*m);
-    float band=exp(-pow((iuv.x-gx)*26.,2.))*m*on1;
-    c+=band*vec3(.9,.5,.2)*.3;
-    float r=h(floor(iuv*vec2(430.,250.))+floor(uT*24.));
-    c+=step(.982,r)*band*vec3(1.,.72,.38)*2.2;
-    // 2 · fissures et taches : elles rougeoient puis sont comblées
-    float dark=smoothstep(.44,.2,lum)*smoothstep(.75,1.,m);
-    c+=dark*sin(min(s2*1.3,1.)*3.1416)*vec3(1.,.42,.1)*.55;
-    c=mix(c,vec3(dot(ground,vec3(.333)))+.03,dark*smoothstep(.45,1.,s2)*.92);
-    // 3 · remontée murale : une bande foncée longe le bas des murs
-    float cove=clamp(texture2D(uM,iuv+vec2(0.,.028)).r-m,0.,1.);
-    c=mix(c,vec3(.17,.18,.2),cove*wipe(iuv.x,s3*1.2-.1,.04)*step(.001,s3));
-    // 4 · polyurée coulée de l'avant vers le fond, bord mouillé brillant
-    float py=1.06-s4*1.2, cov=smoothstep(py-.015,py+.015,iuv.y)*step(.001,s4);
-    c=mix(c,vec3(.21,.22,.24)*(.8+lum*.4),cov*m);
-    c+=exp(-pow((iuv.y-py)*70.,2.))*m*step(s4,.999)*step(.001,s4)*.45;
-    // 5 · flocons lancés à la main
-    float app=0.; vec3 fc=vec3(0.);
-    for(int i=0;i<2;i++){ float fi=float(i);
-      vec2 g=iuv*vec2(300.,170.)*(1.+fi*.55)+fi*17.3, q=floor(g), f=fract(g)-.5;
-      vec2 o=vec2(h(q+1.3),h(q+7.9))-.5; float k=h(q+3.7);
-      float a=smoothstep(.36,.22,length(f-o*.3))*step(h(q),s5*1.05-fi*.05);
-      vec3 col=k<.45?vec3(.09):k<.85?vec3(.42,.43,.45):vec3(.8,.8,.78);
-      fc=mix(fc,col,a); app=max(app,a); }
-    c=mix(c,fc*(.8+lum*.3),app*m*.95);
-    // 6 · couche protectrice : le vrai fini lustré + reflet qui passe
-    c=mix(c,B,smoothstep(0.,.75,s6));
-    float ph=s6*1.7-.35;
-    c+=exp(-pow((iuv.x*.7+iuv.y*.5-ph-.3)*9.,2.))*m*sin(s6*3.1416)*.35;
-    vec2 vv=v-.5; c*=1.-dot(vv,vv)*.25;
-    gl_FragColor=vec4(c,1.);
-  }`;
-  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['uA', 'uB', 'uM', 'uRes', 'uImgRes', 'uT', 's1', 's2', 's3', 's4', 's5', 's6'].forEach((n) => U[n] = gl.getUniformLocation(pr, n));
-  let ready = 0, imgW = 2000, imgH = 1125;
-  const tex = (unit, src) => {
-    const t = gl.createTexture(), im = new Image();
-    im.onload = () => {
-      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      if (unit === 0) { imgW = im.width; imgH = im.height; }
-      ready++;
-    };
-    im.src = src;
-  };
-  tex(0, 'img/ba-avant.jpg'); tex(1, 'img/ba-graphite.jpg'); tex(2, 'img/ba-mask.png');
-  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uM, 2);
-  const size = () => { const dpr = Math.min(devicePixelRatio, mobile() ? 1.5 : 1.25); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); };
-  size(); addEventListener('resize', size); new ResizeObserver(size).observe(cv);
-  let vis = false; const t0 = performance.now();
-  ScrollTrigger.create({ trigger: '#avant-apres', start: 'top bottom', end: 'bottom top', refreshPriority: -1, onToggle: (s) => vis = s.isActive });
-  gsap.ticker.add(() => {
-    if (!vis || ready < 3 || cv.style.opacity === '0') return;
-    gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uImgRes, imgW, imgH);
-    gl.uniform1f(U.uT, (performance.now() - t0) / 1000);
-    PS.s.forEach((x, i) => gl.uniform1f(U['s' + (i + 1)], x));
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  });
-  return true;
-})();
-
-const procK = $('#procK'), procT = $('#procT'), procP = $('#procP'), rail = $$('#procRail i');
-let curStep = -1;
-const setStep = (i) => {
-  if (i === curStep) return; curStep = i;
-  rail.forEach((r, k) => r.classList.toggle('is-on', k <= i));
-  gsap.to([procK, procT, procP], { y: -14, opacity: 0, duration: .16, stagger: .03, overwrite: true, onComplete: () => {
-    procK.textContent = 'Étape 0' + (i + 1); procT.textContent = STEPS[i][0]; procP.textContent = STEPS[i][1];
-    gsap.fromTo([procK, procT, procP], { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .05, ease: 'expo.out' });
-  } });
-};
-setStep(0);
-const ba = { v: 100 }; let baUser = false;
+const ba = { v: 0 }; let baUser = false, sweepTO;
 const setBA = () => { baAfter.style.clipPath = `inset(0 ${100 - ba.v}% 0 0)`; baEdge.style.left = ba.v + '%'; };
-const late = $$('.ba__tag, #baEdge'), early = $$('#baShade, #baStep');
-ScrollTrigger.create({
-  trigger: '#baPin', start: 'top top', end: () => '+=' + innerHeight * (mobile() ? 5 : 5.5), pin: true, scrub: true,
-  onUpdate: (st) => {
-    const p = st.progress;
-    const k0 = eo(seg(p, 0, .06));
-    gsap.set(baFrame, { scale: .82 + .18 * k0, borderRadius: 60 - 32 * k0 });
-    const q = seg(p, .06, .84);
-    PS.s = PS.s.map((_, i) => seg(q, i / 6, (i + 1) / 6));
-    setStep(Math.min(5, Math.floor(q * 6)));
-    const h = 7 + q * 10, mm = Math.floor((h % 1) * 4) * 15;
-    $('#clockTxt').textContent = Math.floor(h) + ' h' + (mm ? String(mm).padStart(2, '0') : '');
-    gsap.set('#clockBar', { scaleX: q });
-    const e = seg(p, .86, .93);
-    if (baGL) $('#baGL').style.opacity = e >= 1 ? '0' : String(1 - e);
-    gsap.set(early, { opacity: 1 - e }); gsap.set(late, { opacity: e });
-    if (p < .86) baUser = false;
-    if (!baUser) { ba.v = baGL ? 100 - 50 * eio(seg(p, .88, 1)) : (q < 1 ? q * 100 : 100 - 50 * eio(seg(p, .88, 1))); setBA(); }
-    baSec.classList.toggle('is-ready', p > .97);
-  }
-});
+setBA();
+const baTl = gsap.timeline({ scrollTrigger: { trigger: '#baPin', start: 'top top', end: () => '+=' + innerHeight * 1.6, pin: true, scrub: .6,
+  onUpdate: (s) => { baSec.classList.add('is-sweeping'); clearTimeout(sweepTO); sweepTO = setTimeout(() => baSec.classList.remove('is-sweeping'), 160);
+    baSec.classList.toggle('is-ready', s.progress > .9); } } });
+baTl.fromTo(baFrame, { scale: .82, borderRadius: 60 }, { scale: 1, borderRadius: 28, duration: .3, ease: 'power2.out' })
+  .fromTo(ba, { v: 0 }, { v: 100, duration: .55, ease: 'power1.inOut', onUpdate: () => { if (!baUser) setBA(); } }, .12)
+  .to(ba, { v: 50, duration: .2, ease: 'power2.inOut', onUpdate: () => { if (!baUser) setBA(); } });
 let baDrag = false;
 const moveBA = (e) => { const r = baFrame.getBoundingClientRect(); ba.v = gsap.utils.clamp(0, 100, (e.clientX - r.left) / r.width * 100); setBA(); };
-baFrame.addEventListener('pointerdown', (e) => { if (!baSec.classList.contains('is-ready')) return; baDrag = baUser = true; baFrame.setPointerCapture(e.pointerId); moveBA(e); });
+baFrame.addEventListener('pointerdown', (e) => { baDrag = baUser = true; baFrame.setPointerCapture(e.pointerId); moveBA(e); baSec.classList.add('is-ready'); });
 baFrame.addEventListener('pointermove', (e) => { if (baDrag) moveBA(e); });
 baFrame.addEventListener('pointerup', () => baDrag = false);
 const baImg = $('#baAfterImg');
