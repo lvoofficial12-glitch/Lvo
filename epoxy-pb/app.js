@@ -6,10 +6,11 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const isTouch = matchMedia('(hover:none)').matches;
 const mobile = () => innerWidth < 761;
 const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.body.classList.add('is-loading');
 
 /* ---------- défilement doux ---------- */
-const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+const lenis = new Lenis({ duration: 1.15, smoothWheel: !reduce });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((t) => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
@@ -23,17 +24,25 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   lenis.scrollTo(el, { offset: id === '#processus' || id === '#services' ? 0 : -60, duration: 1.6 });
 }));
 
-/* ---------- chargement ---------- */
+/* ---------- chargement (court ; sauté si déjà vu ou mouvement réduit) ---------- */
 const load = { v: 0 };
+let seen = false;
+try { seen = sessionStorage.getItem('epb-seen') === '1'; sessionStorage.setItem('epb-seen', '1'); } catch (e) {}
+const endLoad = () => { const l = $('#loader'); if (l) l.remove(); document.body.classList.remove('is-loading'); lenis.start(); };
 gsap.set('#loader', { clipPath: 'inset(0 0 0% 0)' });
-gsap.timeline()
-  .to('.loader__hex path', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .12 })
-  .to('.loader__logo span, .loader__logo b', { y: 0, duration: .9, ease: 'expo.out', stagger: .08 }, .3)
-  .to(load, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: () => { $('#loadNum').textContent = Math.round(load.v); } }, .2)
-  .to('.loader__hex path', { fill: 'rgba(255,255,255,.9)', duration: .08, repeat: 3, yoyo: true }, '-=.2')
-  .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '+=.1')
-  .add(() => { $('#loader').remove(); document.body.classList.remove('is-loading'); lenis.start(); }, '-=.3')
-  .add(() => intro(), '-=.75');
+if (seen || reduce) {
+  gsap.to('#loader', { opacity: 0, duration: .35, onComplete: endLoad });
+  gsap.delayedCall(.05, () => intro());
+} else {
+  gsap.timeline()
+    .to('.loader__hex path', { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', stagger: .07 })
+    .to('.loader__logo span, .loader__logo b', { y: 0, duration: .7, ease: 'expo.out', stagger: .06 }, .15)
+    .to(load, { v: 100, duration: .95, ease: 'power2.inOut', onUpdate: () => { $('#loadNum').textContent = Math.round(load.v); } }, .1)
+    .to('.loader__hex path', { fill: 'rgba(255,255,255,.9)', duration: .06, repeat: 3, yoyo: true }, '-=.15')
+    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: .75, ease: 'expo.inOut' })
+    .add(endLoad, '-=.3')
+    .add(() => intro(), '-=.6');
+}
 
 /* ---------- HERO : photo vivante (WebGL) ---------- */
 const heroTitle = $('#heroTitle');
@@ -125,6 +134,12 @@ else addEventListener('deviceorientation', (e) => { if (e.gamma != null) { heroU
 
 function intro() {
   const tl = gsap.timeline();
+  if (reduce) { // pas de clignotement : tout s'allume en douceur
+    tl.to(heroU, { light: 1, on: 1, duration: .8 }).set('.hero__title .ch', { yPercent: 0, rotateX: 0, opacity: 1 })
+      .to('.hero__kicker, .hero .hz', { opacity: 1, y: 0, duration: .5 });
+    if (!heroGL) gsap.set('#heroImg', { opacity: 1 });
+    return;
+  }
   // les néons hexagonaux s'allument en grésillant, puis tout le garage
   tl.to(heroU, { light: 1, duration: .05 })
     .to(heroU, { light: .2, duration: .06 })
@@ -151,7 +166,7 @@ if (!isTouch) {
     el.addEventListener('pointerenter', () => cur.classList.add('is-big'));
     el.addEventListener('pointerleave', () => cur.classList.remove('is-big'));
   });
-  $$('.magnetic').forEach((el) => {
+  if (!reduce) $$('.magnetic').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4, ease: 'power3' });
@@ -174,7 +189,8 @@ gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 
 /* ---------- bande défilante ---------- */
 const band = $('#bandTrack');
 const bandTw = gsap.to(band, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-gsap.ticker.add(() => {
+if (reduce) bandTw.pause();
+else gsap.ticker.add(() => {
   const v = gsap.utils.clamp(-4, 4, scrollVel * .25);
   bandTw.timeScale(1 + Math.abs(v) * 1.5);
   gsap.set(band, { skewX: -v * 1.6 });
@@ -406,7 +422,7 @@ const proc = (() => {
     L[5].position.y = (1 - drop) * 3.2;
     L[5].rotation.z = (1 - drop) * .08;
     const landed = s6 > .4;
-    if (landed && !lastLand && visible) shake = 1; lastLand = landed;
+    if (landed && !lastLand && visible && !reduce) shake = 1; lastLand = landed;
     const gloss = eo(seg(s6, .35, 1));
     baseMat.roughness = .5 - gloss * .44; baseMat.clearcoat = gloss; flakeMat.roughness = .45 - gloss * .38; flakeMat.clearcoat = gloss;
     coveMat.clearcoat = gloss; coveMat.roughness = .55 - gloss * .48;
@@ -495,9 +511,11 @@ const hTween = gsap.to(track, { x: () => -Math.max(0, track.scrollWidth - innerW
   scrollTrigger: { trigger: '#servicesPin', start: 'top top', end: () => '+=' + track.scrollWidth * .9, pin: true, scrub: 1, invalidateOnRefresh: true,
     onUpdate: (s) => { gsap.set('#servicesBar', { scaleX: s.progress }); } } });
 const cards = $$('.card');
+let lastTilt = 0;
 gsap.ticker.add(() => {
-  if (mobile()) return;
+  if (mobile() || reduce) return;
   const v = gsap.utils.clamp(-5, 5, scrollVel * .25);
+  if (Math.abs(v - lastTilt) < .02) return; lastTilt = v;
   cards.forEach((c) => gsap.to(c, { rotate: v * .4, skewX: -v * .3, duration: .5, overwrite: 'auto' }));
 });
 cards.forEach((c) => gsap.to($('img', c), { xPercent: 8, ease: 'none',
