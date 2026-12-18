@@ -498,7 +498,7 @@ $('#stage').innerHTML=COLL.map(([f,n],i)=>`<img src="cut/${f}.webp" alt="Coiffur
 let cI=-1;const imgs=$$('#stage img'),btns=$$('#clist button');
 const setC=(i,instant)=>{if(i===cI)return;const prev=cI;cI=i;const [f,n,k,p,d]=COLL[i];
   btns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
-  $('#cIdx').textContent=String(i+1).padStart(2,'0');$('#cDesc').textContent=d;$('#cGo').dataset.k=k;
+  $('#cIdx').textContent=String(i+1).padStart(2,'0');$('#cProg').style.transform=`scaleX(${(i+1)/COLL.length})`;$('#cProg').style.transition='transform .6s cubic-bezier(.22,1,.36,1)';$('#cDesc').textContent=d;$('#cGo').dataset.k=k;
   const G=window.gsap&&!RM&&!instant;
   if(G){const dir=prev<i?1:-1;
     gsap.to(imgs,{opacity:0,duration:.35,overwrite:true});if(prev>=0)gsap.fromTo(imgs[prev],{opacity:1,xPercent:-50,scale:1},{opacity:0,xPercent:-50-28*dir,scale:.9,duration:.5,ease:'power3.in'});
@@ -615,7 +615,7 @@ if(!RMQ)gsap.ticker.add(()=>{bx-=1+Math.abs(vel);vel*=.92;const w=band.scrollWid
 band.innerHTML+=band.innerHTML;
 
 /* collection : épinglée, chaque palier = un style */
-ScrollTrigger.create({trigger:'#collection',start:'top top',end:'+=320%',pin:true,scrub:true,onUpdate:s=>{$('#cProg').style.transform=`scaleX(${s.progress})`;if(!window.__cHover)setC(Math.min(5,Math.floor(s.progress*6)))}});
+/* collection : le style change seulement au survol ou au clic (plus au défilement) */
 gsap.from('.vit .list button',{x:-40,autoAlpha:0,stagger:.06,duration:.7,ease:'power3.out',immediateRender:false,clearProps:'opacity,visibility,transform',scrollTrigger:{trigger:'#collection',start:'top 70%'}});
 
 /* mur 3D */
