@@ -548,11 +548,13 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 <!-- AVANT / APRES -->
 <section class="proof" id="preuve">
   <div class="pstage">
+    <div class="pframe">
     <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Comparer avant et après le ménage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="layer before"><img src="img/cuisine-avant.webp" alt="Armoires et hotte jaunies par la fumée, avant le ménage"><span class="lab">Avant</span></div>
       <div class="layer after"><img src="img/cuisine-apres.webp" alt="Les mêmes armoires et la même hotte, blanches après le ménage"><span class="lab">Après</span></div>
       <div class="wet" aria-hidden="true"></div>
       <div class="bar" aria-hidden="true"><span class="blade"></span><span class="knob"><svg viewBox="0 0 30 30"><path d="M11 9 5 15l6 6M19 9l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
     </div>
     <div class="ptitle">
       <p class="eyebrow">Avant / après · photos réelles</p>
@@ -589,22 +591,17 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 
 <!-- ÉQUIPE -->
 <section class="team" id="equipe">
-  <div class="wrap tgrid">
-    <div class="tside">
+  <div class="wrap">
+    <div class="ttop">
       <h2 class="h2 split">La Deep Clean<br><span class="lime" style="-webkit-text-stroke:0">Team.</span></h2>
       <p>Une vraie équipe sur le terrain : murs, plafonds, salles de bain et planchers. <q>Deep Clean Team de feu</q>, comme on dit sur nos chantiers.</p>
-      <ol class="tlist" aria-hidden="true"><li>Murs et plafonds</li><li>Sur place</li><li>Salles de bain</li><li>Coin par coin</li><li>Planchers protégés</li></ol>
     </div>
-    <div class="tphotos">
-      <figure class="tp wide"><div class="ph"><img src="img/lavage-mur.webp" srcset="img/lavage-mur-s.webp 760w, img/lavage-mur.webp 1600w" sizes="(max-width:860px) 100vw, 55vw" alt="Employé de Clean Hall qui lave un mur avec une perche" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">01</span><b>Murs et plafonds</b><span>Lavés de haut en bas, à la perche</span></figcaption></figure>
-      <div class="tcol">
-        <figure class="tp"><div class="ph"><img src="img/equipe-dos.webp" srcset="img/equipe-dos-s.webp 570w, img/equipe-dos.webp 900w" sizes="(max-width:860px) 50vw, 27vw" style="object-position:55% 40%" alt="Employé de Clean Hall de dos, logo sur le chandail" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">02</span><b>Sur place</b><span>L'équipe Clean Hall</span></figcaption></figure>
-        <figure class="tp"><div class="ph"><img src="img/lavage-coin.webp" style="object-position:20% 40%" alt="Employé qui lave un coin de mur et un panneau" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">04</span><b>Coin par coin</b><span>Cadres, panneaux, recoins</span></figcaption></figure>
-      </div>
-      <div class="tcol t2">
-        <figure class="tp"><div class="ph"><img src="img/baignoire.webp" style="object-position:45% 40%" alt="Employée qui récure une baignoire" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">03</span><b>Salles de bain</b><span>Bain, douche, céramique</span></figcaption></figure>
-        <figure class="tp"><div class="ph"><img src="img/equipe-sol.webp" style="object-position:18% 45%" alt="Employé de Clean Hall au travail, plancher protégé" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">05</span><b>Planchers protégés</b><span>On protège avant de laver</span></figcaption></figure>
-      </div>
+    <div class="accs" id="accs">
+      <figure class="acc on" tabindex="0"><img src="img/lavage-mur.webp" srcset="img/lavage-mur-s.webp 760w, img/lavage-mur.webp 1600w" sizes="(max-width:860px) 100vw, 60vw" style="object-position:45% 40%" alt="Employé de Clean Hall qui lave un mur avec une perche" loading="lazy"><span class="vt" aria-hidden="true">Murs et plafonds</span><figcaption><b>Murs et plafonds</b><span>Lavés de haut en bas, à la perche</span></figcaption></figure>
+      <figure class="acc" tabindex="0"><img src="img/equipe-dos.webp"  style="object-position:55% 35%" alt="Employé de Clean Hall de dos, logo sur le chandail" loading="lazy"><span class="vt" aria-hidden="true">Sur place</span><figcaption><b>Sur place</b><span>L'équipe Clean Hall</span></figcaption></figure>
+      <figure class="acc" tabindex="0"><img src="img/baignoire.webp"  style="object-position:45% 40%" alt="Employée qui récure une baignoire" loading="lazy"><span class="vt" aria-hidden="true">Salles de bain</span><figcaption><b>Salles de bain</b><span>Bain, douche, céramique</span></figcaption></figure>
+      <figure class="acc" tabindex="0"><img src="img/lavage-coin.webp"  style="object-position:20% 40%" alt="Employé qui lave un coin de mur et un panneau" loading="lazy"><span class="vt" aria-hidden="true">Coin par coin</span><figcaption><b>Coin par coin</b><span>Cadres, panneaux, recoins</span></figcaption></figure>
+      <figure class="acc" tabindex="0"><img src="img/equipe-sol.webp"  style="object-position:18% 45%" alt="Employé de Clean Hall au travail, plancher protégé" loading="lazy"><span class="vt" aria-hidden="true">Planchers protégés</span><figcaption><b>Planchers protégés</b><span>On protège avant de laver</span></figcaption></figure>
     </div>
   </div>
 </section>

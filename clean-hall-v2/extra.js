@@ -38,7 +38,7 @@ function cursor() {
     if (t.closest('#cmp')) set('lab', 'Glisser');
     else if (t.closest('.svc:not(.end)')) set('lab', 'Défiler');
     else if (t.closest('a,button,label,.qa,input,textarea')) set('big');
-    else if (t.closest('.gcard,.tp,.rcard,.stat')) set('big');
+    else if (t.closest('.gcard,.acc,.rcard,.stat')) set('big');
     else set();
   });
 }

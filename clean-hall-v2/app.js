@@ -389,16 +389,14 @@ function proof() {
   set(0);
   let wetT; const dry = () => { clearTimeout(wetT); wetT = setTimeout(() => cmp.style.setProperty('--wet', 0), 220); };
   const proxy = { x: 0 };
-  gsap.set(cmp, { clipPath: 'inset(9% 8% 9% 8% round 28px)' });
   const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=210%', pin: '.pstage', scrub: 0.7, anticipatePin: 1 } });
-  tl.to(cmp, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.22, ease: 'power2.inOut' }, 0)
+  tl.from('.pframe', { scale: 0.82, rotation: -3, yPercent: 8, duration: 0.22, ease: 'power2.out' }, 0)
     .from('.ptitle', { x: -60, autoAlpha: 0, duration: 0.15 }, 0.06)
     .from('.pmeter', { y: -40, autoAlpha: 0, duration: 0.12 }, 0.12)
     .from('.proof .after .lab, .proof .before .lab', { yPercent: 60, autoAlpha: 0, duration: 0.12 }, 0.14)
     .to(proxy, { x: 100, duration: 0.5, ease: 'power1.inOut', onUpdate: () => { if (!touched) { set(proxy.x); dry(); } } }, 0.24)
     .to(proxy, { x: 50, duration: 0.16, ease: 'power2.inOut', onUpdate: () => { if (!touched) { set(proxy.x); dry(); } } }, 0.76)
     .to('.phint', { autoAlpha: 1, y: 0, duration: 0.06 }, 0.84)
-    .to('.pmini', { autoAlpha: 1, duration: 0.08 }, 0.84)
     .to({}, { duration: 0.08 });
   gsap.set('.phint', { y: 20 });
   const fromEvent = e => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
@@ -456,26 +454,19 @@ function method() {
 }
 
 function team() {
-  $$('.tp').forEach((t, i) => {
-    const ph = t.querySelector('.ph'), img = t.querySelector('img'), wb = t.querySelector('.wb');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
-    // la photo se révèle de haut en bas, comme une raclette qui descend
-    tl.fromTo(ph, { clipPath: 'inset(0% 0% 100% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.1, ease: 'power3.inOut' }, 0)
-      .fromTo(wb, { top: '0%', autoAlpha: 1 }, { top: '100%', duration: 1.1, ease: 'power3.inOut' }, 0)
-      .to(wb, { autoAlpha: 0, duration: 0.25 }, 1.05)
-      .fromTo(img, { scale: 1.3 }, { scale: 1.001, duration: 1.6, ease: 'power3.out' }, 0)
-      .from(t.querySelectorAll('figcaption > *'), { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: 'power3.out' }, 0.6);
-    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
+  const accs = $$('.acc'), box = $('#accs');
+  let hover = false, cur = 0;
+  const pick = k => { if (k === cur) return; cur = k; accs.forEach((a, i) => a.classList.toggle('on', i === k)); };
+  accs.forEach((a, i) => {
+    if (FINE) a.addEventListener('pointerenter', () => { hover = true; pick(i); });
+    a.addEventListener('click', () => pick(i));
+    a.addEventListener('focus', () => pick(i));
   });
-  // la 2e colonne défile un peu plus vite (effet de profondeur)
-  if (!MOBILE) gsap.to('.tcol.t2', { y: -90, ease: 'none', scrollTrigger: { trigger: '.tphotos', start: 'top bottom', end: 'bottom top', scrub: true } });
-  // la liste à gauche suit la photo visible
-  const items = $$('.tlist li');
-  const order = ['01', '02', '03', '04', '05'];
-  $$('.tp').forEach(t => {
-    const k = order.indexOf(t.querySelector('.tn').textContent);
-    ScrollTrigger.create({ trigger: t, start: 'top 60%', end: 'bottom 40%', onToggle: self => { if (self.isActive) items.forEach((li, j) => li.classList.toggle('on', j === k)); } });
-  });
+  if (FINE) box.addEventListener('pointerleave', () => { hover = false; });
+  // au défilement, les photos s'ouvrent une après l'autre
+  ScrollTrigger.create({ trigger: box, start: MOBILE ? 'top 70%' : 'top 75%', end: MOBILE ? 'bottom 60%' : 'bottom 25%',
+    onUpdate: self => { if (!hover) pick(Math.min(accs.length - 1, Math.floor(self.progress * accs.length))); } });
+  gsap.from(accs, { yPercent: 30, autoAlpha: 0, clipPath: 'inset(100% 0% 0% 0% round 22px)', duration: 1.1, stagger: 0.09, ease: 'power4.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
 }
 
 function gallery() {
