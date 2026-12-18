@@ -1,0 +1,74 @@
+/* ================= Couche d'animations supplémentaires (LVO) ================= */
+
+/* --- Curseur bulle (ordinateur seulement) --- */
+.cur{position:fixed;left:0;top:0;z-index:300;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid var(--lime);pointer-events:none;display:grid;place-items:center;mix-blend-mode:normal;opacity:0;transition:width .25s,height .25s,margin .25s,background-color .25s,border-color .25s,opacity .3s}
+.cur.on{opacity:1}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(123,220,79,.16)}
+.cur.lab{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--lime);border-color:var(--lime)}
+.cur span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .2s}
+.cur.lab span{opacity:1}
+.cur-dot{position:fixed;left:0;top:0;z-index:301;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--lime);pointer-events:none;opacity:0;transition:opacity .3s}
+.cur-dot.on{opacity:1}
+.tb{position:fixed;z-index:299;border-radius:50%;pointer-events:none;border:1.5px solid rgba(123,220,79,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95) 0 10%,rgba(123,220,79,.12) 12% 60%,transparent 62%)}
+
+/* --- Éclaboussure au clic --- */
+.rip{position:fixed;z-index:298;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2.5px solid var(--lime);pointer-events:none}
+.drp{position:fixed;z-index:298;left:0;top:0;width:7px;height:9px;margin:-4px 0 0 -3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#bfe9ff;box-shadow:inset -1px -1px 0 rgba(0,0,0,.15);pointer-events:none}
+
+/* --- Bulles de l'accueil --- */
+.hbubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hbubbles i{position:absolute;bottom:-120px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 7%,rgba(190,235,255,.18) 9% 55%,rgba(123,220,79,.12) 70%,transparent 72%);box-shadow:inset 0 0 12px rgba(255,255,255,.25)}
+
+/* --- Mots-clés qui brillent --- */
+.manifest #manif .k{animation:kglow 2.6s ease-in-out infinite}
+@keyframes kglow{0%,100%{text-shadow:0 0 0 rgba(123,220,79,0)}50%{text-shadow:0 0 28px rgba(123,220,79,.75)}}
+.manifest{position:relative;overflow:hidden}
+.manifest .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(123,220,79,.13),transparent 70%)}
+.manifest .wipe{position:absolute;top:0;bottom:0;left:0;width:18px;background:linear-gradient(90deg,rgba(123,220,79,0),rgba(123,220,79,.55),rgba(255,255,255,.9));filter:blur(1px);pointer-events:none;box-shadow:0 0 40px rgba(123,220,79,.6)}
+
+/* --- Reflet 3D sur les cartes --- */
+.glare{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}
+.tilt:hover .glare{opacity:1}
+.rcard{position:relative;overflow:hidden}
+.stat .glare{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
+
+/* --- Icônes de la méthode --- */
+.mstep:hover .ic{animation:wob .6s ease}
+@keyframes wob{0%,100%{rotate:0deg}25%{rotate:-14deg}50%{rotate:10deg}75%{rotate:-5deg}}
+
+/* --- Avant / après : poignée qui respire --- */
+.cmp .knob::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--lime);animation:knob 1.8s ease-out infinite}
+@keyframes knob{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.9}}
+.cdrop{position:absolute;z-index:4;width:6px;height:8px;margin:-4px 0 0 -3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d9f3ff;pointer-events:none;box-shadow:0 0 6px rgba(255,255,255,.8)}
+
+/* --- Galerie : reflet qui passe au survol --- */
+.gcard .im::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none;transition:none}
+.gcard:hover .im::after{left:130%;transition:left .8s ease}
+.gcard .im{transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.gcard:hover .im{translate:0 -8px;box-shadow:0 22px 40px rgba(13,15,11,.22)}
+
+/* --- Avis : étoiles géantes en fond --- */
+.bgstar{position:absolute;pointer-events:none;color:rgba(13,15,11,.08);z-index:0}
+.reviews .pinbox{position:relative;z-index:1}
+
+/* --- Carte : camionnettes sur les routes --- */
+.van{filter:drop-shadow(0 0 6px rgba(123,220,79,.9))}
+
+/* --- Soumission --- */
+form.card .btn-lime{position:relative;overflow:hidden}
+form.card .btn-lime::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shim 2.8s ease-in-out infinite}
+@keyframes shim{0%,55%{left:-40%}100%{left:130%}}
+.qbubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.qbubbles i{position:absolute;bottom:-100px;border-radius:50%;border:2px solid rgba(13,15,11,.18);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8) 0 8%,transparent 10%)}
+
+/* --- Pied de page --- */
+footer .huge{color:var(--ink-3)}
+footer .huge .fc{display:inline-block}
+
+@media (max-width:860px){
+  .work .top{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .hbubbles,.qbubbles,.cur,.cur-dot{display:none}
+}
+@media (min-width:861px){ .faq .h2{font-size:clamp(46px,6.2vw,100px)} }
