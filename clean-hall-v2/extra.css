@@ -79,7 +79,7 @@ footer .huge .fc{display:inline-block}
 .pframe{position:absolute;inset:0}
 .proof .cmp{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;--x:0%;cursor:ew-resize;background:#111}
 .proof .cmp .layer{position:absolute;inset:0;overflow:hidden}
-.proof .cmp .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.proof .cmp .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .proof .cmp .after{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .proof .lab{position:absolute;bottom:clamp(20px,4vh,44px);font-family:var(--display);font-size:clamp(70px,12vw,200px);line-height:.8;text-transform:uppercase;pointer-events:none}
 .proof .before .lab{right:clamp(16px,3vw,44px);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
@@ -105,7 +105,7 @@ footer .huge .fc{display:inline-block}
   .pmeter b{font-size:44px}
   .pmeter small{display:none}
   .proof .lab{bottom:auto;top:58%;font-size:clamp(52px,16vw,84px)}
-  .proof .cmp .layer img{object-position:45% 60%}
+  .proof .cmp .layer img{object-position:55% 50%}
   .phint{top:auto;bottom:30px;left:12px;translate:0 0;font-size:11px;padding:10px 14px}
 }
 
