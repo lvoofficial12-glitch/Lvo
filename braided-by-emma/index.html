@@ -54,7 +54,7 @@ h2{font-size:clamp(40px,7vw,104px)}
 .sec{padding:clamp(90px,12vw,170px) 0;position:relative}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
 .head p{max-width:40ch;color:var(--grey)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 .grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 .cur{display:none}
@@ -473,7 +473,7 @@ footer details p{margin-top:8px;font-size:13px}
 <script src="lib/lenis.min.js"></script>
 <script>
 {
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches,RM=false; /* animations réduites : on garde les animations liées au défilement, on coupe seulement l'intro, le défilement doux et les bandes automatiques */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const MOB=()=>innerWidth<=760;
 $('#yr').textContent=new Date().getFullYear();
@@ -578,7 +578,7 @@ $$('#manif .ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>c===' '?' ':`
 if(!window.gsap||RM){$('#intro')&&$('#intro').remove();$$('#manif .c').forEach(c=>c.classList.add('on'));$$('.cnt').forEach(c=>c.textContent=c.dataset.to);$$('.rule,.node').forEach(r=>r.classList.add('on'));window.__wallP=.5}
 else{
 gsap.registerPlugin(ScrollTrigger);
-const lenis=window.Lenis?new Lenis({lerp:.1}):null;window.__lenis=lenis;
+const lenis=window.Lenis&&!RMQ?new Lenis({lerp:.1}):null;window.__lenis=lenis;
 if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&$(t)){e.preventDefault();lenis.scrollTo(t,{offset:-20})}}));}
 
@@ -617,7 +617,7 @@ ht.to('.hero-txt, .hero-num',{opacity:0,y:-30,duration:.25},0)
 const mc=$$('#manif .c');ScrollTrigger.create({trigger:'#manif',start:'top 75%',end:'bottom 40%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*mc.length);mc.forEach((c,i)=>c.classList.toggle('on',i<n))}});
 gsap.from('.manif .sub',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.manif .sub',start:'top 90%'}});
 let bx=0,vel=0;const band=$('#band');ScrollTrigger.create({trigger:'.band',start:'top bottom',end:'bottom top',onUpdate:s=>{vel=s.getVelocity()/300}});
-gsap.ticker.add(()=>{bx-=1+Math.abs(vel);vel*=.92;const w=band.scrollWidth/2;if(-bx>w)bx+=w;band.style.transform=`translateX(${bx}px) skewX(${Math.max(-12,Math.min(12,-vel*2))}deg)`});
+if(!RMQ)gsap.ticker.add(()=>{bx-=1+Math.abs(vel);vel*=.92;const w=band.scrollWidth/2;if(-bx>w)bx+=w;band.style.transform=`translateX(${bx}px) skewX(${Math.max(-12,Math.min(12,-vel*2))}deg)`});
 band.innerHTML+=band.innerHTML;
 
 /* collection : épinglée, chaque palier = un style */
@@ -683,7 +683,7 @@ const fb=(()=>{try{return new SplitText('#fbig',{type:'chars',charsClass:'ch'}).
 gsap.from(fb,{yPercent:100,stagger:.03,duration:1,ease:'power4.out',scrollTrigger:{trigger:'#fbig',start:'top 98%'}});
 /* bouton Réserver de la barre du haut : magnétique */
 if(matchMedia('(hover:hover)').matches){const nb=$('.nav .btn');nb.addEventListener('pointermove',e=>{const r=nb.getBoundingClientRect();gsap.to(nb,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.3,duration:.3})});nb.addEventListener('pointerleave',()=>gsap.to(nb,{x:0,y:0,duration:.5,ease:'elastic.out(1,.4)'}))}
-let rx=0;const reel=$('#reel');gsap.ticker.add(()=>{rx-=.6;const w=reel.scrollWidth/2;if(-rx>w)rx+=w;reel.style.transform=`translateX(${rx}px)`});
+let rx=0;const reel=$('#reel');if(!RMQ)gsap.ticker.add(()=>{rx-=.6;const w=reel.scrollWidth/2;if(-rx>w)rx+=w;reel.style.transform=`translateX(${rx}px)`});
 
 /* titres h2 */
 $$('h2.wide:not(#h-final)').forEach(el=>{let s;try{s=new SplitText(el,{type:'chars,words',mask:'words'})}catch(e){return}el.setAttribute('aria-label',el.textContent);s.words.forEach(w=>w.setAttribute('aria-hidden','true'));
