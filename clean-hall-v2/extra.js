@@ -38,7 +38,7 @@ function cursor() {
     if (t.closest('#cmp')) set('lab', 'Glisser');
     else if (t.closest('.svc:not(.end)')) set('lab', 'Défiler');
     else if (t.closest('a,button,label,.qa,input,textarea')) set('big');
-    else if (t.closest('.gcard,.tile,.rcard,.stat')) set('big');
+    else if (t.closest('.gcard,.tp,.rcard,.stat')) set('big');
     else set();
   });
 }
@@ -224,7 +224,6 @@ function reviews() {
     gsap.fromTo(sv, { y: 80 * (i % 2 ? 1 : -1), rotation: -20 }, { y: -80 * (i % 2 ? 1 : -1), rotation: 40, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   if (!RM) gsap.to('.rcard .q', { rotation: 10, transformOrigin: '20% 80%', duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 0.3 });
-  gsap.from('.rcard .av', { scale: 0, rotation: -90, duration: 0.7, stagger: 0.12, ease: 'back.out(2.5)', scrollTrigger: { trigger: '#rgrid', start: 'top 80%', once: true } });
 }
 
 /* ---------- 14. Carte : camionnettes qui roulent sur les routes ---------- */
@@ -304,7 +303,7 @@ function team() {
 }
 
 /* ---------- Démarrage ---------- */
-const run = [cursor, ripples, hero, nav, marquee, manifest, streaks, services, proof, method, gallery, reviews, zone, faq, quote, footer, team];
+const run = [cursor, ripples, hero, nav, marquee, manifest, streaks, services, method, gallery, reviews, zone, faq, quote, footer, team];
 run.forEach(f => { try { f(); } catch (e) { console.warn('extra:', f.name, e); } });
-tilt('.svc', 7); tilt('.stat', 10); tilt('.tile', 6); tilt('.rcard', 8);
+tilt('.svc', 7); tilt('.stat', 10);
 ScrollTrigger.refresh();

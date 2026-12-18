@@ -16,7 +16,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230d0f0b' stroke='%237bdc4f' stroke-width='5'/%3E%3Cpath d='M36 14v30M30 44h14v8H30z' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/mur-a.webp" as="image">
-<link rel="stylesheet" href="extra.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HousekeepingService","name":"Entreprise Clean Hall inc.","description":"Service d'entretien commercial : grand ménage, nettoyage industriel et après-construction, nettoyage des vitres à l'eau pure.","telephone":"+1-438-508-0486","email":"mrcleanhall@gmail.com","address":{"@type":"PostalAddress","streetAddress":"302, 10e Avenue","addressLocality":"Saint-Jean-sur-Richelieu","addressRegion":"QC","postalCode":"J2X 3V1","addressCountry":"CA"},"openingHours":"Mo-Su 00:00-23:59","areaServed":["Saint-Jean-sur-Richelieu","Iberville","Chambly","Richelieu","Brossard","Saint-Hubert","Candiac","Delson"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"13"},"sameAs":["https://www.facebook.com/profile.php?id=100086951921608"]}
 </script>
@@ -391,6 +390,7 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
   *{animation:none!important;transition:none!important}
 }
 </style>
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <script>
@@ -547,40 +547,36 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 
 <!-- AVANT / APRES -->
 <section class="proof" id="preuve">
-  <div class="pinbox">
-    <div class="txt">
-      <p class="eyebrow">Avant / après</p>
-      <h2 class="h2 split">Même cuisine.<br>Pas la même<br>couleur.</h2>
-      <p class="lead">Armoires et hotte jaunies par des années de fumée, puis lavées par notre équipe. Même angle, même pièce.</p>
-      <span class="hint"><svg viewBox="0 0 34 16"><path d="M2 8h30M8 2 2 8l6 6M26 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Glissez pour comparer</span>
-      <div class="mini">
-        <div class="im"><img src="img/avant-hotte.webp" alt="Hotte à moitié nettoyée : le haut jauni, le bas propre" loading="lazy"></div>
-        <p><b>En plein lavage.</b>Sur cette hotte, le haut est encore jaune et le bas déjà propre.</p>
-      </div>
+  <div class="pstage">
+    <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Comparer avant et après le ménage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="layer before"><img src="img/cuisine-avant.webp" alt="Armoires et hotte jaunies par la fumée, avant le ménage"><span class="lab">Avant</span></div>
+      <div class="layer after"><img src="img/cuisine-apres.webp" alt="Les mêmes armoires et la même hotte, blanches après le ménage"><span class="lab">Après</span></div>
+      <div class="wet" aria-hidden="true"></div>
+      <div class="bar" aria-hidden="true"><span class="blade"></span><span class="knob"><svg viewBox="0 0 30 30"><path d="M11 9 5 15l6 6M19 9l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </div>
-    <div>
-      <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-        <img class="before" src="img/cuisine-avant.webp" alt="Armoires et hotte jaunies par la fumée, avant le ménage">
-        <img class="after" src="img/cuisine-apres.webp" alt="Les mêmes armoires et la même hotte, blanches après le ménage">
-        <span class="tag av">Avant</span><span class="tag ap">Après</span>
-        <div class="bar"><span class="knob"><svg viewBox="0 0 30 30"><path d="M11 9 5 15l6 6M19 9l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </div>
-      <span class="real">Photos réelles d'un de nos chantiers, alignées pour la comparaison.</span>
+    <div class="ptitle">
+      <p class="eyebrow">Avant / après · photos réelles</p>
+      <h2 class="h2">Même cuisine.<br>Pas la même <span class="lime">couleur.</span></h2>
     </div>
+    <div class="pmeter" aria-hidden="true"><b id="pm">0</b><span>%</span><small>Propre</small></div>
+    <div class="phint"><svg viewBox="0 0 34 16"><path d="M2 8h30M8 2 2 8l6 6M26 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Glissez pour comparer</div>
+    <div class="pmini"><img src="img/avant-hotte.webp" alt="Hotte à moitié nettoyée : le haut jauni, le bas propre" loading="lazy"><p><b>En plein lavage.</b>Le haut encore jaune, le bas déjà propre.</p></div>
   </div>
 </section>
 
 <!-- MÉTHODE -->
 <section class="method" id="methode">
   <div class="wrap">
+    <div class="mpin" id="mpin">
     <p class="eyebrow" style="color:var(--muted)">Comment ça marche</p>
     <h2 class="h2 split">Simple.<br>Rapide. <span class="lime" style="-webkit-text-stroke:0">Blanc.</span></h2>
     <div class="msteps" id="msteps">
-      <div class="mline"><i id="mline"></i></div>
-      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-tel"/></svg></div><div class="n">01</div><h3>Vous écrivez</h3><p>Un appel ou deux photos par message suffisent pour commencer.</p></div>
-      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12l2 2 4-4M9 17h6"/></svg></div><div class="n">02</div><h3>On évalue</h3><p>Soumission gratuite. Le prix est clair avant qu'on commence.</p></div>
-      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v4H4zM12 14V3M8 18v3M12 18v3M16 18v3"/></svg></div><div class="n">03</div><h3>L'équipe débarque</h3><p>Le jour ou la nuit, selon votre horaire et celui de vos locataires.</p></div>
-      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></div><div class="n">04</div><h3>Vous relouez</h3><p>Ou vous livrez votre chantier. C'est propre, c'est fini.</p></div>
+      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-tel"/></svg></div><div class="n">01</div><div class="mt"><h3>Vous écrivez</h3><p>Un appel ou deux photos par message suffisent pour commencer.</p></div><span class="ok">✓ Propre</span><div class="dirt" aria-hidden="true"></div></div>
+      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12l2 2 4-4M9 17h6"/></svg></div><div class="n">02</div><div class="mt"><h3>On évalue</h3><p>Soumission gratuite. Le prix est clair avant qu'on commence.</p></div><span class="ok">✓ Propre</span><div class="dirt" aria-hidden="true"></div></div>
+      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v4H4zM12 14V3M8 18v3M12 18v3M16 18v3"/></svg></div><div class="n">03</div><div class="mt"><h3>L'équipe débarque</h3><p>Le jour ou la nuit, selon votre horaire et celui de vos locataires.</p></div><span class="ok">✓ Propre</span><div class="dirt" aria-hidden="true"></div></div>
+      <div class="mstep"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></div><div class="n">04</div><div class="mt"><h3>Vous relouez</h3><p>Ou vous livrez votre chantier. C'est propre, c'est fini.</p></div><span class="ok">✓ Propre</span><div class="dirt" aria-hidden="true"></div></div>
+      <div class="sq" id="sq" aria-hidden="true"><span class="rod"></span><span class="head"></span></div>
+    </div>
     </div>
     <div class="stats">
       <div class="stat"><div class="v"><span class="cnt" data-to="4.6" data-dec="1">0</span><span class="u">★</span></div><div class="k">Note Google</div></div>
@@ -593,17 +589,22 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 
 <!-- ÉQUIPE -->
 <section class="team" id="equipe">
-  <div class="wrap">
-    <div class="top">
+  <div class="wrap tgrid">
+    <div class="tside">
       <h2 class="h2 split">La Deep Clean<br><span class="lime" style="-webkit-text-stroke:0">Team.</span></h2>
       <p>Une vraie équipe sur le terrain : murs, plafonds, salles de bain et planchers. <q>Deep Clean Team de feu</q>, comme on dit sur nos chantiers.</p>
+      <ol class="tlist" aria-hidden="true"><li>Murs et plafonds</li><li>Sur place</li><li>Salles de bain</li><li>Coin par coin</li><li>Planchers protégés</li></ol>
     </div>
-    <div class="crew">
-      <figure class="tile c1"><img src="img/lavage-mur.webp" srcset="img/lavage-mur-s.webp 760w, img/lavage-mur.webp 1600w" sizes="(max-width:860px) 100vw, 40vw" style="object-position:54% 50%" alt="Employé de Clean Hall qui lave un mur avec une perche" loading="lazy"><figcaption><b>Murs et plafonds</b><span>Lavés de haut en bas, à la perche</span></figcaption></figure>
-      <figure class="tile"><img src="img/equipe-dos.webp" srcset="img/equipe-dos-s.webp 760w, img/equipe-dos.webp 1200w" sizes="(max-width:860px) 50vw, 28vw" style="object-position:55% 40%" alt="Employé de Clean Hall de dos, logo sur le chandail" loading="lazy"><figcaption><b>Sur place</b><span>L'équipe Clean Hall</span></figcaption></figure>
-      <figure class="tile"><img src="img/baignoire.webp" style="object-position:45% 40%" alt="Employée qui récure une baignoire" loading="lazy"><figcaption><b>Salles de bain</b><span>Bain, douche, céramique</span></figcaption></figure>
-      <figure class="tile"><img src="img/lavage-coin.webp" style="object-position:0% 40%" alt="Employé qui lave un coin de mur et un panneau" loading="lazy"><figcaption><b>Coin par coin</b><span>Cadres, panneaux, recoins</span></figcaption></figure>
-      <figure class="tile"><img src="img/equipe-sol.webp" style="object-position:18% 45%" alt="Employé de Clean Hall au travail, plancher protégé" loading="lazy"><figcaption><b>Planchers protégés</b><span>On protège avant de laver</span></figcaption></figure>
+    <div class="tphotos">
+      <figure class="tp wide"><div class="ph"><img src="img/lavage-mur.webp" srcset="img/lavage-mur-s.webp 760w, img/lavage-mur.webp 1600w" sizes="(max-width:860px) 100vw, 55vw" alt="Employé de Clean Hall qui lave un mur avec une perche" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">01</span><b>Murs et plafonds</b><span>Lavés de haut en bas, à la perche</span></figcaption></figure>
+      <div class="tcol">
+        <figure class="tp"><div class="ph"><img src="img/equipe-dos.webp" srcset="img/equipe-dos-s.webp 570w, img/equipe-dos.webp 900w" sizes="(max-width:860px) 50vw, 27vw" style="object-position:55% 40%" alt="Employé de Clean Hall de dos, logo sur le chandail" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">02</span><b>Sur place</b><span>L'équipe Clean Hall</span></figcaption></figure>
+        <figure class="tp"><div class="ph"><img src="img/lavage-coin.webp" style="object-position:20% 40%" alt="Employé qui lave un coin de mur et un panneau" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">04</span><b>Coin par coin</b><span>Cadres, panneaux, recoins</span></figcaption></figure>
+      </div>
+      <div class="tcol t2">
+        <figure class="tp"><div class="ph"><img src="img/baignoire.webp" style="object-position:45% 40%" alt="Employée qui récure une baignoire" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">03</span><b>Salles de bain</b><span>Bain, douche, céramique</span></figcaption></figure>
+        <figure class="tp"><div class="ph"><img src="img/equipe-sol.webp" style="object-position:18% 45%" alt="Employé de Clean Hall au travail, plancher protégé" loading="lazy"><i class="wb"></i></div><figcaption><span class="tn">05</span><b>Planchers protégés</b><span>On protège avant de laver</span></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
