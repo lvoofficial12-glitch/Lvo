@@ -73,41 +73,40 @@ footer .huge .fc{display:inline-block}
 }
 @media (min-width:861px){ .faq .h2{font-size:clamp(46px,6.2vw,100px)} }
 
-/* ================= V2 : Avant / après (vraies photos, en entier) ================= */
+/* ================= V2 : Avant / après plein écran ================= */
 .proof{background:var(--ink)}
-.pstage{position:relative;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(24px,4vw,64px);row-gap:18px;padding:clamp(80px,11vh,110px) var(--pad) clamp(30px,5vh,50px);max-width:1500px;margin-inline:auto}
-.pframe{grid-column:2;grid-row:1/6;align-self:center;justify-self:center;width:min(100%,calc((100svh - 170px) * 4 / 3))}
-.proof .cmp{position:relative;width:100%;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);--x:0%;cursor:ew-resize;background:#111}
+.pstage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.pframe{position:absolute;inset:0}
+.proof .cmp{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;--x:0%;cursor:ew-resize;background:#111}
 .proof .cmp .layer{position:absolute;inset:0;overflow:hidden}
-.proof .cmp .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proof .cmp .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .proof .cmp .after{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.proof .lab{position:absolute;bottom:14px;font-family:var(--display);font-size:clamp(40px,5.6vw,96px);line-height:.8;text-transform:uppercase;pointer-events:none}
-.proof .before .lab{right:18px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
-.proof .after .lab{left:18px;color:var(--lime);text-shadow:0 3px 18px rgba(0,0,0,.3)}
-.proof .wet{position:absolute;top:0;bottom:0;left:calc(var(--x) - 70px);width:70px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(220,240,255,.25) 70%,rgba(255,255,255,.5));opacity:var(--wet,0);transition:opacity .4s}
-.proof .cmp .bar{left:var(--x);width:10px;margin-left:-5px;background:#111;box-shadow:0 0 0 3px var(--lime),0 0 30px rgba(123,220,79,.8)}
+.proof .lab{position:absolute;bottom:clamp(20px,4vh,44px);font-family:var(--display);font-size:clamp(70px,12vw,200px);line-height:.8;text-transform:uppercase;pointer-events:none}
+.proof .before .lab{right:clamp(16px,3vw,44px);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
+.proof .after .lab{left:clamp(16px,3vw,44px);color:var(--lime);text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.proof .wet{position:absolute;top:0;bottom:0;left:calc(var(--x) - 110px);width:110px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(220,240,255,.25) 70%,rgba(255,255,255,.5));opacity:var(--wet,0);transition:opacity .4s}
+.proof .cmp .bar{left:var(--x);width:12px;margin-left:-6px;background:#111;box-shadow:0 0 0 3px var(--lime),0 0 34px rgba(123,220,79,.85)}
 .proof .cmp .bar .blade{position:absolute;inset:0;background:repeating-linear-gradient(180deg,#1b1b1b 0 6px,#2a2a2a 6px 8px)}
-.proof .cmp .knob{width:60px;height:60px;margin:-30px 0 0 -30px;left:50%}
-.ptitle{grid-column:1;grid-row:2;color:#fff}
-.ptitle .eyebrow{color:var(--lime);margin-bottom:14px}
-.proof .ptitle .h2{font-size:clamp(40px,5vw,84px)}
-.pmeter{grid-column:1;grid-row:3;justify-self:start;display:flex;align-items:baseline;gap:4px;background:var(--lime);color:var(--ink);border-radius:18px;padding:12px 20px 10px;font-family:var(--display);line-height:.9}
-.pmeter b{font-weight:400;font-size:clamp(44px,4.6vw,72px)}
-.pmeter span{font-size:clamp(24px,2.2vw,34px)}
+.proof .cmp .knob{width:70px;height:70px;margin:-35px 0 0 -35px;left:50%}
+.ptitle{position:absolute;z-index:5;left:clamp(16px,3vw,44px);top:clamp(86px,12vh,120px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(18px,2vw,28px) clamp(20px,2.4vw,34px);max-width:min(560px,calc(100% - 32px));pointer-events:none}
+.ptitle .eyebrow{color:var(--lime);margin-bottom:12px}
+.proof .ptitle .h2{font-size:clamp(34px,4.4vw,72px)}
+.pmeter{position:absolute;z-index:5;right:clamp(16px,3vw,44px);top:clamp(86px,12vh,120px);display:flex;align-items:baseline;gap:4px;background:var(--lime);color:var(--ink);border-radius:22px;padding:14px 22px 12px;font-family:var(--display);line-height:.9;pointer-events:none}
+.pmeter b{font-weight:400;font-size:clamp(48px,5.4vw,90px)}
+.pmeter span{font-size:clamp(26px,2.6vw,42px)}
 .pmeter small{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-left:10px}
-.phint{grid-column:1;grid-row:4;justify-self:start;display:flex;align-items:center;gap:10px;color:var(--lime);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:0}
+.phint{position:absolute;z-index:5;left:50%;top:calc(50% + 56px);translate:-50% 0;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--lime);border-radius:999px;padding:12px 20px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;opacity:0;white-space:nowrap}
 .phint svg{width:34px;height:16px}
 .pmini{display:none}
 @media (max-width:860px){
-  .pstage{grid-template-columns:1fr;grid-template-rows:1fr auto auto auto 1fr;row-gap:16px;padding:84px 16px 24px}
-  .ptitle{grid-row:2}
-  .pframe{grid-column:1;grid-row:3;width:100%}
-  .pmeter{grid-row:4;padding:8px 14px 6px}
-  .pmeter b{font-size:40px}
-  .phint{grid-row:4;justify-self:end;align-self:center;font-size:11px}
-  .proof .ptitle .h2{font-size:clamp(34px,10vw,48px)}
-  .proof .lab{font-size:clamp(34px,11vw,52px);bottom:10px}
-  .proof .cmp{border-radius:18px}
+  .ptitle{top:76px;left:12px;right:12px;max-width:none;padding:16px 18px}
+  .proof .ptitle .h2{font-size:clamp(30px,8.6vw,44px)}
+  .pmeter{top:auto;bottom:24px;right:12px;padding:10px 16px 8px}
+  .pmeter b{font-size:44px}
+  .pmeter small{display:none}
+  .proof .lab{bottom:auto;top:58%;font-size:clamp(52px,16vw,84px)}
+  .proof .cmp .layer img{object-position:45% 60%}
+  .phint{top:auto;bottom:30px;left:12px;translate:0 0;font-size:11px;padding:10px 14px}
 }
 
 /* ================= V2 : Comment ça marche (raclette) ================= */

@@ -390,7 +390,7 @@ function proof() {
   let wetT; const dry = () => { clearTimeout(wetT); wetT = setTimeout(() => cmp.style.setProperty('--wet', 0), 220); };
   const proxy = { x: 0 };
   const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=210%', pin: '.pstage', scrub: 0.7, anticipatePin: 1 } });
-  tl.from('.pframe', { scale: 0.82, rotation: -3, yPercent: 8, duration: 0.22, ease: 'power2.out' }, 0)
+  tl.fromTo(cmp, { clipPath: 'inset(10% 9% 10% 9% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.22, ease: 'power2.inOut' }, 0)
     .from('.ptitle', { x: -60, autoAlpha: 0, duration: 0.15 }, 0.06)
     .from('.pmeter', { y: -40, autoAlpha: 0, duration: 0.12 }, 0.12)
     .from('.proof .after .lab, .proof .before .lab', { yPercent: 60, autoAlpha: 0, duration: 0.12 }, 0.14)
