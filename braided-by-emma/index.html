@@ -217,125 +217,197 @@ h2{font-size:clamp(40px,7vw,104px)}
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie"><span class="lbc" id="lbCnt"></span><button class="x" id="lbX" aria-label="Fermer">✕</button><button class="pv" id="lbP" aria-label="Photo précédente">←</button><button class="nx" id="lbN" aria-label="Photo suivante">→</button><figure><img id="lbImg" alt=""><figcaption><span class="script" id="lbName"></span><a class="btn" href="https://braidedbyemma.setmore.com" target="_blank" rel="noopener">Réserver ce style</a></figcaption></figure></div>
 
-<!-- ===== TARIFS ===== -->
+<!-- ===== PILE DE PANNEAUX : menu, règles, où & quand, questions ===== -->
 <style>
-#tarifs{overflow:hidden}
-.tbg{position:absolute;right:-2vw;top:clamp(60px,8vw,110px);font-size:clamp(90px,16vw,280px);color:transparent;-webkit-text-stroke:1.5px rgba(156,91,38,.2);pointer-events:none;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:26px;position:relative}
-.cat{background:#fff;border-radius:8px;padding:16px 14px;text-align:left;box-shadow:0 0 0 1px var(--line);display:grid;gap:6px;transition:background .25s,color .25s,translate .25s,box-shadow .25s}
+/* motif tressé en arête de poisson, réutilisé dans les panneaux */
+:root{--weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%239C5B26' stroke-width='1.1'%3E%3Cpath d='M0 9l7-7 7 7 7-7 7 7M0 23l7-7 7 7 7-7 7 7' opacity='.9'/%3E%3C/svg%3E");--weave-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23DCAE62' stroke-width='1.1'%3E%3Cpath d='M0 9l7-7 7 7 7-7 7 7M0 23l7-7 7 7 7-7 7 7'/%3E%3C/svg%3E")}
+.stack{background:var(--ink);position:relative}
+.panel{position:relative}
+.panel+.panel{margin-top:-40px}
+.pnl{position:relative;overflow:hidden;border-radius:40px 40px 0 0;padding:clamp(90px,11vw,150px) 0 clamp(110px,12vw,170px);transform-origin:50% 0%;box-shadow:0 -24px 60px rgba(10,6,3,.22)}
+.panel:first-child .pnl{border-radius:0}
+.shade{position:absolute;inset:0;background:#0d0805;opacity:0;pointer-events:none;z-index:5}
+.braid{display:block;width:100%;height:46px;overflow:visible;margin-bottom:clamp(36px,5vw,60px)}
+.braid path{fill:none;stroke-width:2.2;stroke-linecap:round}
+.kick{display:flex;align-items:center;gap:12px;font:600 11px/1 var(--wide);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.kick::before{content:"";width:28px;height:1.5px;background:currentColor}
+
+/* ---- MENU ---- */
+#tarifs .pnl{background:var(--paper)}
+#tarifs .pnl::before{content:"";position:absolute;inset:0;background:var(--weave) 0 0/28px 28px;opacity:.07;-webkit-mask:linear-gradient(180deg,#000,transparent 55%);mask:linear-gradient(180deg,#000,transparent 55%);pointer-events:none}
+.tbg{position:absolute;right:-2vw;top:clamp(120px,14vw,190px);font-size:clamp(90px,16vw,280px);color:transparent;-webkit-text-stroke:1.5px rgba(156,91,38,.2);pointer-events:none;white-space:nowrap}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,5vw,56px)}
+.mhead p{max-width:36ch;color:var(--grey);margin-top:16px}
+.badge{flex:none;position:relative;width:clamp(110px,11vw,150px);aspect-ratio:1}
+.badge svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font:700 9.6px var(--wide);font-stretch:118%;letter-spacing:.2em;fill:var(--ink)}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(40px,4vw,56px)/1 'Ms Madi',cursive;color:var(--accent)}
+@keyframes spin{to{rotate:360deg}}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:28px;position:relative}
+.tabHi{position:absolute;left:0;top:0;width:0;height:0;border-radius:10px;background:var(--ochre);z-index:0;overflow:hidden;box-shadow:0 14px 32px rgba(156,91,38,.28)}
+.tabHi::after{content:"";position:absolute;inset:0;background:var(--weave) 0 0/22px 22px;opacity:.16}
+.cat{position:relative;z-index:1;background:#fff;border-radius:10px;padding:16px 14px;text-align:left;box-shadow:0 0 0 1px var(--line);display:grid;gap:6px;transition:background .3s,translate .25s,box-shadow .3s}
 .cat small{font:600 10px/1 var(--wide);font-stretch:110%;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 .cat b{font:800 clamp(24px,2.4vw,36px)/1 var(--wide);font-stretch:120%}
 .cat span{font-size:13px;color:var(--grey)}
-.cat[aria-selected="true"]{background:var(--ochre);box-shadow:0 12px 30px rgba(156,91,38,.25)}
+.cat[aria-selected="true"]{background:transparent;box-shadow:none}
 .cat[aria-selected="true"] small,.cat[aria-selected="true"] span{color:#5a3d22}
-@media (hover:hover){.cat:hover{translate:0 -4px;box-shadow:0 10px 24px rgba(60,40,20,.12)}}
-.plist{border-top:1.5px solid var(--ink);position:relative}
-.prow{display:grid;grid-template-columns:3ch 1fr auto auto;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
-@media (hover:hover){.prow:hover{background:rgba(220,174,98,.16);padding-left:10px}}
-.prow .i{font:600 11px var(--wide);color:var(--grey)}
-.prow .d{color:var(--grey);font-size:13.5px;white-space:nowrap}
+@media (hover:hover){.cat:not([aria-selected="true"]):hover{translate:0 -4px;box-shadow:0 10px 24px rgba(60,40,20,.12)}}
+.plist{border-top:1.5px solid var(--ink);position:relative;min-height:200px}
+.prow{position:relative;display:grid;grid-template-columns:3ch 1fr auto auto;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.prow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.prow .t{transition:translate .35s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.prow:hover::after{transform:none}.prow:hover .t{translate:10px 0}}
+.prow .i{font:600 11px var(--wide);color:var(--accent)}
+.prow .d{color:var(--grey);font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.prow .d svg{width:13px;height:13px}
 .prow .p{font:800 20px var(--wide);font-stretch:115%;min-width:72px;text-align:right}
-.more{margin-top:14px;font:600 12px var(--wide);font-stretch:110%;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-.pnote{margin-top:22px;color:var(--grey);font-size:14.5px;max-width:70ch}
+.more{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:600 12px var(--wide);font-stretch:110%;letter-spacing:.06em;text-transform:uppercase}
+.more i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--ink);transition:rotate .35s}
+.more.op i{rotate:45deg}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}
+.pnote{color:var(--grey);font-size:14.5px;max-width:62ch}
 .pnote b{color:var(--ink);font-weight:500}
-@media (max-width:860px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.prow{grid-template-columns:1fr auto;gap:2px 12px}.prow .i{display:none}.prow .d{grid-row:2}.prow .p{grid-row:1/3;grid-column:2}}
-</style>
-<section class="sec" id="tarifs" aria-labelledby="h-tarifs">
-  <div class="tbg wide" id="tbg" aria-hidden="true">Boho</div>
-  <div class="wrap" style="position:relative">
-    <div class="head"><div><span class="tag">Tarifs <i>/</i> 80+ services</span><h2 class="wide" id="h-tarifs" style="margin-top:18px">Le menu</h2></div><p>Choisis une catégorie. Prix et durées tels qu'affichés sur la page de réservation.</p></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="plist" id="plist" role="tabpanel"></div><button class="more" id="more"></button>
-    <p class="pnote"><b>Mèches et extensions non incluses</b> (sauf indication). Longueur aux fesses : supplément pour la plupart des styles. Cheveux de plus de 56 pouces : 15 $ de plus.</p>
-    <div style="margin-top:28px"><a class="btn" href="https://braidedbyemma.setmore.com" target="_blank" rel="noopener">Réserver ce style</a></div>
-  </div>
-</section>
+@media (max-width:860px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{width:92px}}
+@media (max-width:600px){.mhead{align-items:flex-start}.prow{grid-template-columns:1fr auto;gap:2px 12px}.prow .i{display:none}.prow .d{grid-row:2}.prow .p{grid-row:1/3;grid-column:2}}
 
-<!-- ===== RÈGLES ===== -->
-<style>
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:1000px}
-.rule{position:relative;background:#fff;border-radius:10px;padding:26px 22px 28px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:translate .3s,box-shadow .3s}
-.rule::before{content:"";position:absolute;inset:0;background:var(--ochre);transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.22,1,.36,1);z-index:0}
-.rule>*{position:relative;z-index:1}
-.rule .k{font:800 clamp(46px,4.8vw,72px)/1 var(--wide);font-stretch:125%;margin-bottom:18px}
+/* ---- RÈGLES ---- */
+#regles .pnl{background:#2A1D15;color:var(--cream)}
+#regles .pnl::before{content:"";position:absolute;inset:0;background:var(--weave-l) 0 0/28px 28px;opacity:.06;pointer-events:none}
+#regles .kick{color:var(--ochre)}
+#regles .head p{color:#b9a994}
+.rtrack{position:relative;height:56px;margin-bottom:10px}
+.rtrack svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rtrack path{fill:none;stroke-width:2;stroke-linecap:round}
+.node{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#2A1D15;box-shadow:inset 0 0 0 2px rgba(220,174,98,.35);transition:background .4s,box-shadow .4s}
+.node::after{content:"";position:absolute;inset:-8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ochre);opacity:0;scale:.6;transition:opacity .4s,scale .5s}
+.node.on{background:var(--ochre);box-shadow:inset 0 0 0 2px var(--ochre)}
+.node.on::after{opacity:.5;scale:1}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rule{position:relative;border-radius:14px;padding:26px 22px 28px;overflow:hidden;background:rgba(246,235,218,.03);box-shadow:inset 0 0 0 1px rgba(246,235,218,.12);transition:background .5s,box-shadow .5s,translate .3s}
+.rule::before{content:"";position:absolute;inset:0;background:var(--weave-l) 0 0/22px 22px;opacity:0;transition:opacity .6s}
+.rule>*{position:relative}
+.rule .k{font:800 clamp(48px,4.8vw,74px)/1 var(--wide);font-stretch:125%;margin-bottom:20px;color:transparent;-webkit-text-stroke:1.5px var(--ochre);transition:color .5s}
 .rule .k sup{font-size:.4em;vertical-align:top;margin-left:4px}
 .rule h3{font:700 14.5px/1.2 var(--wide);font-stretch:110%;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
-.rule p{color:var(--grey);font-size:15px;transition:color .3s;overflow-wrap:anywhere}
-.rule .bar{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
-@media (hover:hover){.rule:hover{translate:0 -6px;box-shadow:0 18px 40px rgba(60,40,20,.14)}.rule:hover::before{transform:scaleY(1)}.rule:hover p{color:#4a3626}}
-@media (max-width:860px){.rules{grid-template-columns:1fr 1fr}}
-</style>
-<section class="sec" id="regles" aria-labelledby="h-regles" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div><span class="tag">Avant ton rendez-vous</span><h2 class="wide" id="h-regles" style="margin-top:18px">Les règles</h2></div><p>4 règles, c'est tout.</p></div>
-    <div class="rules">
-      <div class="rule"><span class="bar"></span><div class="k"><span class="cnt" data-to="30">0</span><sup>$</sup></div><h3>Dépôt pour confirmer</h3><p>Non remboursable, envoyé à emmaketsian@gmail.com.</p></div>
-      <div class="rule"><span class="bar"></span><div class="k"><span class="cnt" data-to="48">0</span><sup>h</sup></div><h3>Pour confirmer</h3><p>Sans dépôt en 48 h, le rendez-vous est annulé.</p></div>
-      <div class="rule"><span class="bar"></span><div class="k">01</div><h3>Cheveux prêts</h3><p>Propres, secs et démêlés à l'arrivée.</p></div>
-      <div class="rule"><span class="bar"></span><div class="k">02</div><h3>Mèches en extra</h3><p>Non incluses : apporte les tiennes ou ajoute-les.</p></div>
-    </div>
-  </div>
-</section>
+.rule p{color:#b9a994;font-size:15px;overflow-wrap:anywhere}
+.rule .st{position:absolute;top:18px;right:18px;font:600 10px var(--wide);letter-spacing:.12em;color:rgba(246,235,218,.4)}
+.rule.on{background:rgba(220,174,98,.08);box-shadow:inset 0 0 0 1px rgba(220,174,98,.55)}
+.rule.on::before{opacity:.07}
+.rule.on .k{color:var(--ochre)}
+@media (hover:hover){.rule:hover{translate:0 -6px}}
+@media (max-width:860px){.rules{grid-template-columns:1fr 1fr}.rtrack{display:none}}
 
-<!-- ===== OÙ & QUAND ===== -->
-<style>
-.infos{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
-.infos h3{font:700 13px/1 var(--wide);font-stretch:110%;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;display:flex;justify-content:space-between}
-.infos h3 i{font-style:normal;color:var(--grey);font-weight:600}
+/* ---- OÙ & QUAND ---- */
+#infos .pnl{background:#EFE5D6}
+.infos{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.infos h3{font:700 13px/1 var(--wide);font-stretch:110%;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;display:flex;justify-content:space-between;gap:10px}
+.infos h3 i{font-style:normal;color:var(--accent);font-weight:600}
 .week{display:grid;gap:10px}
 .day{display:grid;grid-template-columns:4.4em 1fr 8.4em;gap:14px;align-items:center;font-size:14.5px}
-.day .tr{position:relative;height:30px;background:#fff;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
-.day .fill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--ink);transform-origin:0 50%}
+.day .tr{position:relative;height:30px;background:#fff linear-gradient(90deg,transparent calc(25% - .5px),var(--line) 0 calc(25% + .5px),transparent 0 calc(50% - .5px),var(--line) 0 calc(50% + .5px),transparent 0 calc(75% - .5px),var(--line) 0 calc(75% + .5px),transparent 0);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);overflow:visible}
+.day .fill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--ink);transform-origin:0 50%;overflow:hidden}
+.day .fill::after{content:"";position:absolute;inset:0;background:var(--weave-l) 0 0/16px 16px;opacity:.18}
 .day .h{color:var(--grey);text-align:right;white-space:nowrap}
 .day.today b{color:var(--accent)}
 .day.today .fill{background:var(--ochre)}
+.day.today .fill::after{background-image:var(--weave);opacity:.25}
+.day.closed .tr{background:repeating-linear-gradient(135deg,#fff 0 6px,#f3ebe0 6px 12px)}
 .day.closed .h{color:var(--accent)}
-.scale{display:grid;grid-template-columns:4.4em 1fr 8.4em;gap:14px;font:600 10px var(--wide);color:var(--grey);margin-top:4px}
+.now{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--accent);border-radius:2px;z-index:2}
+.now::before{content:"";position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.now::after{content:"";position:absolute;top:-9px;left:-8px;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1.5px var(--accent);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{scale:.5;opacity:1}to{scale:1.8;opacity:0}}
+.scale{display:grid;grid-template-columns:4.4em 1fr 8.4em;gap:14px;font:600 10px var(--wide);color:var(--grey);margin-top:6px}
 .scale div{display:flex;justify-content:space-between}
+.where{margin-top:18px;color:var(--grey);font-size:14px}
+.map{position:relative;height:200px;border-radius:16px;overflow:hidden;background:#E6D6BE;margin-bottom:10px;box-shadow:0 0 0 1px var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map path{fill:none;stroke:#9C5B26;stroke-width:1;opacity:.35}
+.map .river{stroke:#F4EDE3;stroke-width:14;opacity:1;stroke-linecap:round}
+.map .river2{stroke:#DCC5A3;stroke-width:2;opacity:1}
+.pin{position:absolute;left:58%;top:46%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px #fff;z-index:2}
+.pin i{position:absolute;inset:-12px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink);animation:ping 2.2s ease-out infinite}
+.pin i:nth-child(2){animation-delay:1.1s}
+.map .lab{position:absolute;left:16px;bottom:14px;z-index:2;background:#fff;border-radius:8px;padding:9px 12px;box-shadow:var(--sh)}
+.map .lab b{display:block;font:800 13px/1.1 var(--wide);font-stretch:115%;text-transform:uppercase}
+.map .lab small{color:var(--grey);font-size:12px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{position:relative;overflow:hidden;background:#fff;border-radius:12px;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 1px var(--line);transition:translate .3s,box-shadow .3s}
-.tile::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.tile{position:relative;overflow:hidden;background:#fff;border-radius:14px;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 1px var(--line);transition:translate .3s,box-shadow .3s}
+.tile::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:circle(0% at var(--mx,100%) var(--my,0%));transition:clip-path .6s cubic-bezier(.22,1,.36,1)}
 .tile>*{position:relative}
 .tile svg{width:26px;height:26px}
 .tile b{font:800 17px/1.1 var(--wide);font-stretch:115%;text-transform:uppercase;transition:color .3s}
 .tile small{display:block;font-size:12.5px;color:var(--grey);margin-top:4px;transition:color .3s;overflow-wrap:anywhere}
 .tile .ar{position:absolute;top:18px;right:18px;font:800 18px var(--wide);transition:translate .3s,color .3s}
-.tile.main{grid-column:1/-1;background:var(--ochre);min-height:110px}
-@media (hover:hover){.tile:hover{translate:0 -4px;box-shadow:0 18px 40px rgba(60,40,20,.16)}.tile:hover::before{transform:none}.tile:hover b,.tile:hover small,.tile:hover .ar,.tile:hover svg{color:var(--cream)}.tile:hover .ar{translate:4px -4px}}
-.where{margin-top:16px;color:var(--grey);font-size:14px}
+.tile.main{grid-column:1/-1;background:var(--ochre);min-height:100px}
+.tile.main::after{content:"";position:absolute;inset:0;background:var(--weave) 0 0/22px 22px;opacity:.14;pointer-events:none}
+@media (hover:hover){.tile:hover{translate:0 -4px;box-shadow:0 18px 40px rgba(60,40,20,.16)}.tile:hover::before{clip-path:circle(150% at var(--mx,100%) var(--my,0%))}.tile:hover b,.tile:hover small,.tile:hover .ar,.tile:hover svg{color:var(--cream)}.tile:hover .ar{translate:4px -4px}}
 @media (max-width:860px){.infos h3{flex-direction:column;gap:8px}.infos{grid-template-columns:1fr}.day{grid-template-columns:3.6em 1fr 7.6em;gap:10px;font-size:13.5px}.scale{grid-template-columns:3.6em 1fr 7.6em;gap:10px}}
+
+/* ---- QUESTIONS ---- */
+#questions .pnl{background:var(--paper);padding-bottom:clamp(80px,9vw,130px)}
+.faq{border-top:1.5px solid var(--ink)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:500;font-size:clamp(17px,1.6vw,21px);text-align:left}
+.q button .pm{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font:800 18px var(--wide);transition:rotate .35s,background .3s,color .3s}
+.q.open button .pm{rotate:135deg;background:var(--ink);color:var(--cream)}
+.q .a{height:0;overflow:hidden}
+.q .a p{color:var(--grey);padding:0 0 22px;max-width:70ch}
 </style>
-<section class="sec" id="infos" aria-labelledby="h-infos" style="padding-top:0">
+
+<div class="stack" id="stack">
+<section class="panel" id="tarifs" aria-labelledby="h-tarifs"><div class="pnl">
+  <div class="tbg wide" id="tbg" aria-hidden="true">Boho</div>
+  <div class="wrap" style="position:relative">
+    <svg class="braid" data-c="#DCAE62,#9C5B26,#1E140E" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="mhead"><div><p class="kick">Tarifs · 80+ services</p><h2 class="wide" id="h-tarifs">Le menu</h2><p>Choisis une catégorie. Prix et durées tels qu'affichés sur la page de réservation.</p></div>
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">RÉSERVE EN LIGNE ✦ DÉPÔT 30 $ ✦ FR · EN ✦ </textPath></text></svg><b>E</b></div></div>
+    <div class="tabs" role="tablist" id="tabs"><span class="tabHi" id="tabHi"></span></div>
+    <div class="plist" id="plist" role="tabpanel"></div><button class="more" id="more"><i>+</i><span></span></button>
+    <div class="pfoot"><p class="pnote"><b>Mèches et extensions non incluses</b> (sauf indication). Longueur aux fesses : supplément pour la plupart des styles. Cheveux de plus de 56 pouces : 15 $ de plus.</p>
+      <a class="btn" href="https://braidedbyemma.setmore.com" target="_blank" rel="noopener">Réserver ce style</a></div>
+  </div>
+  <div class="shade"></div>
+</div></section>
+
+<section class="panel" id="regles" aria-labelledby="h-regles"><div class="pnl">
+  <div class="wrap" style="position:relative">
+    <div class="head"><div><p class="kick">Avant ton rendez-vous</p><h2 class="wide" id="h-regles">Les règles</h2></div><p>4 étapes, c'est tout.</p></div>
+    <div class="rtrack" aria-hidden="true"><svg viewBox="0 0 1200 56" preserveAspectRatio="none" id="rsvg"></svg><span class="node" style="left:12.5%"></span><span class="node" style="left:37.5%"></span><span class="node" style="left:62.5%"></span><span class="node" style="left:87.5%"></span></div>
+    <div class="rules">
+      <div class="rule"><span class="st">Étape 1</span><div class="k"><span class="cnt" data-to="30">0</span><sup>$</sup></div><h3>Dépôt pour confirmer</h3><p>Non remboursable, envoyé à emmaketsian@gmail.com.</p></div>
+      <div class="rule"><span class="st">Étape 2</span><div class="k"><span class="cnt" data-to="48">0</span><sup>h</sup></div><h3>Pour confirmer</h3><p>Sans dépôt en 48 h, le rendez-vous est annulé.</p></div>
+      <div class="rule"><span class="st">Étape 3</span><div class="k">01</div><h3>Cheveux prêts</h3><p>Propres, secs et démêlés à l'arrivée.</p></div>
+      <div class="rule"><span class="st">Étape 4</span><div class="k">02</div><h3>Mèches en extra</h3><p>Non incluses : apporte les tiennes ou ajoute-les.</p></div>
+    </div>
+  </div>
+  <div class="shade"></div>
+</div></section>
+
+<section class="panel" id="infos" aria-labelledby="h-infos"><div class="pnl">
   <div class="wrap">
-    <div class="head"><div><span class="tag">Infos pratiques</span><h2 class="wide" id="h-infos" style="margin-top:18px">Où &amp; quand</h2></div><p>À domicile, à Cap-de-la-Madeleine (Trois-Rivières). L'adresse exacte t'est donnée avec la confirmation du rendez-vous.</p></div>
+    <svg class="braid" data-c="#1E140E,#DCAE62,#9C5B26" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="head"><div><p class="kick">Infos pratiques</p><h2 class="wide" id="h-infos">Où &amp; quand</h2></div><p>À domicile, à Cap-de-la-Madeleine (Trois-Rivières). L'adresse exacte t'est donnée avec la confirmation du rendez-vous.</p></div>
     <div class="infos">
       <div><h3>Heures de rendez-vous <i id="nowTxt"></i></h3><div class="week" id="week"></div><div class="scale"><span></span><div><span>8 h</span><span>12 h</span><span>16 h</span><span>20 h</span><span>24 h</span></div><span></span></div>
         <p class="where">Les places réelles sont celles affichées sur la page de réservation.</p></div>
       <div><h3>Me joindre</h3>
+        <div class="map" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" id="mapSvg"></svg><span class="pin"><i></i><i></i></span><span class="lab"><b>Cap-de-la-Madeleine</b><small>Trois-Rivières · à domicile</small></span></div>
         <div class="tiles">
           <a class="tile main" href="https://braidedbyemma.setmore.com" target="_blank" rel="noopener"><span class="ar">↗</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span><b>Réserver en ligne</b><small>braidedbyemma.setmore.com</small></span></a>
           <a class="tile" href="https://www.instagram.com/braidedby3mma/" target="_blank" rel="noopener"><span class="ar">↗</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><small>@braidedby3mma</small></span></a>
           <a class="tile" href="https://www.tiktok.com/@braidedby3mma" target="_blank" rel="noopener"><span class="ar">↗</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg><span><b>TikTok</b><small>@braidedby3mma</small></span></a>
-          <a class="tile" style="grid-column:1/-1;min-height:96px" href="mailto:emmaketsian@gmail.com"><span class="ar">↗</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b>Courriel &amp; dépôt</b><small>emmaketsian@gmail.com</small></span></a>
+          <a class="tile" style="grid-column:1/-1;min-height:92px" href="mailto:emmaketsian@gmail.com"><span class="ar">↗</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b>Courriel &amp; dépôt</b><small>emmaketsian@gmail.com</small></span></a>
         </div></div>
     </div>
   </div>
-</section>
+  <div class="shade"></div>
+</div></section>
 
-<!-- ===== FAQ ===== -->
-<style>
-.faq{border-top:1.5px solid var(--ink)}
-.q{border-bottom:1px solid var(--line)}
-.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:500;font-size:clamp(17px,1.6vw,21px);text-align:left}
-.q button .pm{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font:800 18px var(--wide);transition:transform .35s,background .3s,color .3s}
-.q.open button .pm{transform:rotate(135deg);background:var(--ink);color:var(--cream)}
-.q .a{height:0;overflow:hidden}
-.q .a p{color:var(--grey);padding:0 0 22px;max-width:70ch}
-</style>
-<section class="sec" aria-labelledby="h-faq" style="padding-top:0">
+<section class="panel" id="questions" aria-labelledby="h-faq"><div class="pnl">
   <div class="wrap">
-    <div class="head"><div><span class="tag">FAQ</span><h2 class="wide" id="h-faq" style="margin-top:18px">Questions</h2></div></div>
+    <div class="head"><div><p class="kick">FAQ</p><h2 class="wide" id="h-faq">Questions</h2></div></div>
     <div class="faq" id="faq">
       <div class="q"><button aria-expanded="false">Les mèches sont-elles incluses ?<span class="pm">+</span></button><div class="a"><p>Non, pour la plupart des styles. Tu peux apporter les tiennes ou les ajouter dans les extras au moment de réserver : Expression 3x (12 $ à 20 $ selon la longueur), 6x (35 $), 10x (50 $) ou boucles Sensational (30 $).</p></div></div>
       <div class="q"><button aria-expanded="false">Comment confirmer mon rendez-vous ?<span class="pm">+</span></button><div class="a"><p>Réserve en ligne, puis envoie le dépôt de 30 $ à emmaketsian@gmail.com. Le dépôt n'est pas remboursable. Sans dépôt ni réponse dans les 48 h, le rendez-vous est annulé.</p></div></div>
@@ -343,11 +415,12 @@ h2{font-size:clamp(40px,7vw,104px)}
       <div class="q"><button aria-expanded="false">Do you speak English?<span class="pm">+</span></button><div class="a"><p>Yes! Appointments can be in English or French. Book online at braidedbyemma.setmore.com.</p></div></div>
     </div>
   </div>
-</section>
+</div></section>
+</div>
 
 <!-- ===== FIN ===== -->
 <style>
-.final{background:var(--ink);color:var(--cream);text-align:center;overflow:hidden;padding:clamp(100px,13vw,170px) 0 clamp(60px,8vw,100px);position:relative}
+.final{background:var(--ink);color:var(--cream);text-align:center;overflow:hidden;padding:clamp(100px,13vw,170px) 0 clamp(60px,8vw,100px);position:relative;z-index:10}
 .final .g{font-size:clamp(48px,12.4vw,210px);line-height:.88}
 .final .g .ch{display:inline-block;will-change:transform}
 .final .script{display:block;font-size:clamp(44px,6vw,90px);color:var(--ochre);margin:6px 0 34px;line-height:1}
@@ -366,7 +439,7 @@ h2{font-size:clamp(40px,7vw,104px)}
 </main>
 
 <style>
-footer{background:var(--ink);color:#8f7f6c;padding:0 0 40px;font-size:14px;overflow:hidden}
+footer{background:var(--ink);color:#8f7f6c;padding:0 0 40px;font-size:14px;overflow:hidden;position:relative;z-index:10}
 @media (max-width:860px){footer{padding-bottom:100px}}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(246,235,218,.14);padding-top:28px}
 footer a,footer summary{color:var(--cream)}
@@ -439,15 +512,25 @@ setC(0,true);
 /* ---------- tarifs ---------- */
 let full=false,cur='Boho';const MIN=k=>Math.min(...PRICES[k].map(r=>r[1]));
 const tabs=$('#tabs'),pl=$('#plist');
-const showTab=(k,keep)=>{cur=k;if(!keep)full=false;tabs.querySelectorAll('.cat').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));const rows=full?PRICES[k]:PRICES[k].slice(0,6);
-  $('#more').textContent=PRICES[k].length>6?(full?'Voir moins':'Voir les '+PRICES[k].length+' prix'):'';$('#more').style.display=PRICES[k].length>6?'':'none';
-  pl.innerHTML=rows.map(([t,p,d],i)=>`<div class="prow"><span class="i">${String(i+1).padStart(2,'0')}</span><span class="t">${t}</span><span class="d">${d}</span><span class="p" data-p="${p}">${p} $</span></div>`).join('');
-  $('#tbg').textContent=k.split(' ')[0];
-  if(window.gsap&&!RM){gsap.from(pl.children,{x:-30,opacity:0,stagger:.04,duration:.45,ease:'power3.out'});pl.querySelectorAll('.p').forEach(el=>{const o={v:0},to=+el.dataset.p;gsap.to(o,{v:to,duration:.7,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+' $'}})});gsap.fromTo('#tbg',{xPercent:10,opacity:0},{xPercent:0,opacity:1,duration:.7})}};
-tabs.innerHTML=Object.keys(PRICES).map(k=>`<button class="cat" role="tab" data-k="${k}"><small>${k}</small><b>${MIN(k)} $</b><span>${PRICES[k].length} styles · dès</span></button>`).join('');
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const tabHi=$('#tabHi');let firstTab=true;
+const moveHi=(instant)=>{const b=tabs.querySelector('.cat[aria-selected="true"]');if(!b)return;const p={x:b.offsetLeft,y:b.offsetTop,width:b.offsetWidth,height:b.offsetHeight};
+  if(window.gsap&&!RM&&!instant)gsap.to(tabHi,{...p,duration:.7,ease:'expo.out'});else Object.assign(tabHi.style,{transform:`translate(${p.x}px,${p.y}px)`,width:p.width+'px',height:p.height+'px'})};
+let rT;const refreshST=()=>{clearTimeout(rT);rT=setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),120)};
+const showTab=(k,keep)=>{cur=k;if(!keep)full=false;tabs.querySelectorAll('.cat').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));moveHi(firstTab);
+  const rows=full?PRICES[k]:PRICES[k].slice(0,6),G=window.gsap&&!RM,more=$('#more');
+  more.style.display=PRICES[k].length>6?'':'none';more.classList.toggle('op',full);more.querySelector('span').textContent=full?'Voir moins':'Voir les '+PRICES[k].length+' prix';
+  const render=()=>{pl.innerHTML=rows.map(([t,p,d],i)=>`<div class="prow"><span class="i">${String(i+1).padStart(2,'0')}</span><span class="t">${t}</span><span class="d">${CLK}${d}</span><span class="p" data-p="${p}">${p} $</span></div>`).join('');
+    $('#tbg').textContent=k.split(' ')[0];
+    if(G){gsap.from(pl.children,{y:26,autoAlpha:0,stagger:.045,duration:.55,ease:'power3.out',clearProps:'opacity,visibility,transform'});
+      pl.querySelectorAll('.p').forEach(el=>{const o={v:0},to=+el.dataset.p;gsap.to(o,{v:to,duration:.8,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+' $'}})});
+      gsap.fromTo('#tbg',{yPercent:30,opacity:0},{yPercent:0,opacity:1,duration:.8,ease:'power3.out'})}
+    if(!firstTab)refreshST();firstTab=false};
+  if(G&&!firstTab&&pl.children.length&&!keep)gsap.to(pl.children,{y:-14,autoAlpha:0,stagger:.025,duration:.22,ease:'power2.in',onComplete:render});else render()};
+tabs.insertAdjacentHTML('beforeend',Object.keys(PRICES).map(k=>`<button class="cat" role="tab" data-k="${k}"><small>${k}</small><b>${MIN(k)} $</b><span>${PRICES[k].length} styles · dès</span></button>`).join(''));
 $('#more').addEventListener('click',()=>{full=!full;showTab(cur,true)});
 tabs.addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)showTab(b.dataset.k)});
-showTab('Boho');
+showTab('Boho');addEventListener('resize',()=>moveHi(true));document.fonts&&document.fonts.ready.then(()=>moveHi(true));
 $('#cGo').addEventListener('click',e=>{const k=e.currentTarget.dataset.k;if(k&&PRICES[k])showTab(k)});
 
 /* ---------- semaine ---------- */
@@ -455,6 +538,16 @@ const H=[['Dim',11,21,'11 h – 21 h'],['Lun',14,23,'14 h – 23 h'],['Mar',14.5
 const today=new Date().getDay(),order=[1,2,3,4,5,6,0];
 $('#week').innerHTML=order.map(d=>{const [n,a,b,t]=H[d],L=(a-8)/16*100,W=(b-a)/16*100;return `<div class="day${d===today?' today':''}${a?'':' closed'}"><b>${n}</b><div class="tr">${a?`<span class="fill" style="left:${L}%;width:${W}%"></span>`:''}</div><span class="h">${t}</span></div>`}).join('');
 const nowH=new Date().getHours()+new Date().getMinutes()/60,[,ta,tb]=H[today];$('#nowTxt').textContent=ta&&nowH>=ta&&nowH<tb?'● Ouvert maintenant':'Aujourd\'hui : '+H[today][3];
+if(nowH>=8){const tr=$('#week .day.today .tr');if(tr)tr.insertAdjacentHTML('beforeend',`<span class="now" style="left:${Math.min(100,(nowH-8)/16*100)}%" title="Maintenant"></span>`)}
+/* tresses dessinées (motif) : 3 mèches entrelacées */
+const strands=(w,h,amp,per)=>[0,1,2].map(k=>{let d='';for(let x=0;x<=w;x+=6){const y=h/2+amp*Math.sin(2*Math.PI*x/per+k*2*Math.PI/3);d+=(x?'L':'M')+x+' '+y.toFixed(1)}return d});
+$$('svg.braid').forEach(sv=>{const c=sv.dataset.c.split(',');sv.innerHTML=strands(1200,46,15,120).map((d,i)=>`<path d="${d}" stroke="${c[i]}" pathLength="1"/>`).join('')});
+$('#rsvg').innerHTML=strands(1200,56,16,150).map((d,i)=>`<path d="${d}" stroke="${['#DCAE62','#9C5B26','rgba(246,235,218,.55)'][i]}" pathLength="1"/>`).join('');
+/* carte : courbes de niveau autour de Cap-de-la-Madeleine + fleuve */
+{let m='';const cx=232,cy=92;for(let r=16;r<260;r+=17){let d='';for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,rr=r*(1+.13*Math.sin(3*t+r*.05)+.07*Math.sin(5*t-r*.03));d+=(a?'L':'M')+(cx+rr*Math.cos(t)*1.35).toFixed(1)+' '+(cy+rr*Math.sin(t)*.8).toFixed(1)}m+=`<path d="${d}Z" pathLength="1"/>`}
+ $('#mapSvg').innerHTML=m+`<path class="river" d="M-20 168 C80 150 150 178 240 150 S360 118 430 128" pathLength="1"/><path class="river2" d="M170 -10 C190 40 215 80 236 150" pathLength="1"/>`}
+$$('.tile').forEach(t=>t.addEventListener('pointerenter',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');t.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+
 
 /* ---------- FAQ ---------- */
 $$('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,a=q.querySelector('.a'),open=!q.classList.contains('open');q.classList.toggle('open',open);b.setAttribute('aria-expanded',open);
@@ -482,7 +575,7 @@ addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>las
 /* manifeste : lettres */
 $$('#manif .ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')});
 
-if(!window.gsap||RM){$('#intro')&&$('#intro').remove();$$('#manif .c').forEach(c=>c.classList.add('on'));$$('.cnt').forEach(c=>c.textContent=c.dataset.to);window.__wallP=.5}
+if(!window.gsap||RM){$('#intro')&&$('#intro').remove();$$('#manif .c').forEach(c=>c.classList.add('on'));$$('.cnt').forEach(c=>c.textContent=c.dataset.to);$$('.rule,.node').forEach(r=>r.classList.add('on'));window.__wallP=.5}
 else{
 gsap.registerPlugin(ScrollTrigger);
 const lenis=window.Lenis?new Lenis({lerp:.1}):null;window.__lenis=lenis;
@@ -535,22 +628,46 @@ gsap.from('.vit .list button',{x:-40,autoAlpha:0,stagger:.06,duration:.7,ease:'p
 window.__wallP=0;
 ScrollTrigger.create({trigger:'#realisations',start:'top top',end:'+=160%',pin:true,scrub:true,onUpdate:s=>{window.__wallP=s.progress}});
 
-/* tarifs */
-gsap.from('.cat',{y:30,opacity:0,rotateX:-30,stagger:.06,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#tabs',start:'top 88%'}});
-gsap.fromTo('#tbg',{xPercent:20},{xPercent:-20,ease:'none',scrollTrigger:{trigger:'#tarifs',start:'top bottom',end:'bottom top',scrub:true}});
+/* pile de panneaux : chaque panneau recule et s'assombrit pendant que le suivant monte par-dessus */
+const panels=$$('.panel');panels.forEach((p,i)=>{p.style.zIndex=i+1;if(i===panels.length-1)return;const pnl=p.querySelector('.pnl'),sh=p.querySelector('.shade');
+  const tall=()=>p.offsetHeight>innerHeight;
+  gsap.timeline({scrollTrigger:{trigger:p,start:()=>tall()?'bottom bottom':'top top',end:()=>'+='+Math.min(panels[i+1].offsetHeight,innerHeight),pin:true,pinSpacing:false,scrub:true,invalidateOnRefresh:true,
+    onRefresh:()=>gsap.set(pnl,{transformOrigin:`50% ${tall()?p.offsetHeight-innerHeight/2:p.offsetHeight/2}px`})}})
+   .to(pnl,{scale:.9,borderRadius:'40px',ease:'none'},0).to(sh,{opacity:.6,ease:'none'},0)});
 
-/* règles : cartes qui basculent, barres qui se tracent, chiffres qui comptent */
-gsap.from('.rule',{rotateX:-70,y:60,opacity:0,transformOrigin:'50% 0%',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.rules',start:'top 85%'}});
-gsap.to('.rule .bar',{scaleX:1,stagger:.1,duration:.8,ease:'power3.inOut',scrollTrigger:{trigger:'.rules',start:'top 80%'}});
+/* tresses qui se dessinent au défilement */
+$$('svg.braid').forEach(sv=>{const ps=sv.querySelectorAll('path');gsap.set(ps,{strokeDasharray:1,strokeDashoffset:1});
+  gsap.to(ps,{strokeDashoffset:0,stagger:.08,ease:'none',scrollTrigger:{trigger:sv,start:'top 92%',end:'top 45%',scrub:.6}})});
+
+/* menu */
+gsap.from('.cat',{y:40,autoAlpha:0,stagger:.06,duration:.8,ease:'power3.out',clearProps:'opacity,visibility,transform',scrollTrigger:{trigger:'#tabs',start:'top 88%'}});
+gsap.from('.tabHi',{scale:.6,autoAlpha:0,duration:.8,delay:.3,ease:'back.out(1.6)',scrollTrigger:{trigger:'#tabs',start:'top 88%'}});
+gsap.from('.badge',{scale:0,rotate:-120,duration:1.2,ease:'back.out(1.4)',scrollTrigger:{trigger:'.badge',start:'top 90%'}});
+gsap.fromTo('#tbg',{xPercent:20},{xPercent:-20,ease:'none',scrollTrigger:{trigger:'#tarifs',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.pfoot',{y:30,autoAlpha:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.pfoot',start:'top 92%'}});
+
+/* règles : la tresse relie les 4 étapes, chaque étape s'allume quand elle l'atteint */
+const rules=$$('.rule'),nodes=$$('.node'),rps=$$('#rsvg path');
+gsap.from(rules,{rotateX:-60,y:60,autoAlpha:0,transformOrigin:'50% 0%',stagger:.1,duration:.9,ease:'power3.out',clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:'.rules',start:'top 85%'}});
+if(innerWidth>860){gsap.set(rps,{strokeDasharray:1,strokeDashoffset:1});
+  ScrollTrigger.create({trigger:'.rules',start:'top 82%',end:'top 32%',scrub:.5,onUpdate:s=>{rps.forEach(p=>p.style.strokeDashoffset=1-s.progress);nodes.forEach((n,i)=>{const on=s.progress>=i*.25+.12;n.classList.toggle('on',on);rules[i].classList.toggle('on',on)})}})}
+else rules.forEach(r=>ScrollTrigger.create({trigger:r,start:'top 72%',onEnter:()=>r.classList.add('on'),onLeaveBack:()=>r.classList.remove('on')}));
 $$('.cnt').forEach(el=>{const o={v:0};gsap.to(o,{v:+el.dataset.to,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>{el.textContent=Math.round(o.v)}})});
 
-/* semaine : barres qui se remplissent */
-gsap.from('.day .fill',{scaleX:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#week',start:'top 85%'}});
-gsap.from('.day',{x:-20,opacity:0,stagger:.05,duration:.5,scrollTrigger:{trigger:'#week',start:'top 85%'}});
-gsap.from('.tile',{y:40,opacity:0,scale:.96,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.tiles',start:'top 88%'}});
+/* où & quand : barres qui se remplissent, repère « maintenant », carte qui se dessine, tuiles */
+gsap.from('.day',{x:-24,autoAlpha:0,stagger:.05,duration:.5,clearProps:'opacity,visibility,transform',scrollTrigger:{trigger:'#week',start:'top 85%'}});
+gsap.from('.day .fill',{scaleX:0,stagger:.08,duration:1,delay:.15,ease:'power3.out',scrollTrigger:{trigger:'#week',start:'top 85%'}});
+gsap.from('.now',{scaleY:0,autoAlpha:0,duration:.6,delay:1,ease:'back.out(2)',scrollTrigger:{trigger:'#week',start:'top 85%'}});
+const mps=$$('#mapSvg path');gsap.set(mps,{strokeDasharray:1,strokeDashoffset:1});
+gsap.to(mps,{strokeDashoffset:0,stagger:.06,duration:1.6,ease:'power2.inOut',scrollTrigger:{trigger:'.map',start:'top 85%'}});
+gsap.from('.pin',{y:-50,autoAlpha:0,duration:1,delay:.6,ease:'bounce.out',scrollTrigger:{trigger:'.map',start:'top 85%'}});
+gsap.from('.map .lab',{x:-30,autoAlpha:0,duration:.7,delay:.9,ease:'power3.out',scrollTrigger:{trigger:'.map',start:'top 85%'}});
+gsap.from('.tile',{y:40,autoAlpha:0,stagger:.08,duration:.7,ease:'power3.out',clearProps:'opacity,visibility,transform',scrollTrigger:{trigger:'.tiles',start:'top 88%'}});
+const ics=$$('.tile svg>*');ics.forEach(e=>e.setAttribute('pathLength','1'));gsap.set(ics,{strokeDasharray:1,strokeDashoffset:1});
+gsap.to(ics,{strokeDashoffset:0,stagger:.05,duration:1,delay:.3,ease:'power2.inOut',scrollTrigger:{trigger:'.tiles',start:'top 88%'}});
 
 /* FAQ */
-gsap.from('.q',{y:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#faq',start:'top 88%'}});
+gsap.from('.q',{y:30,autoAlpha:0,stagger:.08,duration:.6,ease:'power3.out',clearProps:'opacity,visibility,transform',scrollTrigger:{trigger:'#faq',start:'top 88%'}});
 
 /* fin : lettres qui montent puis suivent la souris, bande de photos, bouton magnétique */
 gsap.from(fch,{yPercent:120,rotate:8,opacity:0,stagger:.04,duration:1,ease:'power4.out',scrollTrigger:{trigger:'.final',start:'top 70%'}});
