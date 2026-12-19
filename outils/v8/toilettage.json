@@ -1,0 +1,933 @@
+[
+ {
+  "slug": "toilettage-chouchou",
+  "ig": "toilettagealeauchouchou",
+  "name": "Toilettage à l’eau ChouChou",
+  "mono": "CC",
+  "what": "Toilettage chats et chiens",
+  "city": "Laval",
+  "pal": {
+   "bg": "#f1f7f6",
+   "bg2": "#dcebe8",
+   "ink": "#142b2a",
+   "ac": "#2a8a86",
+   "ac2": "#bfe6e1",
+   "deep": "#123938",
+   "pop": "#ffc7d4"
+  },
+  "font": "young",
+  "tint": "#8fd8e6",
+  "hero": "serviette-chiot",
+  "hero_alt": "Petit chien enveloppé dans une serviette après son bain",
+  "h1": [
+   "Un bain tout",
+   "*doux pour",
+   "vos petits."
+  ],
+  "lead": "Toilettage pour chats et chiens de petite ou moyenne taille, à Laval. Un bain doux, un séchage patient, et un compagnon qui rentre à la maison tout propre.",
+  "facts": [
+   [
+    "pin",
+    "Laval"
+   ],
+   [
+    "paw",
+    "Chats et chiens"
+   ],
+   [
+    "heart",
+    "Petite et moyenne taille"
+   ],
+   [
+    "chat",
+    "Rendez-vous par message"
+   ]
+  ],
+  "ring": "Toilettage à l’eau ChouChou · Laval · ",
+  "sticker": [
+   "Chats & chiens",
+   "Laval"
+  ],
+  "mq1": [
+   "Bain moussant",
+   "Séchage",
+   "Brossage",
+   "Coupe",
+   "Griffes",
+   "Chats",
+   "Petits chiens"
+  ],
+  "mq2": [
+   "ChouChou",
+   "Laval",
+   "Tout doux",
+   "Tout propre",
+   "À l’eau"
+  ],
+  "manifest": "Chez ChouChou, chaque bain est un petit moment de douceur. On prend le temps qu’il faut pour que votre chat ou votre chien reparte calme, propre et bien brossé.",
+  "manifest_hand": "près de 2 000 publications de toutous et minous!",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "bain-chiot",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechage-serviette",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "brosse-blanc",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "bain-chiot"
+   ],
+   [
+    "Toilettage des chats",
+    "Bain, brossage et démêlage pour les chats, avec beaucoup de douceur.",
+    "chat-brosse"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "tondeuse-yorkie"
+   ]
+  ],
+  "who": {
+   "kind": "both",
+   "h": "Petits chiens <em>et chats</em>",
+   "p": "Le salon accueille les chats et les chiens de petite ou moyenne taille. Choisissez votre compagnon :",
+   "msg_chien": "Chiens de petite ou moyenne taille : bienvenue!",
+   "msg_chat": "Les chats aussi ont droit à leur moment ChouChou.",
+   "img_chien": "caniche-fauteuil",
+   "img_chat": "chat-maison"
+  },
+  "gal": [
+   [
+    "havanais",
+    "Frisé et fier"
+   ],
+   [
+    "yorkie-blanc",
+    "Après le bain"
+   ],
+   [
+    "chat-jardin",
+    "Minou tout doux"
+   ],
+   [
+    "pomeranien",
+    "Boule de poils"
+   ],
+   [
+    "caniche-rose",
+    "Pattes de caniche"
+   ],
+   [
+    "serviette-yorkie",
+    "Emmitouflé"
+   ]
+  ],
+  "faq_book": "Écrivez-nous en message sur Instagram avec le nom, la race et la taille de votre compagnon. On vous propose une plage horaire.",
+  "faq": [
+   [
+    "Acceptez-vous les gros chiens?",
+    "Le salon se spécialise dans les chats et les chiens de petite ou moyenne taille."
+   ]
+  ],
+  "book_h": "Un petit <em>bain</em>?",
+  "book_p": "Écrivez-nous sur Instagram pour réserver le prochain bain de votre chat ou de votre chien.",
+  "ftr": "Toilettage pour chats et chiens de petite ou moyenne taille, à Laval."
+ },
+ {
+  "slug": "toilettage-jm",
+  "ig": "toilettagejm2023",
+  "name": "ToilettageJM",
+  "mono": "JM",
+  "what": "Toiletteuse certifiée",
+  "city": "Lorraine",
+  "pal": {
+   "bg": "#f4f4fa",
+   "bg2": "#e3e4f2",
+   "ink": "#171a33",
+   "ac": "#d9578f",
+   "ac2": "#f8cfe0",
+   "deep": "#1d2557",
+   "pop": "#9fc3ff"
+  },
+  "font": "gloock",
+  "tint": "#f3a6c8",
+  "hero": "doodle-noir",
+  "hero_alt": "Chien au poil blanc bouclé fraîchement toiletté",
+  "h1": [
+   "Nouveau salon,",
+   "même *amour",
+   "du poil."
+  ],
+  "lead": "Toiletteuse certifiée pour chiens et chats, dans un nouveau salon à Lorraine. Écrivez-moi en message privé pour réserver la prochaine visite de votre compagnon.",
+  "facts": [
+   [
+    "pin",
+    "Lorraine"
+   ],
+   [
+    "cert",
+    "Toiletteuse certifiée"
+   ],
+   [
+    "paw",
+    "Chiens et chats"
+   ],
+   [
+    "chat",
+    "Réservation par message"
+   ]
+  ],
+  "ring": "ToilettageJM · Lorraine · Nouveau salon · ",
+  "sticker": [
+   "Nouveau salon!",
+   "Lorraine"
+  ],
+  "mq1": [
+   "Caniches",
+   "Coupes de race",
+   "Chats",
+   "Bain",
+   "Séchage",
+   "Griffes"
+  ],
+  "mq2": [
+   "Nouveau salon",
+   "Lorraine",
+   "Certifiée",
+   "Chiens & chats"
+  ],
+  "manifest": "Un nouveau salon, mais pas une nouvelle passion. Chaque coupe est faite avec la précision d’une toiletteuse certifiée, et avec beaucoup d’amour pour les caniches, les chats et tous les autres.",
+  "manifest_hand": "plus de 850 publications de beaux toilettages",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "douche-spa",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechoir",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "tondeuse-yorkie",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "douche-yorkie"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "salon-shihtzu"
+   ],
+   [
+    "Toilettage des chats",
+    "Bain, brossage et démêlage pour les chats, avec beaucoup de douceur.",
+    "chat-veto"
+   ]
+  ],
+  "who": {
+   "kind": "both",
+   "h": "Chiens <em>et chats</em>",
+   "p": "Toiletteuse certifiée pour les chiens comme pour les chats. Les caniches ont leur place d’honneur.",
+   "msg_chien": "Caniches et toutes les autres races : bienvenue!",
+   "msg_chat": "Les chats aussi sont toilettés avec soin.",
+   "img_chien": "caniche-fauteuil",
+   "img_chat": "chat-brosse"
+  },
+  "gal": [
+   [
+    "shihtzu-ruban",
+    "Le nœud rouge"
+   ],
+   [
+    "caniche-rose",
+    "Pattes de caniche"
+   ],
+   [
+    "doodle",
+    "Bouclettes"
+   ],
+   [
+    "cocker-violet",
+    "Le dandy"
+   ],
+   [
+    "chat-maison",
+    "Minou brossé"
+   ],
+   [
+    "havanais",
+    "Tout frais"
+   ]
+  ],
+  "faq_book": "Envoyez-moi un message privé sur Instagram avec la race et le nom de votre compagnon. Je vous réponds avec mes disponibilités.",
+  "faq": [
+   [
+    "Faites-vous les chats?",
+    "Oui. Le salon toilette les chiens et les chats."
+   ]
+  ],
+  "book_h": "On se voit <em>au salon</em>?",
+  "book_p": "Un message privé suffit pour réserver la prochaine coupe de votre chien ou de votre chat.",
+  "ftr": "Toiletteuse certifiée pour chiens et chats. Nouveau salon à Lorraine."
+ },
+ {
+  "slug": "toiletteuse-anick",
+  "ig": "toiletteuseanick",
+  "name": "Toiletteuse Anick",
+  "mono": "A",
+  "what": "Toilettage canin",
+  "city": "Deux-Montagnes",
+  "phone": "514-562-4871",
+  "pal": {
+   "bg": "#f3f4ec",
+   "bg2": "#e1e7d5",
+   "ink": "#1b2218",
+   "ac": "#5b8749",
+   "ac2": "#cfe3bd",
+   "deep": "#21351d",
+   "pop": "#f5cf86"
+  },
+  "font": "fraunces",
+  "tint": "#b7e3a0",
+  "hero": "yorkie-turquoise",
+  "hero_alt": "Yorkshire avec une petite couette après son toilettage",
+  "h1": [
+   "Diplômée,",
+   "patiente et",
+   "*aux petits soins."
+  ],
+  "lead": "Toiletteuse diplômée depuis février 2023, à Deux-Montagnes. Prenez rendez-vous par message ou au 514-562-4871.",
+  "facts": [
+   [
+    "pin",
+    "Deux-Montagnes"
+   ],
+   [
+    "cert",
+    "Diplômée depuis 2023"
+   ],
+   [
+    "phone",
+    "514-562-4871"
+   ],
+   [
+    "chat",
+    "Rendez-vous par message"
+   ]
+  ],
+  "ring": "Toiletteuse Anick · Deux-Montagnes · ",
+  "sticker": [
+   "Diplômée",
+   "depuis 2023"
+  ],
+  "mq1": [
+   "Bain",
+   "Séchage",
+   "Coupe",
+   "Tonte",
+   "Griffes",
+   "Brossage"
+  ],
+  "mq2": [
+   "Anick",
+   "Deux-Montagnes",
+   "Diplômée",
+   "Sur rendez-vous"
+  ],
+  "manifest": "Un toilettage, c’est d’abord un moment de confiance. Anick prend le temps de connaître votre chien pour que chaque visite se passe dans le calme.",
+  "manifest_hand": "avec patience, à son rythme",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "douche-yorkie",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechage-serviette",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "schnauzer",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "bain-chiot"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "schnauzer"
+   ],
+   [
+    "Griffes et finition",
+    "Coupe des griffes et petits soins de finition, pour un compagnon tout propre.",
+    "brosse-blanc"
+   ]
+  ],
+  "who": {
+   "kind": "dogs",
+   "h": "Votre <em>chien</em>, entre de bonnes mains",
+   "p": "Petit, moyen ou poilu : dites-moi la race et le poil de votre chien en réservant, je vous confirme ce qui lui convient.",
+   "msg_chien": "Un message ou un appel, et c’est réservé.",
+   "img_chien": "havanais"
+  },
+  "gal": [
+   [
+    "yorkie-blanc",
+    "Tout propre"
+   ],
+   [
+    "schnauzer",
+    "Barbe parfaite"
+   ],
+   [
+    "pomeranien",
+    "Boule de poils"
+   ],
+   [
+    "cocker",
+    "Oreilles de soie"
+   ],
+   [
+    "serviette-chiot",
+    "Après le bain"
+   ],
+   [
+    "shihtzu-noir",
+    "Petit lion"
+   ]
+  ],
+  "faq_book": "Écrivez-moi en message sur Instagram ou appelez au 514-562-4871. Donnez-moi la race et le nom de votre chien, et je vous propose une date.",
+  "faq": [
+   [
+    "Depuis quand êtes-vous toiletteuse?",
+    "Je suis toiletteuse diplômée depuis février 2023."
+   ]
+  ],
+  "book_h": "Prêt pour <em>son bain</em>?",
+  "book_p": "Un message ou un appel au 514-562-4871, et votre chien a son rendez-vous.",
+  "ftr": "Toiletteuse diplômée depuis février 2023, à Deux-Montagnes."
+ },
+ {
+  "slug": "toilettage-4-pattes-amqui",
+  "ig": "salondetoilettagea4pattes",
+  "name": "Salon de Toilettage À 4 Pattes",
+  "mono": "4P",
+  "what": "Toilettage pour chiens",
+  "city": "Amqui",
+  "addr": "157, boul. Saint-Benoît Est",
+  "pal": {
+   "bg": "#f8f1e9",
+   "bg2": "#efdfcd",
+   "ink": "#2a1b12",
+   "ac": "#c25f37",
+   "ac2": "#f2c8a6",
+   "deep": "#3a2317",
+   "pop": "#a9d8cd"
+  },
+  "font": "bricolage",
+  "tint": "#ffc59e",
+  "hero": "shihtzu-ruban",
+  "hero_alt": "Shih tzu avec un nœud rouge, fraîchement toiletté",
+  "h1": [
+   "Le salon",
+   "de toilettage",
+   "*d’Amqui."
+  ],
+  "lead": "Toilettage pour chiens au 157, boulevard Saint-Benoît Est, à Amqui. Votre compagnon repart propre, brossé et bien coiffé.",
+  "facts": [
+   [
+    "pin",
+    "157, boul. Saint-Benoît Est"
+   ],
+   [
+    "paw",
+    "Toilettage pour chiens"
+   ],
+   [
+    "ig",
+    "600+ photos sur Instagram"
+   ]
+  ],
+  "ring": "À 4 Pattes · Amqui · Toilettage · ",
+  "sticker": [
+   "À 4 pattes",
+   "Amqui"
+  ],
+  "mq1": [
+   "Bain",
+   "Séchage",
+   "Coupe",
+   "Tonte",
+   "Griffes",
+   "Brossage"
+  ],
+  "mq2": [
+   "À 4 Pattes",
+   "Amqui",
+   "Saint-Benoît Est",
+   "Vallée de la Matapédia"
+  ],
+  "manifest": "Au salon À 4 Pattes, chaque chien est traité comme un habitué. Bain, coupe et finition : on prend soin de lui du museau jusqu’au bout de la queue.",
+  "manifest_hand": "plus de 600 toutous sur notre Instagram!",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "douche-spa",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechoir",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "tondeuse-yorkie",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "douche-spa"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "salon-shihtzu"
+   ],
+   [
+    "Griffes et finition",
+    "Coupe des griffes et petits soins de finition, pour un compagnon tout propre.",
+    "brosse-blanc"
+   ]
+  ],
+  "who": {
+   "kind": "dogs",
+   "h": "Tous les <em>toutous</em>",
+   "p": "Petits, moyens ou bien poilus : écrivez-nous avec la race et la taille de votre chien, on vous dit ce qu’on peut faire pour lui.",
+   "msg_chien": "Un message, et votre chien a sa place.",
+   "img_chien": "cocker"
+  },
+  "gal": [
+   [
+    "havanais",
+    "Prêt pour la photo"
+   ],
+   [
+    "samoyedes",
+    "Les nuages"
+   ],
+   [
+    "shihtzu-noir",
+    "Petit lion"
+   ],
+   [
+    "yorkie-blanc",
+    "Tout frais"
+   ],
+   [
+    "doodle",
+    "Bouclettes"
+   ],
+   [
+    "cocker-violet",
+    "Le dandy"
+   ]
+  ],
+  "faq_book": "Écrivez-nous en message sur Instagram avec le nom, la race et la taille de votre chien. On vous propose une date.",
+  "book_h": "On s’en <em>occupe</em>.",
+  "book_p": "Écrivez-nous sur Instagram pour réserver le prochain toilettage de votre chien, à Amqui.",
+  "ftr": "Toilettage pour chiens au 157, boulevard Saint-Benoît Est, à Amqui."
+ },
+ {
+  "slug": "maya-toilettage-canin",
+  "ig": "mayatoilettage",
+  "name": "Maya Toilettage Canin",
+  "mono": "M",
+  "what": "Toilettage canin",
+  "city": "Beauceville",
+  "addr": "105, 107e Rue",
+  "pal": {
+   "bg": "#f7f2ea",
+   "bg2": "#ece1cf",
+   "ink": "#1a1611",
+   "ac": "#b07f27",
+   "ac2": "#ecd5a4",
+   "deep": "#1d1a16",
+   "pop": "#f4b3c2"
+  },
+  "font": "gloock",
+  "tint": "#f1d08f",
+  "hero": "tondeuse-yorkie",
+  "hero_alt": "Yorkshire sur une table de toilettage",
+  "h1": [
+   "Toilettage",
+   "canin, *au cœur",
+   "de Beauceville."
+  ],
+  "lead": "Toilettage canin au 105, 107e Rue, à Beauceville. Écrivez-moi pour plus d’informations ou pour réserver la prochaine visite de votre chien.",
+  "facts": [
+   [
+    "pin",
+    "105, 107e Rue, Beauceville"
+   ],
+   [
+    "paw",
+    "Toilettage canin"
+   ],
+   [
+    "chat",
+    "Informations par message"
+   ]
+  ],
+  "ring": "Maya Toilettage Canin · Beauceville · ",
+  "sticker": [
+   "Maya",
+   "Beauceville"
+  ],
+  "mq1": [
+   "Bain",
+   "Séchage",
+   "Coupe",
+   "Tonte",
+   "Griffes",
+   "Brossage"
+  ],
+  "mq2": [
+   "Maya",
+   "Beauceville",
+   "Beauce",
+   "Toilettage canin"
+  ],
+  "manifest": "Un chien bien toiletté, c’est un chien bien dans son poil. Chez Maya, chaque visite se fait avec douceur, du premier coup de brosse à la dernière griffe.",
+  "manifest_hand": "en Beauce, avec douceur",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "douche-yorkie",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechoir",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "salon-shihtzu",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "serviette-yorkie"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "tondeuse-yorkie"
+   ],
+   [
+    "Griffes et finition",
+    "Coupe des griffes et petits soins de finition, pour un compagnon tout propre.",
+    "brosse-blanc"
+   ]
+  ],
+  "who": {
+   "kind": "dogs",
+   "h": "Votre <em>chien</em> d’abord",
+   "p": "Écrivez-moi avec la race et la taille de votre chien : je vous donne toutes les informations avant le rendez-vous.",
+   "msg_chien": "Un message, et on en parle.",
+   "img_chien": "yorkie-blanc"
+  },
+  "gal": [
+   [
+    "yorkie-turquoise",
+    "La couette"
+   ],
+   [
+    "pomeranien",
+    "Boule de poils"
+   ],
+   [
+    "havanais",
+    "Tout frais"
+   ],
+   [
+    "shihtzu-ruban",
+    "Le nœud rouge"
+   ],
+   [
+    "schnauzer",
+    "Barbe parfaite"
+   ],
+   [
+    "serviette-chiot",
+    "Après le bain"
+   ]
+  ],
+  "faq_book": "Écrivez-moi en message sur Instagram avec le nom, la race et la taille de votre chien. Je vous réponds avec les informations et une date.",
+  "book_h": "Un toutou <em>tout beau</em>?",
+  "book_p": "Écrivez-moi sur Instagram pour réserver ou pour poser vos questions.",
+  "ftr": "Toilettage canin au 105, 107e Rue, à Beauceville."
+ },
+ {
+  "slug": "canifelin-spa-oasis",
+  "ig": "toilettage_canin_",
+  "name": "Canifélin Spa Oasis",
+  "mono": "CO",
+  "what": "Toilettage chiens et chats",
+  "city": "Longueuil",
+  "addr": "1194, chemin du Coteau-Rouge",
+  "book": "https://www.planimo.ca/canifelin-spa-oasis",
+  "calm": true,
+  "pal": {
+   "bg": "#fbf7f1",
+   "bg2": "#efe6f4",
+   "ink": "#1d1a2b",
+   "ac": "#7457c2",
+   "ac2": "#d8ccf6",
+   "deep": "#251f3e",
+   "pop": "#ffd27a"
+  },
+  "font": "young",
+  "tint": "#c6b4ff",
+  "hero": "cocker",
+  "hero_alt": "Cocker spaniel au poil brillant sur une table de toilettage",
+  "h1": [
+   "Mon *endroit",
+   "heureux,",
+   "et le leur."
+  ],
+  "lead": "Toilettage pour chiens et chats, fait avec amour, dans un espace pensé pour réduire la peur. Au 1194, chemin du Coteau-Rouge, à Longueuil.",
+  "facts": [
+   [
+    "pin",
+    "Longueuil"
+   ],
+   [
+    "paw",
+    "Chiens et chats"
+   ],
+   [
+    "leaf",
+    "Espace « fear free »"
+   ],
+   [
+    "cal",
+    "Réservation en ligne"
+   ]
+  ],
+  "ring": "Canifélin Spa Oasis · Longueuil · My happy place · ",
+  "sticker": [
+   "Fear free",
+   "Spa Oasis"
+  ],
+  "mq1": [
+   "Fear free",
+   "Chiens",
+   "Chats",
+   "Bain",
+   "Séchage",
+   "Coupe"
+  ],
+  "mq2": [
+   "Canifélin",
+   "Spa Oasis",
+   "Longueuil",
+   "Made with love"
+  ],
+  "manifest": "Ici, on toilette avec amour et sans précipitation. Un espace calme, pensé pour que les chiens et les chats aient moins peur, et pour que leur visite devienne un bon souvenir.",
+  "manifest_hand": "essayez le « Mode calme » en haut de la page",
+  "rit_p": "Quatre étapes, sans stress. Le bouton « Mode calme » ralentit toutes les animations du site, comme on ralentit le rythme au salon.",
+  "steps": [
+   [
+    "L’accueil",
+    "On prend le temps de se dire bonjour. Votre compagnon découvre l’endroit à son rythme, sans brusquer.",
+    "toiletteuse-bleu",
+    "Accueil",
+    "tout doucement"
+   ],
+   [
+    "Le bain",
+    "Eau tiède, shampooing doux et beaucoup de mousse. C’est ici que les bulles du haut de la page prennent tout leur sens.",
+    "douche-spa",
+    "Bain",
+    "ploc, ploc!"
+   ],
+   [
+    "Le séchage",
+    "Serviette, séchoir et brossage, jusqu’à un poil bien sec, doux et gonflant.",
+    "sechage-serviette",
+    "Séchage",
+    "pouf!"
+   ],
+   [
+    "La coupe",
+    "Coupe, griffes et petits détails de finition. Puis la photo de fin, pour Instagram.",
+    "salon-shihtzu",
+    "Coupe",
+    "tout beau!"
+   ]
+  ],
+  "svc": [
+   [
+    "Bain et séchage",
+    "Shampooing adapté au poil, rinçage complet et séchage patient.",
+    "douche-spa"
+   ],
+   [
+    "Coupe et tonte",
+    "Une coupe d’entretien ou une coupe de race, selon ce que vous aimez.",
+    "salon-shihtzu"
+   ],
+   [
+    "Toilettage des chats",
+    "Bain, brossage et démêlage pour les chats, avec beaucoup de douceur.",
+    "chat-veto"
+   ]
+  ],
+  "who": {
+   "kind": "both",
+   "h": "Chiens <em>et chats</em>",
+   "p": "Toilettage pour chiens et chats, dans un espace « fear free ». Choisissez votre compagnon :",
+   "msg_chien": "Les chiens de toutes les personnalités, même les plus nerveux.",
+   "msg_chat": "Les chats ont leur propre rythme, et on le respecte.",
+   "img_chien": "doodle",
+   "img_chat": "chat-brosse"
+  },
+  "gal": [
+   [
+    "havanais",
+    "Tout frais"
+   ],
+   [
+    "chat-maison",
+    "Minou brossé"
+   ],
+   [
+    "samoyedes",
+    "Les nuages"
+   ],
+   [
+    "caniche-rose",
+    "Pattes de caniche"
+   ],
+   [
+    "cocker-violet",
+    "Le dandy"
+   ],
+   [
+    "bain-chiot",
+    "L’heure du bain"
+   ]
+  ],
+  "faq_book": "Directement en ligne, avec le bouton « Réserver en ligne » de cette page. Vous choisissez le service et la date.",
+  "faq": [
+   [
+    "Mon animal est nerveux, est-ce un problème?",
+    "Pas du tout. Le salon est un espace « fear free » : on adapte le rythme à votre chien ou à votre chat. Mentionnez-le en réservant."
+   ]
+  ],
+  "book_h": "Votre <em>happy place</em>.",
+  "book_p": "Réservez en ligne le prochain toilettage de votre chien ou de votre chat, à Longueuil.",
+  "ftr": "Toilettage pour chiens et chats, fait avec amour, au 1194, chemin du Coteau-Rouge, à Longueuil."
+ }
+]
