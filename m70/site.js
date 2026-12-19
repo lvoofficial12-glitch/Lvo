@@ -112,7 +112,8 @@ var f=$('.form');if(f)f.addEventListener('submit',function(e){e.preventDefault()
 
 /* pied : lettres du grand nom */
 $$('.ftr .big').forEach(function(b){var t=b.textContent;b.textContent='';t.split('').forEach(function(c){var s=D.createElement('span');s.textContent=c===' '?'\u00a0':c;b.appendChild(s)})});
-function fitBig(){$$('.ftr .big').forEach(function(b){b.style.fontSize='';var w=b.scrollWidth,box=b.clientWidth;if(w>box){b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*box/w*.98)+'px'}})}
+function fitBig(){$$('.ftr .big').forEach(function(b){b.style.fontSize='';var box=b.clientWidth;var w=0;$$('span',b).forEach(function(sp){w+=sp.getBoundingClientRect().width});if(w>box*.98){b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*box*.96/w)+'px'}})}
+if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){fitBig();fitTitle()});
 addEventListener('load',fitBig);addEventListener('resize',fitBig);
 
 onScroll();
