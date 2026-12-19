@@ -40,7 +40,8 @@ lit.forEach(function(r,i){r.order=i});
 
 /* ---------- scène ---------- */
 var renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:!mobile||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'})}catch(e){host.classList.add('no-gl');return}
+try{renderer=new THREE.WebGLRenderer({antialias:!mobile||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'})}catch(e){renderer=null}
+if(!renderer||!renderer.getContext()){host.classList.add('no-gl');var stg=host.closest('.stage');if(stg)stg.classList.add('no-gl-s');return}
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
