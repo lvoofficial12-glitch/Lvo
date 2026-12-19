@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Générateur des maquettes toilettage (gabarit m70).
+"""Générateur des maquettes toilettage (gabarit m80).
 Nouveautés : bulles de savon 3D irisées qui éclatent, nom qui suit la courbe de l'arche,
 sections en rideau, traces de pattes au défilement, chiens / chats, polaroïds, mode calme."""
 import os, html, json, sys
@@ -45,16 +45,16 @@ def page(b):
     facts = ''.join(f'<span class="fact">{ic(i)}{E(t)}</span>' for i, t in b['facts'])
     mq1 = ''.join(f'<span>{E(m)}</span>' for m in b['mq1'])
     mq2 = ''.join(f'<span>{E(m)}</span>' for m in b['mq2'])
-    curs = ''.join(f'''<section class="cur"><div class="cur-shade"></div><div class="wrap"><div><span class="cur-n">0{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p><span class="hand">{E(hd)}</span></div><div class="cur-pic" data-tag="{E(tag)}"><img src="../m70/img/{img}.webp" srcset="../m70/img/{img}-s.webp 720w, ../m70/img/{img}.webp 1400w" sizes="(max-width:1020px) 100vw, 520px" alt="" loading="lazy"></div></div></section>''' for i, (t, d, img, tag, hd) in enumerate(b['steps']))
-    cards = ''.join(f'<article class="sc"><div class="sc-img"><img src="../m70/img/{img}-s.webp" alt="" loading="lazy"></div><div class="sc-b"><span>0{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div><i class="glare"></i></article>' for i, (t, d, img) in enumerate(b['svc']))
+    curs = ''.join(f'''<section class="cur"><div class="cur-shade"></div><div class="wrap"><div><span class="cur-n">0{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p><span class="hand">{E(hd)}</span></div><div class="cur-pic" data-tag="{E(tag)}"><img src="../m80/img/{img}.webp" srcset="../m80/img/{img}-s.webp 720w, ../m80/img/{img}.webp 1400w" sizes="(max-width:1020px) 100vw, 520px" alt="" loading="lazy"></div></div></section>''' for i, (t, d, img, tag, hd) in enumerate(b['steps']))
+    cards = ''.join(f'<article class="sc"><div class="sc-img"><img src="../m80/img/{img}-s.webp" alt="" loading="lazy"></div><div class="sc-b"><span>0{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div><i class="glare"></i></article>' for i, (t, d, img) in enumerate(b['svc']))
     who = b['who']
     if who['kind'] == 'both':
         tg = f'<div class="who-tg" role="group" aria-label="Chiens ou chats"><button type="button" class="on" data-k="chien" data-msg="{E(who["msg_chien"])}">Chiens</button><button type="button" data-k="chat" data-msg="{E(who["msg_chat"])}">Chats</button></div><p class="who-msg">{E(who["msg_chien"])}</p>'
-        pics = f'<img class="on" data-k="chien" src="../m70/img/{who["img_chien"]}-s.webp" alt=""><img class="off" data-k="chat" src="../m70/img/{who["img_chat"]}-s.webp" alt="">'
+        pics = f'<img class="on" data-k="chien" src="../m80/img/{who["img_chien"]}-s.webp" alt=""><img class="off" data-k="chat" src="../m80/img/{who["img_chat"]}-s.webp" alt="">'
     else:
         tg = f'<p class="who-msg">{E(who["msg_chien"])}</p>'
-        pics = f'<img class="on" data-k="chien" src="../m70/img/{who["img_chien"]}-s.webp" alt="">'
-    gal = ''.join(f'<figure class="pol"><img src="../m70/img/{img}-s.webp" alt="" loading="lazy"><span>{E(cap)}</span></figure>' for img, cap in b['gal'])
+        pics = f'<img class="on" data-k="chien" src="../m80/img/{who["img_chien"]}-s.webp" alt="">'
+    gal = ''.join(f'<figure class="pol"><img src="../m80/img/{img}-s.webp" alt="" loading="lazy"><span>{E(cap)}</span></figure>' for img, cap in b['gal'])
     faqs = [("Comment prendre rendez-vous?", b['faq_book']),
             ("Où est le salon?", (f"Au {b['addr']}, à {b['city']}." if b.get('addr') else f"À {b['city']}. L’adresse exacte vous est donnée au moment de réserver."))] + b.get('faq', []) + \
            [("Combien de temps dure un toilettage?", "Ça dépend de la race, du poil et du service choisi. On vous donne une idée au moment de réserver."),
@@ -78,10 +78,10 @@ def page(b):
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="{p['deep']}">
 <meta property="og:title" content="{E(title)}">
-<meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/m70/img/{b['hero']}.webp">
+<meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/m80/img/{b['hero']}.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='{p['deep'].replace('#', '%23')}'/%3E%3Cellipse cx='12' cy='15' rx='4' ry='3.4' fill='white'/%3E%3Ccircle cx='6.5' cy='10.5' r='1.6' fill='white'/%3E%3Ccircle cx='10' cy='7' r='1.6' fill='white'/%3E%3Ccircle cx='14' cy='7' r='1.6' fill='white'/%3E%3Ccircle cx='17.5' cy='10.5' r='1.6' fill='white'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="../m70/img/{b['hero']}-s.webp">
-<link rel="stylesheet" href="../m70/style.css">
+<link rel="preload" as="image" href="../m80/img/{b['hero']}-s.webp">
+<link rel="stylesheet" href="../m80/style.css">
 <style>{EXTRA_FONT.get(b['font'], '')}:root{{--bg:{p['bg']};--bg2:{p['bg2']};--ink:{p['ink']};--ac:{p['ac']};--ac2:{p['ac2']};--deep:{p['deep']};--pop:{p['pop']};--disp:{FONT[b['font']]}}}</style>
 </head>
 <body>
@@ -104,7 +104,7 @@ def page(b):
    <div class="facts">{facts}</div>
   </div>
   <div class="arch-w">
-   <div class="arch"><img src="../m70/img/{b['hero']}-s.webp" srcset="../m70/img/{b['hero']}-s.webp 720w, ../m70/img/{b['hero']}.webp 1400w" sizes="(max-width:760px) 80vw, 440px" alt="{E(b['hero_alt'])}"></div>
+   <div class="arch"><img src="../m80/img/{b['hero']}-s.webp" srcset="../m80/img/{b['hero']}-s.webp 720w, ../m80/img/{b['hero']}.webp 1400w" sizes="(max-width:760px) 80vw, 440px" alt="{E(b['hero_alt'])}"></div>
    <svg class="ring" viewBox="0 0 440 564" aria-hidden="true"><path id="ringPath" class="tr" d="M 16 548 L 16 231 A 204 204 0 0 1 424 231 L 424 548"/><text><textPath href="#ringPath" data-unit="{E(b['ring'])}">{E(b['ring'])}</textPath></text></svg>
    <div class="sticker" aria-hidden="true">{E(b['sticker'][0])}<small>{E(b['sticker'][1])}</small></div>
   </div>
@@ -135,7 +135,7 @@ def page(b):
 <div class="bcur" aria-hidden="true"></div>
 <div class="mbar"><a class="btn btn-ac" href="{url}"{ext}>{ic(icn)}{E(label)}</a>{mbar2}</div>
 <div class="demo" role="note"><i></i><span>Maquette préparée par <b>LVO</b> · aperçu, pas le résultat final</span><button type="button" aria-label="Réduire">×</button></div>
-<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m60/three.min.js"></script><script src="../m70/bubbles.js"></script><script src="../m70/app.js"></script>
+<script src="../m30/vendor/gsap.min.js"></script><script src="../m30/vendor/ScrollTrigger.min.js"></script><script src="../m30/vendor/lenis.min.js"></script><script src="../m60/three.min.js"></script><script src="../m80/bubbles.js"></script><script src="../m80/app.js"></script>
 </body>
 </html>'''
 

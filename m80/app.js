@@ -1,4 +1,4 @@
-/* LVO m70 — gabarit toilettage : rideaux, nom sur une courbe, traces de pattes, galerie, etc. */
+/* LVO m80 — gabarit toilettage : rideaux, nom sur une courbe, traces de pattes, galerie, etc. */
 (function () {
   var D = document, H = D.documentElement;
   H.classList.remove('no-js');

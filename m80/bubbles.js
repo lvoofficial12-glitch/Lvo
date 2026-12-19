@@ -1,4 +1,4 @@
-/* LVO m70 — bulles de savon 3D irisées (three.js r128).
+/* LVO m80 — bulles de savon 3D irisées (three.js r128).
    Chaque élément [data-bubbles] reçoit une scène : bulles qui flottent, suivent la souris,
    montent plus vite avec la vitesse du défilement et éclatent au clic (gouttelettes). */
 (function () {
