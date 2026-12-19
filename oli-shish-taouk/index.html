@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shish taouk à Sherbrooke | Restaurant Oli Shish Taouk</title>
+<meta name="claude:search" content="Maquette de site web pour un restaurant libanais de shish taouk. On y voit une grande brochette grillée qui flotte en perspective, le menu par catégories, les avis clients, les heures et un formulaire de traiteur. Style vert lime vif avec de grosses lettres, comme une affiche de resto.">
+<meta name="description" content="Restaurant libanais au 2670, rue Galt Ouest à Sherbrooke. Assiettes shish taouk, pitas, salades et poutines maison. Pour emporter ou sur place, apportez votre vin. 4,5 ★ sur Google.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b6d936">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Oli Shish Taouk — le shish taouk de la rue Galt">
+<meta property="og:description" content="Restaurant libanais à Sherbrooke. Pour emporter ou sur place, apportez votre vin.">
+<meta property="og:image" content="img/assiette.webp">
+<meta property="og:locale" content="fr_CA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b6d936'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%231b2110'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/brochette.webp" as="image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Restaurant Oli Shish Taouk","servesCuisine":"Libanaise","priceRange":"$$",
+"address":{"@type":"PostalAddress","streetAddress":"2670, rue Galt Ouest","addressLocality":"Sherbrooke","addressRegion":"QC","postalCode":"J1K 2X2","addressCountry":"CA"},
+"telephone":"+1-819-821-2494","email":"info@olishishtaouk.com","url":"https://olishishtaouk.com/",
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"684"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"16:00","closes":"20:00"}],
+"hasMenu":"https://order.koomi.com/oli-shish-taouk-eAOzw7xGjG/fr","acceptsReservations":false}
+</script>
+<style>
+@font-face{font-family:"ArchivoW";src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Instrument";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"InterV";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --lime:#b6da32; --lime-d:#9cbf22; --lime-l:#e6f3b5;
+  --ink:#1b2110; --ink-2:#2c3420; --cream:#f7f4ea; --paper:#fffdf6; --grey:#5d6150;
+  --red:#d8331f;
+  --r:26px; --r-s:16px;
+  --sh-s:0 1px 2px rgba(27,33,16,.06),0 2px 6px rgba(27,33,16,.06);
+  --sh-m:0 2px 4px rgba(27,33,16,.05),0 8px 20px rgba(27,33,16,.08),0 18px 40px rgba(27,33,16,.06);
+  --sh-l:0 4px 8px rgba(27,33,16,.05),0 18px 40px rgba(27,33,16,.12),0 40px 80px rgba(27,33,16,.12);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"InterV",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink);border-radius:999px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.display{font-family:"ArchivoW",sans-serif;font-weight:850;font-stretch:112%;letter-spacing:-.02em;line-height:.98;text-transform:uppercase}
+.serif{font-family:"Instrument",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-stretch:100%}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.w{display:inline-block;padding:.08em .02em .12em;margin:-.08em -.02em -.12em}
+.split-line{overflow:hidden;display:block}
+
+/* Boutons en pilule (survol en propriétés translate/scale : pas de conflit avec GSAP) */
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:650;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:translate .18s ease,scale .18s ease,background-color .18s,color .18s;white-space:nowrap}
+.btn:active{scale:.96}
+.btn--ink{background:var(--ink);color:var(--lime)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+@media (hover:hover){.btn:hover{translate:0 -2px}.btn--ghost:hover{background:var(--ink);color:var(--lime)}}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Intro (1,4 s, sautée au 2e passage) ---------- */
+.intro{position:fixed;inset:0;z-index:100;background:var(--lime);display:grid;place-items:center;color:var(--ink)}
+.intro__word{font-size:clamp(90px,22vw,300px);line-height:.9;overflow:hidden;padding:.05em .1em .12em}
+.intro__word span{display:inline-block}
+.no-intro .intro{display:none}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.nav__in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 22px;border-radius:999px;background:rgba(255,253,246,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:var(--sh-s)}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo .serif{font-size:34px;line-height:1}
+.logo b{white-space:nowrap;font-family:"ArchivoW";font-stretch:112%;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.nav__links{display:flex;gap:4px}
+.nav__links a{text-decoration:none;font-weight:550;font-size:15px;padding:10px 14px;border-radius:999px;transition:background-color .15s}
+@media (hover:hover){.nav__links a:hover{background:var(--lime-l)}}
+.nav .btn{height:46px;padding:0 20px;font-size:15px}
+@media (max-width:860px){.nav__links{display:none}.nav__in{height:58px}.nav .btn{height:42px;padding:0 16px}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--lime);min-height:100svh;padding:120px 0 56px;display:flex;align-items:center;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:24px}
+.hero h1{font-size:clamp(46px,6.6vw,92px);margin:16px 0 22px}
+.hero h1 .serif{font-size:1.12em;line-height:.8;display:inline-block}
+.hero__lead{font-size:clamp(17px,1.5vw,19px);max-width:34ch;margin:0 0 30px;color:var(--ink-2)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:999px;padding:8px 16px 8px 10px;font-weight:600;font-size:15px;box-shadow:var(--sh-s);text-decoration:none}
+.proof i{font-style:normal;background:var(--ink);color:var(--lime);border-radius:999px;padding:3px 10px;font-weight:700}
+.stage{position:relative;perspective:1400px;width:118%;margin-left:-12%;align-self:center}
+.sk-scroll{position:relative;transform-style:preserve-3d}
+.sk-shadow{position:absolute;inset:0;width:100%;height:auto}
+.sk-tilt,.sk-float{transform-style:preserve-3d}
+.sk-img{width:100%;height:auto;display:block}
+.stage__tag{position:absolute;right:14%;bottom:-2%;background:var(--ink);color:var(--lime);border-radius:999px;padding:10px 18px;font-weight:650;font-size:14px;rotate:-4deg}
+@media (max-width:860px){
+  .hero{padding:96px 0 40px;align-items:flex-start}
+  .hero__grid{grid-template-columns:1fr;gap:0}
+  .stage{order:-1;width:112%;margin:4px -6% 6px}
+  .stage__tag{bottom:4%;left:4%;right:auto;font-size:12px;padding:7px 13px}
+  .hero h1{font-size:clamp(40px,11vw,64px);margin-top:10px}
+  .hero__cta .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* ---------- Bande défilante ---------- */
+.band{background:var(--ink);color:var(--lime);overflow:hidden;padding:22px 0;rotate:-1.2deg;margin:-14px -2vw 0;position:relative;z-index:2}
+.band__track{display:flex;width:max-content}
+.band__row{display:flex;flex:none;gap:34px;padding-right:34px;align-items:center;font-size:clamp(26px,3.6vw,48px);white-space:nowrap}
+.band__row span{flex:none}
+.band__row em{flex:none;font-style:normal;color:var(--paper);font-size:.6em}
+
+/* ---------- L'assiette ---------- */
+.plate{background:var(--cream);padding:clamp(90px,12vw,150px) 0 clamp(70px,9vw,120px)}
+.plate__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.plate__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.2;box-shadow:var(--sh-l)}
+.plate__img img{width:100%;height:118%;object-fit:cover;max-width:none}
+.plate h2,.sec-title{font-size:clamp(40px,5.6vw,80px);margin:14px 0 18px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px;position:relative}
+.choice{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;font-weight:650;font-size:15px;position:relative;z-index:1;transition:color .18s}
+.choice[aria-pressed="true"]{color:var(--lime)}
+.choices__pill{position:absolute;z-index:0;background:var(--ink);border-radius:999px;left:0;top:0}
+.choice-text{min-height:3.2em;color:var(--ink-2);margin:8px 0 22px;max-width:44ch}
+.sides{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.sides li{background:var(--paper);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;box-shadow:var(--sh-s)}
+.sides li:nth-child(3n+1){background:var(--lime)}
+@media (max-width:860px){.plate__grid{grid-template-columns:1fr}}
+
+/* ---------- Menu ---------- */
+.menu{padding:clamp(40px,6vw,80px) 0 clamp(90px,12vw,150px);background:var(--paper)}
+.menu__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;padding:6px;background:var(--cream);border-radius:999px;position:relative;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;padding:12px 20px;border-radius:999px;font-weight:650;font-size:15px;position:relative;z-index:1;transition:color .18s}
+.tab[aria-selected="true"]{color:var(--lime)}
+.tabs__pill{position:absolute;z-index:0;background:var(--ink);border-radius:999px;top:6px;left:0;height:calc(100% - 12px)}
+.panel{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.panel__img{border-radius:var(--r);overflow:hidden;aspect-ratio:1/1.02;background:var(--cream);box-shadow:var(--sh-m);position:sticky;top:110px}
+.panel__img img{width:100%;height:100%;object-fit:cover}
+.items{display:grid;gap:12px}
+.item{background:var(--cream);border-radius:var(--r-s);padding:22px 24px;display:grid;gap:4px}
+.item h3{margin:0;font-family:"ArchivoW";font-stretch:108%;font-weight:750;font-size:21px;letter-spacing:-.01em;text-transform:uppercase}
+.item p{margin:0;color:var(--grey);font-size:16px}
+.item .tag{justify-self:start;background:var(--lime);border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.menu__note{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--grey);font-size:15px}
+@media (max-width:860px){.panel{grid-template-columns:1fr}.panel__img{position:relative;top:0;aspect-ratio:4/3}}
+
+/* ---------- La maison verte ---------- */
+.house{background:var(--lime);padding:clamp(50px,6vw,80px) 0 clamp(90px,12vw,150px);overflow:hidden}
+.giant{font-size:clamp(64px,13vw,200px);white-space:nowrap;display:inline-block;will-change:transform}
+.house__row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(30px,5vw,60px)}
+.arch{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:1/1.05;box-shadow:var(--sh-l);background:var(--lime-d)}
+.arch img{width:100%;height:116%;object-fit:cover;max-width:none}
+.house__side .shot{border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;box-shadow:var(--sh-m);margin-top:26px}
+.house__side .shot img{width:100%;height:100%;object-fit:cover}
+.house p{font-size:clamp(18px,1.6vw,21px);max-width:36ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{background:var(--ink);color:var(--lime);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+@media (max-width:860px){.house__row{grid-template-columns:1fr}.arch{aspect-ratio:1/1}}
+
+/* ---------- Avis ---------- */
+.reviews{background:var(--ink);color:var(--paper);padding:clamp(90px,12vw,150px) 0;overflow:hidden}
+.reviews__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.score{font-size:clamp(120px,19vw,260px);color:var(--lime);line-height:.85}
+.reviews .eyebrow{color:#b9bfa7}
+.stars{color:var(--lime);font-size:26px;letter-spacing:4px}
+.deck{position:relative;height:clamp(330px,34vw,380px);touch-action:pan-y}
+.card{position:absolute;inset:0;background:var(--paper);color:var(--ink);border-radius:var(--r);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh-l);cursor:pointer;user-select:none}
+.card:nth-child(2n){background:var(--lime)}
+.card q{font-family:"Instrument",Georgia,serif;font-style:italic;font-size:clamp(25px,2.5vw,34px);line-height:1.18;quotes:"« " " »"}
+.card footer{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.card footer small{color:var(--grey);font-weight:500}
+.deck__nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.deck__nav .btn{height:48px}
+.deck__count{color:#b9bfa7;font-size:15px;margin-left:6px}
+@media (max-width:860px){.reviews__grid{grid-template-columns:1fr}.deck{height:360px}}
+
+/* ---------- Traiteur / cartes-cadeaux ---------- */
+.extras{padding:clamp(90px,12vw,140px) 0;background:var(--paper)}
+.extras__grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.block{border-radius:var(--r);padding:clamp(30px,4vw,52px);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.block h3{font-size:clamp(34px,4vw,58px);margin:0}
+.block p{margin:0;max-width:40ch;font-size:18px}
+.block--lime{background:var(--lime)}
+.block--cream{background:var(--cream)}
+@media (max-width:860px){.extras__grid{grid-template-columns:1fr}}
+.extras__grid>*,.info__grid>*,.plate__grid>*,.panel>*{min-width:0}
+@media (max-width:360px){.logo b{display:none}.btn{padding:0 18px;font-size:15px;white-space:normal;text-align:center}.block,.where,.today{padding:24px}}
+
+/* ---------- Infos ---------- */
+.info{padding:0 0 clamp(90px,12vw,140px);background:var(--paper)}
+.info__grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.today{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:clamp(28px,3.5vw,46px)}
+.today__now{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.today__now::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.today__now.is-closed{background:#f3d2cc}
+.hours{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:2px}
+.hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:12px;font-size:17px}
+.hours li.is-today{background:var(--ink-2);font-weight:700;color:var(--lime)}
+.where{background:var(--cream);border-radius:var(--r);padding:clamp(28px,3.5vw,46px);display:flex;flex-direction:column;gap:20px}
+.where h3{font-size:clamp(30px,3.4vw,46px);margin:0}
+.where address{font-style:normal;font-size:19px}
+.where__btns{display:flex;flex-wrap:wrap;gap:10px}
+form{display:grid;gap:12px;margin-top:6px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;border:2px solid #d9d6c8;background:var(--paper);border-radius:14px;padding:13px 15px;color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.consent{font-weight:400;font-size:13.5px;color:var(--grey)}
+.form-msg{font-weight:600;font-size:15px;min-height:1.4em}
+@media (max-width:860px){.info__grid{grid-template-columns:1fr}}
+
+/* ---------- Pied de page ---------- */
+.foot{background:var(--lime);padding:clamp(70px,9vw,110px) 0 120px;overflow:hidden}
+.foot__big{font-size:clamp(110px,26vw,380px);line-height:.8;margin:0}
+.foot__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;font-size:15px}
+.foot__grid h4{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.foot__grid p{margin:0}
+.foot__legal{margin-top:40px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
+.foot__legal button{background:none;border:0;padding:0;text-decoration:underline}
+@media (max-width:860px){.foot__grid{grid-template-columns:1fr}}
+
+/* Pastille maquette + barre cellulaire */
+.lvo-badge{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;opacity:.92}
+.lvo-badge b{color:var(--lime)}
+.mbar{display:none}
+@media (max-width:860px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;transition:translate .3s ease}
+  .mbar .btn{height:52px;justify-content:center;box-shadow:0 0 0 2px var(--paper),var(--sh-m)}
+  .mbar.is-hidden{translate:0 130%}
+  .lvo-badge{top:80px;bottom:auto;right:10px;left:auto;font-size:11px}
+}
+
+/* Confidentialité */
+dialog{border:0;border-radius:var(--r);padding:0;max-width:640px;width:calc(100% - 32px);box-shadow:var(--sh-l);color:var(--ink)}
+dialog::backdrop{background:rgba(27,33,16,.55)}
+.dlg{padding:32px;max-height:80vh;overflow:auto}
+.dlg h2{margin:0 0 12px;font-family:"ArchivoW";font-stretch:110%;text-transform:uppercase}
+.dlg p,.dlg li{font-size:15.5px}
+.dlg .ph{background:var(--lime-l);padding:1px 6px;border-radius:6px;font-weight:600}
+
+#debug{position:fixed;right:10px;top:90px;z-index:200;background:#000;color:#9f0;font:12px/1.4 monospace;padding:10px;border-radius:8px;max-width:340px;white-space:pre-wrap;display:none}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+</head>
+<body>
+<script>
+  history.scrollRestoration='manual';
+  try{ if(sessionStorage.getItem('oli-intro')) document.documentElement.classList.add('no-intro'); }catch(e){}
+</script>
+
+<div class="intro" aria-hidden="true"><div class="intro__word serif"><span>Oli</span></div></div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Oli Shish Taouk, accueil"><span class="serif">Oli</span><b>Shish Taouk</b></a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#assiette">L'assiette</a><a href="#menu">Menu</a><a href="#maison">La maison</a><a href="#avis">Avis</a><a href="#infos">Heures</a>
+    </nav>
+    <a class="btn btn--ink" href="https://order.koomi.com/oli-shish-taouk-eAOzw7xGjG/fr" target="_blank" rel="noopener">Commander</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero__grid">
+      <div>
+        <a class="proof" href="https://www.google.com/maps/search/Oli+Shish+Taouk+2670+Rue+Galt+O+Sherbrooke" target="_blank" rel="noopener"><i>4,5 ★</i> 684 avis Google</a>
+        <h1 id="h1" class="display" data-split>Le shish taouk de la <span class="serif">rue Galt.</span></h1>
+        <p class="hero__lead" data-fade>Restaurant libanais à Sherbrooke. Poulet mariné et grillé, servi avec riz, patates et deux salades. Pour emporter ou sur place, et vous apportez votre vin.</p>
+        <div class="hero__cta" data-fade>
+          <a class="btn btn--ink" href="https://order.koomi.com/oli-shish-taouk-eAOzw7xGjG/fr" target="_blank" rel="noopener">Commander en ligne
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="tel:+18198212494">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>819 821-2494</a>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="sk-scroll">
+          <img class="sk-shadow" src="img/brochette-ombre.webp" alt="" width="1156" height="571" aria-hidden="true">
+          <div class="sk-tilt"><div class="sk-float">
+            <img class="sk-img" src="img/brochette.webp" alt="Brochette grillée avec poulet, bœuf, poivrons, champignons et légumes" width="1156" height="571" fetchpriority="high">
+          </div></div>
+        </div>
+        <span class="stage__tag">Mariné. Grillé. Servi chaud.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band__track">
+      <div class="band__row display"><span>Apportez votre vin</span><em>✦</em><span>Spécial Midi Express</span><em>✦</em><span>Terrasse en saison</span><em>✦</em><span>Service traiteur</span><em>✦</em><span>Cartes-cadeaux</span><em>✦</em></div>
+      <div class="band__row display"><span>Apportez votre vin</span><em>✦</em><span>Spécial Midi Express</span><em>✦</em><span>Terrasse en saison</span><em>✦</em><span>Service traiteur</span><em>✦</em><span>Cartes-cadeaux</span><em>✦</em></div>
+    </div>
+  </div>
+
+  <!-- L'ASSIETTE -->
+  <section class="plate" id="assiette" aria-labelledby="h-plate">
+    <div class="wrap plate__grid">
+      <div class="plate__img" data-reveal><img src="img/assiette.webp" alt="Assiette shish taouk : poulet grillé, patates rôties, taboulé, salade et houmous" width="847" height="473" data-parallax></div>
+      <div>
+        <p class="eyebrow">Notre plat vedette</p>
+        <h2 id="h-plate" class="display sec-title" data-split>Une assiette. <span class="serif">Tout dedans.</span></h2>
+        <div class="choices" role="group" aria-label="Choisir la viande">
+          <span class="choices__pill" aria-hidden="true"></span>
+          <button class="choice" aria-pressed="true" data-text="Des cubes de poulet marinés, grillés et tranchés, avec la sauce à l'ail maison.">Poulet</button>
+          <button class="choice" aria-pressed="false" data-text="Le gyros, tranché mince et doré. Pour ceux qui aiment le goût plus relevé.">Gyros</button>
+          <button class="choice" aria-pressed="false" data-text="Moitié poulet, moitié gyros. Le choix de ceux qui veulent tout goûter.">Moitié-moitié</button>
+          <button class="choice" aria-pressed="false" data-text="Des falafels croustillants : l'assiette complète, version végé.">Falafel</button>
+        </div>
+        <p class="choice-text" aria-live="polite">Des cubes de poulet marinés, grillés et tranchés, avec la sauce à l'ail maison.</p>
+        <ul class="sides" aria-label="Servie avec">
+          <li>Riz</li><li>Patates</li><li>Houmous</li><li>2 salades au choix</li><li>Sauce à l'ail</li><li>Navets marinés</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu" aria-labelledby="h-menu">
+    <div class="wrap">
+      <div class="menu__head">
+        <div><p class="eyebrow">Le menu</p><h2 id="h-menu" class="display sec-title" data-split>Choisissez <span class="serif">votre faim.</span></h2></div>
+        <div class="tabs" role="tablist" aria-label="Catégories du menu">
+          <span class="tabs__pill" aria-hidden="true"></span>
+          <button class="tab" role="tab" aria-selected="true" data-cat="assiettes">Assiettes</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="pitas">Pitas</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="salades">Salades</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="poutines">Poutines</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="cote">À côté</button>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" aria-live="polite">
+        <div class="panel__img"><img id="panelImg" src="img/assiette-dessus.webp" alt="" width="995" height="843"></div>
+        <div class="items" id="items"></div>
+      </div>
+      <div class="menu__note">
+        <a class="btn btn--ink" href="https://order.koomi.com/oli-shish-taouk-eAOzw7xGjG/fr" target="_blank" rel="noopener">Voir les prix et commander</a>
+        <span>Aussi en livraison sur <a href="https://www.ubereats.com/fr-CA/sherbrooke/food-delivery/restaurant-oli-shish-taouk/X27YUI3UQiOyuZQS0bRCpQ/" target="_blank" rel="noopener">Uber Eats</a>.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA MAISON VERTE -->
+  <section class="house" id="maison" aria-labelledby="h-house">
+    <h2 id="h-house" class="display giant" data-giant>La petite maison verte <span class="serif">✦</span> La petite maison verte</h2>
+    <div class="wrap house__row">
+      <div class="arch" data-reveal><img src="img/maison.webp" alt="La façade vert lime du restaurant Oli Shish Taouk, au 2670 rue Galt Ouest, avec sa terrasse" width="847" height="847" data-parallax></div>
+      <div class="house__side">
+        <p data-fade>Au 2670, rue Galt Ouest, on ne peut pas la manquer. Une salle claire pour manger sur place, une terrasse en belle saison, et votre bouteille de vin est la bienvenue.</p>
+        <div class="facts" data-fade><span>Sur place</span><span>Pour emporter</span><span>Apportez votre vin</span><span>Terrasse</span></div>
+        <div class="shot" data-reveal><img src="img/interieur.webp" alt="La salle à manger lumineuse d'Oli Shish Taouk, avec ses tabourets verts" width="1276" height="847" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section class="reviews" id="avis" aria-labelledby="h-rev">
+    <div class="wrap reviews__grid">
+      <div>
+        <p class="eyebrow">Ce que les clients en disent</p>
+        <h2 id="h-rev" class="display score" aria-label="Note de 4,5 sur 5"><span data-count="4.5">0,0</span></h2>
+        <p class="stars" aria-hidden="true">★★★★★</p>
+        <p style="margin:6px 0 0;font-size:18px">Sur 684 avis Google.</p>
+      </div>
+      <div>
+        <div class="deck" id="deck" aria-roledescription="carrousel">
+          <article class="card"><q>Excellent service à chacune de nos visites ! Le shish taouk est vraiment délicieux ! Bonne portion avec un prix très raisonnable !</q><footer><span>Alexandra B.</span><small>★★★★★ · Google</small></footer></article>
+          <article class="card"><q>Bravo aux 3 employés ultra-sympathiques qui ont préparé nos assiettes.</q><footer><span>Client</span><small>Avis Google</small></footer></article>
+          <article class="card"><q>J'ai adoré le service, le jeune homme était souriant et à l'écoute.</q><footer><span>Cliente</span><small>Avis Google</small></footer></article>
+          <article class="card"><q>En road trip à Magog, je me cherchais une place pour dîner. J'ai pris une chance et j'ai continué le road trip un peu plus loin à Sherbrooke.</q><footer><span>Timothy R.</span><small>★★★★ · Google</small></footer></article>
+        </div>
+        <div class="deck__nav">
+          <button class="btn btn--lime" id="deckNext" type="button">Avis suivant
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="deck__count" id="deckCount">1 / 4</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAITEUR + CARTES-CADEAUX -->
+  <section class="extras" aria-label="Traiteur et cartes-cadeaux">
+    <div class="wrap extras__grid">
+      <div class="block block--lime" data-pop>
+        <div><p class="eyebrow" style="color:var(--ink)">Service traiteur</p><h3 class="display">Un party, un bureau, <span class="serif">une réunion&nbsp;?</span></h3></div>
+        <p>Assiettes, pitas et salades pour votre groupe. Dites-nous combien vous êtes et on vous revient.</p>
+        <div><a class="btn btn--ink" href="#infos">Demander une soumission</a></div>
+      </div>
+      <div class="block block--cream" data-pop>
+        <div><p class="eyebrow">Cartes-cadeaux</p><h3 class="display">Le cadeau <span class="serif">qui goûte bon.</span></h3></div>
+        <p>Des cartes-cadeaux Oli, parfaites pour les Fêtes. Informez-vous au comptoir ou par téléphone.</p>
+        <div><a class="btn btn--ghost" href="tel:+18198212494">819 821-2494</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS -->
+  <section class="info" id="infos" aria-labelledby="h-info">
+    <div class="wrap info__grid">
+      <div class="today" data-pop>
+        <p class="eyebrow" style="color:#b9bfa7">Heures d'ouverture</p>
+        <span class="today__now" id="nowState">Ouvert aujourd'hui</span>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lundi</span><span>11 h – 20 h</span></li>
+          <li data-d="2"><span>Mardi</span><span>11 h – 20 h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>11 h – 20 h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>11 h – 20 h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>11 h – 20 h</span></li>
+          <li data-d="6"><span>Samedi</span><span>16 h – 20 h</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+      </div>
+      <div class="where" data-pop>
+        <h3 id="h-info" class="display">Venez <span class="serif">nous voir.</span></h3>
+        <address>2670, rue Galt Ouest<br>Sherbrooke (Québec) J1K 2X2</address>
+        <div class="where__btns">
+          <a class="btn btn--ink" href="https://www.google.com/maps/dir/?api=1&destination=Restaurant+Oli+Shish+Taouk+2670+Rue+Galt+O+Sherbrooke" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn--ghost" href="tel:+18198212494">Appeler</a>
+        </div>
+        <form id="form" novalidate>
+          <p class="eyebrow" style="margin:8px 0 0">Traiteur ou question</p>
+          <label>Nom<input name="nom" autocomplete="name" required></label>
+          <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+          <label>Message<textarea name="msg" rows="3" placeholder="Ex. : 20 personnes, vendredi midi"></textarea></label>
+          <p class="consent">Vos renseignements servent seulement à vous répondre. Voir notre <button type="button" class="js-privacy" style="background:none;border:0;padding:0;text-decoration:underline;font-size:inherit;color:inherit">politique de confidentialité</button>.</p>
+          <button class="btn btn--ink" type="submit" style="justify-self:start">Envoyer</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big serif" data-split aria-label="Oli">Oli</p>
+    <p class="display" style="font-size:clamp(24px,3vw,40px);margin:10px 0 0">Bon appétit, Sherbrooke.</p>
+    <div class="foot__grid">
+      <div><h4>Adresse</h4><p>2670, rue Galt Ouest<br>Sherbrooke (Québec) J1K 2X2</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+18198212494">819 821-2494</a><br><a href="mailto:info@olishishtaouk.com">info@olishishtaouk.com</a></p></div>
+      <div><h4>On s'implique</h4><p>Opération Soleil · Fondation Rein · Opération Nez rouge</p></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Restaurant Oli Shish Taouk</span><button type="button" class="js-privacy">Politique de confidentialité</button></div>
+  </div>
+</footer>
+
+<div class="lvo-badge">Maquette préparée par <b>LVO</b></div>
+<div class="mbar" id="mbar">
+  <a class="btn btn--ghost" style="background:var(--paper)" href="tel:+18198212494">Appeler</a>
+  <a class="btn btn--ink" href="https://order.koomi.com/oli-shish-taouk-eAOzw7xGjG/fr" target="_blank" rel="noopener">Commander</a>
+</div>
+
+<dialog id="privacy" aria-labelledby="pv-t">
+  <div class="dlg">
+    <h2 id="pv-t">Politique de confidentialité</h2>
+    <p>Restaurant Oli Shish Taouk respecte la Loi 25 sur la protection des renseignements personnels.</p>
+    <ul>
+      <li><strong>Ce qu'on recueille :</strong> votre nom, votre téléphone et votre message, seulement si vous remplissez le formulaire.</li>
+      <li><strong>Pourquoi :</strong> pour répondre à votre demande (traiteur ou question). Rien d'autre.</li>
+      <li><strong>Partage :</strong> vos renseignements ne sont ni vendus ni partagés.</li>
+      <li><strong>Témoins (cookies) :</strong> ce site n'utilise aucun outil de statistiques ni de publicité.</li>
+      <li><strong>Responsable :</strong> <span class="ph">[Nom du responsable à confirmer]</span>, joignable à info@olishishtaouk.com ou au 819 821-2494, pour consulter, corriger ou supprimer vos renseignements.</li>
+    </ul>
+    <button class="btn btn--ink" type="button" id="pvClose">Fermer</button>
+  </div>
+</dialog>
+
+<div id="debug"></div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script>
+(function(){
+  const DBG = location.hash.includes('debug');
+  const dbgEl = document.getElementById('debug');
+  window.__dbg = m => { if(!DBG) return; dbgEl.style.display='block'; dbgEl.textContent += m + '\n'; };
+  window.addEventListener('error', e => window.__dbg('ERR ' + e.message));
+  if (DBG) window.__dbg('écran ' + innerWidth + '×' + innerHeight + ' dpr ' + devicePixelRatio);
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // ---------- Lenis ----------
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: .11, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    e.preventDefault();
+    lenis ? lenis.scrollTo(el, { offset: -90 }) : el.scrollIntoView();
+  }));
+
+  // ---------- Titres : lettres qui montent ----------
+  const splits = [];
+  document.querySelectorAll('[data-split]').forEach(el => {
+    el.setAttribute('aria-label', el.getAttribute('aria-label') || el.textContent.trim());
+    const s = SplitText.create(el, { type: 'lines,words,chars', linesClass: 'split-line', wordsClass: 'w', aria: 'hidden' });
+    splits.push({ el, s });
+  });
+
+  // ---------- Intro + entrée du hero ----------
+  const heroSplit = splits.find(x => x.el.id === 'h1');
+  const introSeen = document.documentElement.classList.contains('no-intro') || reduce;
+  function startHero(delay) {
+    if (heroSplit) gsap.from(heroSplit.s.chars, { yPercent: 115, duration: 1, ease: 'power4.out', stagger: .018, delay });
+    gsap.from('.hero [data-fade], .proof', { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: delay + .35 });
+    // Brochette : arrive en tournant (perspective 3D), puis flotte
+    gsap.from('.sk-img', { xPercent: 70, yPercent: -40, rotation: 18, rotationY: -55, scale: .7, opacity: 0, duration: 1.5, ease: 'power3.out', delay: delay + .1 });
+    gsap.from('.sk-shadow', { opacity: 0, scaleX: .5, duration: 1.4, ease: 'power2.out', delay: delay + .4 });
+    gsap.from('.stage__tag', { scale: 0, rotate: -30, duration: .8, ease: 'back.out(2)', delay: delay + 1.3 });
+    if (!reduce) {
+      gsap.to('.sk-float', { y: -14, rotation: -1.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: delay + 1.6 });
+    }
+  }
+  if (!introSeen) {
+    try { sessionStorage.setItem('oli-intro', '1'); } catch (e) {}
+    lenis && lenis.stop();
+    const tl = gsap.timeline();
+    tl.from('.intro__word span', { yPercent: 110, duration: .6, ease: 'power4.out' })
+      .to('.intro__word span', { yPercent: -110, duration: .45, ease: 'power3.in' }, '+=.2')
+      .to('.intro', { clipPath: 'inset(0 0 100% 0)', duration: .55, ease: 'power4.inOut' }, '-=.1')
+      .add(() => { document.querySelector('.intro').style.display = 'none'; lenis && lenis.start(); });
+    startHero(1.15);
+  } else {
+    startHero(.1);
+  }
+
+  // ---------- Hero : la brochette suit la sortie de l'écran ----------
+  gsap.to('.sk-scroll', { yPercent: -35, rotation: -8, rotationY: 22, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (matchMedia('(hover: hover)').matches) {
+    const tx = gsap.quickTo('.sk-tilt', 'rotationY', { duration: .8, ease: 'power3.out' });
+    const ty = gsap.quickTo('.sk-tilt', 'rotationX', { duration: .8, ease: 'power3.out' });
+    document.querySelector('.hero').addEventListener('pointermove', e => { tx((e.clientX / innerWidth - .5) * 18); ty((e.clientY / innerHeight - .5) * -12); });
+  }
+
+  // ---------- Bande défilante liée à la vitesse ----------
+  (function(){
+    const track = document.querySelector('.band__track');
+    const row = track.children[0];
+    let x = 0, vel = 0, w = row.offsetWidth;
+    addEventListener('resize', () => w = row.offsetWidth);
+    ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top', onUpdate: s => vel = s.getVelocity() });
+    gsap.ticker.add(() => {
+      const base = reduce ? 0 : 1.1;
+      x -= base + Math.min(Math.abs(vel) / 180, 14) * Math.sign(vel || 1);
+      vel *= .9;
+      if (x < -w) x += w; if (x > 0) x -= w;
+      gsap.set(track, { x });
+    });
+  })();
+
+  // ---------- Révélations d'images (rideau) + parallaxe ----------
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 26px)' }, { clipPath: 'inset(0% 0% 0% 0% round 26px)', duration: 1.2, ease: 'power4.inOut',
+      scrollTrigger: { trigger: el, start: 'top 82%' } });
+  });
+  document.querySelectorAll('[data-parallax]').forEach(img => {
+    gsap.fromTo(img, { yPercent: -12 }, { yPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+  });
+
+  // ---------- Titres de section ----------
+  splits.filter(x => x.el.id !== 'h1').forEach(({ el, s }) => {
+    gsap.from(s.chars, { yPercent: 115, duration: .9, ease: 'power4.out', stagger: .015,
+      scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  document.querySelectorAll('section:not(.hero) [data-fade]').forEach(el => {
+    gsap.from(el, { y: 30, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  // ---------- L'assiette : choix de viande + accompagnements ----------
+  (function(){
+    const box = document.querySelector('.choices'), pill = box.querySelector('.choices__pill');
+    const btns = [...box.querySelectorAll('.choice')], txt = document.querySelector('.choice-text');
+    function place(b, instant) {
+      const r = b.getBoundingClientRect(), p = box.getBoundingClientRect();
+      gsap.to(pill, { x: r.left - p.left, y: r.top - p.top, width: r.width, height: r.height, duration: instant ? 0 : .35, ease: 'power3.out' });
+    }
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(o => o.setAttribute('aria-pressed', o === b));
+      place(b);
+      gsap.to(txt, { opacity: 0, y: 6, duration: .15, onComplete: () => { txt.textContent = b.dataset.text; gsap.to(txt, { opacity: 1, y: 0, duration: .25 }); } });
+    }));
+    const on = () => place(btns.find(b => b.getAttribute('aria-pressed') === 'true'), true);
+    addEventListener('resize', on); document.fonts.ready.then(on); on();
+    gsap.from('.sides li', { scale: .4, opacity: 0, rotate: () => gsap.utils.random(-14, 14), duration: .6, ease: 'back.out(2)', stagger: .07,
+      scrollTrigger: { trigger: '.sides', start: 'top 90%' } });
+  })();
+
+  // ---------- Menu à onglets ----------
+  const MENU = {
+    assiettes: { img: 'img/assiette-dessus.webp', alt: 'Assiette avec pita, patates rôties et salade de pois chiches', w: 995, h: 843, items: [
+      ['Assiette Shish Taouk', 'Poulet, gyros, moitié-moitié ou falafel. Avec riz, patates, houmous, deux salades, sauce à l\'ail et navets marinés.', 'La plus populaire'],
+      ['Demi-portion', 'La même assiette, en plus petit. Parfait pour une petite faim.'],
+      ['Spécial Midi Express', 'L\'assiette classique avec une boisson ou un dessert, le midi.', 'Le midi'],
+      ['Repas enfant', 'Une portion pensée pour les petits.']]},
+    pitas: { img: 'img/pita-patates.webp', alt: 'Sandwich pita au poulet avec patates rôties et taboulé', w: 634, h: 847, items: [
+      ['Sandwich pita', 'Poulet, gyros, mixte, falafel ou houmous. Garni de sauce à l\'ail, houmous, tahini, laitue et concombre.'],
+      ['Trio sandwich pita', 'Un pita, un accompagnement (patates, riz ou deux salades) et une boisson.', 'Le combo']]},
+    salades: { img: 'img/salade.webp', alt: 'Salade repas garnie de poulet grillé et de légumes frais', w: 743, h: 408, items: [
+      ['Salade repas', 'Une grosse salade fraîche avec votre choix de viande.'],
+      ['Trio de salades', 'Trois salades du jour, houmous, navets et pita d\'accompagnement.'],
+      ['Bol protéiné', 'Un bol généreux, riche en protéines.'],
+      ['Salade fattouch', 'La salade libanaise classique, croquante et citronnée.']]},
+    poutines: { img: 'img/poutine.webp', alt: 'Poutine maison avec fromage en grains et sauce brune', w: 474, h: 847, items: [
+      ['Poutine maison', 'Patates, fromage en grains qui fait « squick » et sauce brune.'],
+      ['Poutine au poulet', 'La poutine maison, garnie de shish taouk.'],
+      ['Poutine gyros', 'La poutine maison, garnie de gyros.']]},
+    cote: { img: 'img/trio-proprio.webp', alt: 'Salades, poulet grillé et trempettes maison', w: 730, h: 349, items: [
+      ['Entrée falafels', 'Croustillants dehors, tendres dedans.'],
+      ['Duo de trempettes', 'Houmous et trempette maison, avec pita.'],
+      ['Baklava', 'Le petit dessert sucré au miel et aux noix.'],
+      ['Thé glacé maison', 'Fait ici, servi bien froid.']]}
+  };
+  (function(){
+    const tabs = [...document.querySelectorAll('.tab')], pill = document.querySelector('.tabs__pill');
+    const wrap = document.querySelector('.tabs'), list = document.getElementById('items'), img = document.getElementById('panelImg');
+    function place(t, instant) {
+      gsap.to(pill, { x: t.offsetLeft, width: t.offsetWidth, duration: instant ? 0 : .4, ease: 'power3.out' });
+    }
+    function render(cat, animate) {
+      const d = MENU[cat];
+      list.innerHTML = d.items.map(([n, p, tag]) => `<article class="item">${tag ? `<span class="tag">${tag}</span>` : ''}<h3>${n}</h3><p>${p}</p></article>`).join('');
+      if (animate) {
+        gsap.fromTo(img, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: .6, ease: 'power3.out' });
+        gsap.from(list.children, { y: 30, opacity: 0, duration: .5, ease: 'power3.out', stagger: .07 });
+      }
+      img.src = d.img; img.alt = d.alt; img.width = d.w; img.height = d.h;
+    }
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(o => o.setAttribute('aria-selected', o === t));
+      place(t); render(t.dataset.cat, true);
+      const r = t.offsetLeft - wrap.clientWidth / 2 + t.offsetWidth / 2; wrap.scrollTo({ left: r, behavior: 'smooth' });
+    }));
+    render('assiettes', false);
+    const on = () => place(tabs.find(t => t.getAttribute('aria-selected') === 'true'), true);
+    addEventListener('resize', on); document.fonts.ready.then(on); on();
+    gsap.from('.item', { y: 50, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '.panel', start: 'top 80%' } });
+    gsap.from('.panel__img', { scale: .9, rotate: -3, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.panel', start: 'top 80%' } });
+  })();
+
+  // ---------- La maison verte : mot géant qui glisse ----------
+  gsap.fromTo('[data-giant]', { x: () => innerWidth * .1 }, { x: () => -(document.querySelector('[data-giant]').scrollWidth - innerWidth * .9), ease: 'none',
+    scrollTrigger: { trigger: '.house', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+
+  // ---------- Avis : compteur + paquet de cartes ----------
+  (function(){
+    const n = document.querySelector('[data-count]');
+    const o = { v: 0 };
+    gsap.to(o, { v: 4.5, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.reviews', start: 'top 70%' },
+      onUpdate: () => n.textContent = o.v.toFixed(1).replace('.', ',') });
+    const deck = document.getElementById('deck');
+    let cards = [...deck.children];
+    const total = cards.length; let idx = 0;
+    const count = document.getElementById('deckCount');
+    function layout(instant) {
+      cards.forEach((c, i) => {
+        gsap.to(c, { y: i * 14, scale: 1 - i * .045, rotate: i === 0 ? 0 : (i % 2 ? 3 : -3) * Math.min(i, 2), zIndex: total - i,
+          opacity: i > 2 ? 0 : 1, duration: instant ? 0 : .5, ease: 'power3.out' });
+      });
+    }
+    layout(true);
+    let busy = false;
+    function next(dir = 1) {
+      if (busy) return; busy = true;
+      const top = cards[0];
+      gsap.to(top, { x: dir * 420, y: -40, rotate: dir * 18, opacity: 0, duration: .45, ease: 'power3.in', onComplete: () => {
+        cards.push(cards.shift());
+        gsap.set(top, { x: 0 });
+        layout(); busy = false;
+      }});
+      idx = (idx + 1) % total; count.textContent = (idx + 1) + ' / ' + total;
+    }
+    deck.addEventListener('click', () => next(1));
+    document.getElementById('deckNext').addEventListener('click', () => next(1));
+    let sx = null;
+    deck.addEventListener('pointerdown', e => sx = e.clientX);
+    deck.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) { e.stopPropagation(); next(Math.sign(e.clientX - sx)); } sx = null; });
+    gsap.from(deck, { y: 80, rotate: 6, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: deck, start: 'top 85%' } });
+  })();
+
+  // ---------- Blocs qui sautent ----------
+  gsap.utils.toArray('[data-pop]').forEach((el, i) => {
+    gsap.from(el, { y: 70, scale: .94, rotate: i % 2 ? 2 : -2, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  // ---------- Heures : aujourd'hui ----------
+  (function(){
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' }));
+    const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+    const li = document.querySelector(`.hours li[data-d="${d}"]`); li && li.classList.add('is-today');
+    const open = (d >= 1 && d <= 5 && h >= 11 && h < 20) || (d === 6 && h >= 16 && h < 20);
+    const st = document.getElementById('nowState');
+    if (open) st.textContent = 'Ouvert en ce moment · jusqu\'à 20 h';
+    else { st.textContent = 'Fermé en ce moment'; st.classList.add('is-closed'); }
+    gsap.from('.hours li', { x: -20, opacity: 0, duration: .5, stagger: .05, ease: 'power2.out', scrollTrigger: { trigger: '.hours', start: 'top 88%' } });
+  })();
+
+  // ---------- Formulaire (maquette) ----------
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('formMsg');
+    let ok = true;
+    f.querySelectorAll('[required]').forEach(i => { const bad = !i.value.trim(); i.style.borderColor = bad ? 'var(--red)' : ''; if (bad) ok = false; });
+    if (!ok) { msg.textContent = 'Il manque votre nom ou votre téléphone.'; return; }
+    f.querySelector('[type=submit]').disabled = true;
+    msg.textContent = 'Merci ! On vous rappelle rapidement. (Maquette : l\'envoi sera relié au courriel du restaurant.)';
+  });
+
+  // ---------- Confidentialité ----------
+  const dlg = document.getElementById('privacy');
+  document.querySelectorAll('.js-privacy').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  document.getElementById('pvClose').addEventListener('click', () => dlg.close());
+
+  // ---------- Barre cellulaire : cachée sur le hero ----------
+  const mbar = document.getElementById('mbar');
+  ScrollTrigger.create({ trigger: '.hero', start: 'bottom 70%', onEnter: () => mbar.classList.remove('is-hidden'), onLeaveBack: () => mbar.classList.add('is-hidden') });
+  mbar.classList.add('is-hidden');
+
+  // ---------- Pied de page ----------
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
