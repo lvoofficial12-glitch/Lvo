@@ -299,8 +299,8 @@ $$('[data-loi]').forEach(b=>b.onclick=()=>{$('#loi').showModal();lenis?.stop()})
 if(souris)$$('.pan a').forEach(a=>{const f=()=>$$('.pan a').forEach(x=>x.classList.toggle('on',x===a));a.addEventListener('pointerenter',f);a.addEventListener('focus',f)});
 
 /* accueil */
-gsap.from('.hero .l>span',{yPercent:112,duration:reduit?.01:.95,stagger:.1,ease:'power4.out',delay:.05});
-gsap.from('.hero p,.hero .cta',{y:26,opacity:0,duration:reduit?.01:.7,stagger:.08,delay:reduit?0:.5,ease:'power3.out'});
+if(!reduit)gsap.from('.hero .l>span',{yPercent:112,duration:reduit?.01:.95,stagger:.1,ease:'power4.out',delay:.05});
+if(!reduit)gsap.from('.hero p,.hero .cta',{y:26,opacity:0,duration:reduit?.01:.7,stagger:.08,delay:reduit?0:.5,ease:'power3.out'});
 let M3=null;import('./lib/photos.js').then(m=>m.ruban({canvas:$('#mur'),zone:$('#ruban'),gsap,reduit,ouvrir:n=>{const i=TAT.findIndex(t=>t[0]===n);if(i>=0){montre(i);vis.showModal();lenis?.stop()}else va($(n==='coiffure'?'#services':'#heures'))}})).then(m=>{M3=window.__M3=m;if(!m.ok())throw Error('shader');debug()}).catch(e=>{M3?.stop();document.body.classList.add('sans3d');window.__err3d=String(e);debug()});
 ScrollTrigger.create({trigger:'#haut',start:'top top',end:'bottom top',onUpdate:s=>M3?.progres(s.progress)});
 
