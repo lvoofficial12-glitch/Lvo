@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>Cantine 75 | Tacos français à Sherbrooke</title>
+<meta name="claude:search" content="Maquette de site préparée par LVO pour Cantine 75, comptoir street food au centre-ville de Sherbrooke. On choisit un taco dans l'accueil, on parcourt le menu complet avec les prix, les avis, les heures et l'adresse. Fond rouge, noir et blanc, grosses lettres, néon rose.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tacos français, smash burgers, gratins et poutines au 96, rue King Ouest, à Sherbrooke. Voyez le menu et commandez en ligne ou au 819 566-7777.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cantine 75 | Tacos français à Sherbrooke"><meta property="og:description" content="Vivons d'amour et de tacos. Menu complet, prix et commande en ligne."><meta property="og:image" content="img/salle2.webp">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Cantine 75","telephone":"+1-819-566-7777","address":{"@type":"PostalAddress","streetAddress":"96, rue King Ouest","addressLocality":"Sherbrooke","addressRegion":"QC","postalCode":"J1H 5C7","addressCountry":"CA"},"servesCuisine":["Tacos français","Burgers","Poutine"],"priceRange":"$$"}</script>
+<style>
+@font-face{font-family:Bowlby;src:url(fonts/bowlby.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Neon;src:url(fonts/neon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--rouge:#e3221b;--noir:#141414;--rose:#ff4fb8;--g:clamp(18px,4vw,56px);color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-padding-top:84px}
+body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--noir);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,.big{font-family:Bowlby,Impact,sans-serif;font-weight:400;line-height:.95;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--noir);color:#fff;font-weight:800;text-decoration:none;transition:scale .15s,background .15s}
+.btn:active{scale:.96}.btn.w{background:#fff;color:var(--noir)}.btn.r{background:var(--rouge);color:#fff}.btn.o{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.maq{background:#fff;color:#444;font-size:13px;text-align:center;padding:7px 12px}
+/* nav */
+header{position:sticky;top:0;z-index:30;height:0}
+.nav{display:flex;align-items:center;gap:26px;padding:14px var(--g);color:var(--nc,#fff);transition:color .3s}
+.nav .lg{width:104px;border-radius:14px;overflow:hidden;background:#fff}.nav .lg img{width:104px;height:auto}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-weight:700}.nav nav a{text-decoration:none;padding:12px 0}
+.nav.plein{background:var(--noir);--nc:#fff!important}
+.nav.plein .lg{width:74px}.nav.plein .lg img{width:74px}
+</style>
+</head>
+<body>
+<div class="maq">Maquette préparée par LVO pour Cantine 75. Ce n'est pas le site officiel.</div>
+<header><div class="nav" id="nav">
+  <a class="lg" href="#accueil" aria-label="Cantine 75, accueil"><img src="img/logo.webp" alt="Cantine 75 Street Food"></a>
+  <nav aria-label="Principal"><a href="#menu">Menu</a><a href="#avis">Avis</a><a href="#heures">Heures et adresse</a></nav>
+  <a class="btn w" id="navcta" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander</a>
+</div></header>
+
+<style>
+.hero{position:relative;height:calc(100svh - 34px);min-height:620px;max-height:1000px;overflow:clip;background:var(--bg,#e3221b);color:var(--fg,#fff)}
+.flood{position:absolute;inset:0;clip-path:circle(0% at 68% 52%)}
+.hero .in{position:relative;z-index:2;height:100%;padding:122px var(--g) 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto 1fr auto;column-gap:2vw}
+.hero h1{font:800 clamp(18px,1.75vw,25px)/1.25 Figtree,sans-serif;max-width:24ch;grid-column:1}
+.nom{align-self:center;grid-column:1;font-size:min(calc(47vw/(var(--n,6)*.8)),21vh,178px);line-height:.9;letter-spacing:-.01em;margin:0 0 0 -.03em}
+.nom span{display:block;overflow:hidden;padding-top:.3em;margin-top:-.3em}.nom i{display:block;font-style:normal;white-space:nowrap}
+.fiche{grid-column:1;display:grid;gap:16px;justify-items:start}
+.fiche p{max-width:44ch;font-size:18px;min-height:3em}
+.scene{position:absolute;z-index:1;right:0;top:0;bottom:0;width:58%;perspective:1100px;pointer-events:none}
+.tilt{position:absolute;inset:0 0 6%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;transform-style:preserve-3d}
+.tilt img{grid-area:1/1;width:min(88%,860px);max-width:none;filter:drop-shadow(0 40px 34px rgba(0,0,0,.34));visibility:hidden;will-change:transform}
+.choix{position:relative;grid-column:1/-1;display:flex;gap:10px;margin-top:22px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.choix button{flex:1 0 auto;display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 18px 6px 8px;border:0;border-radius:99px;background:rgba(255,255,255,.16);font-weight:800;white-space:nowrap;transition:background .2s,color .2s}
+.hero.clair .choix button{background:rgba(20,20,20,.1)}
+.choix button[aria-pressed=true]{background:#fff;color:var(--noir)}
+.hero.clair .choix button[aria-pressed=true]{background:var(--noir);color:#fff}
+.choix img{width:66px;height:46px;object-fit:contain}
+@media(max-width:820px){
+ .nav{gap:14px;padding-block:10px}.nav nav{display:none}.nav .btn{margin-left:auto;min-height:46px;padding:0 20px}.nav .lg{width:84px}.nav .lg img{width:84px}
+ .hero{height:auto;min-height:0;max-height:none}
+ .hero .in{display:flex;flex-direction:column;padding-top:90px;gap:0;min-height:calc(100svh - 34px)}
+ .nom{font-size:min(calc(89vw/(var(--n,6)*.8)),108px);margin-top:14px;align-self:flex-start}
+ .scene{position:relative;width:calc(100% + 2*var(--g));margin:0 calc(-1*var(--g));flex:1 1 230px;min-height:230px;max-height:360px;inset:auto}
+ .tilt img{width:min(92%,460px)}
+ .fiche p{font-size:16px}.fiche .btn{width:100%}.fiche{justify-items:stretch;gap:12px}
+ .choix{margin:14px calc(-1*var(--g)) 0;padding-inline:var(--g)}
+}
+</style>
+<main>
+<section class="hero" id="accueil">
+  <div class="flood" id="flood"></div>
+  <div class="scene desk"><div class="tilt" id="tilt"></div></div>
+  <div class="in">
+    <h1>Tacos français, smash burgers et poutines au centre-ville de Sherbrooke</h1>
+    <p class="big nom" id="nom" aria-live="polite"><span><i>SHERBY</i></span><span><i>LOVE</i></span></p>
+    <div class="fiche"><p id="ing">Bœuf haché, poulet, fromage en grains, cheddar, oignons croustillants, frites, sauce fromagère, sauce algérienne.</p>
+      <a class="btn w" id="cta" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander, <span id="prix">17,99 $</span></a></div>
+    <div class="choix" id="choix" role="group" aria-label="Choisir un taco"></div>
+  </div>
+</section>
+
+<style>
+.salle{background:var(--noir);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh}
+.salle figure{overflow:hidden;position:relative;min-height:420px}.salle figure img{position:absolute;left:0;top:-8%;width:100%;height:116%;max-width:none;object-fit:cover}
+.salle .tx{padding:clamp(56px,9vw,120px) var(--g);align-self:center;display:grid;gap:26px;justify-items:start}
+.neon{font:400 clamp(46px,6.1vw,96px)/1.02 Neon,Bowlby,sans-serif;color:#ffd9f0;text-transform:uppercase;text-shadow:0 0 6px var(--rose),0 0 22px var(--rose),0 0 60px #ff1f9f}
+.neon span{display:inline-block}
+.salle p{max-width:40ch;font-size:19px;color:#e6e6e6}
+.faits{display:flex;flex-wrap:wrap;gap:12px 40px;font-weight:700}.faits b{display:block;font:400 44px/1 Bowlby}
+@media(max-width:820px){.salle{grid-template-columns:minmax(0,1fr)}.salle figure{min-height:96vw}}
+</style>
+<section class="salle">
+  <figure><img src="img/salle.webp" width="880" height="1100" alt="La salle de Cantine 75, briques noires, mur rouge et néon rose" data-par></figure>
+  <div class="tx">
+    <h2 class="neon" id="neon"><span>Vivons</span> <span>d'amour</span> <span>et de</span> <span>tacos</span></h2>
+    <p>C'est écrit au mur, en rose. On commande au comptoir, puis on mange sur place, on emporte ou on se fait livrer.</p>
+    <div class="faits"><div><b>4,7</b>sur 5, note Google</div><div><b>992</b>avis Google</div></div>
+  </div>
+</section>
+
+<style>
+.mots{background:#fff;padding-top:clamp(70px,10vw,140px)}
+.mots>h2{padding:0 var(--g) 44px;font-size:clamp(40px,6.4vw,92px)}
+.pile{position:relative}
+.mot{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:3vw;padding:100px var(--g) 60px;border-radius:44px 44px 0 0;overflow:hidden;transform-origin:50% 0}
+.mot q{quotes:"« " " »";font:400 clamp(34px,5.4vw,84px)/1 Bowlby;text-wrap:balance}
+.mot .de{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-weight:800;font-size:20px}
+.mot figure{justify-self:center;width:100%}.mot figure img{width:100%;margin:auto}
+.mot .rond{aspect-ratio:1;object-fit:cover;border-radius:50%;max-width:500px}
+@media(max-width:820px){.mot{grid-template-columns:minmax(0,1fr);align-content:center;padding-top:90px;border-radius:30px 30px 0 0}.mot figure{order:-1;max-width:270px}}
+</style>
+<section class="mots">
+  <h2>Un menu qui a du caractère</h2>
+  <div class="pile">
+    <article class="mot" style="background:#e3221b;color:#fff"><div><q>Perso, le meilleur, le best, le plus beau. Mon premier bébé.</q><div class="de">DZ Taco, 16,99 $ <a class="btn w" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander</a></div></div><figure><img src="img/philly.webp" alt="Un taco français grillé de Cantine 75" loading="lazy" data-tourne></figure></article>
+    <article class="mot" style="background:#ffc21a"><div><q>Incroyable comment il est trop trop bon. Je l'aime comme mon fils.</q><div class="de">Crispy 75, 15,99 $ <a class="btn" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander</a></div></div><figure><img src="img/b1.webp" alt="Un burger de Cantine 75" loading="lazy" data-tourne></figure></article>
+    <article class="mot" style="background:#141414;color:#fff"><div><q>Croquette de poulet, ben normal… Je sais pas quoi dire de plus.</q><div class="de">6 nuggets, 9,99 $ <a class="btn w" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander</a></div></div><figure><img class="rond" src="img/nuggets.webp" alt="Un panier de nuggets de poulet avec sauce" loading="lazy" data-tourne></figure></article>
+  </div>
+</section>
+
+<style>
+.carte{position:relative;background:#fff;padding:clamp(80px,10vw,140px) var(--g)}
+.carte .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.carte h2{font-size:clamp(48px,8vw,120px)}
+.carte .tete p{max-width:34ch;color:#555}
+.onglets{position:sticky;top:75px;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin-bottom:22px}
+.onglets button{flex:none;min-height:48px;padding:0 20px;border-radius:99px;border:0;background:#efefef;font-weight:800;transition:background .2s,color .2s}
+.onglets button[aria-selected=true]{background:var(--rouge);color:#fff}
+.corps{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:start}
+.corps figure{position:sticky;top:160px;border-radius:32px;overflow:hidden;aspect-ratio:4/4.4;background:#e3221b;display:grid;place-items:center}
+.corps figure img{width:100%;height:100%;object-fit:cover}.corps figure img.cut{object-fit:contain;padding:8%;filter:drop-shadow(0 24px 22px rgba(0,0,0,.3))}
+.plats{list-style:none;padding:0;min-height:520px}
+.plats li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 18px;margin:0 -18px;border-radius:18px;text-decoration:none;transition:background .15s,color .15s}
+.plats b{font:400 clamp(20px,2vw,27px)/1.1 Bowlby}.plats .p{font-weight:800;font-size:19px;white-space:nowrap}
+.plats small{grid-column:1;font-size:16px;color:#555;max-width:56ch}
+@media(hover:hover){.plats li a:hover{background:var(--rouge);color:#fff}.plats li a:hover small{color:#fff}}
+.note{margin-top:26px;font-size:14px;color:#666}
+@media(max-width:820px){.onglets{top:66px;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}.corps{grid-template-columns:minmax(0,1fr)}.corps figure{position:relative;top:0;aspect-ratio:16/11}.plats{min-height:0}}
+</style>
+<section class="carte" id="menu">
+  <div class="tete"><h2>Le menu</h2><p>Tous les prix, sans fouiller dans une application de livraison.</p></div>
+  <div class="onglets" id="onglets" role="tablist" aria-label="Catégories du menu"></div>
+  <div class="corps"><figure id="mfig"></figure><div><ul class="plats" id="plats" role="tabpanel"></ul><p class="note">Prix du menu en ligne de Cantine 75, relevés le 22 décembre 2026. À confirmer avec le restaurant.</p></div></div>
+</section>
+
+<style>
+.avis{background:var(--rouge);color:#fff;padding:clamp(80px,10vw,140px) var(--g) clamp(90px,11vw,160px);overflow:hidden}
+.avis h2{font-size:clamp(40px,6.4vw,92px);max-width:14ch}
+.barre{height:18px;border-radius:9px;background:linear-gradient(#f3f3f3,#9d9d9d);margin:86px calc(-1*var(--g)) 0}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.tick{background:#fff;color:var(--noir);padding:34px 26px 40px;margin-top:-9px;transform-origin:50% 0;box-shadow:0 24px 40px rgba(0,0,0,.22);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.tick p{font-size:clamp(20px,1.9vw,26px);line-height:1.3;font-weight:700}.tick footer{margin-top:20px;color:#555;border-top:2px dashed #bbb;padding-top:14px;font-size:15px}
+@media(max-width:820px){.tickets{grid-template-columns:minmax(0,1fr);gap:26px}.tick{margin-top:0}.barre{margin-bottom:-26px}.tick:first-child{margin-top:-9px;padding-top:50px}}
+</style>
+<section class="avis" id="avis">
+  <h2>Ce qui sort de la cuisine</h2>
+  <div class="barre"></div>
+  <div class="tickets">
+    <blockquote class="tick"><p>« Le tacos était super généreux, bien garni, parfaitement cuit et surtout délicieux ! »</p><footer>Abdessalam E., Savoyard gratiné<br>Avis Google, 2026</footer></blockquote>
+    <blockquote class="tick"><p>« J'adore le panini au poulet, mon mari adore le smash burger bacon ! »</p><footer>Avis Google</footer></blockquote>
+    <blockquote class="tick"><p>« Excellente bouffe, bonne ambiance et accueil chaleureux et sympathique ! »</p><footer>Avis Google</footer></blockquote>
+  </div>
+</section>
+
+<style>
+.ou{background:var(--noir);color:#fff;padding:clamp(80px,10vw,140px) var(--g) 0;overflow:hidden}
+.ou .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start}
+.ou h2{font-size:clamp(44px,6.6vw,96px);margin-bottom:24px}.ou address{font-style:normal;font-size:22px;font-weight:700;margin-bottom:26px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.h{list-style:none;padding:0;font-size:20px;font-weight:700}.h li{display:flex;justify-content:space-between;padding:13px 22px;border-radius:99px}.h li.auj{background:var(--rouge)}
+.g75{font-size:min(60vw,820px);line-height:.72;text-align:center;color:var(--rouge);margin-top:9vw;height:.5em;white-space:nowrap}
+.pied{position:relative;background:var(--noir);color:#bbb;display:flex;flex-wrap:wrap;gap:10px 28px;padding:22px var(--g) 100px;font-size:15px}
+.pied button{background:none;border:0;padding:0;text-decoration:underline}
+.mob{display:none}
+@media(max-width:820px){.ou .gr{grid-template-columns:minmax(0,1fr)}.h{font-size:17px}.h li{padding-inline:16px;margin-inline:-6px}
+.mob{position:fixed;z-index:40;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;translate:0 90px;transition:translate .25s}.mob.on{translate:0 0}.mob .btn{padding:0 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}}
+dialog{border:0;border-radius:26px;padding:34px;max-width:560px;width:calc(100% - 32px);max-height:86svh;overflow:auto;margin:auto}dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:30px;margin-bottom:16px}dialog p{margin-bottom:12px}
+</style>
+<section class="ou" id="heures">
+  <div class="gr"><div><h2>On est sur King</h2><address>96, rue King Ouest<br>Sherbrooke (Québec) J1H 5C7<br><a href="tel:+18195667777">819 566-7777</a></address>
+    <div class="act"><a class="btn r" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander en ligne</a><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination=Cantine+75+96+rue+King+Ouest+Sherbrooke">Itinéraire</a></div></div>
+    <ul class="h" id="h"></ul></div>
+  <div class="big g75" aria-hidden="true" id="g75">75</div>
+</section>
+</main>
+<footer class="pied"><span>Cantine 75, Sherbrooke</span><a href="https://facebook.com/cantine75">Facebook</a><button id="conf">Confidentialité</button><span>Maquette par LVO</span></footer>
+<div class="mob" id="mob"><a class="btn w" href="tel:+18195667777">Appeler</a><a class="btn r" href="https://order.online/store/cantine-75-street-food-sherbrooke-911285">Commander</a></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Confidentialité</h2><p>Ce site ne recueille aucun renseignement personnel : il n'a ni formulaire, ni témoin de suivi, ni outil d'analyse.</p><p>La commande en ligne se fait sur la plateforme order.online, qui a sa propre politique.</p><p>Responsable des renseignements personnels : à confirmer par Cantine 75. Contact : Cantine75qc@gmail.com.</p><form method="dialog"><button class="btn">Fermer</button></form></dialog>
+
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/lenis.min.js"></script>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches, URLC='https://order.online/store/cantine-75-street-food-sherbrooke-911285';
+history.scrollRestoration='manual';gsap.registerPlugin(ScrollTrigger);
+const T=[
+ {k:'sherby',a:'SHERBY',b:'LOVE',n:6,bg:'#e3221b',fg:'#fff',p:'17,99 $',i:'Bœuf haché, poulet, fromage en grains, cheddar, oignons croustillants, frites, sauce fromagère, sauce algérienne.',t:'Sherby Love'},
+ {k:'chevre',a:'CHÈVRE',b:'MIEL',n:6,bg:'#ffc21a',fg:'#141414',p:'15,99 $',i:'Poulet, fromage de chèvre, miel, jambon de dinde fumé, frites, sauce andalouse, sauce fromagère.',t:'Chèvre miel'},
+ {k:'savoyard',a:'SAVOYARD',b:'GRATINÉ',n:8,bg:'#17375e',fg:'#fff',p:'19,99 $',i:'Poulet, fromage à raclette, bacon, champignons, frites, sauce fromagère. Gratiné au four à la mozzarella.',t:'Savoyard gratiné'},
+ {k:'philly',a:'PHILLY',b:'STEAK',n:6,bg:'#141414',fg:'#fff',p:'17,99 $',i:'Bœuf haché, fromage Philadelphia, oignons caramélisés, cheddar, frites, sauce andalouse, sauce fromagère.',t:'Philly Steak'},
+ {k:'poivre',a:'MR',b:'POIVRE',n:6,bg:'#e9e4dc',fg:'#141414',p:'15,99 $',i:'Poulet, bœuf, cheddar, champignons, oignons caramélisés, frites, sauce au poivre, sauce fromagère.',t:'Mr Poivre'}];
+const hero=$('.hero'),tilt=$('#tilt'),flood=$('#flood'),scene=$('.scene');
+// sur cellulaire, le taco prend place entre le nom et la fiche
+const place=()=>{matchMedia('(max-width:820px)').matches?$('.hero .in').insertBefore(scene,$('.fiche')):hero.insertBefore(scene,$('.hero .in'))};place();
+matchMedia('(max-width:820px)').addEventListener('change',()=>{place();ScrollTrigger.refresh()});
+tilt.innerHTML=T.map(t=>`<img src="img/${t.k}.webp" alt="Taco ${t.t} de Cantine 75">`).join('');
+$('#choix').innerHTML=T.map((t,i)=>`<button aria-pressed="false" data-i="${i}"><img src="img/${t.k}.webp" alt="">${t.t}</button>`).join('');
+const im=[...tilt.children],bt=[...$('#choix').children];let cur=-1,tl;var pl=null;
+function pose(i){const t=T[i];hero.style.setProperty('--fg',t.fg);hero.classList.toggle('clair',t.fg!=='#fff');if(!$('#nav').classList.contains('plein'))$('#nav').style.setProperty('--nc',t.fg);
+ $('#cta').className='btn '+(t.fg==='#fff'?'w':'');if(!pl)$('#navcta').className='btn '+(t.fg==='#fff'?'w':'');
+ const nom=$('#nom');nom.style.setProperty('--n',t.n);nom.innerHTML=`<span><i>${t.a}</i></span><span${/[ÉÈ]/.test(t.b)?' style="margin-top:-.04em"':''}><i>${t.b}</i></span>`;$('#ing').textContent=t.i;$('#prix').textContent=t.p;bt.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function va(i,d=.75){if(i===cur)return;const old=cur;cur=i;if(tl)tl.progress(1);
+ const t=T[i];pose(i);
+ if(old<0){hero.style.setProperty('--bg',t.bg);gsap.set(im[i],{visibility:'visible'});return}
+ flood.style.background=t.bg;
+ tl=gsap.timeline({onComplete(){hero.style.setProperty('--bg',t.bg);gsap.set(flood,{clipPath:'circle(0% at 68% 52%)'});gsap.set(im[old],{visibility:'hidden'})}})
+ .fromTo(flood,{clipPath:'circle(0% at 68% 52%)'},{clipPath:'circle(125% at 68% 52%)',duration:d,ease:'power3.inOut'},0)
+ .fromTo(im[old],{yPercent:0,rotation:0},{yPercent:170,rotation:24,duration:d*.75,ease:'power2.in'},0)
+ .fromTo(im[i],{visibility:'visible',yPercent:-190,rotation:-28},{yPercent:0,rotation:0,duration:d*1.25,ease:'back.out(1.25)'},d*.3)
+ .fromTo('#nom i',{yPercent:112},{yPercent:0,duration:d*.8,stagger:.07,ease:'power4.out'},d*.25)
+ .fromTo('#ing',{opacity:0},{opacity:1,duration:.3},d*.6)}
+bt.forEach((b,i)=>b.addEventListener('click',()=>{stop=true;va(i);b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}));
+let stop=reduit;
+if(reduit)va(0);else{va(2);const seq=[1,0];const n=()=>{if(stop||!seq.length)return;va(seq.shift(),.7);setTimeout(n,1350)};setTimeout(n,900)}
+if(matchMedia('(hover:hover)').matches){const rx=gsap.quickTo(tilt,'rotationX',{duration:.6}),ry=gsap.quickTo(tilt,'rotationY',{duration:.6});hero.addEventListener('pointermove',e=>{ry((e.clientX/innerWidth-.5)*22);rx(-(e.clientY/innerHeight-.5)*16)})}
+gsap.to(tilt,{yPercent:-9,rotationZ:-5,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+
+if(!reduit){const l=new Lenis({anchors:{offset:-70}});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);window.lenis=l}
+const suis=()=>{const v=scrollY>70;if(v!==pl){pl=v;$('#nav').classList.toggle('plein',v);$('#nav').style.setProperty('--nc',v?'#fff':T[cur].fg);$('#navcta').className='btn '+(v?'r':T[cur].fg==='#fff'?'w':'')}$('#mob').classList.toggle('on',scrollY>hero.offsetHeight-300)};addEventListener('scroll',suis,{passive:true});suis();
+// néon
+gsap.fromTo('[data-par]',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.salle',scrub:true}});
+$$('#neon span').forEach((s,i)=>gsap.fromTo(s,{opacity:.12},{keyframes:{opacity:[.12,1,.2,1,.45,1]},duration:.7,delay:i*.28,ease:'none',scrollTrigger:{trigger:'#neon',start:'top 78%'}}));
+// pile de cartes
+const M=$$('.mot');M.forEach((m,i)=>{if(i<M.length-1)gsap.to(m,{scale:.9,ease:'none',scrollTrigger:{trigger:M[i+1],start:'top bottom',end:'top top',scrub:true}});
+ gsap.fromTo(m.querySelector('[data-tourne]'),{rotation:-16,yPercent:26},{rotation:5,yPercent:0,ease:'none',scrollTrigger:{trigger:m,start:'top bottom',end:'top top',scrub:true}})});
+// menu
+const C=[
+['Tacos',['sherby',1],[['Sherby Love','Bœuf haché, poulet, fromage en grains, cheddar, oignons croustillants, sauce fromagère, sauce algérienne','17,99'],['Cheesy Easy','Poulet, bœuf haché, cheddar, sauce algérienne, sauce fromagère','15,99'],['DZ','Poulet épicé, vache qui rit, oignons, olives, sauce algérienne, sauce fromagère','16,99'],['Crispy King','Escalope de poulet, nuggets, oignons croustillants, cheddar, sauce samouraï','17,99'],['Philly Steak','Bœuf haché, fromage Philadelphia, oignons caramélisés, cheddar, sauce andalouse','17,99'],['Boursin','Poulet, fromage Boursin, sauce andalouse, sauce fromagère','14,99'],['Chèvre miel','Poulet, fromage de chèvre, miel, jambon de dinde fumé, sauce andalouse','15,99'],['Mr Poivre','Poulet, bœuf, cheddar, champignons, oignons caramélisés, sauce au poivre','15,99'],['Savoyard','Poulet, fromage à raclette, champignons, bacon, sauce samouraï','16,99'],['Manhattan',"Bœuf haché, rondelles d'oignon, cheddar, cornichons, sauce andalouse",'16,99'],['Casa Blanca','Bœuf haché, olives, oignons caramélisés, vache qui rit, sauce marocaine','17,99'],['Tunis','Bœuf haché, olives, piment fort, mozzarella, poivrons rôtis, harissa','16,99'],['Oriental','Bœuf haché, olives, œuf, oignons rouges, sauce algérienne','15,99'],['Napoli','Bœuf haché, tomates, mozzarella, sauce andalouse','15,99'],['Parisien','Poulet, tomates, champignons, sauce andalouse','15,49'],['Bollywood','Poulet épicé, sauce samouraï, sauce fromagère','12,49']]],
+['Gratins',['savoyard',1],[['Savoyard gratiné','Poulet, fromage à raclette, bacon, champignons, mozzarella, gratiné au four','19,99'],['Gratin 4 fromages','Frites maison, fromage en grains, mozzarella, cheddar, raclette, oignons rouges','20,99'],['Gratin montagnard','Frites maison, fromage à raclette, jambon de dinde fumé, sauce fromagère','19,99'],['Gratin oriental','Frites maison, bœuf haché, olives, oignons rouges, sauce algérienne','15,99']]],
+['Smash burgers',['smash',0],[['O.G. Smash','Bœuf, cheddar, sauce Cantine 75, salade, tomates, cornichons, oignons rouges','11,99'],['Smash Bacon','Bœuf, cheddar, bacon de bœuf, sauce BBQ, sauce Cantine 75','14,39'],['Smash Véritable','Bœuf, cheddar, sauce Cantine 75, salade, tomates','9,90'],['Smokey Smash','Bœuf, cheddar mature, oignons caramélisés maison, sauce Cantine 75','9,99'],['Spicy Smash','Bœuf, cheddar mature, salade, tomates, sauce algérienne','8,99']]],
+['Burgers gourmets',['b2',1],[['Sherby Burger',"Bœuf, cheddar, rondelles d'oignon, champignons, oignons caramélisés, sauce Cantine 75",'17,99'],['Chèvre chaud','Bœuf, fromage de chèvre, miel, oignons caramélisés, pain brioché','17,99'],['Mont Blanc','Bœuf, bacon, champignons, fromage à raclette, pain brioché','17,49'],['Québécois',"Bœuf, brie, bacon caramélisé au sirop d'érable, sauce andalouse",'16,99'],['Crispy 75','Poulet frit, bacon, galette de pomme de terre, cheddar mature, mayo épicée','15,99'],['New York','Bœuf, cheddar, cornichons, moutarde de Dijon, miel, pain brioché','12,99']]],
+['Sandwichs',['b1',1],[['Suprême','2 steaks de bœuf, œuf, double cheddar, bacon, oignons caramélisés','17,99'],['B.I.G.','2 steaks de bœuf, escalope de poulet, double cheddar, sauce algérienne','17,99'],['Buffalo','3 steaks de bœuf, double cheddar, oignons caramélisés, sauce BBQ','17,99'],['Triple steak','3 steaks de bœuf, jambon de dinde fumé, cheddar, sauce algérienne','17,99'],['Escalope du chef','Escalope de poulet, Boursin, bacon, cheddar, sauce andalouse','17,99'],['Escalope forestière','Escalope de poulet, sauce forestière, champignons, cheddar','16,99'],['Tortilla au poulet','Poulet, salade, tomates, oignons','8,99']]],
+['Poutines et à-côtés',['mozza',0],[['Poutine classique','À la québécoise','12,99'],['Poutine suprême','Bœuf haché, œuf, bacon, oignons caramélisés','16,65'],['Poutine La Big','Bœuf haché, poulet, piment banane, oignons rouges','16,55'],['Poutine Hot Mexico','Poulet, olives, Tabasco, piment banane','15,55'],['Poutine Super Veggie',"Champignons, oignons rouges, poivrons rôtis, olives, huile d'olive",'14,49'],['Méga frites','Pour 4 personnes, 2 sauces au choix','13,99'],["Rondelles d'oignon",'','7,99'],['4 bâtonnets de mozzarella','Servis avec une sauce','9,60'],['6 nuggets','','9,99']]]];
+$('#onglets').innerHTML=C.map((c,i)=>`<button role="tab" id="o${i}" aria-selected="false">${c[0]}</button>`).join('');
+function onglet(i,s){const c=C[i];[...$('#onglets').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#plats').setAttribute('aria-labelledby','o'+i);
+ $('#mfig').innerHTML=`<img class="${c[1][1]?'cut':''}" src="img/${c[1][0]}.webp" alt="${c[0]} de Cantine 75">`;
+ $('#plats').innerHTML=c[2].map(p=>`<li><a href="${URLC}"><b>${p[0]}</b><span class="p">${p[2]} $</span>${p[1]?`<small>${p[1]}</small>`:''}</a></li>`).join('');
+ if(s){gsap.fromTo('#plats li',{y:26,opacity:0},{y:0,opacity:1,stagger:.03,duration:.35});gsap.fromTo('#mfig img',{scale:1.18,rotation:-7},{scale:1,rotation:0,duration:.6,ease:'back.out(1.5)'});ScrollTrigger.refresh()}}
+[...$('#onglets').children].forEach((b,i)=>b.addEventListener('click',()=>{onglet(i,1);b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}));onglet(0);
+const PH={'Sherby Love':'sherby','Chèvre miel':'chevre','Mr Poivre':'poivre','Savoyard':'savoyard','Savoyard gratiné':'savoyard','Philly Steak':'philly'};
+$('#plats').addEventListener('pointerover',e=>{const n=PH[e.target.closest('li')?.querySelector('b').textContent],m=$('#mfig img');if(n&&!m.src.endsWith(n+'.webp')){m.src=`img/${n}.webp`;gsap.fromTo(m,{scale:.8,rotation:-10},{scale:1,rotation:0,duration:.45,ease:'back.out(2)'})}});
+// billets accrochés
+$$('.tick').forEach((t,i)=>gsap.fromTo(t,{rotation:[-9,8,-7][i],y:-24},{rotation:[-1.6,1.2,-1][i],y:0,duration:1.5,ease:'elastic.out(1,.45)',delay:i*.12,scrollTrigger:{trigger:'.tickets',start:'top 82%'}}));
+// heures
+const H=[['Dimanche','16 h à 22 h'],['Lundi','11 h 30 à 22 h'],['Mardi','11 h 30 à 22 h'],['Mercredi','12 h 30 à 22 h'],['Jeudi','11 h 30 à 23 h'],['Vendredi','14 h à 23 h'],['Samedi','12 h à 23 h']],J=new Date().getDay();
+$('#h').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===J?'auj':''}"><span>${H[d][0]}${d===J?" (aujourd'hui)":''}</span><span>${H[d][1]}</span></li>`).join('');
+gsap.from('#h li',{x:80,opacity:0,stagger:.06,duration:.5,ease:'power3.out',scrollTrigger:{trigger:'#h',start:'top 85%'}});
+gsap.fromTo('#g75',{yPercent:60},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#g75',start:'top bottom',end:'bottom bottom',scrub:true}});
+$('#conf').onclick=()=>$('#dlg').showModal();
+addEventListener('load',()=>ScrollTrigger.refresh());document.fonts?.ready.then(()=>ScrollTrigger.refresh());
+}</script>
+</body></html>
