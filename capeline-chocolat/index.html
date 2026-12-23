@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>Maquette Capeline et Chocolat</title>
+<meta name="claude:search" content="Maquette de site préparée par LVO pour Capeline & Chocolat, chocolaterie artisanale à Bedford. On trempe une capeline dans un bain de chocolat, on compose une boîte de neuf chocolats, on choisit une occasion et on prépare une demande de réservation. Grands fonds rose vif et chocolat, lettres rondes, vraies photos de la boutique.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chocolaterie artisanale au 48, rue Principale, à Bedford. Capelines à la guimauve maison, chocolats fins, chocolat chaud, crème glacée et cadeaux. 450 248-0881.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Capeline & Chocolat | Chocolaterie artisanale à Bedford">
+<meta property="og:description" content="La guimauve maison qu'on trempe dans le chocolat, au 48, rue Principale.">
+<meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/capeline-chocolat/img/partage.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e6007e'/%3E%3Cpath d='M10 44c0-15 8-26 19-28 2-4 4-5 6-3-1 1-1 2 0 3 12 2 19 13 19 28z' fill='%23341409'/%3E%3Cpath d='M8 44h48v5a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Capeline & Chocolat","description":"Chocolaterie artisanale à Bedford","telephone":"+1-450-248-0881","address":{"@type":"PostalAddress","streetAddress":"48, rue Principale","addressLocality":"Bedford","addressRegion":"QC","postalCode":"J0J 1A0","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":45.1213025,"longitude":-72.9886352},"openingHours":["Tu-We 10:00-17:00","Th-Fr 10:00-18:00","Sa 10:00-17:00","Su 11:00-16:00"],"sameAs":["https://www.facebook.com/capelineetchocolat","https://www.instagram.com/capeline_et_chocolat/"]}</script>
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format('woff2');font-display:block}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+/* Trois couleurs de la boutique : le rose du plafond, le chocolat, la guimauve. */
+:root{color-scheme:light;--rose:#e6007e;--choco:#2c1009;--lait:#4a2013;--guimauve:#ffc7df;--blanc:#fff7f3;--g:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--rose);color:var(--choco);font:500 18px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:12px}
+h2,.gros{font:400 clamp(44px,7.4vw,112px)/.98 Bagel,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.mot{display:inline-block;overflow:clip;overflow-clip-margin:.05em;padding:.08em .02em .2em;margin:-.08em -.02em -.2em;vertical-align:top}.mot>i{display:inline-block;font-style:normal}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;background:var(--choco);color:var(--blanc);font-weight:700;text-decoration:none;white-space:nowrap;transition:scale .15s,background .2s,color .2s}
+.bt:active{scale:.95}.bt.b{background:var(--blanc);color:var(--choco)}.bt.r{background:var(--rose);color:#fff}
+@media(hover:hover){.bt:hover{scale:1.04}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--g);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:grid;place-items:center;background:var(--blanc);color:var(--choco);font:400 20px/1 Bagel,sans-serif;padding:0 22px;height:50px;border-radius:50%/50%;box-shadow:0 0 0 5px var(--rose);text-decoration:none;white-space:nowrap}.logo b{font-weight:400;color:var(--rose);margin:0 .15em}
+header nav{display:flex;gap:4px;background:var(--blanc);border-radius:99px;padding:5px;transition:translate .35s}
+header nav a{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;transition:background .15s,color .15s}
+@media(hover:hover){header nav a:hover{background:var(--guimauve)}}header nav a:last-child{background:var(--rose);color:#fff}
+@media(max-width:860px){header nav a:not(:last-child){display:none}.logo{font-size:17px;height:44px;padding:0 18px}}
+</style>
+<header id="tete"><a class="logo" href="#haut"><span>Capeline<b>&amp;</b>Chocolat</span></a>
+<nav aria-label="Principale"><a href="#boite">Chocolats fins</a><a href="#occasions">Occasions</a><a href="#boutique">La boutique</a><a href="#visite">Heures</a><a href="#reserver">Réserver</a></nav></header>
+
+<main id="haut">
+<style>
+#scene{height:380vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--rose);color:#fff}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.acc{position:absolute;inset:0;z-index:1}
+.geant{position:absolute;top:clamp(64px,8.6svh,84px);left:0;right:0;text-align:center;font:400 min(22vw,35svh)/1 Bagel,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.geant i{display:inline-block;font-style:normal}
+.acc .g{position:absolute;left:var(--g);bottom:calc(23.5% + 44px);width:min(27vw,360px)}
+.acc h1{font:700 clamp(21px,1.9vw,27px)/1.15 Gabarito,sans-serif}.acc .g p{margin:8px 0 18px}
+.acc .d{position:absolute;right:var(--g);bottom:calc(23.5% + 44px);width:min(24vw,300px);text-align:right}
+.acc .d strong{display:block;font:400 clamp(44px,4.6vw,66px)/1 Bagel,sans-serif}
+.acc .d .bt{margin-top:16px}
+.dedans{position:absolute;inset:0;z-index:3;pointer-events:none}
+.manif{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--g);color:var(--guimauve);font:400 clamp(38px,6.6vw,100px)/1.02 Bagel,sans-serif}
+.manif div{text-wrap:balance}.manif span{display:inline-block;opacity:0}
+.etages{position:absolute;inset:0;color:var(--choco)}
+.etages h2{position:absolute;left:var(--g);top:50%;translate:0 -50%;width:min(44vw,600px);opacity:0}
+.etages li{position:absolute;background:var(--blanc);border-radius:99px;padding:12px 24px;font-weight:600;line-height:1.15;opacity:0;white-space:nowrap}.etages li b{display:block;font:400 26px/1 Bagel,sans-serif;color:var(--rose)}
+.etages li:nth-child(1){right:var(--g);top:15%}.etages li:nth-child(2){right:calc(var(--g) + 1vw);top:61%}.etages li:nth-child(3){left:calc(50% - 20px);top:82%}
+@media(max-width:799px){
+ .geant{top:74px;font-size:25.2vw}
+ .acc .g{left:var(--g);right:var(--g);width:auto;top:calc(74px + 30vw);bottom:auto;text-align:center}.acc .g p{margin:6px auto 14px;max-width:30ch;font-size:17px;text-wrap:balance}
+ .acc .g .bt{min-height:50px}
+ .acc .d{left:var(--g);right:var(--g);width:auto;bottom:auto;top:calc(74px + 30vw + 182px);text-align:center;display:flex;gap:12px;align-items:center;justify-content:center}.acc .d strong{font-size:34px}.acc .d p{font-size:15px;line-height:1.15;text-align:left}.acc .d .bt{display:none}
+ @media(max-height:760px){.acc .d{display:none}}@media(max-height:700px){.acc .g p{display:none}.acc .g .bt{margin-top:12px}}
+ .etages h2{top:84px;translate:none;width:auto;right:var(--g);text-align:center}
+ .etages li{padding:9px 18px;font-size:15px}.etages li b{font-size:21px}
+ .etages li:nth-child(1){right:14px;top:27%}.etages li:nth-child(2){left:14px;right:auto;top:56%}.etages li:nth-child(3){left:auto;right:14px;top:84%}
+}
+@media(max-height:640px) and (min-width:800px){.acc .g p{display:none}}
+/* repli sans WebGL */
+.plan-b{display:none}
+.nogl #scene{height:auto}.nogl .pin{position:relative;height:auto;min-height:100svh}.nogl #cv{display:none}
+.nogl .plan-b{display:block;position:absolute;left:50%;bottom:13%;width:min(60vw,380px);height:auto;translate:-50% 0;z-index:3}
+.nogl .acc::after{content:'';position:absolute;inset:auto -5% 0;height:23%;background:var(--choco);border-radius:50% 50% 0 0/40px 40px 0 0}
+.nogl .acc{position:relative;height:100svh}.nogl .dedans{position:relative;inset:auto}.nogl .manif{position:relative;inset:auto;background:var(--choco);padding:90px var(--g)}.nogl .manif span{opacity:1}
+.nogl .etages{position:relative;inset:auto;background:var(--guimauve);padding:80px var(--g);display:grid;gap:20px}.nogl .etages h2,.nogl .etages li{position:static;opacity:1;translate:none;width:auto;white-space:normal}.nogl .etages ul{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section id="scene" aria-label="La capeline">
+ <div class="pin" id="pin">
+  <div class="acc" id="acc">
+   <div class="geant" aria-hidden="true"><i>C</i><i>a</i><i>p</i><i>e</i><i>l</i><i>i</i><i>n</i><i>e</i></div>
+   <div class="g"><h1>Chocolaterie artisanale à Bedford</h1><p>De la guimauve maison, trempée dans le chocolat. On vous en garde une?</p><a class="bt" href="#reserver">Réserver mes chocolats</a></div>
+   <div class="d"><strong>4,8 ★</strong><p>111 avis sur Google</p><button class="bt b" id="tremper" type="button">Trempez-la encore</button></div>
+  </div>
+  <img class="plan-b" src="img/capeline.webp" alt="" width="1040" height="918">
+  <canvas id="cv" role="img" aria-label="Une capeline à la guimauve trempée dans un bain de chocolat"></canvas>
+  <div class="dedans">
+   <p class="manif" id="manif">Une capeline, c'est un chapeau de l'ancien temps. La nôtre se croque.</p>
+   <div class="etages" id="etages"><h2>Dedans, il y a quoi?</h2><ul><li><b>Le chocolat</b>Noir ou au lait</li><li><b>La guimauve</b>Faite maison</li><li><b>Le biscuit</b>Croquant, juste en dessous</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#boite{background:var(--choco);color:var(--blanc);border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:clamp(70px,9vw,140px) 0 0;position:relative;z-index:5;box-shadow:0 -1px 0 60px var(--guimauve);clip-path:inset(-60px 0 0)}
+.compo{padding:0 var(--g);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center;max-width:1500px;margin:auto}
+.compo .txt p{margin:18px 0 26px;max-width:44ch;font-size:20px;color:var(--guimauve)}
+.choix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,16px);max-width:640px}
+.choix button{aspect-ratio:1;display:grid;place-items:center;border-radius:28%;transition:scale .18s,rotate .18s}.choix img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px #0007)}
+@media(hover:hover){.choix button:hover{scale:1.13;rotate:8deg}}.choix button:active{scale:.9}
+.coffret{position:relative;background:var(--rose);border-radius:44px;padding:clamp(16px,2vw,30px);box-shadow:0 40px 60px -20px #0009;max-width:560px;width:100%;margin:auto}
+.coffret h3{display:flex;justify-content:space-between;align-items:baseline;font:400 clamp(22px,2.2vw,32px)/1 Bagel,sans-serif;margin:4px 6px 16px}.coffret h3 span{font:700 17px/1 Gabarito}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.9vw,14px)}
+.cases button{aspect-ratio:1;border-radius:26px;background:#a3005a;box-shadow:inset 0 10px 16px #5c0033a8,inset 0 -3px 0 #ff6bb766;position:relative;transition:background .2s}.cases button:disabled{cursor:default}
+.cases img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 8px 6px #0006)}
+.outils{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.outils .bt{flex:1 1 auto;min-height:50px;padding:0 18px}
+.vol{position:fixed;z-index:60;pointer-events:none;object-fit:contain}
+.note{font-size:15px;opacity:.75;margin-top:16px}
+.rangs{padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,150px);display:grid;gap:clamp(10px,1.4vw,22px);overflow:clip}
+.rang{display:flex;gap:clamp(10px,1.4vw,22px);width:max-content}.rang button{flex:none;height:clamp(190px,25vw,390px);border-radius:clamp(22px,2.6vw,42px);overflow:hidden}.rang img{height:100%;width:auto;max-width:none;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.rang button:hover img{scale:1.06}}
+@media(max-width:860px){.compo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="boite">
+ <div class="compo">
+  <div class="txt"><h2>Composez votre boîte.</h2><p>Touchez un chocolat, il saute dans la boîte.</p><div class="choix" id="choix"></div><p class="note">Assortiment, formats et prix à confirmer avec la boutique.</p></div>
+  <div class="coffret"><h3>Ma boîte <span id="compte" aria-live="polite">0 sur 9</span></h3><div class="cases" id="cases"></div>
+   <div class="outils"><button class="bt" type="button" id="hasard">Surprenez-moi</button><button class="bt b" type="button" id="garder">Réserver cette boîte</button></div></div>
+ </div>
+ <div class="rangs" id="rangs" aria-label="Photos de la chocolaterie"><div class="rang"></div><div class="rang"></div></div>
+</section>
+
+<style>
+#chaud{background:var(--rose);color:#fff;position:relative;overflow:clip;padding:clamp(90px,11vw,170px) var(--g)}
+.ch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;max-width:1500px;margin:auto}
+.ch ol{font:400 clamp(40px,5.3vw,84px)/1.02 Bagel,sans-serif;display:grid;gap:.32em}.ch li{opacity:.28;text-wrap:balance}
+.ch p{font-size:20px;max-width:38ch;margin-top:26px}
+.tasse{position:relative}.tasse figure{border-radius:clamp(30px,4vw,64px);overflow:hidden;aspect-ratio:4/5}.tasse figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.chute{position:absolute;left:0;right:0;top:-140%;bottom:87.4%;overflow:hidden;z-index:2;pointer-events:none}.chute img{position:absolute;left:39%;bottom:0;width:25%}
+@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="chaud">
+ <div class="ch"><div><h2 class="sr">Le chocolat chaud à la boule</h2><ol id="pas"><li>Déposez la boule.</li><li>Versez le lait chaud.</li><li>Les guimauves remontent.</li></ol><p>Une boule de chocolat au lait ou noir, avec des guimauves cachées à l'intérieur. À faire à la maison, ou à boire tout prêt au comptoir.</p></div>
+  <div class="tasse"><div class="chute"><img id="boule" src="img/b8.webp" alt="" loading="lazy"></div><figure><img src="img/chaud.webp" alt="Une tasse de chocolat chaud mousseux entourée de feuilles d'automne" width="1440" height="1440" loading="lazy"></figure></div></div>
+</section>
+
+<style>
+#occasions{overflow:clip;background:var(--blanc);padding:clamp(70px,8vw,120px) 0 clamp(80px,9vw,140px)}
+.formes{display:flex;align-items:center;gap:.22em;width:max-content;font:400 clamp(64px,13vw,210px)/1 Bagel,sans-serif;color:var(--rose);white-space:nowrap;padding:0 var(--g);margin-bottom:clamp(40px,5vw,80px)}.formes img{height:1.12em;width:auto;max-width:none;flex:none}.formes img.p{height:.82em}
+.oc{padding:0 var(--g)}.oc>p{font-size:20px;margin:14px 0 30px;max-width:44ch}
+.panneaux{display:flex;gap:clamp(6px,.8vw,12px);height:clamp(420px,46vw,680px)}
+.panneaux button{position:relative;flex:1 1 0;border-radius:clamp(24px,3vw,48px);overflow:hidden;text-align:left;color:#fff;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1)}
+.panneaux button[aria-pressed=true]{flex-grow:5.4}
+.panneaux img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panneaux button::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(#2c100900,#2c1009d9)}
+.panneaux b{position:absolute;z-index:2;left:clamp(16px,2vw,34px);bottom:clamp(16px,2vw,30px);font:400 clamp(30px,3.6vw,58px)/1 Bagel,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s}.panneaux [aria-pressed=true] b{opacity:1;transition-delay:.25s}
+.panneaux em{position:absolute;z-index:2;left:50%;bottom:24px;writing-mode:vertical-rl;rotate:180deg;translate:-50% 0;font:400 clamp(19px,1.7vw,26px)/1 Bagel,sans-serif;white-space:nowrap;transition:opacity .2s}.panneaux [aria-pressed=true] em{opacity:0}
+.panneaux u{position:absolute;z-index:2;left:clamp(16px,2vw,30px);top:clamp(16px,2vw,30px);background:var(--rose);text-decoration:none;font-weight:700;border-radius:99px;padding:8px 18px;white-space:nowrap;opacity:0;transition:opacity .2s}.panneaux [aria-pressed=true] u{opacity:1;transition-delay:.25s}
+@media(max-width:799px){.panneaux{flex-direction:column;height:auto}.panneaux button{flex:none;height:76px;transition:height .55s cubic-bezier(.2,.8,.2,1)}.panneaux button[aria-pressed=true]{height:92vw}.panneaux em{writing-mode:horizontal-tb;rotate:none;translate:none;left:22px;bottom:auto;top:26px;font-size:24px}.panneaux button::after{inset:0;background:linear-gradient(#2c100966,#2c1009b3)}.panneaux button[aria-pressed=true]::after{inset:50% 0 0;background:linear-gradient(#2c100900,#2c1009d9)}}
+</style>
+<section id="occasions">
+ <div class="formes" id="formes" aria-hidden="true">En hippo <img src="img/hippo.webp" alt=""> en pomme <img class="p" src="img/pomme.webp" alt=""> en cornet <img src="img/cornet.webp" alt=""> en truffe <img class="p" src="img/b8.webp" alt=""></div>
+ <div class="oc"><h2>Toute occasion est bonne pour du chocolat.</h2><p>Les moulages et les cadeaux changent avec les saisons.</p><div class="panneaux" id="panneaux"></div></div>
+</section>
+
+<style>
+#boutique{background:var(--rose);color:#fff;position:relative}
+.salle{position:relative;height:clamp(560px,100svh,980px);overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g)}
+.salle>img{position:absolute;left:0;top:-14%;width:100%;height:128%;max-width:none;object-fit:cover;object-position:50% 12%}.salle::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(#2c100900,#2c1009e0)}
+.salle>*:not(img){position:relative;z-index:2}
+.salle ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.salle li{background:var(--blanc);color:var(--choco);border-radius:99px;padding:12px 22px;font-weight:700;font-size:clamp(16px,1.4vw,20px)}
+.releve{background:var(--guimauve);color:var(--choco);padding:clamp(80px,11vw,170px) var(--g)}
+.releve .gros{max-width:14em;color:var(--rose)}.releve .bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:clamp(36px,5vw,70px)}
+.releve .bas strong{display:block;font:400 clamp(64px,9vw,140px)/.9 Bagel,sans-serif}.releve .bas p{font-size:20px;max-width:24ch;margin-top:8px}
+@media(max-width:700px){.releve .bas{grid-template-columns:minmax(0,1fr)}.releve .bas strong{font-size:54px}.releve .bas div{display:grid;grid-template-columns:148px 1fr;align-items:center;gap:14px}}
+@media(max-width:799px){.salle{padding-bottom:104px}}
+</style>
+<section id="boutique">
+ <div class="salle"><img id="salle" src="img/boutique.webp" alt="L'intérieur de la boutique, avec son plafond rose vif, ses lustres et ses comptoirs" loading="lazy"><h2>Cherchez le plafond rose.</h2><ul><li>Chocolat chaud</li><li>Bubble tea</li><li>Crème glacée et gelato</li><li>Café espresso</li><li>Paniers cadeaux</li><li>Produits du terroir</li><li>Options pour diabétiques</li></ul></div>
+ <div class="releve"><p class="gros" id="releve">Depuis le 12 octobre, Nancy et Sylvain tiennent la spatule. Les recettes, elles, restent.</p>
+  <div class="bas"><div><strong data-n="2014">2014</strong><p>Isabelle Parent ouvre la chocolaterie à Bedford.</p></div><div><strong data-n="6">6</strong><p>L'équipe au complet est restée pour la suite.</p></div><div><strong data-n="2026">2026</strong><p>Nancy Boudreault et Sylvain Desgroseillers prennent la relève.</p></div></div></div>
+</section>
+
+<style>
+#avis{background:var(--guimauve);padding:0 var(--g) clamp(90px,10vw,150px)}
+.pile{display:grid;gap:22px}
+.pile blockquote{position:sticky;top:96px;min-height:min(64svh,560px);border-radius:clamp(30px,5vw,72px);padding:clamp(28px,5vw,76px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;transform-origin:50% 0}@media(max-width:700px){.pile blockquote{min-height:44svh}}
+.pile p{font:400 clamp(36px,6vw,92px)/1.02 Bagel,sans-serif;text-wrap:balance}.pile cite{font-style:normal;font-weight:700;font-size:19px}
+.pile :nth-child(1){background:var(--choco);color:var(--guimauve)}.pile :nth-child(2){background:var(--blanc);color:var(--rose)}.pile blockquote:nth-child(3){background:var(--rose);color:#fff}.pile blockquote>*{background:none!important;color:inherit!important}
+</style>
+<section id="avis" aria-label="Avis Google"><div class="pile" id="pile">
+ <blockquote><p>« Ce sont les meilleurs chocolats fins que nous ayons goûtés! »</p><cite>Cindy Dionne, avis Google</cite></blockquote>
+ <blockquote><p>« Le service avec un vrai sourire. »</p><cite>Eric Bérubé, avis Google</cite></blockquote>
+ <blockquote><p>« On sent le savoir-faire et la passion derrière chaque produit. »</p><cite>Canadian Local Explorer, avis Google</cite></blockquote>
+</div></section>
+
+<style>
+#visite{background:var(--choco);color:var(--blanc);padding:clamp(80px,10vw,150px) var(--g)}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);max-width:1500px;margin:auto}
+.etat{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;margin-bottom:22px}.etat::before{content:'';width:11px;height:11px;border-radius:50%;background:#fff}.etat.non{background:var(--lait)}.etat.non::before{background:var(--guimauve)}
+.vis address{font-style:normal;font-size:22px;margin:20px 0 24px;line-height:1.35}.vis .li{display:flex;flex-wrap:wrap;gap:10px}
+.jours{margin-top:38px}.jours li{display:flex;justify-content:space-between;padding:11px 18px;border-radius:99px;font-size:19px}.jours li.auj{background:var(--guimauve);color:var(--choco);font-weight:800}
+.fetes{margin-top:18px;font-size:16px;color:var(--guimauve);padding:0 18px}
+form{background:var(--guimauve);color:var(--choco);border-radius:clamp(30px,4vw,56px);padding:clamp(22px,3vw,44px);align-self:start}
+form h3{font:400 clamp(34px,4vw,58px)/1 Bagel,sans-serif;color:var(--rose);margin-bottom:20px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0 0 18px;padding:0}.puces legend{font-weight:700;margin-bottom:10px;padding:0}.puces input{position:absolute;opacity:0}.puces label{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--blanc);font-weight:600;cursor:pointer;transition:background .15s,color .15s}.puces input:checked+label{background:var(--rose);color:#fff}.puces input:focus-visible+label{outline:3px solid var(--choco);outline-offset:3px}
+.champ{display:block;font-weight:700;margin-bottom:14px}.champ input,.champ textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:20px;background:var(--blanc);padding:14px 18px;font-weight:500;font-size:17px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .bt{width:100%}form small{display:block;margin-top:14px;font-size:14.5px;line-height:1.4}form small button{text-decoration:underline;font-weight:700}
+#fait{margin-top:16px;background:var(--blanc);border-radius:24px;padding:18px 20px;font-size:16px}#fait pre{white-space:pre-wrap;font:inherit;margin:0 0 12px}
+@media(max-width:900px){.vis{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){.duo{grid-template-columns:1fr;gap:0}}
+</style>
+<section id="visite"><div class="vis">
+ <div><p class="etat" id="etat">48, rue Principale</p><h2>On vous attend à Bedford.</h2><address>48, rue Principale, Bedford (Québec) J0J 1A0<br>450 248-0881</address>
+  <div class="li"><a class="bt b" href="tel:+14502480881">Appeler</a><a class="bt r" href="https://www.google.com/maps/dir/?api=1&destination=Capeline+%26+Chocolat+48+rue+Principale+Bedford+QC" target="_blank" rel="noopener">Itinéraire</a></div>
+  <ul class="jours" id="jours"></ul><p class="fetes">Temps des fêtes : 24 et 31 décembre, 10 h à 14 h. Fermé les 25 et 26 décembre, et du 1<sup>er</sup> au 12 janvier.</p></div>
+ <form id="reserver" novalidate><h3>Mettez-en de côté.</h3>
+  <fieldset class="puces"><legend>Je voudrais</legend><input type="checkbox" id="v1" value="des capelines" checked><label for="v1">Capelines</label><input type="checkbox" id="v2" value="une boîte de chocolats fins"><label for="v2">Boîte de chocolats</label><input type="checkbox" id="v3" value="des boules de chocolat chaud"><label for="v3">Boules de chocolat chaud</label><input type="checkbox" id="v4" value="un panier cadeau"><label for="v4">Panier cadeau</label><input type="checkbox" id="v5" value="un moulage"><label for="v5">Moulage</label></fieldset>
+  <div class="duo"><label class="champ" for="nom">Nom<input id="nom" name="nom" autocomplete="name" required></label><label class="champ" for="tel">Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel" required></label></div>
+  <label class="champ" for="mot">Quantité, date, allergies<textarea id="mot" name="mot" rows="3"></textarea></label>
+  <button class="bt r" type="submit">Préparer ma demande</button>
+  <div id="fait" role="status" hidden></div>
+  <small>Vos coordonnées servent seulement à préparer votre commande. <button type="button" data-loi>Confidentialité</button></small></form>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--rose);color:#fff;padding:clamp(60px,7vw,110px) var(--g) 120px;position:relative;overflow:clip}
+.fin{position:relative;font:400 min(18.2vw,340px)/.94 Bagel,sans-serif;letter-spacing:-.02em;white-space:nowrap;margin:0 0 clamp(34px,5vw,70px);text-align:center}.fin span{display:block}.fin img{position:absolute;width:23%;right:0;top:-6%}
+.pied{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center;font-weight:600}.pied div{display:flex;flex-wrap:wrap;gap:8px 24px}.pied a,.pied button{font-weight:600;text-underline-offset:4px;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.lvo{background:var(--blanc);color:var(--choco);border-radius:99px;padding:10px 20px;font-size:15px}
+.barre{position:fixed;z-index:25;inset:auto 12px 12px;display:none;gap:8px}.barre .bt{flex:1;border:2px solid var(--blanc);box-shadow:0 10px 24px #2c100966;min-height:56px}
+@media(max-width:799px){.barre{display:flex}}
+dialog{border:0;border-radius:36px;padding:0;background:var(--blanc);color:var(--choco);max-width:min(640px,calc(100vw - 32px));max-height:86vh}dialog::backdrop{background:#2c1009d9}.loi{padding:clamp(24px,4vw,44px)}.loi h2{font-size:40px;color:var(--rose);margin-bottom:14px}.loi p{margin-bottom:12px;font-size:17px}
+#vue{background:none;max-width:96vw;max-height:94vh;overflow:visible}#vue img{max-width:92vw;max-height:80vh;border-radius:36px;margin:auto}#vue .li{display:flex;justify-content:center;gap:10px;margin-top:14px}
+</style>
+<footer><p class="fin" id="fin"><span>Capeline</span><span>&amp;&thinsp;Chocolat</span></p>
+ <div class="pied"><div><span>48, rue Principale, Bedford</span><a href="tel:+14502480881">450 248-0881</a></div><div><a href="https://www.facebook.com/capelineetchocolat" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/capeline_et_chocolat/" target="_blank" rel="noopener">Instagram</a><button type="button" data-loi>Confidentialité</button></div><p class="lvo">Maquette préparée par LVO. Pas le site officiel.</p></div></footer>
+<div class="barre" id="barre"><a class="bt b" href="tel:+14502480881">Appeler</a><a class="bt" href="#reserver">Réserver</a></div>
+<dialog id="loi" aria-labelledby="lt"><div class="loi"><h2 id="lt">Confidentialité</h2><p>Ce que nous recueillons : votre nom, votre numéro de téléphone et les détails de votre demande, seulement si vous remplissez le formulaire.</p><p>Pourquoi : préparer votre commande et vous rappeler. Rien n'est vendu ni partagé à des fins publicitaires, et ce site n'utilise aucun témoin de suivi.</p><p>Vos droits : vous pouvez consulter, corriger ou faire supprimer vos renseignements en appelant au 450 248-0881 (Loi 25).</p><p>Personne responsable de la protection des renseignements personnels : à confirmer avec Capeline &amp; Chocolat avant la mise en ligne.</p><button class="bt r" type="button" data-ferme>Fermer</button></div></dialog>
+<dialog id="vue" aria-label="Photo agrandie"><img alt=""><div class="li"><button class="bt b" type="button" data-p="-1">Précédente</button><button class="bt b" type="button" data-p="1">Suivante</button><button class="bt r" type="button" data-ferme>Fermer</button></div></dialog>
+
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/lenis.min.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+history.scrollRestoration='manual';
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+let lenis=null;if(!reduit){lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const aller=el=>lenis?lenis.scrollTo(el,{offset:el.id==='haut'?0:-80,duration:1.3}):el.scrollIntoView({behavior:reduit?'auto':'smooth'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const c=$(a.getAttribute('href'));if(c){e.preventDefault();aller(c)}}
+ if(e.target.closest('[data-loi]'))$('#loi').showModal();if(e.target.closest('[data-ferme]')||e.target.nodeName==='DIALOG')e.target.closest('dialog').close()});
+
+/* ---------- boîte à composer ---------- */
+const B=[['b0','tourbillon rose'],['b1','tourbillon orange'],['b2','tourbillon violet'],['b3','tourbillon vert'],['b4','tourbillon bleu'],['b5','dôme rouge'],['b6','dôme vert'],['b7','dôme moucheté'],['b8','truffe rayée']];
+let boite=Array(9).fill(null);
+$('#choix').innerHTML=B.map((b,i)=>`<button type="button" data-i="${i}" aria-label="Ajouter : ${b[1]}"><img src="img/${b[0]}.webp" alt="" width="300" height="300"></button>`).join('');
+$('#cases').innerHTML=boite.map((_,i)=>`<button type="button" data-c="${i}" aria-label="Case ${i+1}, vide" disabled></button>`).join('');
+const cases=$$('#cases button');
+function peindre(){cases.forEach((c,i)=>{const v=boite[i];c.disabled=v===null;c.setAttribute('aria-label',v===null?`Case ${i+1}, vide`:`Retirer : ${B[v][1]}`);const im=c.querySelector('img');if(v===null)im?.remove();else if(!im||im.dataset.v!=v){c.innerHTML=`<img src="img/${B[v][0]}.webp" alt="" data-v="${v}">`}});const n=boite.filter(v=>v!==null).length;$('#compte').textContent=n===9?'Pleine!':`${n} sur 9`}
+function ajoute(v,src,delai=0){const k=boite.indexOf(null);if(k<0){gsap.fromTo('.coffret',{x:-8},{x:0,duration:.5,ease:'elastic.out(1.4,.3)'});return}
+ boite[k]=v;peindre();const cible=cases[k].querySelector('img'),a=src.getBoundingClientRect(),b=cases[k].getBoundingClientRect();
+ const f=new Image();f.src=`img/${B[v][0]}.webp`;f.className='vol';f.alt='';Object.assign(f.style,{left:0,top:0,width:a.width+'px',height:a.height+'px'});document.body.append(f);gsap.set(cible,{opacity:0});gsap.set(f,{x:a.left,y:a.top,opacity:delai?0:1});
+ const m=gsap.timeline({delay:delai,onComplete(){f.remove();gsap.set(cible,{opacity:1});gsap.fromTo(cible,{scale:1.18},{scale:1,duration:.5,ease:'elastic.out(1.2,.45)',clearProps:'transform'})}});
+ m.set(f,{opacity:1}).to(f,{x:b.left+(b.width-a.width)/2,duration:.55,ease:'power1.inOut'},0).to(f,{y:Math.min(a.top,b.top)-90,duration:.26,ease:'power2.out'},0).to(f,{y:b.top+(b.height-a.height)/2,duration:.29,ease:'power2.in'},.26).to(f,{rotation:360,scale:b.width*.86/a.width,duration:.55,ease:'power1.inOut'},0)}
+$('#choix').onclick=e=>{const b=e.target.closest('button');if(b)ajoute(+b.dataset.i,b)};
+$('#cases').onclick=e=>{const b=e.target.closest('button');if(b){boite[+b.dataset.c]=null;peindre()}};
+$('#hasard').onclick=()=>{if(!boite.includes(null))boite.fill(null),peindre();const vides=boite.filter(v=>v===null).length;const t=B.map((_,i)=>i).sort(()=>Math.random()-.5);for(let j=0;j<vides;j++){const v=t[j%9];ajoute(v,$$('#choix button')[v],j*.09)}};
+const detail=()=>{const m={};boite.forEach(v=>{if(v!==null)m[B[v][1]]=(m[B[v][1]]||0)+1});return Object.entries(m).map(([k,n])=>`${n} ${n>1?k.split(' ').map((w,i)=>i&&(/[xsé]$/.test(w)||w==='orange')?(w==='moucheté'?'mouchetés':w):w+'s').join(' '):k}`).join(', ')};
+ScrollTrigger.create({trigger:'.coffret',start:'top 55%',once:true,onEnter(){if(boite.every(v=>v===null))[0,5,3,8].forEach((v,j)=>ajoute(v,$$('#choix button')[v],.15+j*.13))}});
+$('#garder').onclick=()=>{$('#v2').checked=true;aller($('#reserver'))};
+
+/* ---------- photos ---------- */
+const R=[[['rouges','Dômes rouges et blancs'],['tourbillons','Chocolats à tourbillons colorés'],['cornets','Cornets en chocolat'],['truffes','Truffes rayées'],['mouchetes','Demi-sphères mouchetées'],['etoile','Étoile de mer en chocolat']],[['verts','Dômes verts et bruns'],['framboises','Chocolats garnis de cubes rouges'],['comptoir','Le comptoir vitré rempli de chocolats'],['cochons','Moulages en forme de cochons'],['pistoles','Pistoles de chocolat noir'],['hippos','Hippopotames en chocolat']]];
+$$('.rang').forEach((r,k)=>r.innerHTML=R[k].map(p=>`<button type="button" data-f="${p[0]}" aria-label="Agrandir : ${p[1]}"><img src="img/${p[0]}.webp" alt="${p[1]}"></button>`).join(''));
+const toutes=R.flat();let ph=0;const montre=i=>{ph=(i+toutes.length)%toutes.length;const m=$('#vue img');m.src=`img/${toutes[ph][0]}.webp`;m.alt=toutes[ph][1]};
+$('#rangs').onclick=e=>{const b=e.target.closest('button');if(b){montre(toutes.findIndex(p=>p[0]===b.dataset.f));$('#vue').showModal()}};
+$('#vue').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)montre(ph+ +b.dataset.p)});$('#vue').addEventListener('keydown',e=>{if(e.key==='ArrowRight')montre(ph+1);if(e.key==='ArrowLeft')montre(ph-1)});
+
+/* ---------- occasions : celle du moment s'ouvre toute seule ---------- */
+const O=[['valentin','Saint-Valentin','50% 40%'],['paques','Pâques','50% 50%'],['mamans','Fête des Mères','50% 60%'],['cornets','L\'été','35% 50%'],['rentree','La rentrée','50% 50%'],['chaud','L\'automne','50% 40%'],['paniers','Les Fêtes','50% 60%']];
+const heure=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'}));const saison=[0,0,1,1,2,3,3,4,5,5,6,6][heure.getMonth()];
+$('#panneaux').innerHTML=O.map((o,i)=>`<button type="button" aria-pressed="${i===saison}"><img src="img/${o[0]}.webp" alt="" style="object-position:${o[2]}" loading="lazy">${i===saison?'<u>En ce moment</u>':''}<em aria-hidden="true">${o[1]}</em><b>${o[1]}</b></button>`).join('');
+const pan=$$('#panneaux button');const ouvre=b=>{pan.forEach(p=>p.setAttribute('aria-pressed',p===b));};
+pan.forEach(b=>{b.onclick=()=>{ouvre(b);setTimeout(()=>ScrollTrigger.refresh(),650)};if(matchMedia('(hover:hover) and (min-width:800px)').matches)b.onpointerenter=()=>ouvre(b);b.onfocus=()=>{if(b.matches(':focus-visible'))ouvre(b)}});
+
+/* ---------- heures ---------- */
+const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],Hr=[[11,16],null,[10,17],[10,17],[10,18],[10,18],[10,17]];
+const ex=d=>{const m=d.getMonth()+1,j=d.getDate(),a=d.getFullYear();if(a===2026&&m===12){if(j===24||j===31)return[10,14];if(j===25||j===26)return null}if(a===2027&&m===1&&j<=12)return null;return Hr[d.getDay()]};
+$('#jours').innerHTML=[2,3,4,5,6,0,1].map(i=>`<li${i===heure.getDay()?' class="auj"':''}><span>${J[i]}</span><span>${Hr[i]?`${Hr[i][0]} h à ${Hr[i][1]} h`:'Fermé'}</span></li>`).join('');
+{const h=heure.getHours()+heure.getMinutes()/60,a=ex(heure),e=$('#etat');if(a&&h>=a[0]&&h<a[1])e.textContent=`Ouvert jusqu'à ${a[1]} h`;else{e.classList.add('non');for(let k=0;k<20;k++){const d=new Date(heure);d.setDate(d.getDate()+k);const o=ex(d);if(o&&(k||h<o[0])){e.textContent=`Fermé, ouvre ${k===0?'aujourd\'hui':k===1?'demain':J[d.getDay()].toLowerCase()+(k>6?' '+d.getDate()+' '+d.toLocaleDateString('fr-CA',{month:'long'}):'')} à ${o[0]} h`;break}}}}
+
+/* ---------- demande ---------- */
+$('#reserver').onsubmit=e=>{e.preventDefault();const f=$('#fait'),n=$('#nom').value.trim(),t=$('#tel').value.trim();f.hidden=false;f.replaceChildren();
+ if(!n||!t){f.textContent='Il manque votre nom ou votre téléphone.';$(n?'#tel':'#nom').focus();return}
+ const v=$$('.puces input:checked').map(i=>i.value),d=$('#v2').checked&&detail(),m=$('#mot').value.trim();
+ const txt=`Bonjour! J'aimerais réserver ${v.length?v.join(', ').replace(/, ([^,]*)$/,' et $1'):'des chocolats'}.${d?`\nMa boîte : ${d}.`:''}${m?`\n${m}`:''}\n${n}, ${t}`;
+ const p=document.createElement('pre');p.textContent=txt;const b=document.createElement('button');b.type='button';b.className='bt';b.textContent='Copier le message';b.onclick=()=>navigator.clipboard.writeText(txt).then(()=>b.textContent='Copié!').catch(()=>b.textContent='Sélectionnez le texte pour le copier');
+ const s=document.createElement('small');s.textContent='Maquette : le vrai site enverra ce message directement à la boutique. En attendant, collez-le sur Instagram ou Facebook, ou appelez au 450 248-0881.';f.append(p,b,s)};
+
+/* ---------- textes découpés ---------- */
+const mots=el=>{const t=el.textContent;el.setAttribute('aria-label',t);if(!/^H\d$/.test(el.nodeName))el.setAttribute('role','text');el.innerHTML=t.split(/\s+/).map(w=>`<span class="mot" aria-hidden="true"><i>${w}</i></span>`).join(' ')};
+$$('#boite h2,#occasions h2,.salle h2,#visite h2').forEach(h=>{mots(h);gsap.from(h.querySelectorAll('i'),{yPercent:115,rotation:5,duration:.9,stagger:.06,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+
+/* ---------- scène signature ---------- */
+const mf=$('#manif');{const t=mf.textContent;mf.setAttribute('aria-label',t);mf.innerHTML='<div aria-hidden="true">'+t.split(' ').map(w=>`<span>${w}</span>`).join(' ')+'</div>'}
+const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+const pin=$('#pin'),ms=[...mf.querySelectorAll('span')],et=$('#etages h2'),li=$$('#etages li'),acc=$('#acc');
+function couches(p){
+ pin.style.background=p>.38?'var(--guimauve)':'var(--rose)';acc.style.visibility=p>.36?'hidden':'';
+ const sort=1-seg(p,.485,.55);ms.forEach((s,i)=>{const k=seg(p,.2+i*.013,.25+i*.013);s.style.opacity=k*sort;s.style.transform=`translateY(${(1-k)*40-(1-sort)*60}px)`});
+ const h=seg(p,.6,.68);et.style.opacity=h;et.style.transform=`translateY(${(1-h)*50}px)`;
+ li.forEach((l,i)=>{const k=seg(p,.76+i*.045,.82+i*.045);l.style.opacity=k;l.style.transform=`scale(${.6+.4*k})`});
+}
+let scene=null;
+try{
+ const {creerScene}=await import('./lib/scene.js');
+ scene=await creerScene({canvas:$('#cv'),pin,reduit,gsap});
+ window.__scene=scene;scene.suivre(couches);couches(0);
+ ScrollTrigger.create({trigger:'#scene',start:'top top',end:'bottom bottom',onUpdate:s=>scene.progres(s.progress),onRefresh:s=>scene.progres(s.progress)});
+ $('#tremper').onclick=()=>scene.tremper(false);if(reduit)$('#tremper').textContent='Trempez-la';
+ await document.fonts.ready;
+ if(!reduit){gsap.from('.geant i',{yPercent:-60,opacity:0,scaleY:1.5,transformOrigin:'50% 100%',duration:.75,stagger:.045,ease:'back.out(1.7)'});gsap.from('.acc .g>*,.acc .d>*',{y:34,opacity:0,duration:.7,stagger:.07,delay:1.5,ease:'power3.out',clearProps:'all'});scene.tremper(true)}
+}catch(err){console.warn('3D indisponible',err&&err.message);document.documentElement.classList.add('nogl');$('#tremper').hidden=true}
+if(location.hash==='#debug')setInterval(()=>{const d=$('#dbg')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'dbg',style:'position:fixed;z-index:99;left:0;bottom:0;margin:0;background:#000;color:#0f0;font:12px monospace;padding:8px'}));d.textContent=JSON.stringify({reduit,...(scene?scene.etat():{webgl:'non'})},null,1)},500);
+
+/* ---------- défilement, dans l'ordre de la page ---------- */
+gsap.from('.coffret',{y:120,rotation:7,scrollTrigger:{trigger:'.coffret',start:'top 100%',end:'top 45%',scrub:.6}});
+gsap.from('#choix button',{scale:0,rotation:-90,duration:.7,stagger:.05,ease:'back.out(1.8)',clearProps:'transform',scrollTrigger:{trigger:'#choix',start:'top 85%'}});
+$$('.rang').forEach((r,k)=>gsap.fromTo(r,{x:()=>k?-(r.scrollWidth-innerWidth)*.8:0},{x:()=>k?0:-(r.scrollWidth-innerWidth)*.8,ease:'none',scrollTrigger:{trigger:'#rangs',start:'top bottom',end:'bottom top',scrub:.5,invalidateOnRefresh:true}}));
+{const tl=gsap.timeline({scrollTrigger:{trigger:'.tasse',start:'top 80%',end:'center 42%',scrub:.5}});
+ tl.fromTo('#boule',{y:()=>-innerHeight*.62,rotation:-160},{y:()=>$('#boule').clientHeight*.52,rotation:20,ease:'power1.in',duration:.5},0).to('#boule',{y:()=>$('#boule').clientHeight*1.15,rotation:40,ease:'power1.in',duration:.3},.6);
+ $$('#pas li').forEach((l,i)=>tl.to(l,{opacity:1,duration:.12},.05+i*.36))}
+gsap.fromTo('#formes',{x:()=>innerWidth*.35},{x:()=>-($('#formes').scrollWidth-innerWidth*.9),ease:'none',scrollTrigger:{trigger:'#formes',start:'top bottom',end:'bottom -10%',scrub:.6,invalidateOnRefresh:true}});
+$$('#formes img').forEach((m,i)=>gsap.fromTo(m,{rotation:-22},{rotation:22,ease:'none',scrollTrigger:{trigger:'#formes',start:'top bottom',end:'bottom top',scrub:.8+i*.2}}));
+gsap.from('#panneaux button',{yPercent:22,opacity:0,duration:.8,stagger:.06,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#panneaux',start:'top 86%'}});
+gsap.fromTo('#salle',{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:'.salle',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.salle li',{y:60,opacity:0,scale:.7,duration:.6,stagger:.06,ease:'back.out(1.7)',clearProps:'all',scrollTrigger:{trigger:'.salle ul',start:'top 94%'}});
+{const r=$('#releve'),t=r.textContent;r.setAttribute('aria-label',t);r.innerHTML=t.split(' ').map(w=>`<span aria-hidden="true">${w}</span>`).join(' ');gsap.fromTo(r.children,{opacity:.2},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:r,start:'top 80%',end:'bottom 55%',scrub:.4}})}
+$$('[data-n]').forEach(e=>{const n=+e.dataset.n,o={v:n>100?n-60:0};gsap.to(o,{v:n,duration:1.3,ease:'power2.out',onUpdate(){e.textContent=Math.round(o.v)},scrollTrigger:{trigger:e,start:'top 90%'}})});
+const q=$$('#pile blockquote');q.slice(0,-1).forEach((c,i)=>gsap.to(c,{scale:.9,ease:'none',scrollTrigger:{trigger:q[i+1],start:'top 85%',end:'top 96px',scrub:true}}));
+gsap.from('#jours li',{x:-50,opacity:0,duration:.6,stagger:.05,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#jours',start:'top 90%'}});
+gsap.from('#fin span',{yPercent:60,opacity:0,stagger:.12,ease:'none',scrollTrigger:{trigger:'#fin',start:'top 100%',end:'top 45%',scrub:.6}});
+let av=0;ScrollTrigger.create({start:0,end:'max',onUpdate(s){const y=s.scroll();const n=$('#tete nav');if(Math.abs(y-av)>6){n.style.translate=y>av&&y>innerHeight?'0 -90px':'';av=y}}});
+addEventListener('load',()=>ScrollTrigger.refresh());document.fonts.ready.then(()=>ScrollTrigger.refresh());
+
+/* ---------- la boîte et le formulaire survivent à une mise à jour de la page ---------- */
+const ch=['nom','tel','mot'],co=['v1','v2','v3','v4','v5'];window.claude?.hot?.snapshot?.(()=>({boite,t:ch.map(i=>$('#'+i).value),c:co.map(i=>$('#'+i).checked)}));
+const remet=d=>{if(!d)return;if(Array.isArray(d.boite))boite=d.boite;peindre();d.t?.forEach((v,i)=>$('#'+ch[i]).value=v);d.c?.forEach((v,i)=>$('#'+co[i]).checked=v)};
+window.claude?.hot?.ready?window.claude.hot.ready(remet):remet(window.claude?.hot?.data);
+</script>
+</body>
+</html>
