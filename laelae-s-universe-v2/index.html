@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tresses, twists et locs à Montréal | Laelae’s Universe</title>
-<meta name="claude:search" content="Site web de Laelae’s Universe, coiffeuse spécialisée en tresses, twists et locs à Montréal. Une planète 3D faite de ses vraies coiffures ouvre la page ; on y choisit un style avec son prix et sa durée, une couleur, on voit les vidéos, la formation et les règles avant de réserver. Noir, or et crème, en français et en anglais.">
+<meta name="claude:search" content="Site web de Laelae’s Universe, coiffeuse spécialisée en tresses, twists et locs à Montréal. Une mannequin de profil devant un soleil d’or, avec de longues tresses en 3D, ouvre la page ; on y choisit un style avec son prix et sa durée, une couleur, on voit les vidéos, la formation et les règles avant de réserver. Noir, or et crème, en français et en anglais.">
 <meta name="description" content="Knotless, French curls, cornrows, locs et twists à Montréal. 32 services avec prix et durée, réservation en ligne avec dépôt de 20 $. En français et en anglais.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C0906">
@@ -63,13 +63,17 @@
     <div class="aa-t">
       <h2 class="titre" data-en="Before. After.">Avant. Après.</h2>
       <p data-en="Same client, same chair. Between the two: Laeticia’s hands and island twists.">Même cliente, même chaise. Entre les deux&nbsp;: les mains de Laeticia et des island twists.</p>
-      <p class="aa-a" data-en="Slide the bar.">Glisse la barre.</p>
+      <dl class="aa-f">
+        <div><dt data-en="Twists">Twists</dt><dd data-en="$65 to $85">65 à 85&nbsp;$</dd></div>
+        <div><dt data-en="On the chair">Sur la chaise</dt><dd data-en="3h30 to 6h">3&nbsp;h&nbsp;30 à 6&nbsp;h</dd></div>
+      </dl>
+      <p class="actions"><a class="btn btn-n" href="#styles" data-en="Pick my style">Choisir mon style</a></p>
     </div>
-    <div class="aa-p" id="aaP"><img src="img/apres.webp" alt="Après : longs island twists aux bouts bouclés, la cliente sourit" width="1050" height="1400" loading="lazy"><div class="aa-v" id="aaV"><img src="img/avant.webp" alt="Avant : cheveux naturels attachés en deux" width="1050" height="1400" loading="lazy"></div><span class="aa-l g" data-en="Before">Avant</span><span class="aa-l d" data-en="After">Après</span><i class="aa-b" id="aaB"></i><input type="range" id="aaR" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+    <div class="aa-p" id="aaP"><img class="aa-ap" src="img/apres.webp" alt="Après : longs island twists aux bouts bouclés, la cliente sourit et Laeticia rit derrière elle" width="1050" height="1400" loading="lazy"><img class="aa-av" src="img/avant.webp" alt="Avant : la même cliente, cheveux naturels attachés en deux" width="1050" height="1400" loading="lazy"><i class="aa-b" id="aaB"></i><span class="aa-l g" data-en="Before">Avant</span><span class="aa-l d" data-en="After">Après</span><input type="range" id="aaR" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
   </section>
 
   <section class="styles horizon" id="styles">
-    <div class="vitrine"><div class="vit-p" id="vitP"></div><div class="vit-l" id="vitL"></div></div>
+    <div class="vitrine"><div class="vit-p" id="vitP"></div><p class="vit-n" id="vitN" aria-live="polite"></p></div>
     <div class="styles-t">
       <h2 class="titre" data-en="Pick your style">Choisis ton style</h2>
       <div class="cats" id="cats" role="tablist" aria-label="Catégories"></div>
@@ -84,7 +88,7 @@
     <div class="raies-l" id="raiesL" role="tablist" aria-label="Raies"></div>
     <p data-en="Clean parts, without a ton of gel. Real heads, done by Laeticia.">Des raies nettes, sans une tonne de gel. De vraies têtes, faites par Laeticia.</p>
   </div>
-  <div class="raies-p" id="raiesP"></div>
+  <div class="raies-p" id="raiesP"><canvas id="toileR" aria-hidden="true"></canvas></div>
 </section>
 
 <section class="compose horizon" id="compose">
@@ -103,9 +107,15 @@
 </section>
 
 <section class="porto horizon" id="portfolio">
-  <h2 class="titre" data-en="It all comes from her hands.">Tout sort de ses mains.</h2>
-  <div class="bande" data-sens="-1"></div>
-  <div class="bande" data-sens="1"></div>
+  <div class="porto-e" id="portoE">
+    <h2 class="titre" data-en="It all comes from her hands.">Tout sort de ses mains.</h2>
+    <div class="scene" id="scene"></div>
+    <div class="porto-t">
+      <div class="porto-n" id="portoN" aria-live="polite"></div>
+      <a class="btn btn-or" href="https://laelaesuniverse.as.me" target="_blank" rel="noopener" data-en="Book this style">Réserver ce style</a>
+    </div>
+    <div class="porto-l" id="portoL" role="tablist" aria-label="Portfolio"></div>
+  </div>
 </section>
 
 <section class="visage" id="laeticia">

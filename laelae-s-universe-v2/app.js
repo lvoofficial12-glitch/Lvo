@@ -25,8 +25,8 @@ function appliquerLangue(premier) {
   document.documentElement.lang = lang;
   $('#langue').textContent = lang === 'fr' ? 'EN' : 'FR'; $('#langue').setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
   const m = $('.mega'); m.setAttribute('aria-label', lang === 'fr' ? 'Masterclass de tressage, un à un' : '1-on-1 braid masterclass');
-  dessinerCats(); dessinerListe(false); vitrine(true); dessinerRaies(); dessinerCompose(); dessinerJours(); dessinerMenu();
-  if (!premier) { titres(); citation(); ScrollTrigger.refresh(); }
+  dessinerCats(); dessinerListe(false); vitrine(true); dessinerRaies(); dessinerPorto(); dessinerCompose(); dessinerJours(); dessinerMenu();
+  if (!premier) { titres(); citation(); ScrollTrigger.sort(); ScrollTrigger.refresh(); }
 }
 $('#langue').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lae-langue', lang); } catch (e) { } appliquerLangue(); });
 
@@ -53,71 +53,86 @@ function dessinerCats() {
 }
 function dessinerListe(anime = true) {
   liste.innerHTML = '';
-  LAE.services[cat].l.forEach(([fr, en, d, p]) => {
+  LAE.services[cat].l.forEach(([fr, en, d, p], i) => {
     const a = document.createElement('a'); a.href = 'https://laelaesuniverse.as.me'; a.target = '_blank'; a.rel = 'noopener';
-    const n = document.createElement('span'), e = document.createElement('em'), b = document.createElement('b');
-    n.textContent = lang === 'fr' ? fr : en; e.textContent = d; b.textContent = lang === 'fr' ? p + '\u00a0$' : '$' + p; a.append(n, e, b); liste.append(a);
+    const v = new Image(128, 128), n = document.createElement('span'), e = document.createElement('em'), b = document.createElement('b');
+    n.textContent = lang === 'fr' ? fr : en; e.textContent = d; b.textContent = lang === 'fr' ? p + '\u00a0$' : '$' + p; v.src = `img/s/${LAE.photos[cat][i][0]}-p.webp`; v.alt = ''; v.loading = 'lazy'; a.append(v, n, e, b); if (matchMedia('(hover:hover)').matches) a.addEventListener('pointerenter', () => { vitFige = true; montrerVit(i); }); a.addEventListener('focus', () => { vitFige = true; montrerVit(i); }); liste.append(a);
   });
   if (anime) gsap.fromTo(liste.children, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, stagger: .045, ease: 'power3.out', clearProps: 'transform,opacity' });
 }
 function choisirCat(k) {
   if (k === cat && liste.children.length) return; cat = k;
   $$('#cats button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === k)));
-  dessinerListe(); vitrine(); if (MOBILE) ScrollTrigger.refresh();
+  vitFige = false; dessinerListe(); vitrine(); if (MOBILE) ScrollTrigger.refresh();
 }
 
-/* ——— vitrine : les vraies photos de la catégorie choisie ——— */
-const CEL = LAE.cats.map((c, i) => ({ c, i })).filter(x => ![0, 1].includes(x.i)), fichier = i => `img/g/${String(i).padStart(2, '0')}.webp`;
-let vitI = 0, vitAuto = null, vitZ = 1, vitVu = false; const vitP = $('#vitP'), vitL = $('#vitL'), vitC = () => CEL.filter(x => x.c === cat);
-function vitrine(premier) {
-  vitL.innerHTML = ''; vitC().forEach((x, k) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; b.setAttribute('aria-label', (lang === 'fr' ? 'Photo ' : 'Photo ') + (k + 1)); im.src = fichier(x.i); im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => { montrerVit(k); relanceVit(); }); vitL.append(b); });
-  montrerVit(0, premier); relanceVit();
-}
+/* ——— vitrine : la photo du service survolé ; sinon elles défilent, et la ligne s'allume ——— */
+let vitI = -1, vitAuto = null, vitZ = 1, vitVu = false, vitFige = false; const vitP = $('#vitP'), vitN = $('#vitN'), fichier = k => `img/s/${k}.webp`, legende = x => (x[3] ? '' : lang === 'fr' ? 'Style proche : ' : 'Similar style: ') + x[lang === 'fr' ? 1 : 2];
+function vitrine(premier) { vitI = -1; montrerVit(0, premier); relanceVit(); }
 function montrerVit(k, sec) {
-  const L = vitC(); vitI = (k + L.length) % L.length; $$('button', vitL).forEach((b, i) => b.setAttribute('aria-current', String(i === vitI)));
-  const im = new Image(); im.src = fichier(L[vitI].i); im.alt = lang === 'fr' ? `${txt(LAE.services[cat])}, par Laeticia` : `${txt(LAE.services[cat])}, by Laeticia`; im.style.zIndex = ++vitZ; vitP.append(im);
-  if (!sec) { gsap.fromTo(im, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut' }); gsap.fromTo(im, { scale: 1.15 }, { scale: 1, duration: 1.3, ease: 'power3.out' }); }
-  setTimeout(() => { while (vitP.children.length > 2) vitP.firstElementChild.remove(); }, 1000);
+  const L = LAE.photos[cat]; k = (k + L.length) % L.length; if (k === vitI) return; const avant = vitI, meme = L[avant] && L[avant][0] === L[k][0]; vitI = k;
+  [...liste.children].forEach((a, i) => a.classList.toggle('vue', i === k)); vitN.textContent = legende(L[k]); if (meme) return;
+  const im = new Image(1000, 1250), haut = k > avant; im.src = fichier(L[k][0]); im.alt = legende(L[k]) + (lang === 'fr' ? ', par Laeticia' : ', by Laeticia'); im.style.zIndex = ++vitZ; const anc = vitP.lastElementChild; vitP.append(im);
+  if (sec) return; const jouer = () => { const s = haut ? 1 : -1; gsap.fromTo(im, { clipPath: haut ? 'inset(100% 0 0% 0)' : 'inset(0% 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .75, ease: 'power4.inOut' }); gsap.fromTo(im, { scale: 1.22, yPercent: 14 * s }, { scale: 1, yPercent: 0, duration: 1.05, ease: 'power3.out' }); if (anc) gsap.to(anc, { yPercent: -12 * s, duration: .75, ease: 'power4.inOut' }); gsap.fromTo(vitN, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, delay: .25, overwrite: true }); };
+  im.style.clipPath = 'inset(100% 0 0 0)'; (im.decode ? im.decode().catch(() => { }) : Promise.resolve()).then(jouer);
+  setTimeout(() => { while (vitP.children.length > 2) vitP.firstElementChild.remove(); }, 1600);
 }
-function relanceVit() { clearInterval(vitAuto); if (!CALME) vitAuto = setInterval(() => { if (vitVu && vitC().length > 1) montrerVit(vitI + 1); }, 3400); }
-vitP.addEventListener('click', () => ouvrirLoupe(vitC()[vitI].i)); new IntersectionObserver(e => { vitVu = e[0].isIntersecting; }).observe(vitP);
+function relanceVit() { clearInterval(vitAuto); if (!CALME) vitAuto = setInterval(() => { if (vitVu && !vitFige && LAE.photos[cat].length > 1) montrerVit(vitI + 1); }, 2800); }
+vitP.addEventListener('click', () => ouvrirLoupe(vitI)); new IntersectionObserver(e => { vitVu = e[0].isIntersecting; }).observe(vitP); Object.values(LAE.photos).slice(0, 1).flat().forEach(x => { const p = () => { new Image().src = fichier(x[0]); }; 'requestIdleCallback' in window ? requestIdleCallback(p, { timeout: 6000 }) : setTimeout(p, 3000); });
 
 /* ——— avant / après ——— */
-const aaP = $('#aaP'), aaR = $('#aaR'), aaX = { v: 50 }; let aaT = null; const aaPose = () => { aaP.style.setProperty('--x', aaX.v + '%'); aaR.value = aaX.v; };
+const aaP = $('#aaP'), aaR = $('#aaR'), aaX = { v: 50 }; let aaT = null; const aaPose = () => { aaP.style.setProperty('--x', aaX.v + '%'); aaP.style.setProperty('--og', bornes((aaX.v - 24) / 8)); aaP.style.setProperty('--od', bornes((76 - aaX.v) / 8)); aaR.value = aaX.v; };
 const aaVa = (v, d = .35) => { aaT?.kill(); aaT = gsap.to(aaX, { v: bornes(v, 0, 100), duration: d, ease: 'power3.out', onUpdate: aaPose }); };
 aaR.addEventListener('input', () => { const v = +aaR.value; aaVa(v, .18); }); aaP.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const f = aaP.getBoundingClientRect(); aaVa((e.clientX - f.left) / f.width * 100); });
 
-/* ——— portfolio : deux rangées en sens inverse, on peut les tirer ——— */
-const BANDES = $$('.bande').map((el, r) => {
-  const L = CEL.filter((x, k) => k % 2 === r).map(x => ({ i: x.i })), V = r ? ['homme'] : ['bourgogne', 'blond']; V.forEach((v, k) => L.splice(3 + k * 7, 0, { v }));
-  const un = () => L.forEach(x => { const f = document.createElement('figure'); if (x.v) { const v = document.createElement('video'); v.src = `vid/${x.v}.mp4`; v.poster = `vid/${x.v}.jpg`; v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; f.append(v); } else { const im = new Image(); im.src = fichier(x.i); im.loading = 'lazy'; im.alt = ''; im.width = 656; im.height = 820; f.append(im); f._i = x.i; } el.append(f); });
-  un(); un(); $$('figure', el).slice(L.length).forEach(f => f.setAttribute('aria-hidden', 'true'));
-  const b = { el, sens: +el.dataset.sens, x: 0, v: 0, n: L.length, prise: null };
-  el.addEventListener('pointerdown', e => { if (e.button) return; b.prise = { x: e.clientX, d: 0, f: e.target.closest('figure') }; el.classList.add('prise'); });
-  addEventListener('pointermove', e => { if (!b.prise) return; const d = e.clientX - b.prise.x; b.prise.x = e.clientX; b.prise.d += Math.abs(d); b.x += d; b.v = d * 60; });
-  const fin = e => { if (!b.prise) return; const p = b.prise; b.prise = null; el.classList.remove('prise'); if (e.type === 'pointerup' && p.d < 7 && p.f && p.f._i != null) ouvrirLoupe(p.f._i); }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin); return b;
+/* ——— portfolio : une coiffure à la fois sort d'un soleil ; on avance en défilant, en glissant ou en cliquant ——— */
+const porto = $('#portfolio'), portoE = $('#portoE'), scene = $('#scene'), portoN = $('#portoN'), portoL = $('#portoL'), NL = LAE.looks.length; let pST = null, pX = 0, pC = -1, pMx = 0, pMy = 0, pVu = false;
+const LOOKS = LAE.looks.map((x, i) => {
+  const f = document.createElement('figure'), o = document.createElement('i'), c = document.createElement('div'), im = new Image(); f.className = 'look'; o.className = 'astre'; c.className = 'corps'; im.src = `img/p/${x.id}.webp`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; im.style.width = `calc(var(--D)*${x.w})`; im.style.top = `calc(var(--D)*${(.3 - x.h).toFixed(3)})`; im.style.left = `calc(50% + var(--D)*${x.x})`; im.style.aspectRatio = x.r;
+  c.append(im); f.append(o, c); scene.append(f); f.addEventListener('click', () => { if (!pGl.d && i !== pC) allerLook(i); }); return { f, o, c, im };
 });
-{ let vu = false, yB = scrollY; new IntersectionObserver(e => { vu = e[0].isIntersecting; }, { rootMargin: '20%' }).observe($('#portfolio'));
-  gsap.ticker.add((t, dms) => { const dy = scrollY - yB; yB = scrollY; if (!vu) return; const dt = Math.min(.05, dms / 1000); BANDES.forEach(b => { const w = b.el.children[b.n].offsetLeft - b.el.children[0].offsetLeft; if (!b.prise) { b.v *= Math.pow(.05, dt); b.x += b.v * dt + b.sens * ((CALME ? 0 : 34 * dt) + Math.abs(dy) * .30 * (CALME ? 1.6 : 1)); } b.x = -(((-b.x % w) + w) % w); b.el.style.transform = `translate3d(${b.x}px,0,0)`; }); }); }
+function allerLook(i) { i = Math.max(0, Math.min(NL - 1, i)); if (!pST) return; const y = pST.start + (pST.end - pST.start) * (i / (NL - 1)); lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); }
+function dessinerPorto() {
+  LOOKS.forEach((l, i) => { l.im.alt = lang === 'fr' ? `${LAE.looks[i].fr}, coiffure de Laeticia` : `${LAE.looks[i].en}, hairstyle by Laeticia`; });
+  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(120, 120); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
+  nomLook(Math.max(0, pC), true);
+}
+function nomLook(i, sec) {
+  const x = LAE.looks[i], anc = portoN.lastElementChild, d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), s = document.createElement('span'), t = document.createElement('span'); s.textContent = txt(x); t.textContent = x.d[lang]; h.append(s); p.append(t); d.append(h, p);
+  if (sec) { portoN.innerHTML = ''; portoN.append(d); return; }
+  const h2 = i > pC ? 1 : -1; [...portoN.children].slice(0, -1).forEach(e => e.remove()); portoN.append(d); if (anc) { anc.setAttribute('aria-hidden', 'true'); gsap.to(anc.querySelectorAll('span'), { yPercent: -115 * h2, duration: .5, ease: 'power3.in', overwrite: true, onComplete: () => anc.remove() }); }
+  gsap.fromTo([s, t], { yPercent: 115 * h2 }, { yPercent: 0, duration: .85, delay: .28, stagger: .07, ease: 'power4.out' });
+}
+const pGl = { x: null, d: 0 }; scene.addEventListener('pointerdown', e => { if (e.button) return; pGl.x = e.clientX; pGl.d = 0; }); addEventListener('pointerup', e => { if (pGl.x === null) return; const d = e.clientX - pGl.x; pGl.x = null; if (Math.abs(d) > 45) { pGl.d = 1; allerLook(pC + (d < 0 ? 1 : -1)); setTimeout(() => { pGl.d = 0; }, 60); } }); addEventListener('pointercancel', () => { pGl.x = null; });
+portoE.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pMx = e.clientX / innerWidth - .5; pMy = e.clientY / innerHeight - .5; }); new IntersectionObserver(e => { pVu = e[0].isIntersecting; }, { rootMargin: '10%' }).observe(porto);
+let pMX = 0, pMY = 0; gsap.ticker.add((t, dms) => {
+  if (!pVu || !pST) return; const dt = Math.min(.05, dms / 1000), brut = bornes((scrollY - pST.start) / (pST.end - pST.start)) * (NL - 1), k = Math.floor(brut), f = brut - k, but = k + doux(bornes((f - .14) / .72)); pX += (but - pX) * Math.min(1, dt * 7); if (Math.abs(but - pX) < .0004) pX = but; pMX += (pMx - pMX) * Math.min(1, dt * 4); pMY += (pMy - pMY) * Math.min(1, dt * 4);
+  const c = Math.round(pX); if (c !== pC) { const p = pC; if (p >= 0) { nomLook(c); } pC = c; $$('button', portoL).forEach((b, i) => b.setAttribute('aria-selected', String(i === c))); if (MOBILE) { const b = portoL.children[c]; if (b) portoL.scrollTo({ left: b.offsetLeft - portoL.clientWidth / 2 + 28, behavior: 'smooth' }); } }
+  const D = scene.clientHeight, vw = innerWidth, dr = MOBILE ? vw * .74 : Math.max(D * .72, vw * .25), ga = MOBILE ? vw * .95 : vw * .52;
+  LOOKS.forEach((l, i) => {
+    const d = i - pX, a = Math.abs(d), vis = d < 1 ? d > -1.02 : d < 2.35; l.f.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    const s = d > 0 ? Math.max(.34, 1 - .44 * Math.min(1, d) - .12 * Math.max(0, d - 1)) : 1 + .10 * a, x = d > 0 ? dr * Math.min(1, d) + dr * .62 * Math.max(0, d - 1) : -ga * a, y = d > 0 ? D * .05 * Math.min(1, d) : 0, ry = d > 0 ? -34 * Math.min(1, d) : 46 * a, op = d > 0 ? bornes(2.35 - d) : bornes(1 - a * 1.7), pres = 1 - bornes(a);
+    l.f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-a * 60).toFixed(1)}px) rotateY(${(ry + pMX * 9 * pres).toFixed(2)}deg) rotateX(${(-pMY * 6 * pres).toFixed(2)}deg) scale(${s.toFixed(4)})`; l.f.style.opacity = op.toFixed(3); l.f.style.zIndex = String(20 - Math.round(a * 4));
+    l.im.style.transform = `translate3d(calc(-50% + ${(d * D * (d > 0 ? .10 : .16) - pMX * 16 * pres).toFixed(1)}px),${(bornes(a) * D * .05 - pMY * 10 * pres).toFixed(1)}px,0) scale(${(1.045 - .045 * bornes(a)).toFixed(4)})`; l.f.style.setProperty('--ombre', (.62 * bornes(a)).toFixed(3));
+  });
+});
 
-/* ——— raies : une tête à la fois, les vraies raies se tracent en or ——— */
-let raie = 0, raieAuto = 0, raieZ = 1; const raiesP = $('#raiesP'), SVGNS = 'http://www.w3.org/2000/svg';
-const raieF = LAE.raies.map((x, i) => {
-  const f = document.createElement('figure'), im = new Image(), sv = document.createElementNS(SVGNS, 'svg'); im.src = `img/raies/${x.id}.webp`; im.loading = 'lazy'; im.width = 1120; im.height = 1400; sv.setAttribute('viewBox', '0 0 1120 1400'); sv.setAttribute('aria-hidden', 'true');
-  ['g1', 'g2', 'g3'].forEach(c => x.t.forEach(d => { const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('class', c); sv.append(p); }));
-  f.append(im, sv); raiesP.append(f); if (!i) f.style.clipPath = 'inset(0% 0 0 0)'; return f;
-});
-function tracer(i, d = .25) { const f = raieF[i], n = LAE.raies[i].t.length; ['g1', 'g2', 'g3'].forEach(c => gsap.fromTo($$('.' + c, f), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .9, delay: d, stagger: Math.min(.12, 1.1 / n), ease: 'power2.inOut', overwrite: true })); }
+/* ——— raies : la photo passe derrière un verre cannelé, comme des mèches ——— */
+let raie = 0, raieAuto = 0, raieT = null, RG = null, raieDe = 0; const raiesP = $('#raiesP'), toileR = $('#toileR');
+const raieF = LAE.raies.map((x, i) => { const im = new Image(1120, 1400); im.src = `img/raies/${x.id}.webp`; im.loading = 'lazy'; im.style.visibility = i ? 'hidden' : 'visible'; raiesP.insertBefore(im, toileR); return im; });
 function dessinerRaies() {
   const l = $('#raiesL'); l.innerHTML = '';
   LAE.raies.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.role = 'tab'; b.textContent = txt(x); b.setAttribute('aria-selected', String(i === raie)); const f = () => { raieAuto = null; choisirRaie(i); }; b.addEventListener('click', f); if (matchMedia('(hover:hover)').matches) { let t; b.addEventListener('pointerenter', () => { t = setTimeout(f, 110); }); b.addEventListener('pointerleave', () => clearTimeout(t)); } l.append(b); });
-  raieF.forEach((f, i) => { $('img', f).alt = lang === 'fr' ? `Coiffure de Laeticia, raies ${LAE.raies[i].dansFr}` : `Hairstyle by Laeticia, ${LAE.raies[i].dansEn}`; });
+  raieF.forEach((im, i) => { im.alt = lang === 'fr' ? `Coiffure de Laeticia, raies ${LAE.raies[i].dansFr}` : `Hairstyle by Laeticia, ${LAE.raies[i].dansEn}`; });
 }
 function choisirRaie(i) {
-  if (i === raie) return; raie = i; const f = raieF[i], b = $$('#raiesL button'); b.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
-  if (MOBILE) $('#raiesL').scrollTo({ left: b[i].offsetLeft - 20, behavior: 'smooth' });
-  f.style.zIndex = ++raieZ; gsap.fromTo(f, { clipPath: 'inset(100% 0 0% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .85, ease: 'power3.inOut', overwrite: true }); gsap.fromTo($('img', f), { scale: 1.16 }, { scale: 1, duration: 1.2, ease: 'power3.out', overwrite: true }); tracer(i, .5); dessinerTotal();
+  if (i === raie) return; const de = raieT ? raieDe : raie; raie = i; const b = $$('#raiesL button'); b.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
+  if (MOBILE) $('#raiesL').scrollTo({ left: b[i].offsetLeft - 20, behavior: 'smooth' }); dessinerTotal();
+  if (raieT) { raieT.kill(); } const poser = () => { raieF.forEach((im, k) => { im.style.visibility = k === raie ? 'visible' : 'hidden'; }); toileR.style.visibility = 'hidden'; raieDe = raie; raieT = null; };
+  const A = raieF[de], B = raieF[i], ok = RG && A.naturalWidth && B.naturalWidth; if (!ok || de === i) { poser(); if (!ok) gsap.fromTo(B, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', clearProps: 'clipPath' }); return; }
+  raieDe = de; const p = { v: 0 }, g = i > de ? .5 + Math.random() * .5 : Math.random() * .5; try { RG.rendre(A, B, 0, g); } catch (e) { RG = null; poser(); return; } toileR.style.visibility = 'visible'; raieT = gsap.to(p, { v: 1, duration: 1.7, ease: 'power1.inOut', onUpdate: () => RG.rendre(A, B, p.v, g), onComplete: poser });
 }
+{ const o = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; o.disconnect(); raieF.forEach(im => { im.loading = 'eager'; }); import('./lib/raies.js').then(({ creerRaies }) => { RG = creerRaies(toileR, .8); raieF.forEach(im => { im.complete ? RG.preparer(im) : im.addEventListener('load', () => RG && RG.preparer(im)); }); }).catch(e => { console.error('raies', e); RG = null; }); }, { rootMargin: '120% 0%' }); o.observe(raiesP); }
 
 /* ——— compose ta coiffure ——— */
 const TA = [['petites', 'Petites', 'Small'], ['moyennes', 'Moyennes', 'Medium'], ['grosses', 'Grosses', 'Large'], ['jumbo', 'Jumbo', 'Jumbo']], LO = [['epaules', 'Épaules', 'Shoulders'], ['dos', 'Mi-dos', 'Mid-back'], ['taille', 'Taille', 'Waist'], ['tres', 'Très longues', 'Extra long']], BO = [['droits', 'Droits', 'Straight'], ['boucles', 'French curls', 'French curls']];
@@ -213,12 +228,12 @@ function dessinerJours() {
   $('#etat').textContent = now ? (lang === 'fr' ? `En rendez-vous en ce moment, jusqu’à ${h2(now.a)}.` : `With clients right now, until ${h2(now.a)}.`) : (lang === 'fr' ? `Prochaine journée : ${next.fr.toLowerCase()}, dès ${h2(next.de)}.` : `Next day: ${next.en}, from ${h2(next.de)}.`);
 }
 
-/* ——— accueil : profil, soleil et tresses ; la même scène revient à la fin ——— */
+/* ——— accueil : la mannequin, le soleil et ses tresses ; à la fin, la femme sculptée ——— */
 const secH = $('#hero'), toileH = $('#toileH'), toile = $('#univers'), finale = $('#finale'), zoneFin = $('#toileFin'), heroT = $('#heroT');
-let U = null, enFinale = false, entree = { v: 0 }, aube = { v: 0 }, sourisX = 0, sourisH = null, ventH = 0;
-addEventListener('pointermove', e => { sourisX = e.clientX; if (e.pointerType !== 'mouse') return; const f = toile.getBoundingClientRect(); sourisH = e.target.closest('#hero,#finale') ? [e.clientX - f.left, e.clientY - f.top] : null; }, { passive: true });
+let U = null, Fi = null, entree = { v: 0 }, aube = { v: 0 }, sourisX = 0, sourisH = null, ventH = 0;
+addEventListener('pointermove', e => { sourisX = e.clientX; if (e.pointerType !== 'mouse') return; const f = toile.getBoundingClientRect(); sourisH = e.target.closest('#hero') ? [e.clientX - f.left, e.clientY - f.top] : null; }, { passive: true });
 async function accueil() {
-  try { const { creerHeros } = await import('./lib/heros.js'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
   catch (e) { console.error('3D', e); U = null; document.documentElement.classList.add('plat-h'); return; }
   const mesure = () => { const c = toile.parentElement; U.taille(c.clientWidth, c.clientHeight); }; mesure(); addEventListener('resize', mesure); U.mesure = mesure;
   gsap.to(entree, { v: 1, duration: CALME ? 1.4 : 4.2, ease: CALME ? 'power1.out' : 'power1.inOut' });
@@ -227,23 +242,35 @@ async function accueil() {
     const now = performance.now(), dt = Math.min(.05, (now - tp) / 1000); tp = now; const dy = scrollY - yp; yp = scrollY; ventH += (bornes(dy * -.012, -.5, .5) - ventH) * Math.min(1, dt * 3);
     const f = toile.parentElement.getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
     const { W, H } = U.S, tps = CALME ? scrollY * .006 + sourisX * .002 + 3 : now / 1000, mx = sourisH ? sourisH[0] / W - .5 : 0, my = sourisH ? sourisH[1] / H - .5 : 0;
-    if (enFinale) {
-      const bas = $('.finale-t').getBoundingClientRect().bottom - f.top, p = bornes((innerHeight - f.top) / (innerHeight * .95)), e = MOBILE ? Math.min(W * .40, H * .25) : Math.min(H * .36, W * .25); aube.v += (p - aube.v) * Math.min(1, dt * 3);
-      U.rendre(tps, dt, { cx: W * (MOBILE ? .42 : .47) - mx * 14, cy: Math.max(bas + e * 1.22, H * .62) - my * 10, ech: e, p: aube.v, vent: ventH - .62, souris: sourisH, sol: [mx * .06, -my * .05] });
-    } else {
-      const d = bornes(-f.top / H), bT = MOBILE ? $('.quoi').getBoundingClientRect().bottom - f.top + 12 : 0, e = MOBILE ? Math.min(W * .345, (H - bT - 40) / 2.0) : Math.min(H * .392, W * (W < 1200 ? .222 : .245));
-      U.rendre(tps, dt, { cx: W * (MOBILE ? .44 : W < 1200 ? .765 : .73) - mx * 18, cy: (MOBILE ? bT + e * 1.14 : H * .595) - my * 12 + d * H * .16, ech: e * (1 + d * .16), p: entree.v, vent: ventH, souris: sourisH, sol: [mx * .08, -my * .06 - d * .25], defil: scrollY / innerHeight });
+    {
+      const d = bornes(-f.top / H), bT = MOBILE ? $('.quoi').getBoundingClientRect().bottom - f.top + 12 : 0, e = MOBILE ? Math.min(W * .285, (H - bT - 40) / 2.0) : Math.min(H * .305, W * (W < 1200 ? .150 : .168));
+      U.rendre(tps, dt, { cx: W * (MOBILE ? .37 : W < 1200 ? .63 : .615) - mx * 18, cy: (MOBILE ? bT + e * 1.30 + 10 : H * .53) - my * 12 + d * H * .16, ech: e * (1 + d * .16), p: entree.v, vent: ventH, souris: sourisH, sol: [mx * .08, -my * .06 - d * .25], defil: scrollY / innerHeight });
     }
   });
 }
-function versFinale(o) { if (!U || o === enFinale) return; enFinale = o; aube.v = 0; (o ? zoneFin : toileH).append(toile); U.mesure(); }
+async function scenesFin() { // la femme sculptée de la fin : préparée seulement quand on approche
+  const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); zoneFin.append(c);
+  try { const { creerHeros } = await import('./lib/heros.js'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
+  catch (e) { console.error('3D fin', e); Fi = null; c.remove(); finale.classList.add('plat'); return; }
+  const mes = () => Fi.taille(zoneFin.clientWidth, zoneFin.clientHeight); mes(); addEventListener('resize', mes);
+  let tp = performance.now(), yp = scrollY, vent = 0;
+  gsap.ticker.add(() => {
+    const now = performance.now(), dt = Math.min(.05, (now - tp) / 1000); tp = now; const dy = scrollY - yp; yp = scrollY; vent += (bornes(dy * -.012, -.5, .5) - vent) * Math.min(1, dt * 3);
+    const f = zoneFin.getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
+    const { W, H } = Fi.S, tps = CALME ? scrollY * .006 + sourisX * .002 + 3 : now / 1000, s = sourisF, mx = s ? s[0] / W - .5 : 0, my = s ? s[1] / H - .5 : 0;
+    const bas = $('.finale-t').getBoundingClientRect().bottom - f.top, p = bornes((innerHeight - f.top) / (innerHeight * .95)), e = MOBILE ? Math.min(W * .40, H * .25) : Math.min(H * .36, W * .25); aube.v += (p - aube.v) * Math.min(1, dt * 3);
+    Fi.rendre(tps, dt, { cx: W * (MOBILE ? .42 : .47) - mx * 14, cy: Math.max(bas + e * 1.22, H * .62) - my * 10, ech: e, p: aube.v, vent: vent - .62, souris: s, sol: [mx * .06, -my * .05] });
+  });
+}
+let sourisF = null; finale.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const f = zoneFin.getBoundingClientRect(); sourisF = [e.clientX - f.left, e.clientY - f.top]; }); finale.addEventListener('pointerleave', () => { sourisF = null; });
+{ const o = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { o.disconnect(); scenesFin(); } }, { rootMargin: '160% 0%' }); o.observe(finale); }
 
 /* ——— la grande tresse se tresse au défilement ——— */
 let G = null, gVu = false, gF = 0, gS = 0; const secM = $('#manif'), toileT = $('#toileTr');
 
 /* ——— loupe ——— */
 const loupe = $('#loupe'); let li = 0;
-function montrer(i) { li = (i + LAE.cats.length) % LAE.cats.length; const im = $('img', loupe); im.src = `img/g/${String(li).padStart(2, '0')}.webp`; im.alt = 'Coiffure réalisée par Laeticia'; $('p', loupe).textContent = txt(LAE.services[LAE.cats[li]]); }
+function montrer(i) { const L = LAE.photos[cat]; li = (i + L.length) % L.length; const im = $('img', loupe); im.src = fichier(L[li][0]); im.alt = legende(L[li]); $('p', loupe).textContent = legende(L[li]); }
 function ouvrirLoupe(i) { montrer(i); loupe.showModal(); lenis?.stop(); gsap.fromTo($('img', loupe), { scale: .8, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: 'power3.out' }); }
 $('.av', loupe).onclick = () => montrer(li - 1); $('.ap', loupe).onclick = () => montrer(li + 1);
 loupe.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') montrer(li - 1); if (e.key === 'ArrowRight') montrer(li + 1); });
@@ -265,18 +292,18 @@ function citation() { citT?.scrollTrigger?.kill(); citT?.kill(); const s = new S
 function scenes() {
   // signature qui s'écrit
   gsap.fromTo('.signe span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: '.signe', start: 'top 84%' } });
-  // raies : la première se trace à l'arrivée, puis elles défilent tant qu'on n'a rien touché
-  ScrollTrigger.create({ trigger: raiesP, start: 'top 70%', once: true, onEnter: () => tracer(raie, .1) });
-  gsap.fromTo(raiesP, { y: 90, rotate: 3 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '#raies', start: 'top 90%', end: 'top 10%', scrub: .5 } });
+  // raies : elles défilent tant qu'on n'a rien touché
+  gsap.fromTo('#raiesP img', { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#raies', start: 'top 90%', end: 'top top', scrub: .5 } });
   let minR = null; ScrollTrigger.create({ trigger: '#raies', start: 'top 35%', end: 'bottom 45%', onToggle: t => { clearInterval(minR); if (t.isActive && raieAuto !== null && !CALME) minR = setInterval(() => { if (raieAuto === null) return clearInterval(minR); choisirRaie((raie + 1) % LAE.raies.length); }, 4200); } });
   // composeur : montre deux ou trois coiffures tant qu'on n'a rien touché
   const demo = [['c', 2], ['j', 1], ['c', 3], ['b', 1], ['c', 7], ['b', 0], ['c', 1], ['j', 2], ['t', 0], ['c', 0], ['j', 0], ['t', 1]]; let kD = 0, minK = null; ScrollTrigger.create({ trigger: '#compose', start: 'top 30%', end: 'bottom 50%', onToggle: t => { clearInterval(minK); if (t.isActive && compAuto !== null && !CALME) minK = setInterval(() => { if (compAuto === null) return clearInterval(minK); const [a, v] = demo[kD++ % demo.length]; choisirK(a, v); }, 3600); } });
+  pST = ScrollTrigger.create({ trigger: porto, start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOBILE ? .30 : .36) * (NL - 1)), pin: portoE, pinType: 'fixed', anticipatePin: 1, invalidateOnRefresh: true });
   // horizons : le haut de chaque monde est courbe, puis s'aplatit
   $$('.horizon').forEach(z => gsap.fromTo(z, { '--hz': MOBILE ? '7vh' : '13vh' }, { '--hz': '0vh', ease: 'power1.in', scrollTrigger: { trigger: z, start: 'top 70%', end: 'top 2%', scrub: true } }));
   // avant / après : la barre se promène une fois à l'arrivée
-  ScrollTrigger.create({ trigger: aaP, start: 'top 60%', once: true, onEnter: () => { aaT = gsap.timeline({ onUpdate: aaPose }).to(aaX, { v: 92, duration: .9, ease: 'power2.inOut' }).to(aaX, { v: 10, duration: 1.5, ease: 'power2.inOut' }).to(aaX, { v: 50, duration: 1, ease: 'power2.inOut' }); } });
-  gsap.fromTo(aaP, { y: 110, rotate: 3 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '#avantapres', start: 'top 90%', end: 'top 8%', scrub: .5 } });
-  gsap.from('.bande', { y: 120, opacity: 0, stagger: .14, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.bande', start: 'top 92%' } });
+  ScrollTrigger.create({ trigger: aaP, start: 'top 45%', once: true, onEnter: () => { aaT = gsap.timeline({ onUpdate: aaPose }).to(aaX, { v: 96, duration: .9, ease: 'power2.inOut' }).to(aaX, { v: 22, duration: 1.8, ease: 'power2.inOut' }).to(aaX, { v: 52, duration: 1, ease: 'power2.inOut' }); } });
+  gsap.fromTo('.aa-p img', { y: MOBILE ? 60 : 130 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '#avantapres', start: 'top 90%', end: MOBILE ? 'center 60%' : 'top -4%', scrub: .5 } });
+  gsap.from('.aa-f div', { y: 40, opacity: 0, stagger: .12, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.aa-f', start: 'top 90%' } });
   // lumière qui suit la souris (ou le défilement) sur le portrait
   const vis = $('#laeticia'), lum = (x, y) => gsap.to(vis, { '--lx': x + '%', '--ly': y + '%', duration: .8, overwrite: 'auto' });
   vis.addEventListener('pointermove', e => { const f = vis.getBoundingClientRect(); lum((e.clientX - f.left) / f.width * 100, (e.clientY - f.top) / f.height * 100); });
@@ -298,8 +325,6 @@ function scenes() {
   // horaire
   ScrollTrigger.create({ trigger: '#jours', start: 'top 84%', once: true, onEnter: () => gsap.from('.jour i', { scaleX: 0, duration: 1, stagger: .13, ease: 'power3.out' }) });
   gsap.from('.faq details', { opacity: 0, y: 40, stagger: .08, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.faq', start: 'top 76%' } });
-  // finale : la même planète revient
-  ScrollTrigger.create({ trigger: finale, start: 'top 130%', onEnter: () => versFinale(true), onLeaveBack: () => versFinale(false) });
 }
 
 /* ——— vidéos : jouent à l'écran ; en animations réduites, elles suivent le défilement ——— */
@@ -323,7 +348,7 @@ addEventListener('scroll', () => {
 /* ——— départ ——— */
 appliquerLangue(true);
 document.fonts.ready.then(() => {
-  titres(); citation(); scenes(); ScrollTrigger.refresh();
+  titres(); citation(); scenes(); ScrollTrigger.sort(); ScrollTrigger.refresh();
   const g = gsap.timeline({ defaults: { ease: 'power4.out' } });
   if (CALME) g.from('#heroT > *', { opacity: 0, duration: .6, stagger: .08 });
   else {
@@ -337,5 +362,5 @@ accueil(); scenesOr().catch(e => { console.error('3D', e); secK.classList.add('p
 addEventListener('load', () => ScrollTrigger.refresh());
 
 /* ——— #debug ——— */
-if (location.hash === '#debug') { const d = document.createElement('div'); d.id = 'debug'; document.body.append(d); const er = []; addEventListener('error', e => er.push(e.message)); setInterval(() => { d.textContent = `calme ${CALME} mobile ${MOBILE} dpr ${devicePixelRatio}\naccueil ${U ? 'ok' : 'absent'} ${entree.v.toFixed(2)} tresse ${G ? 'ok' : '-'} composeur ${K ? 'ok' : '-'} logo ${E ? 'ok' : '-'}\n${er.slice(-3).join('\n')}`; }, 300); }
-window.__LAE = { get U() { return U; }, lenis, choisirCat, entree, choisirK, choisirRaie, get K() { return K; }, get E() { return E; } };
+if (location.hash === '#debug') { const d = document.createElement('div'); d.id = 'debug'; document.body.append(d); const er = []; addEventListener('error', e => er.push(e.message)); setInterval(() => { d.textContent = `calme ${CALME} mobile ${MOBILE} dpr ${devicePixelRatio}\naccueil ${U ? 'ok' : 'absent'} ${entree.v.toFixed(2)} raies ${RG ? 'ok' : '-'} fin ${Fi ? 'ok' : '-'} tresse ${G ? 'ok' : '-'} composeur ${K ? 'ok' : '-'} logo ${E ? 'ok' : '-'}\n${er.slice(-3).join('\n')}`; }, 300); }
+window.__LAE = { get U() { return U; }, lenis, choisirCat, entree, choisirK, choisirRaie, get K() { return K; }, get E() { return E; }, allerLook, get pST() { return pST; }, get RG() { return RG; }, raieF };

@@ -12,17 +12,18 @@ void main(){vec2 p=vU*3.2;float d=length(p),a=d>.001?atan(p.y,p.x):0.;float o=ma
   gl_FragColor=vec4(col*uL,al*uL);}`;
 const FS_IMG = `precision highp float;varying vec2 vU;uniform sampler2D uT;uniform float uL;void main(){vec4 c=texture2D(uT,vU*.5+.5);gl_FragColor=vec4(c.rgb*(.12+.88*uL),c.a*smoothstep(0.,.25,uL));}`;
 const VS_BR = `attribute vec4 aU;attribute vec4 aC;varying vec4 vU;varying vec4 vC;void main(){vU=aU;vC=aC;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const FS_BR = `precision highp float;varying vec4 vU;varying vec4 vC;uniform float uNet,uL;${BRUIT}${MECHE}
+const FS_BR = `precision highp float;varying vec4 vU;varying vec4 vC;uniform float uNet,uL,uNoir;${BRUIT}${MECHE}
 // vU : u, s, graine, t 0→1 le long ; vC : teinte, lumière, bijou, largeur relative
 void main(){float g=vU.z,tt=vU.w;vec3 or1=vec3(.78,.49,.20),or2=vec3(.93,.68,.34),br=vec3(.30,.165,.085),no=vec3(.115,.075,.055);
-  vec3 col=vC.x<.42?no:(vC.x<.60?br:(vC.x<.84?or1:or2));col=mix(no,col,smoothstep(.0,.16,tt));
+  vec3 col=vC.x<.42?no:(vC.x<.60?br:(vC.x<.84?or1:or2));col=mix(no,col,smoothstep(.0,uNoir,tt));
   float bo=smoothstep(.80,.88,tt);vec4 c=meche(vU.x,vU.y,g,bo,1.,col,normalize(vec3(-.45,.45,.55)),vec3(1.,.64,.26),.55*vC.y,uNet);
   float bs=vC.z;if(bs>0.){float per=30.,k=mod(vU.y+g*30.,per)-per*.5;float id=floor((vU.y+g*30.)/per);if(h1(vec2(id,floor(g*77.)))>.45){vec4 b=bijou(vU.x,k,1.25,normalize(vec3(-.45,.45,.55)),vec3(.95,.66,.24),0.);if(b.a>.5)c=b;}}
   c.rgb*=mix(.45,1.12,vC.y)*(.10+.90*uL);gl_FragColor=vec4(c.rgb,c.a*smoothstep(0.,.02,tt)*vC.w);}`;
 const VS_PT = `attribute vec4 aP;uniform float uTime,uPx,uL;uniform vec2 uV;varying float vA;varying float vT;void main(){float z=aP.z;vec2 p=aP.xy;p.x=mod(p.x+uTime*(.004+.012*z)+uV.x*z,1.);p.y=mod(p.y+uTime*(.002+.006*z)+uV.y*z,1.);gl_Position=vec4(p*2.-1.,.99,1.);vA=(.22+.78*z)*(.55+.45*sin(uTime*(.6+aP.w)+aP.w*60.))*uL;vT=aP.w;gl_PointSize=uPx*(.9+2.6*z*z*z);}`;
 const FS_PT = `precision mediump float;varying float vA;varying float vT;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(vec3(1.,.72,.34),vec3(1.,.95,.82),vT),smoothstep(.5,.05,d)*vA*.8);}`;
 
-export function creerHeros(canvas, { mobile, calme, profil }) {
+// photo : vraie mannequin (détourée), ses tresses partent d'un anneau doré ; sinon, le profil sculpté de la finale
+export function creerHeros(canvas, { mobile, calme, profil, photo }) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }), S = { W: 1, H: 1, d: 1, casse: false };
   r.debug.onShaderError = (gl, p, v, f) => { S.casse = true; console.error(gl.getShaderInfoLog(v), gl.getShaderInfoLog(f)); };
   r.outputColorSpace = T.LinearSRGBColorSpace; r.setClearColor(0, 0);
@@ -31,7 +32,10 @@ export function creerHeros(canvas, { mobile, calme, profil }) {
   const uS = { uTime: { value: 0 }, uL: { value: 0 } };
   const soleil = new T.Mesh(new T.PlaneGeometry(6.4, 6.4), new T.ShaderMaterial({ vertexShader: VS_PLAT, fragmentShader: FS_SOLEIL, uniforms: uS, ...plat, premultipliedAlpha: true, blending: T.CustomBlending ?? 5, blendSrc: 201, blendDst: 205, blendEquation: 100 })); soleil.renderOrder = 1; tout.add(soleil);
   const tex = new T.Texture(); tex.colorSpace = T.NoColorSpace; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.anisotropy = 4;
-  const uI = { uT: { value: tex }, uL: { value: 0 } }, buste = new T.Mesh(new T.PlaneGeometry(3.5, 3.15), new T.ShaderMaterial({ vertexShader: VS_PLAT, fragmentShader: FS_IMG, uniforms: uI, ...plat })); buste.position.set(0, -.425, 0); buste.renderOrder = 3; tout.add(buste);
+  const uI = { uT: { value: tex }, uL: { value: 0 } }, buste = new T.Mesh(photo ? new T.PlaneGeometry(2, 2.8667) : new T.PlaneGeometry(3.5, 3.15), new T.ShaderMaterial({ vertexShader: VS_PLAT, fragmentShader: FS_IMG, uniforms: uI, ...plat })); buste.position.set(0, photo ? -.585 : -.425, 0); buste.renderOrder = 3; tout.add(buste);
+  const texA = new T.Texture(); texA.colorSpace = T.NoColorSpace; texA.minFilter = T.LinearMipmapLinearFilter; texA.magFilter = T.LinearFilter;
+  const ATT = [.806, .036], AXE = -11 * RAD; let anneau = null;
+  if (photo) { anneau = new T.Mesh(new T.PlaneGeometry(.212, .41), new T.ShaderMaterial({ vertexShader: VS_PLAT, fragmentShader: FS_IMG, uniforms: { uT: { value: texA }, uL: uI.uL }, ...plat })); anneau.position.set(ATT[0] + .012, ATT[1], 0); anneau.rotation.z = AXE; anneau.renderOrder = 5; tout.add(anneau); }
   // — étoiles et poussière —
   const al = graine(31), NP = mobile ? 260 : 620, aP = new Float32Array(NP * 4); for (let i = 0; i < NP * 4; i++) aP[i] = al();
   const gp = new T.BufferGeometry(); gp.setAttribute('position', new T.BufferAttribute(new Float32Array(NP * 3), 3)); gp.setAttribute('aP', new T.BufferAttribute(aP, 4)); const uP = { uTime: uS.uTime, uPx: { value: 1 }, uL: { value: 1 }, uV: { value: new T.Vector2() } };
@@ -39,7 +43,11 @@ export function creerHeros(canvas, { mobile, calme, profil }) {
   // — tresses : elles partent du front, suivent le crâne, puis flottent —
   const B = [], NB = mobile ? 34 : 58, cx = .02, cy = .10;
   const crane = (a, k) => [cx + Math.cos(a) * .515 * k, cy + Math.sin(a) * .655 * k]; // a en radians, k<1 vers l'intérieur
-  for (let i = 0; i < NB; i++) {
+  if (photo) { const NQ = mobile ? 52 : 96, c = Math.cos(AXE), z = Math.sin(AXE); for (let i = 0; i < NQ; i++) {
+    const dos = i < NQ * .42, u = dos ? al() : (i - NQ * .42) / (NQ * .58), tr = mix(.150, -.150, u) + (al() - .5) * .02, dir = AXE + mix(mobile ? .95 : 1.62, -1.02, u) * (dos ? 1 : .95), pts = [];
+    for (let j = 0; j <= 7; j++) { const t = j / 7, d = -.05 + .30 * t, e = tr * (1 + .55 * t * t); pts.push([ATT[0] + c * d - z * e, ATT[1] + z * d + c * e]); }
+    B.push({ pts, e: pts[7], sor: dir + (al() - .5) * .22, courbe: (al() - .5) * .5 - (dir > .45 ? .75 : -.10), L: mix(2.6, 4.3, al()) * (mobile ? .72 : 1), w: mix(.019, .033, al()) * (mobile ? 1.2 : 1), g: al(), tei: al(), bij: al() > .5 ? 1 : 0, lum: dos ? mix(.42, .66, al()) : mix(.80, 1.06, al()), f1: mix(1.3, 2.4, al()), ph: al() * TAU, dos }); } }
+  for (let i = 0; i < (photo ? 0 : NB); i++) {
     const q = i / (NB - 1), c = i % 2, dos = i < NB * .36; // d'abord celles de l'arrière-plan
     const u = dos ? al() : (i - NB * .36) / (NB * .64), k = dos ? 1.0 : 1.03 - .86 * Math.pow(u, .92);
     // ligne de cheveux : du haut du front vers la tempe et l'oreille
@@ -48,7 +56,7 @@ export function creerHeros(canvas, { mobile, calme, profil }) {
     const e = pts[pts.length - 1], sor = mix(50, -58, dos ? al() : u) + (al() - .5) * 16, L = (dos ? mix(1.6, 3.4, al()) : mix(2.5, 3.6, al())) * (mobile ? .82 : 1);
     B.push({ pts, e, sor: sor * RAD, courbe: (al() - .35) * .9, L, w: mix(.030, .046, al()) * (mobile ? 1.12 : 1), g: al(), tei: dos ? al() * .7 : al(), bij: al() > .45 ? 1 : 0, lum: dos ? mix(.40, .65, al()) : mix(.80, 1.05, al()), f1: mix(1.4, 2.6, al()), ph: al() * TAU, dos, ord: dos ? 0 : 1 });
   }
-  const NN = mobile ? 7 : 11; for (let i = 0; i < NN; i++) { // derrière l'oreille, jusqu'à la nuque
+  const NN = mobile ? 7 : 11; for (let i = 0; i < (photo ? 0 : NN); i++) { // derrière l'oreille, jusqu'à la nuque
     const u = i / (NN - 1), d = [mix(.115, .245, u) + (al() - .5) * .02, mix(.215, -.47, u)], f = [mix(.52, .40, u), mix(-.02, -.58, u)], pts = []; for (let j = 0; j <= 7; j++) { const t = j / 7; pts.push([mix(d[0], f[0], t), mix(d[1], f[1], t) + Math.sin(t * 3.14) * .035]); }
     B.push({ pts, e: f, sor: mix(-52, -84, u) * RAD + (al() - .5) * .2, courbe: .25 + al() * .55, L: mix(2.6, 1.9, u) + al() * .5, w: mix(.032, .042, al()), g: al(), tei: al(), bij: al() > .5 ? 1 : 0, lum: mix(.72, .95, al()), f1: mix(1.3, 2.1, al()), ph: al() * TAU, dos: false }); }
   B.sort((a, b) => (b.dos ? 1 : 0) - (a.dos ? 1 : 0));
@@ -57,7 +65,7 @@ export function creerHeros(canvas, { mobile, calme, profil }) {
     liste.forEach((b, i) => { for (let s = 0; s <= SEG; s++) for (let c = 0; c < 2; c++) { const q = i * V + s * 2 + c; aC.set([b.tei, b.lum, b.bij, 1], q * 4); if (s < SEG && !c) idx.push(q, q + 1, q + 3, q, q + 3, q + 2); } });
     const g = new T.BufferGeometry(); g.setAttribute('position', pos); g.setAttribute('aU', aU); g.setAttribute('aC', new T.BufferAttribute(aC, 4)); g.setIndex(idx); return { g, pos, aU, liste };
   };
-  const uB = { uNet: { value: 1 }, uL: { value: 0 } }, mat = new T.ShaderMaterial({ vertexShader: VS_BR, fragmentShader: FS_BR, uniforms: uB, ...plat, side: T.DoubleSide });
+  const uB = { uNet: { value: 1 }, uL: { value: 0 }, uNoir: { value: photo ? .42 : .16 } }, mat = new T.ShaderMaterial({ vertexShader: VS_BR, fragmentShader: FS_BR, uniforms: uB, ...plat, side: T.DoubleSide });
   const A = faire(B.filter(b => b.dos)), D = faire(B.filter(b => !b.dos)); [[A, 2], [D, 4]].forEach(([o, n]) => { o.m = new T.Mesh(o.g, mat); o.m.frustumCulled = false; o.m.renderOrder = n; tout.add(o.m); });
   const P = new Float32Array((SEG + 1) * 2);
   function poser(o, temps, pousse, vent, sou) {
@@ -83,13 +91,13 @@ export function creerHeros(canvas, { mobile, calme, profil }) {
   }
   return {
     S, get casse() { return S.casse; },
-    charger() { return new Promise((ok, ko) => { const im = new Image(); im.onload = () => { tex.image = im; tex.needsUpdate = true; ok(); }; im.onerror = ko; im.src = profil; }); },
+    charger() { const lire = (t, src) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; ok(); }; im.onerror = ko; im.src = src; }); return Promise.all([lire(tex, profil), photo && lire(texA, photo)]); },
     taille(W, H) { S.W = W; S.H = H; S.d = Math.min(window.devicePixelRatio || 1, 2); r.setPixelRatio(S.d); r.setSize(W, H, false); cam.aspect = W / H; cam.position.z = H / 2 / Math.tan(3 * RAD) / 100; cam.far = cam.position.z * 2; cam.updateProjectionMatrix(); },
     // p : 0→1 entrée ; cx, cy, ech en pixels ; sol : décalage du soleil
     rendre(temps, dt, { cx, cy, ech, p, vent = 0, souris, sol = [0, 0], defil = 0 }) {
       const { W, H } = S, e = v => lisse(Math.max(0, Math.min(1, v))); uS.uTime.value = temps; uS.uL.value = e(p * 1.8); uI.uL.value = e(p * 2.2 - .35); uB.uL.value = e(p * 2 - .3); uP.uPx.value = S.d * 1.5; uP.uV.value.set(-vent * .05, defil * .25); uB.uNet.value = Math.min(1, .038 * ech * S.d / 6.5);
       tout.position.set((cx - W / 2) / 100, (H / 2 - cy) / 100, 0); tout.scale.setScalar(ech / 100);
-      soleil.position.set(-.12 + sol[0], .02 + sol[1] - (1 - e(p * 1.6)) * 1.1, 0); soleil.scale.setScalar(1.12);
+      soleil.position.set((photo ? .19 : -.12) + sol[0], (photo ? .10 : .02) + sol[1] - (1 - e(p * 1.6)) * 1.1, 0); soleil.scale.setScalar(photo ? 1.27 : 1.12);
       const sm = souris ? [(souris[0] - cx) / ech, -(souris[1] - cy) / ech] : null, po = e(p * 1.35 - .28); poser(A, temps, po, vent, sm); poser(D, temps, po, vent, sm);
       r.render(scene, cam);
     }
