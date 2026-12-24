@@ -88,13 +88,13 @@ aaR.addEventListener('input', () => { const v = +aaR.value; aaVa(v, .18); }); aa
 /* ——— portfolio : un défilé : les coiffures attendent dans l'ombre et s'avancent une à une dans la lumière ; on avance en défilant, en glissant ou en cliquant ——— */
 const porto = $('#portfolio'), portoE = $('#portoE'), scene = $('#scene'), portoN = $('#portoN'), portoL = $('#portoL'), NL = LAE.looks.length; let pST = null, pX = 0, pC = -1, pMx = 0, pMy = 0, pVu = false;
 const LOOKS = LAE.looks.map((x, i) => {
-  const f = document.createElement('figure'), im = new Image(); f.className = 'look'; im.src = `img/p/${x.id}.webp?v=6`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; f.style.height = `calc(var(--H)*${x.h})`; f.style.aspectRatio = x.r; f.style.marginLeft = `calc(var(--H)*${(x.x - x.h * x.r / 2).toFixed(4)})`;
+  const f = document.createElement('figure'), im = new Image(); f.className = 'look'; im.src = `img/p/${x.id}.webp?v=7`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; f.style.height = `calc(var(--H)*${x.h})`; f.style.aspectRatio = x.r; f.style.marginLeft = `calc(var(--H)*${(x.x - x.h * x.r / 2).toFixed(4)})`;
   f.append(im); scene.append(f); f.addEventListener('click', () => { if (!pGl.d && i !== pC) allerLook(i); }); return { f, im };
 });
 function allerLook(i) { i = Math.max(0, Math.min(NL - 1, i)); if (!pST) return; const y = pST.start + (pST.end - pST.start) * (i / (NL - 1)); lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); }
 function dessinerPorto() {
   LOOKS.forEach((l, i) => { l.im.alt = lang === 'fr' ? `${LAE.looks[i].fr}, coiffure de Laeticia` : `${LAE.looks[i].en}, hairstyle by Laeticia`; });
-  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(112, 144); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp?v=6`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
+  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(112, 144); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp?v=7`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
   nomLook(Math.max(0, pC), true);
 }
 function nomLook(i, sec) {
