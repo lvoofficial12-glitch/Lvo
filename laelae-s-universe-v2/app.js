@@ -88,13 +88,13 @@ aaR.addEventListener('input', () => { const v = +aaR.value; aaVa(v, .18); }); aa
 /* ——— portfolio : un défilé : les coiffures attendent dans l'ombre et s'avancent une à une dans la lumière ; on avance en défilant, en glissant ou en cliquant ——— */
 const porto = $('#portfolio'), portoE = $('#portoE'), scene = $('#scene'), portoN = $('#portoN'), portoL = $('#portoL'), NL = LAE.looks.length; let pST = null, pX = 0, pC = -1, pMx = 0, pMy = 0, pVu = false;
 const LOOKS = LAE.looks.map((x, i) => {
-  const f = document.createElement('figure'), im = new Image(); f.className = 'look'; im.src = `img/p/${x.id}.webp?v=7`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; f.style.height = `calc(var(--H)*${x.h})`; f.style.aspectRatio = x.r; f.style.marginLeft = `calc(var(--H)*${(x.x - x.h * x.r / 2).toFixed(4)})`;
+  const f = document.createElement('figure'), im = new Image(); f.className = 'look'; im.src = `img/p/${x.id}.webp?v=8`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; f.style.height = `calc(var(--H)*${x.h})`; f.style.aspectRatio = x.r; f.style.marginLeft = `calc(var(--H)*${(x.x - x.h * x.r / 2).toFixed(4)})`;
   f.append(im); scene.append(f); f.addEventListener('click', () => { if (!pGl.d && i !== pC) allerLook(i); }); return { f, im };
 });
 function allerLook(i) { i = Math.max(0, Math.min(NL - 1, i)); if (!pST) return; const y = pST.start + (pST.end - pST.start) * (i / (NL - 1)); lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); }
 function dessinerPorto() {
   LOOKS.forEach((l, i) => { l.im.alt = lang === 'fr' ? `${LAE.looks[i].fr}, coiffure de Laeticia` : `${LAE.looks[i].en}, hairstyle by Laeticia`; });
-  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(112, 144); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp?v=7`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
+  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(112, 144); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp?v=8`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
   nomLook(Math.max(0, pC), true);
 }
 function nomLook(i, sec) {
@@ -209,29 +209,29 @@ function dessinerJours() {
   $('#etat').textContent = now ? (lang === 'fr' ? `En rendez-vous en ce moment, jusqu’à ${h2(now.a)}.` : `With clients right now, until ${h2(now.a)}.`) : (lang === 'fr' ? `Prochaine journée : ${next.fr.toLowerCase()}, dès ${h2(next.de)}.` : `Next day: ${next.en}, from ${h2(next.de)}.`);
 }
 
-/* ——— accueil : la mannequin, le soleil et ses tresses ; à la fin, la femme sculptée ——— */
+/* ——— accueil : une mannequin devant le soleil ; à la fin, la femme sculptée ——— */
 const secH = $('#hero'), toileH = $('#toileH'), toile = $('#univers'), finale = $('#finale'), zoneFin = $('#toileFin'), heroT = $('#heroT');
 let U = null, Fi = null, entree = { v: 0 }, aube = { v: 0 }, sourisX = 0, sourisH = null, ventH = 0;
 addEventListener('pointermove', e => { sourisX = e.clientX; if (e.pointerType !== 'mouse') return; const f = toile.getBoundingClientRect(); sourisH = e.target.closest('#hero') ? [e.clientX - f.left, e.clientY - f.top] : null; }, { passive: true });
-async function accueil() {
-  try { const { creerHeros } = await import('./lib/heros.js?v=6'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
+async function accueil() { // une mannequin de profil devant le soleil, avec sa vraie tresse
+  let RATIO; try { const m = await import('./lib/accueil.js?v=9'); RATIO = m.RATIO; U = m.creerAccueil(toile, $('#elle'), { mobile: MOBILE, image: MOBILE && innerWidth * devicePixelRatio < 1100 ? 'img/mannequin-m.webp?v=9' : 'img/mannequin.webp?v=9' }); await U.charger(); if (U.casse) throw new Error('shader'); }
   catch (e) { console.error('3D', e); U = null; document.documentElement.classList.add('plat-h'); return; }
-  const mesure = () => { const c = toile.parentElement; U.taille(c.clientWidth, c.clientHeight); }; mesure(); addEventListener('resize', mesure); U.mesure = mesure;
-  gsap.to(entree, { v: 1, duration: CALME ? 1.4 : 4.2, ease: CALME ? 'power1.out' : 'power1.inOut' });
-  let tp = performance.now(), yp = scrollY;
+  let bT = 0; const mesure = () => { const c = toile.parentElement; U.taille(c.clientWidth, c.clientHeight); bT = $('.quoi').getBoundingClientRect().bottom - c.getBoundingClientRect().top; }; mesure(); document.fonts.ready.then(mesure); addEventListener('resize', mesure); U.mesure = mesure;
+  gsap.to(entree, { v: 1, duration: CALME ? 1.2 : 3.4, ease: 'power1.inOut' });
+  let tp = performance.now(), yp = scrollY, sx = 0, sy = 0;
   gsap.ticker.add(() => {
     const now = performance.now(), dt = Math.min(.05, (now - tp) / 1000); tp = now; const dy = scrollY - yp; yp = scrollY; ventH += (bornes(dy * -.012, -.5, .5) - ventH) * Math.min(1, dt * 3);
     const f = toile.parentElement.getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
-    const { W, H } = U.S, tps = CALME ? scrollY * .006 + sourisX * .002 + 3 : now / 1000, mx = sourisH ? sourisH[0] / W - .5 : 0, my = sourisH ? sourisH[1] / H - .5 : 0;
-    {
-      const d = bornes(-f.top / H), bT = MOBILE ? $('.quoi').getBoundingClientRect().bottom - f.top + 12 : 0, e = MOBILE ? Math.min(W * .285, (H - bT - 40) / 2.0) : Math.min(H * .305, W * (W < 1200 ? .150 : .168));
-      U.rendre(tps, dt, { cx: W * (MOBILE ? .37 : W < 1200 ? .63 : .615) - mx * 18, cy: (MOBILE ? bT + e * 1.30 + 10 : H * .53) - my * 12 + d * H * .16, ech: e * (1 + d * .16), p: entree.v, vent: ventH, souris: sourisH, sol: [mx * .08, -my * .06 - d * .25], defil: scrollY / innerHeight });
-    }
+    const { W, H } = U.S, tps = CALME ? 3 : now / 1000, k = Math.min(1, dt * 3.5), d = bornes(-f.top / H); sx += ((sourisH && !CALME ? sourisH[0] / W * 2 - 1 : 0) - sx) * k; sy += ((sourisH && !CALME ? 1 - sourisH[1] / H * 2 : 0) - sy) * k;
+    // e : pixels par unité de photo ; dans la photo, le soleil est centré à (410, 300) et la bouche est à 55 du bord
+    const e0 = MOBILE ? Math.min(W * .98 / 840, (H - bT - 60) / 740) : Math.min((H - 72) / 968, W * (W < 1200 ? .455 : .40) / 780), e = e0 * (1 + d * .07), h = 1010 * e;
+    const x = (MOBILE ? W * .5 - 410 * e : W * .492 - 55 * e) - sx * 7, y = (MOBILE ? bT + 12 + 120 * e : Math.max(72 + 120 * e, H - 985 * e)) + sy * 5 + d * H * .13;
+    U.rendre(tps, { x, y, h, sx: x + 410 * e + sx * 16, sy: y + 300 * e - sy * 10 - d * H * .03, sr: 420 * e, p: entree.v, vent: ventH, s: [sx, sy], defil: scrollY / innerHeight });
   });
 }
 async function scenesFin() { // la femme sculptée de la fin : préparée seulement quand on approche
   const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); zoneFin.append(c);
-  try { const { creerHeros } = await import('./lib/heros.js?v=6'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js?v=9'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
   catch (e) { console.error('3D fin', e); Fi = null; c.remove(); finale.classList.add('plat'); return; }
   const mes = () => Fi.taille(zoneFin.clientWidth, zoneFin.clientHeight); mes(); addEventListener('resize', mes);
   let tp = performance.now(), yp = scrollY, vent = 0;
