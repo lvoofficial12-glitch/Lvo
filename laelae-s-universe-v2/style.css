@@ -358,7 +358,7 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
 }
 
 /* repli si la 3D ne part pas */
-.plat-h .toile-h{background:url(img/heros.webp) 72% 50%/cover no-repeat}
+.plat-h .toile-h{background:url(img/heros.webp?v=5) 72% 50%/cover no-repeat}
 .plat-h .toile-h canvas{display:none}.finale.plat .toile-fin{background:url(img/finale.webp) 72% 50%/cover no-repeat}
 #compose.plat canvas{display:none}#compose.plat .compose-c{background:var(--repli,url(img/c-cuivre.webp)) 82% 36%/auto 76vh no-repeat}
 .plat .emb{background:url(img/emblem.webp) 22% 50%/min(38vw,60vh) no-repeat}

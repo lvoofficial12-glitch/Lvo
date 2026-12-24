@@ -233,7 +233,7 @@ const secH = $('#hero'), toileH = $('#toileH'), toile = $('#univers'), finale = 
 let U = null, Fi = null, entree = { v: 0 }, aube = { v: 0 }, sourisX = 0, sourisH = null, ventH = 0;
 addEventListener('pointermove', e => { sourisX = e.clientX; if (e.pointerType !== 'mouse') return; const f = toile.getBoundingClientRect(); sourisH = e.target.closest('#hero') ? [e.clientX - f.left, e.clientY - f.top] : null; }, { passive: true });
 async function accueil() {
-  try { const { creerHeros } = await import('./lib/heros.js'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js?v=5'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
   catch (e) { console.error('3D', e); U = null; document.documentElement.classList.add('plat-h'); return; }
   const mesure = () => { const c = toile.parentElement; U.taille(c.clientWidth, c.clientHeight); }; mesure(); addEventListener('resize', mesure); U.mesure = mesure;
   gsap.to(entree, { v: 1, duration: CALME ? 1.4 : 4.2, ease: CALME ? 'power1.out' : 'power1.inOut' });
@@ -250,7 +250,7 @@ async function accueil() {
 }
 async function scenesFin() { // la femme sculptée de la fin : préparée seulement quand on approche
   const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); zoneFin.append(c);
-  try { const { creerHeros } = await import('./lib/heros.js'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js?v=5'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
   catch (e) { console.error('3D fin', e); Fi = null; c.remove(); finale.classList.add('plat'); return; }
   const mes = () => Fi.taille(zoneFin.clientWidth, zoneFin.clientHeight); mes(); addEventListener('resize', mes);
   let tp = performance.now(), yp = scrollY, vent = 0;
