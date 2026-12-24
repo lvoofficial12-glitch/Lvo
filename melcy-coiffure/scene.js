@@ -1,0 +1,2 @@
+/* Melcy Coiffure : Du mouvement au lissé */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.A();const n=58,D=1-eo(seg(p,.35,.85));k.clip(()=>{for(let i=0;i<n;i++){const x=i*w/n,L=h*1.12*eo(seg(p,.03+rnd(i)*.25,.4+rnd(i)*.25)),W=w/n*mix(1.05,.7,D);const f=(y,o)=>x+o+Math.sin(y*.011+i*.35+t*.7)*w*.05*D*(y/h)+Math.sin(y*.03+rnd(i)*9)*w*.012*D;c.moveTo(f(0,0),0);for(let y=0;y<=L;y+=h/16)c.lineTo(f(y,0),y);for(let y=L;y>=0;y-=h/16)c.lineTo(f(y,W),y);c.closePath()}},()=>k.B());if(p>.9)k.B(seg(p,.9,.98))});

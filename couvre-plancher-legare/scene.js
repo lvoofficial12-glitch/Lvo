@@ -1,0 +1,2 @@
+/* Couvre-plancher Légaré : Une rangée après l'autre */
+LVO.scene(k=>{const{c,w,h,p}=k;k.A();const n=11;for(let j=0;j<n;j++){const y0=h*Math.pow(j/n,1.5),y1=h*Math.pow((j+1)/n,1.5);let x=-rnd(j)*w*.4,i=0;while(x<w){const L=w*(.22+rnd(j*7+i)*.3),o=eo(seg(p,(n-1-j)*.062+i*.03,(n-1-j)*.062+i*.03+.2));if(o>0){const dx=(1-o)*w*(j%2?1:-1);k.sub('B',x,y0,L,y1-y0,x+dx,y0,L+.6,y1-y0+.6);c.strokeStyle='rgba(30,14,4,'+.55*(1-seg(p,.88,1))+')';c.lineWidth=1.5;c.strokeRect(x+dx,y0,L,y1-y0)}x+=L;i++}}});

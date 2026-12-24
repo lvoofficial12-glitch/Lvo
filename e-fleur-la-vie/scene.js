@@ -1,0 +1,2 @@
+/* Massothérapie E-fleur la vie : Éclore */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.A();const g=Math.pow(seg(p,.02,.92),1.25),M=Math.hypot(w,h)*1.25,cx=w*.5,cy=h*.5;const rose=(r,rot,m)=>{for(let a=0;a<=TAU+.02;a+=.025){const q=r*(.62+.38*Math.pow(Math.abs(Math.cos(a*m/2)),.6));c.lineTo(cx+Math.cos(a+rot)*q,cy+Math.sin(a+rot)*q)}};k.clip(()=>rose(M*g,g*1.2+t*.03,7),()=>k.B());for(let i=1;i<6;i++){const r=M*g*(1-i*.15);c.beginPath();rose(r,g*1.2+t*.03+i*.22,7);c.strokeStyle='rgba(255,255,255,'+.55*(1-seg(p,.7,.92))+')';c.lineWidth=1.6;c.stroke()}});

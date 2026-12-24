@@ -1,0 +1,2 @@
+/* La Chic Moumoute : Pouf! */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.A();const g=io(seg(p,.03,.9)),M=Math.hypot(w,h)*.68,B=[[.5,.5,1,0],[.22,.3,.5,.1],[.8,.68,.5,.18],[.78,.24,.42,.25],[.2,.76,.42,.3]];k.clip(()=>B.forEach(([x,y,s,d],b)=>{const r=M*s*seg(g,d,1);if(r<=0)return;const n=130;for(let i=0;i<=n;i++){const a=i/n*TAU,q=r*(i%2?1:.86)*(1+.05*Math.sin(i*7.3+t*3+b));const f=a+.08;c[i?'lineTo':'moveTo'](x*w+Math.cos(i%2?f:a)*q,y*h+Math.sin(i%2?f:a)*q)}c.closePath()}),()=>k.B())});

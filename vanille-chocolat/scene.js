@@ -1,0 +1,2 @@
+/* Bar Laitier Vanille Chocolat : Une torsade à la fois */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.B();const n=9,H=h/n*1.25,col=[k.acc,'#fff3df'];for(let i=0;i<n;i++){const o=seg(p,.05+(n-i)*.075,.3+(n-i)*.075),dir=i%2?1:-1,X=dir*eo(o)*w*1.25,y=i*h/n;c.fillStyle=col[i%2];c.beginPath();c.moveTo(X-60,y+H);for(let x=-60;x<=w+60;x+=20)c.lineTo(X+x,y+Math.sin(x*.012+i*1.7+t*1.1)*H*.16);c.lineTo(X+w+60,y+H*1.1);for(let x=w+60;x>=-60;x-=20)c.lineTo(X+x,y+H+Math.sin(x*.012+i*1.7+1.7+t*1.1)*H*.16);c.fill();c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=6;c.stroke()}});

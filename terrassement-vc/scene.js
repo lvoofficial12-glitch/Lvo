@@ -1,0 +1,2 @@
+/* Terrassement V.C : On déroule le vert */
+LVO.scene(k=>{const{c,w,h,p}=k;k.A();const n=w>h?8:5,W=w/n;for(let i=0;i<n;i++){const o=io(seg(p,.03+((i*3)%n)/n*.4,.42+((i*3)%n)/n*.4)),y=o*(h+90);k.sub('B',i*W,0,W+.6,Math.min(h,y),i*W,0,W+.6,Math.min(h,y));if(o>0&&o<1){const r=mix(h*.075,h*.02,o)+6,g=c.createLinearGradient(0,y-r,0,y+r);g.addColorStop(0,'#5d8f2e');g.addColorStop(.35,'#a7cf5e');g.addColorStop(.7,'#4a3420');g.addColorStop(1,'#1f150c');c.fillStyle='rgba(0,0,0,.3)';c.fillRect(i*W,y+r*.6,W,r*.9);c.fillStyle=g;c.fillRect(i*W+2,y-r,W-4,r*2)}}});

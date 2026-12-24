@@ -1,0 +1,14 @@
+const pp=require('puppeteer-core'),fs=require('fs');
+const [,,mode='d',sel='all',pts='hero,sig,srv,gal,con',out='sh']=process.argv;
+const all=JSON.parse(fs.readFileSync('slugs.json'));const L=sel=='all'?all:/^\d+-\d+$/.test(sel)?all.slice(...sel.split('-').map(Number)):sel.split(',');
+fs.mkdirSync(out,{recursive:true});
+(async()=>{const mk=()=>pp.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars','--no-proxy-server','--disable-gpu','--force-color-profile=srgb',...(mode=='d'?['--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2']:[])]});
+const res=[];const q=[...L];
+await Promise.all([0,1].map(async()=>{while(q.length){const s=q.shift();const b=await mk();const p=await b.newPage();const er=[];p.on('pageerror',e=>er.push('PE '+e.message));p.on('console',m=>m.type()=='error'&&er.push('CE '+m.text()));p.on('requestfailed',r=>er.push('RF '+r.url().split('/').pop()));p.on('response',r=>r.status()>=400&&er.push(r.status()+' '+r.url().split('/').slice(-2).join('/')));
+ await p.setViewport(mode=='d'?{width:1440,height:900}:{width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ try{await p.goto('http://127.0.0.1:8766/'+s+'/',{waitUntil:'load',timeout:60000});await new Promise(r=>setTimeout(r,2600));
+ for(const pt of pts.split(',')){const m=pt.match(/^sig(\d+)?$/);
+  await p.evaluate((pt,f)=>{const S={srv:'.srv',gal:'.gal',con:'.con',man:'.man',foot:'.foot'};let y=0;if(pt.startsWith('sig')){const e=document.querySelector('.sig');const top=e.getBoundingClientRect().top+scrollY;y=top+(e.offsetHeight-innerHeight)*f}else if(S[pt]){const e=document.querySelector(S[pt]);y=e.getBoundingClientRect().top+scrollY-(pt=='man'?innerHeight*.15:40)}document.documentElement.style.scrollBehavior='auto';scrollTo(0,y)},pt,m?(+(m[1]||45))/100:0);
+  await new Promise(r=>setTimeout(r,pt=='hero'?300:1900));await p.screenshot({path:`${out}/${mode}-${s}-${pt}.jpg`,type:"jpeg",quality:62,optimizeForSpeed:true,captureBeyondViewport:false})}
+ const o=await p.evaluate(()=>{const de=document.documentElement,o=[];if(de.scrollWidth>innerWidth+1)o.push('débord '+de.scrollWidth);document.querySelectorAll('h1,h2,h3,.btn,.kick,.lead').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&e.scrollWidth>e.clientWidth+2)o.push('coupe '+e.tagName+' '+e.textContent.slice(0,24));if((r.right>innerWidth+2||r.left<-2)&&!e.closest('.track,.nav'))o.push('hors '+e.tagName+' '+e.textContent.slice(0,24))});return o});
+ res.push([s,...new Set(er),...o])}catch(e){res.push([s,'ERR '+e.message])}await b.close().catch(()=>{})}}));const bad=res.filter(r=>r.length>1);console.log(res.length,'ok',res.length-bad.length);bad.forEach(r=>console.log(r.join(' | ').slice(0,400)))})();

@@ -1,0 +1,2 @@
+/* Garage Raymond Larose : Le grand lavage */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.B();const n=4,X=seg(p,.04,.9)*(w+w*.4)-w*.2;k.clip(()=>c.rect(Math.max(0,X),0,w,h),()=>{k.A();c.fillStyle='rgba(20,60,90,.35)';c.fillRect(0,0,w,h)});for(let b=0;b<n;b++){const x=X-b*w*.055,W=w*.075;c.lineWidth=11;for(let i=0;i<46;i++){const y=i*h/46,s=Math.sin(t*9+i*1.4+b*2);c.strokeStyle=b%2?'rgba(255,255,255,.75)':k.acc;c.globalAlpha=.8;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+s*W*.6,y+8,x+s*W,y+Math.abs(s)*22);c.stroke()}c.globalAlpha=1}});

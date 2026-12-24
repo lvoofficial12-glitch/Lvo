@@ -1,0 +1,2 @@
+/* Atelier Multi-Drive (1999) : En rotation, tout se voit */
+LVO.scene(k=>{const{c,w,h,p,t}=k,n=14,s=h/n;c.fillStyle='#0b0c0e';c.fillRect(0,0,w,h);for(let i=0;i<n;i++){const o=seg(p,.05+i*.035,.4+i*.035),a=io(o)*PI*(i%2?3:1)*1,cc=Math.cos(a),n2=cc>=0?'A':'B',H=s*Math.abs(cc);k.sub(n2,0,i*s,w,s,0,i*s+s/2-H/2,w,H+.6);c.fillStyle='rgba(0,0,0,'+(1-Math.abs(cc))*.8+')';c.fillRect(0,i*s+s/2-H/2,w,H)}});

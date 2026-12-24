@@ -1,0 +1,2 @@
+/* Gabriel Gosselin Services forestiers : Un anneau par année */
+LVO.scene(k=>{const{c,w,h,p,t}=k;k.A();c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,0,w,h);const cx=w*.5,cy=h*.5,M=Math.hypot(w,h)*.56,n=16;const ring=(r)=>{for(let a=0;a<=TAU+.05;a+=.09){const q=r*(1+.05*Math.sin(a*3+1)+.03*Math.sin(a*7+r*.01));c.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}};const g=io(seg(p,.0,.92));k.clip(()=>ring(M*g),()=>k.B());for(let i=1;i<=n;i++){const r=M*i/n;if(r>M*g)break;c.beginPath();ring(r);c.strokeStyle='rgba(255,236,206,'+.6*(1-seg(p,.8,.95))+')';c.lineWidth=i%4?1:3;c.stroke()}});

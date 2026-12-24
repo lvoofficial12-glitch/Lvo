@@ -1,0 +1,2 @@
+/* Excavation Stephan Roy : Couche par couche */
+LVO.scene(k=>{const{c,w,h,p}=k,lay=['#a8743f','#7d4f2b','#54341f','#33231a'];k.A();const n=5,m=4,H=h/m,W=w/n;for(let j=0;j<m;j++){const L=seg(p,.03+j*.2,.27+j*.2)*n;for(let q=0;q<2;q++){const f=()=>{for(let i=0;i<Math.ceil(L);i++){const u=eo(Math.min(1,L-i)),X=((j%2?n-1-i:i)+.5)*W,r=Math.max(W*.72,H*.8)*u*(q?.9:1);c.moveTo(X+r,j*H+H*.3);c.arc(X,j*H+H*.3,r,0,TAU)}};if(q)k.clip(f,()=>k.B());else{c.beginPath();f();c.fillStyle=lay[j];c.fill()}}}if(p>.84)k.B(seg(p,.84,.94))});

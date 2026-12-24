@@ -1,0 +1,2 @@
+/* Ma Sage Thérapie Nancy : De la vague au calme */
+LVO.scene(k=>{const{c,w,h,p,t}=k,D=1-eo(seg(p,.05,.85)),n=90,s=h/n;for(let i=0;i<n;i++){const y=i*s,dx=Math.sin(i*.24-t*1.6)*w*.045*D+Math.sin(i*.09+t)*w*.03*D;k.sub('A',0,y,w,s+1,dx-w*.08*D,y,w*(1+.16*D),s+1)}k.B(seg(p,.25,.85));const a=(1-seg(p,.8,.95))*.5;for(let i=0;i<5;i++){const r=((t*.12+i/5)%1);c.strokeStyle='rgba(255,255,255,'+a*(1-r)+')';c.lineWidth=2;c.beginPath();c.ellipse(k.mx*w,k.my*h,r*w*.45,r*h*.45,0,0,TAU);c.stroke()}});
