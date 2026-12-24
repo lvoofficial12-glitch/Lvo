@@ -104,18 +104,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* horizons : chaque monde se lève comme une planète */
 .horizon{--hz:13vh;margin-top:-13vh;border-radius:50% 50% 0 0/var(--hz) var(--hz) 0 0;z-index:2}
 
-/* raies : une tête à la fois, les vraies raies tracées en or */
-.raies{position:relative;background:var(--or);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:center;padding:17vh var(--marge) 24vh;min-height:118vh;overflow:clip}
-.raies .titre{font-size:clamp(42px,5.1vw,96px)}
-.raies-l{margin:3.4vh 0 3vh;display:grid;justify-items:start}
-.raies-l button{font:500 clamp(34px,min(4.9vw,7.6vh),80px)/1.06 Bodoni,serif;letter-spacing:-.025em;text-align:left;opacity:.38;min-height:44px;translate:0 0;transition:opacity .25s,translate .4s cubic-bezier(.2,.8,.2,1)}
-.raies-l button[aria-selected=true]{opacity:1;translate:.35em 0}
-@media(hover:hover){.raies-l button:hover{opacity:1}}
-.raies-t>p{font-size:clamp(17px,1.4vw,21px);max-width:24em}
-.raies-p{position:absolute;right:0;top:0;bottom:0;width:50vw;background:#1A1009;overflow:clip}
-.raies-p img,.raies-p canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.raies-p canvas{visibility:hidden}
-
 /* compose ta coiffure */
 .compose{position:relative;min-height:122vh;background:radial-gradient(70% 75% at 71% 42%,#FFFBF2 0,#F3E8D3 58%,#E2CFAD 100%);overflow:clip;touch-action:pan-y}
 .compose-c{position:absolute;inset:0}
@@ -144,16 +132,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .compose .note2{margin-top:14px}
 #compBoite{width:100%;margin-top:12px;border:0;border-radius:18px;padding:14px 18px;font:500 16px/1.45 Figtree,sans-serif;background:#FFFCF4;color:var(--encre);resize:none}
 
-/* portfolio : une coiffure à la fois sort d'un soleil */
-.porto{position:relative;background:var(--nuit);color:var(--creme)}
-.porto-e{--D:min(67vh,43vw);position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;background:radial-gradient(46vw 72vh at 62% 52%,#4A2A0E 0,#1D1108 58%,rgba(12,9,6,0) 100%);border-radius:inherit}
-.porto .titre{position:absolute;left:var(--marge);top:13vh;width:min(34vw,560px);z-index:30;font-size:clamp(40px,4.7vw,84px)}
-.scene{position:absolute;left:62%;top:53%;width:0;height:var(--D);translate:0 -50%;perspective:1500px;z-index:10;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.look{position:absolute;left:calc(var(--D)*-.8);top:calc(var(--D)*-.3);width:calc(var(--D)*1.6);height:calc(var(--D)*1.3);margin:0;transform-origin:50% 61.5%;will-change:transform,opacity;visibility:hidden;--ombre:0}
-.astre{position:absolute;left:18.75%;top:23.08%;width:62.5%;height:76.92%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#FFDC95 0,#EFB85C 48%,#C97E2E 100%);box-shadow:0 0 calc(var(--D)*.16) rgba(240,160,70,.42)}
-.corps{position:absolute;inset:0;overflow:clip;-webkit-mask:linear-gradient(#000 0 0) top/100% 61.6% no-repeat,radial-gradient(circle calc(var(--D)*.5) at 50% 61.54%,#000 99.7%,#0000 100%);mask:linear-gradient(#000 0 0) top/100% 61.6% no-repeat,radial-gradient(circle calc(var(--D)*.5) at 50% 61.54%,#000 99.7%,#0000 100%)}
-.corps img{position:absolute;height:auto;max-width:none;transform:translate3d(-50%,0,0);transform-origin:50% 60%;will-change:transform;filter:drop-shadow(0 14px 22px rgba(70,34,4,.35))}
-.corps::after{content:"";position:absolute;inset:0;background:var(--nuit);opacity:0}
+/* portfolio : un défilé en studio, sans cadre ; les coiffures attendent dans l'ombre et s'avancent dans la lumière */
+.porto{position:relative;background:#1A0E07;color:var(--creme)}
+.porto-e{--H:90vh;position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;background:radial-gradient(64vw 96vh at 58% 34%,#E3AE6A 0,#C98A46 26%,#8E5526 54%,#472410 80%,#1A0E07 108%);border-radius:inherit}
+.porto .titre{position:absolute;left:var(--marge);top:13vh;width:min(30vw,520px);z-index:30;font-size:clamp(40px,4.4vw,80px);color:#FFF6E6}
+.scene{position:absolute;left:58%;bottom:0;width:0;height:var(--H);perspective:1700px;perspective-origin:0 60%;z-index:10;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.look{position:absolute;left:0;bottom:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;visibility:hidden}
+.look img{display:block;width:100%;height:100%;max-width:none}
+.porto-o{position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(180deg,rgba(26,14,7,0) 52%,rgba(26,14,7,.62) 80%,#1A0E07 100%),linear-gradient(90deg,rgba(26,14,7,.80) 0,rgba(26,14,7,.35) 24%,rgba(26,14,7,0) 42%)}
 .porto-t{position:absolute;left:var(--marge);bottom:15vh;width:min(38vw,640px);z-index:30}
 .porto-n{position:relative;min-height:clamp(150px,20vh,230px);margin-bottom:22px;display:grid;align-items:end}
 .porto-n>div{grid-area:1/1}
@@ -161,10 +147,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .porto-n p{font-size:clamp(17px,1.5vw,22px);overflow:clip}
 .porto-n span{display:block}
 .porto-l{position:absolute;right:var(--marge);left:50%;bottom:3.4vh;display:flex;justify-content:flex-end;gap:8px;z-index:30}
-.porto-l button{flex:none;width:52px;height:52px;border-radius:50%;overflow:clip;opacity:.5;transition:opacity .25s,box-shadow .25s,scale .25s}
+.porto-l button{flex:none;width:46px;height:60px;border-radius:10px;overflow:clip;opacity:.55;transition:opacity .25s,box-shadow .25s,translate .25s}
 .porto-l img{width:100%;height:100%;object-fit:cover}
-.porto-l button[aria-selected=true]{opacity:1;box-shadow:0 0 0 3px var(--nuit),0 0 0 6px var(--or)}
-@media(hover:hover){.porto-l button:hover{opacity:1;scale:1.08}}
+.porto-l button[aria-selected=true]{opacity:1;translate:0 -6px;box-shadow:0 0 0 2.5px var(--or2)}
+@media(hover:hover){.porto-l button:hover{opacity:1}}
 
 /* visage */
 .visage{position:relative;background:var(--tan);color:#1C1108;overflow:clip;height:min(61.25vw,112vh);min-height:640px}
@@ -301,12 +287,7 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
   .liste{min-height:0}
   .liste a{grid-template-columns:56px minmax(0,1fr) auto;gap:0 14px;padding:9px 18px 9px 9px;font-size:17px;line-height:1.3;border-radius:38px}.liste a img{width:56px;height:56px;grid-row:1/3}
   .liste a span{align-self:end}.liste a em{grid-column:2;grid-row:2;font-size:15px;align-self:start}.liste a b{grid-column:3;grid-row:1/3;align-self:center}
-  .raies{grid-template-columns:minmax(0,1fr);padding:15vh var(--marge) 19vh;gap:26px;min-height:0}
-  .raies .titre,.compose .titre{font-size:12.4vw}
-  .raies-t{display:contents}.raies-t .titre{order:0}.raies-p{order:1;position:relative;inset:auto;height:auto;aspect-ratio:.84;width:auto;margin:0 calc(-1*var(--marge))}
-  .raies-l{order:2;margin:0 calc(-1*var(--marge));padding:0 var(--marge);display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
-  .raies-l button{font-size:9.4vw;white-space:nowrap;min-height:52px}.raies-l button[aria-selected=true]{translate:0 0}
-  .raies-t>p{order:3}
+  .compose .titre{font-size:12.4vw}
   .compose{min-height:0;background:linear-gradient(180deg,#FBF4E6 0,#F1E4CB 100%)}
   .compose-t{display:contents}.compose{display:flex;flex-direction:column;padding:14vh 0 17vh}
   .compose .titre{order:0;padding:0 var(--marge);margin:0}
@@ -318,12 +299,13 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
   .compose-c canvas{-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
   .compose .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.compose .btn{width:100%}
   #compBoite{order:3;width:auto;margin:12px var(--marge) 0;padding:14px 18px}
-  .porto-e{--D:min(84vw,45svh);background:radial-gradient(110vw 60vh at 50% 48%,#4A2A0E 0,#1D1108 60%,rgba(12,9,6,0) 100%)}
+  .porto-e{--H:min(66svh,132vw);background:radial-gradient(120vw 66vh at 50% 38%,#E3AE6A 0,#C98A46 30%,#8E5526 58%,#472410 84%,#1A0E07 110%)}
   .porto .titre{top:9svh;width:auto;right:var(--marge);font-size:11vw}
-  .scene{left:50%;top:51%}
+  .scene{left:47%;bottom:19svh}
+  .porto-o{background:linear-gradient(180deg,rgba(26,14,7,0) 50%,rgba(26,14,7,.70) 68%,#1A0E07 81%)}
   .porto-t{left:var(--marge);right:var(--marge);bottom:calc(84px + env(safe-area-inset-bottom));width:auto;text-align:center}.porto-t .btn{display:none}
   .porto-n{min-height:0;margin:0 0 66px}.porto-n h3{font-size:10.5vw}.porto-n p{font-size:17px}
-  .porto-l{left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:7px var(--marge)}.porto-l button{width:46px;height:46px}
+  .porto-l{left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:12px var(--marge) 5px}.porto-l button{width:42px;height:54px}
   .visage{height:auto;min-height:0}
   .visage-i{position:relative;aspect-ratio:820/1016}
   .visage-i img{object-position:50% 0}
@@ -358,7 +340,7 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
 }
 
 /* repli si la 3D ne part pas */
-.plat-h .toile-h{background:url(img/heros.webp?v=5) 72% 50%/cover no-repeat}
+.plat-h .toile-h{background:url(img/heros.webp?v=6) 72% 50%/cover no-repeat}
 .plat-h .toile-h canvas{display:none}.finale.plat .toile-fin{background:url(img/finale.webp) 72% 50%/cover no-repeat}
 #compose.plat canvas{display:none}#compose.plat .compose-c{background:var(--repli,url(img/c-cuivre.webp)) 82% 36%/auto 76vh no-repeat}
 .plat .emb{background:url(img/emblem.webp) 22% 50%/min(38vw,60vh) no-repeat}

@@ -25,7 +25,7 @@ function appliquerLangue(premier) {
   document.documentElement.lang = lang;
   $('#langue').textContent = lang === 'fr' ? 'EN' : 'FR'; $('#langue').setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
   const m = $('.mega'); m.setAttribute('aria-label', lang === 'fr' ? 'Masterclass de tressage, un à un' : '1-on-1 braid masterclass');
-  dessinerCats(); dessinerListe(false); vitrine(true); dessinerRaies(); dessinerPorto(); dessinerCompose(); dessinerJours(); dessinerMenu();
+  dessinerCats(); dessinerListe(false); vitrine(true); dessinerPorto(); dessinerCompose(); dessinerJours(); dessinerMenu();
   if (!premier) { titres(); citation(); ScrollTrigger.sort(); ScrollTrigger.refresh(); }
 }
 $('#langue').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lae-langue', lang); } catch (e) { } appliquerLangue(); });
@@ -85,16 +85,16 @@ const aaP = $('#aaP'), aaR = $('#aaR'), aaX = { v: 50 }; let aaT = null; const a
 const aaVa = (v, d = .35) => { aaT?.kill(); aaT = gsap.to(aaX, { v: bornes(v, 0, 100), duration: d, ease: 'power3.out', onUpdate: aaPose }); };
 aaR.addEventListener('input', () => { const v = +aaR.value; aaVa(v, .18); }); aaP.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const f = aaP.getBoundingClientRect(); aaVa((e.clientX - f.left) / f.width * 100); });
 
-/* ——— portfolio : une coiffure à la fois sort d'un soleil ; on avance en défilant, en glissant ou en cliquant ——— */
+/* ——— portfolio : un défilé : les coiffures attendent dans l'ombre et s'avancent une à une dans la lumière ; on avance en défilant, en glissant ou en cliquant ——— */
 const porto = $('#portfolio'), portoE = $('#portoE'), scene = $('#scene'), portoN = $('#portoN'), portoL = $('#portoL'), NL = LAE.looks.length; let pST = null, pX = 0, pC = -1, pMx = 0, pMy = 0, pVu = false;
 const LOOKS = LAE.looks.map((x, i) => {
-  const f = document.createElement('figure'), o = document.createElement('i'), c = document.createElement('div'), im = new Image(); f.className = 'look'; o.className = 'astre'; c.className = 'corps'; im.src = `img/p/${x.id}.webp`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; im.style.width = `calc(var(--D)*${x.w})`; im.style.top = `calc(var(--D)*${(.3 - x.h).toFixed(3)})`; im.style.left = `calc(50% + var(--D)*${x.x})`; im.style.aspectRatio = x.r;
-  c.append(im); f.append(o, c); scene.append(f); f.addEventListener('click', () => { if (!pGl.d && i !== pC) allerLook(i); }); return { f, o, c, im };
+  const f = document.createElement('figure'), im = new Image(); f.className = 'look'; im.src = `img/p/${x.id}.webp?v=6`; im.loading = i < 3 ? 'eager' : 'lazy'; im.draggable = false; f.style.height = `calc(var(--H)*${x.h})`; f.style.aspectRatio = x.r; f.style.marginLeft = `calc(var(--H)*${(x.x - x.h * x.r / 2).toFixed(4)})`;
+  f.append(im); scene.append(f); f.addEventListener('click', () => { if (!pGl.d && i !== pC) allerLook(i); }); return { f, im };
 });
 function allerLook(i) { i = Math.max(0, Math.min(NL - 1, i)); if (!pST) return; const y = pST.start + (pST.end - pST.start) * (i / (NL - 1)); lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); }
 function dessinerPorto() {
   LOOKS.forEach((l, i) => { l.im.alt = lang === 'fr' ? `${LAE.looks[i].fr}, coiffure de Laeticia` : `${LAE.looks[i].en}, hairstyle by Laeticia`; });
-  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(120, 120); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
+  portoL.innerHTML = ''; LAE.looks.forEach((x, i) => { const b = document.createElement('button'), im = new Image(112, 144); b.type = 'button'; b.role = 'tab'; b.setAttribute('aria-label', txt(x)); b.setAttribute('aria-selected', String(i === pC)); im.src = `img/p/${x.id}-p.webp?v=6`; im.alt = ''; im.loading = 'lazy'; b.append(im); b.addEventListener('click', () => allerLook(i)); portoL.append(b); });
   nomLook(Math.max(0, pC), true);
 }
 function nomLook(i, sec) {
@@ -107,32 +107,14 @@ const pGl = { x: null, d: 0 }; scene.addEventListener('pointerdown', e => { if (
 portoE.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pMx = e.clientX / innerWidth - .5; pMy = e.clientY / innerHeight - .5; }); new IntersectionObserver(e => { pVu = e[0].isIntersecting; }, { rootMargin: '10%' }).observe(porto);
 let pMX = 0, pMY = 0; gsap.ticker.add((t, dms) => {
   if (!pVu || !pST) return; const dt = Math.min(.05, dms / 1000), brut = bornes((scrollY - pST.start) / (pST.end - pST.start)) * (NL - 1), k = Math.floor(brut), f = brut - k, but = k + doux(bornes((f - .14) / .72)); pX += (but - pX) * Math.min(1, dt * 7); if (Math.abs(but - pX) < .0004) pX = but; pMX += (pMx - pMX) * Math.min(1, dt * 4); pMY += (pMy - pMY) * Math.min(1, dt * 4);
-  const c = Math.round(pX); if (c !== pC) { const p = pC; if (p >= 0) { nomLook(c); } pC = c; $$('button', portoL).forEach((b, i) => b.setAttribute('aria-selected', String(i === c))); if (MOBILE) { const b = portoL.children[c]; if (b) portoL.scrollTo({ left: b.offsetLeft - portoL.clientWidth / 2 + 28, behavior: 'smooth' }); } }
-  const D = scene.clientHeight, vw = innerWidth, dr = MOBILE ? vw * .74 : Math.max(D * .72, vw * .25), ga = MOBILE ? vw * .95 : vw * .52;
+  const c = Math.round(pX); if (c !== pC) { const p = pC; if (p >= 0) { nomLook(c); } pC = c; $$('button', portoL).forEach((b, i) => b.setAttribute('aria-selected', String(i === c))); if (MOBILE) { const b = portoL.children[c]; if (b) portoL.scrollTo({ left: b.offsetLeft - portoL.clientWidth / 2 + 24, behavior: 'smooth' }); } }
+  const H = scene.clientHeight, vw = innerWidth, p1 = MOBILE ? vw * .50 : Math.max(H * .56, vw * .225), p2 = MOBILE ? vw * .34 : vw * .15, ga = MOBILE ? vw * .85 : vw * .46;
   LOOKS.forEach((l, i) => {
-    const d = i - pX, a = Math.abs(d), vis = d < 1 ? d > -1.02 : d < 2.35; l.f.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
-    const s = d > 0 ? Math.max(.34, 1 - .44 * Math.min(1, d) - .12 * Math.max(0, d - 1)) : 1 + .10 * a, x = d > 0 ? dr * Math.min(1, d) + dr * .62 * Math.max(0, d - 1) : -ga * a, y = d > 0 ? D * .05 * Math.min(1, d) : 0, ry = d > 0 ? -34 * Math.min(1, d) : 46 * a, op = d > 0 ? bornes(2.35 - d) : bornes(1 - a * 1.7), pres = 1 - bornes(a);
-    l.f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-a * 60).toFixed(1)}px) rotateY(${(ry + pMX * 9 * pres).toFixed(2)}deg) rotateX(${(-pMY * 6 * pres).toFixed(2)}deg) scale(${s.toFixed(4)})`; l.f.style.opacity = op.toFixed(3); l.f.style.zIndex = String(20 - Math.round(a * 4));
-    l.im.style.transform = `translate3d(calc(-50% + ${(d * D * (d > 0 ? .10 : .16) - pMX * 16 * pres).toFixed(1)}px),${(bornes(a) * D * .05 - pMY * 10 * pres).toFixed(1)}px,0) scale(${(1.045 - .045 * bornes(a)).toFixed(4)})`; l.f.style.setProperty('--ombre', (.62 * bornes(a)).toFixed(3));
+    const d = i - pX, a = Math.abs(d), vis = d < 1 ? d > -1.02 : d < 2.9; l.f.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+    const u = Math.min(1, Math.max(0, d)), v = Math.max(0, d - 1), s = d > 0 ? 1 - .27 * u - .11 * v : 1 + .07 * a, x = d > 0 ? p1 * u + p2 * v : -ga * a, ry = d > 0 ? -20 * u : 26 * a, op = d > 0 ? bornes(2.9 - d) : bornes(1 - a * 1.55), lum = d > 0 ? 1 - .60 * u - .16 * Math.min(1, v) : 1 - .35 * a, pres = 1 - bornes(a);
+    l.f.style.transform = `translate3d(${(x - pMX * 20 * pres).toFixed(1)}px,0,0) rotateY(${(ry + pMX * 8 * pres).toFixed(2)}deg) scale(${s.toFixed(4)})`; l.f.style.opacity = op.toFixed(3); l.f.style.zIndex = String(20 - Math.round(a * 4)); l.im.style.filter = lum > .995 ? 'none' : `brightness(${lum.toFixed(3)})`;
   });
 });
-
-/* ——— raies : la photo passe derrière un verre cannelé, comme des mèches ——— */
-let raie = 0, raieAuto = 0, raieT = null, RG = null, raieDe = 0; const raiesP = $('#raiesP'), toileR = $('#toileR');
-const raieF = LAE.raies.map((x, i) => { const im = new Image(1120, 1400); im.src = `img/raies/${x.id}.webp`; im.loading = 'lazy'; im.style.visibility = i ? 'hidden' : 'visible'; raiesP.insertBefore(im, toileR); return im; });
-function dessinerRaies() {
-  const l = $('#raiesL'); l.innerHTML = '';
-  LAE.raies.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.role = 'tab'; b.textContent = txt(x); b.setAttribute('aria-selected', String(i === raie)); const f = () => { raieAuto = null; choisirRaie(i); }; b.addEventListener('click', f); if (matchMedia('(hover:hover)').matches) { let t; b.addEventListener('pointerenter', () => { t = setTimeout(f, 110); }); b.addEventListener('pointerleave', () => clearTimeout(t)); } l.append(b); });
-  raieF.forEach((im, i) => { im.alt = lang === 'fr' ? `Coiffure de Laeticia, raies ${LAE.raies[i].dansFr}` : `Hairstyle by Laeticia, ${LAE.raies[i].dansEn}`; });
-}
-function choisirRaie(i) {
-  if (i === raie) return; const de = raieT ? raieDe : raie; raie = i; const b = $$('#raiesL button'); b.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
-  if (MOBILE) $('#raiesL').scrollTo({ left: b[i].offsetLeft - 20, behavior: 'smooth' }); dessinerTotal();
-  if (raieT) { raieT.kill(); } const poser = () => { raieF.forEach((im, k) => { im.style.visibility = k === raie ? 'visible' : 'hidden'; }); toileR.style.visibility = 'hidden'; raieDe = raie; raieT = null; };
-  const A = raieF[de], B = raieF[i], ok = RG && A.naturalWidth && B.naturalWidth; if (!ok || de === i) { poser(); if (!ok) gsap.fromTo(B, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', clearProps: 'clipPath' }); return; }
-  raieDe = de; const p = { v: 0 }, g = i > de ? .5 + Math.random() * .5 : Math.random() * .5; try { RG.rendre(A, B, 0, g); } catch (e) { RG = null; poser(); return; } toileR.style.visibility = 'visible'; raieT = gsap.to(p, { v: 1, duration: 1.7, ease: 'power1.inOut', onUpdate: () => RG.rendre(A, B, p.v, g), onComplete: poser });
-}
-{ const o = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; o.disconnect(); raieF.forEach(im => { im.loading = 'eager'; }); import('./lib/raies.js').then(({ creerRaies }) => { RG = creerRaies(toileR, .8); raieF.forEach(im => { im.complete ? RG.preparer(im) : im.addEventListener('load', () => RG && RG.preparer(im)); }); }).catch(e => { console.error('raies', e); RG = null; }); }, { rootMargin: '120% 0%' }); o.observe(raiesP); }
 
 /* ——— compose ta coiffure ——— */
 const TA = [['petites', 'Petites', 'Small'], ['moyennes', 'Moyennes', 'Medium'], ['grosses', 'Grosses', 'Large'], ['jumbo', 'Jumbo', 'Jumbo']], LO = [['epaules', 'Épaules', 'Shoulders'], ['dos', 'Mi-dos', 'Mid-back'], ['taille', 'Taille', 'Waist'], ['tres', 'Très longues', 'Extra long']], BO = [['droits', 'Droits', 'Straight'], ['boucles', 'French curls', 'French curls']];
@@ -148,15 +130,14 @@ function dessinerCompose() {
   radios($('#oCoul'), LAE.couleurs, 'c', (b, x) => { b.style.backgroundImage = `url(img/sw-${x.id}.webp)`; b.setAttribute('aria-label', txt(x)); b.title = txt(x); }); dessinerTotal(); $('#copier').textContent = lang === 'fr' ? 'Copier ma demande' : 'Copy my request'; $('#compBoite')?.remove();
 }
 function demande() {
-  const s = service(), r = LAE.raies[raie];
-  return lang === 'fr' ? `Allô Laeticia ! J’aimerais ${choix.b ? 'des French curls' : 'des knotless'} ${TA[choix.t][1].toLowerCase()}, couleur ${nomC(choix.c).toLowerCase()}, longueur ${LO[choix.l][1].toLowerCase()}, raies ${r.dansFr}${JO.fr[choix.j]}. J’ai vu ${s[3]} $ et environ ${s[2]} sur ta page. As-tu une place ?`
-    : `Hi Laeticia! I’d like ${TA[choix.t][2].toLowerCase()} ${choix.b ? 'French curls' : 'knotless braids'}, colour ${nomC(choix.c).toLowerCase()}, ${LO[choix.l][2].toLowerCase()} length, ${r.dansEn}${JO.en[choix.j]}. I saw $${s[3]} and about ${s[2].replace(' h', 'h')} on your page. Do you have a spot?`;
+  const s = service();
+  return lang === 'fr' ? `Allô Laeticia ! J’aimerais ${choix.b ? 'des French curls' : 'des knotless'} ${TA[choix.t][1].toLowerCase()}, couleur ${nomC(choix.c).toLowerCase()}, longueur ${LO[choix.l][1].toLowerCase()}${JO.fr[choix.j]}. J’ai vu ${s[3]} $ et environ ${s[2]} sur ta page. As-tu une place ?`
+    : `Hi Laeticia! I’d like ${TA[choix.t][2].toLowerCase()} ${choix.b ? 'French curls' : 'knotless braids'}, colour ${nomC(choix.c).toLowerCase()}, ${LO[choix.l][2].toLowerCase()} length${JO.en[choix.j]}. I saw $${s[3]} and about ${s[2].replace(' h', 'h')} on your page. Do you have a spot?`;
 }
 let prixT = null, prixV = { v: 0 };
 function dessinerTotal() {
   const s = service(), p = $('#compPrix'); prixT?.kill(); prixT = gsap.to(prixV, { v: s[3], duration: .6, ease: 'power3.out', onUpdate: () => { p.textContent = lang === 'fr' ? Math.round(prixV.v) + '\u00a0$' : '$' + Math.round(prixV.v); } });
-  $('#nomCoul').textContent = nomC(choix.c); $('#compResume').textContent = lang === 'fr' ? `${choix.b ? 'French curls' : 'Knotless'} ${TA[choix.t][1].toLowerCase()}, environ ${s[2]}. Raies ${LAE.raies[raie].dansFr}.` : `${TA[choix.t][2]} ${choix.b ? 'French curls' : 'knotless'}, about ${s[2].replace(' h', 'h')}. ${LAE.raies[raie].dansEn[0].toUpperCase() + LAE.raies[raie].dansEn.slice(1)}.`;
-  if (K) K.uTe.uTri.value = LAE.raies[raie].id === 'triangles' ? 1 : 0;
+  $('#nomCoul').textContent = nomC(choix.c); $('#compResume').textContent = lang === 'fr' ? `${choix.b ? 'French curls' : 'Knotless'} ${TA[choix.t][1].toLowerCase()}, environ ${s[2]}.` : `${TA[choix.t][2]} ${choix.b ? 'French curls' : 'knotless'}, about ${s[2].replace(' h', 'h')}.`;
   const l = $('#compSuite'); l.href = 'https://laelaesuniverse.as.me'; l.textContent = lang === 'fr' ? 'Réserver' : 'Book';
 }
 function repousser(f) { pousseT?.kill(); pousseT = gsap.timeline().to(grand, { v: .15, duration: .42 * Math.max(.3, grand.v), ease: 'power2.in' }).add(f).to(grand, { v: 1, duration: 1.15, ease: 'power3.out' }); }
@@ -233,7 +214,7 @@ const secH = $('#hero'), toileH = $('#toileH'), toile = $('#univers'), finale = 
 let U = null, Fi = null, entree = { v: 0 }, aube = { v: 0 }, sourisX = 0, sourisH = null, ventH = 0;
 addEventListener('pointermove', e => { sourisX = e.clientX; if (e.pointerType !== 'mouse') return; const f = toile.getBoundingClientRect(); sourisH = e.target.closest('#hero') ? [e.clientX - f.left, e.clientY - f.top] : null; }, { passive: true });
 async function accueil() {
-  try { const { creerHeros } = await import('./lib/heros.js?v=5'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js?v=6'); U = creerHeros(toile, { mobile: MOBILE, calme: CALME, profil: MOBILE ? 'img/modele-m.webp' : 'img/modele.webp', photo: 'img/anneau.webp' }); await U.charger(); if (U.casse) throw new Error('shader'); }
   catch (e) { console.error('3D', e); U = null; document.documentElement.classList.add('plat-h'); return; }
   const mesure = () => { const c = toile.parentElement; U.taille(c.clientWidth, c.clientHeight); }; mesure(); addEventListener('resize', mesure); U.mesure = mesure;
   gsap.to(entree, { v: 1, duration: CALME ? 1.4 : 4.2, ease: CALME ? 'power1.out' : 'power1.inOut' });
@@ -250,7 +231,7 @@ async function accueil() {
 }
 async function scenesFin() { // la femme sculptée de la fin : préparée seulement quand on approche
   const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); zoneFin.append(c);
-  try { const { creerHeros } = await import('./lib/heros.js?v=5'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
+  try { const { creerHeros } = await import('./lib/heros.js?v=6'); Fi = creerHeros(c, { mobile: MOBILE, calme: CALME, profil: 'img/profil.webp' }); await Fi.charger(); if (Fi.casse) throw new Error('shader'); }
   catch (e) { console.error('3D fin', e); Fi = null; c.remove(); finale.classList.add('plat'); return; }
   const mes = () => Fi.taille(zoneFin.clientWidth, zoneFin.clientHeight); mes(); addEventListener('resize', mes);
   let tp = performance.now(), yp = scrollY, vent = 0;
@@ -292,9 +273,6 @@ function citation() { citT?.scrollTrigger?.kill(); citT?.kill(); const s = new S
 function scenes() {
   // signature qui s'écrit
   gsap.fromTo('.signe span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: '.signe', start: 'top 84%' } });
-  // raies : elles défilent tant qu'on n'a rien touché
-  gsap.fromTo('#raiesP img', { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#raies', start: 'top 90%', end: 'top top', scrub: .5 } });
-  let minR = null; ScrollTrigger.create({ trigger: '#raies', start: 'top 35%', end: 'bottom 45%', onToggle: t => { clearInterval(minR); if (t.isActive && raieAuto !== null && !CALME) minR = setInterval(() => { if (raieAuto === null) return clearInterval(minR); choisirRaie((raie + 1) % LAE.raies.length); }, 4200); } });
   // composeur : montre deux ou trois coiffures tant qu'on n'a rien touché
   const demo = [['c', 2], ['j', 1], ['c', 3], ['b', 1], ['c', 7], ['b', 0], ['c', 1], ['j', 2], ['t', 0], ['c', 0], ['j', 0], ['t', 1]]; let kD = 0, minK = null; ScrollTrigger.create({ trigger: '#compose', start: 'top 30%', end: 'bottom 50%', onToggle: t => { clearInterval(minK); if (t.isActive && compAuto !== null && !CALME) minK = setInterval(() => { if (compAuto === null) return clearInterval(minK); const [a, v] = demo[kD++ % demo.length]; choisirK(a, v); }, 3600); } });
   pST = ScrollTrigger.create({ trigger: porto, start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOBILE ? .30 : .36) * (NL - 1)), pin: portoE, pinType: 'fixed', anticipatePin: 1, invalidateOnRefresh: true });
@@ -362,5 +340,5 @@ accueil(); scenesOr().catch(e => { console.error('3D', e); secK.classList.add('p
 addEventListener('load', () => ScrollTrigger.refresh());
 
 /* ——— #debug ——— */
-if (location.hash === '#debug') { const d = document.createElement('div'); d.id = 'debug'; document.body.append(d); const er = []; addEventListener('error', e => er.push(e.message)); setInterval(() => { d.textContent = `calme ${CALME} mobile ${MOBILE} dpr ${devicePixelRatio}\naccueil ${U ? 'ok' : 'absent'} ${entree.v.toFixed(2)} raies ${RG ? 'ok' : '-'} fin ${Fi ? 'ok' : '-'} tresse ${G ? 'ok' : '-'} composeur ${K ? 'ok' : '-'} logo ${E ? 'ok' : '-'}\n${er.slice(-3).join('\n')}`; }, 300); }
-window.__LAE = { get U() { return U; }, lenis, choisirCat, entree, choisirK, choisirRaie, get K() { return K; }, get E() { return E; }, allerLook, get pST() { return pST; }, get RG() { return RG; }, raieF };
+if (location.hash === '#debug') { const d = document.createElement('div'); d.id = 'debug'; document.body.append(d); const er = []; addEventListener('error', e => er.push(e.message)); setInterval(() => { d.textContent = `calme ${CALME} mobile ${MOBILE} dpr ${devicePixelRatio}\naccueil ${U ? 'ok' : 'absent'} ${entree.v.toFixed(2)} fin ${Fi ? 'ok' : '-'} tresse ${G ? 'ok' : '-'} composeur ${K ? 'ok' : '-'} logo ${E ? 'ok' : '-'}\n${er.slice(-3).join('\n')}`; }, 300); }
+window.__LAE = { get U() { return U; }, lenis, choisirCat, entree, choisirK, get K() { return K; }, get E() { return E; }, allerLook, get pST() { return pST; } };
