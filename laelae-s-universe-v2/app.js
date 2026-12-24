@@ -80,10 +80,22 @@ function montrerVit(k, sec) {
 function relanceVit() { clearInterval(vitAuto); if (!CALME) vitAuto = setInterval(() => { if (vitVu && !vitFige && LAE.photos[cat].length > 1) montrerVit(vitI + 1); }, 2800); }
 vitP.addEventListener('click', () => ouvrirLoupe(vitI)); new IntersectionObserver(e => { vitVu = e[0].isIntersecting; }).observe(vitP); Object.values(LAE.photos).slice(0, 1).flat().forEach(x => { const p = () => { new Image().src = fichier(x[0]); }; 'requestIdleCallback' in window ? requestIdleCallback(p, { timeout: 6000 }) : setTimeout(p, 3000); });
 
+/* ——— glisser au doigt ou à la souris : un geste horizontal est pour nous, un geste vertical fait défiler la page ——— */
+function glisser(el, { debut, bouge, fin, direct = () => false, souris = true }) {
+  let g = null; const part = (x, y, e) => { g = { x, y, ok: direct(e), t: performance.now(), vx: 0, lx: x }; debut?.(x, g.ok); }, va = x => { const n = performance.now(), dt = Math.max(1, n - g.t); g.vx = g.vx * .5 + (x - g.lx) / dt * .5; g.lx = x; g.t = n; bouge(x, x - g.x); }, stop = tap => { if (!g) return; const q = g; g = null; fin?.(q.lx - q.x, performance.now() - q.t > 90 ? 0 : q.vx, q.ok, tap, q.x); };
+  el.addEventListener('touchstart', e => { if (e.touches.length > 1) return stop(false); part(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: true });
+  el.addEventListener('touchmove', e => { if (!g) return; const { clientX: x, clientY: y } = e.touches[0], dx = Math.abs(x - g.x), dy = Math.abs(y - g.y); if (!g.ok) { if (dx < 5 && dy < 5) return; if (dy > dx * 1.15) { g = null; fin?.(0, 0, false, false, x); return; } g.ok = true; } if (e.cancelable) e.preventDefault(); va(x); }, { passive: false });
+  el.addEventListener('touchend', () => stop(true)); el.addEventListener('touchcancel', () => stop(false));
+  if (souris) { el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; part(e.clientX, e.clientY, e); }); addEventListener('pointermove', e => { if (!g || e.pointerType !== 'mouse') return; if (Math.abs(e.clientX - g.x) > 4) g.ok = true; if (g.ok) va(e.clientX); }); addEventListener('pointerup', e => { if (e.pointerType === 'mouse') stop(true); }); }
+}
+
 /* ——— avant / après ——— */
 const aaP = $('#aaP'), aaR = $('#aaR'), aaX = { v: 50 }; let aaT = null; const aaPose = () => { aaP.style.setProperty('--x', aaX.v + '%'); aaP.style.setProperty('--og', bornes((aaX.v - 24) / 8)); aaP.style.setProperty('--od', bornes((76 - aaX.v) / 8)); aaR.value = aaX.v; };
 const aaVa = (v, d = .35) => { aaT?.kill(); aaT = gsap.to(aaX, { v: bornes(v, 0, 100), duration: d, ease: 'power3.out', onUpdate: aaPose }); };
-aaR.addEventListener('input', () => { const v = +aaR.value; aaVa(v, .18); }); aaP.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const f = aaP.getBoundingClientRect(); aaVa((e.clientX - f.left) / f.width * 100); });
+aaR.addEventListener('input', () => { aaVa(+aaR.value, .18); }); // clavier et lecteurs d'écran
+aaP.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const f = aaP.getBoundingClientRect(); aaVa((e.clientX - f.left) / f.width * 100); });
+const aaDoigt = (x, d) => { const f = aaP.getBoundingClientRect(); aaVa(bornes((x - f.left) / f.width * 100, 7, 93), d); };
+glisser($('#aaG'), { souris: false, direct: e => !!e.target.closest('.aa-h'), debut: () => { aaP.classList.add('tenu'); }, bouge: x => aaDoigt(x, .1), fin: (dx, v, ok, tap, x) => { aaP.classList.remove('tenu'); if (!ok && tap) aaDoigt(x, .45); } });
 
 /* ——— portfolio : un défilé : les coiffures attendent dans l'ombre et s'avancent une à une dans la lumière ; on avance en défilant, en glissant ou en cliquant ——— */
 const porto = $('#portfolio'), portoE = $('#portoE'), scene = $('#scene'), portoN = $('#portoN'), portoL = $('#portoL'), NL = LAE.looks.length; let pST = null, pX = 0, pC = -1, pMx = 0, pMy = 0, pVu = false;
@@ -103,11 +115,13 @@ function nomLook(i, sec) {
   const h2 = i > pC ? 1 : -1; [...portoN.children].slice(0, -1).forEach(e => e.remove()); portoN.append(d); if (anc) { anc.setAttribute('aria-hidden', 'true'); gsap.to(anc.querySelectorAll('span'), { yPercent: -115 * h2, duration: .5, ease: 'power3.in', overwrite: true, onComplete: () => anc.remove() }); }
   gsap.fromTo([s, t], { yPercent: 115 * h2 }, { yPercent: 0, duration: .85, delay: .28, stagger: .07, ease: 'power4.out' });
 }
-const pGl = { x: null, d: 0 }; scene.addEventListener('pointerdown', e => { if (e.button) return; pGl.x = e.clientX; pGl.d = 0; }); addEventListener('pointerup', e => { if (pGl.x === null) return; const d = e.clientX - pGl.x; pGl.x = null; if (Math.abs(d) > 45) { pGl.d = 1; allerLook(pC + (d < 0 ? 1 : -1)); setTimeout(() => { pGl.d = 0; }, 60); } }); addEventListener('pointercancel', () => { pGl.x = null; });
+const pGl = { d: 0, o: 0, i: 0 }, fixer = i => { if (!pST) return; const y = Math.round(pST.start + (pST.end - pST.start) * (i / (NL - 1))); lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }); }; // la section est épinglée : on saute au bon cran, les photos finissent leur glissé
+glisser(portoE, { debut: () => { pGl.i = Math.max(0, pC); pGl.d = 0; }, bouge: (x, dx) => { if (!pST) return; pGl.d = 1; let o = bornes(-dx / (innerWidth * (MOBILE ? .72 : .5)), -1, 1); if (pGl.i + o < 0 || pGl.i + o > NL - 1) o *= .22; pGl.o = pGl.i + o; portoE.classList.add('tenu'); }, fin: (dx, v, ok) => { portoE.classList.remove('tenu'); if (!pGl.d) return; const c = Math.abs(dx) > innerWidth * (MOBILE ? .16 : .08) || Math.abs(v) > .45 ? pGl.i + (dx < 0 ? 1 : -1) : pGl.i; fixer(bornes(c, 0, NL - 1)); setTimeout(() => { pGl.d = 0; }, 80); } });
+portoL.addEventListener('touchstart', e => e.stopPropagation(), { passive: true }); portoL.addEventListener('pointerdown', e => e.stopPropagation());
 portoE.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pMx = e.clientX / innerWidth - .5; pMy = e.clientY / innerHeight - .5; }); new IntersectionObserver(e => { pVu = e[0].isIntersecting; }, { rootMargin: '10%' }).observe(porto);
 let pMX = 0, pMY = 0; gsap.ticker.add((t, dms) => {
-  if (!pVu || !pST) return; const dt = Math.min(.05, dms / 1000), brut = bornes((scrollY - pST.start) / (pST.end - pST.start)) * (NL - 1), k = Math.floor(brut), f = brut - k, but = k + doux(bornes((f - .14) / .72)); pX += (but - pX) * Math.min(1, dt * 7); if (Math.abs(but - pX) < .0004) pX = but; pMX += (pMx - pMX) * Math.min(1, dt * 4); pMY += (pMy - pMY) * Math.min(1, dt * 4);
-  const c = Math.round(pX); if (c !== pC) { const p = pC; if (p >= 0) { nomLook(c); } pC = c; $$('button', portoL).forEach((b, i) => b.setAttribute('aria-selected', String(i === c))); if (MOBILE) { const b = portoL.children[c]; if (b) portoL.scrollTo({ left: b.offsetLeft - portoL.clientWidth / 2 + 24, behavior: 'smooth' }); } }
+  if (!pVu || !pST) return; const dt = Math.min(.05, dms / 1000), brut = bornes((scrollY - pST.start) / (pST.end - pST.start)) * (NL - 1), k = Math.floor(brut), f = brut - k, tenu = portoE.classList.contains('tenu'), but = tenu ? pGl.o : k + doux(bornes((f - .14) / .72)); pX += (but - pX) * Math.min(1, dt * (tenu ? 24 : 7)); if (Math.abs(but - pX) < .0004) pX = but; pMX += (pMx - pMX) * Math.min(1, dt * 4); pMY += (pMy - pMY) * Math.min(1, dt * 4);
+  const c = Math.round(bornes(pX, 0, NL - 1)); if (c !== pC) { const p = pC; if (p >= 0) { nomLook(c); } pC = c; $$('button', portoL).forEach((b, i) => b.setAttribute('aria-selected', String(i === c))); if (MOBILE) { const b = portoL.children[c]; if (b) portoL.scrollTo({ left: b.offsetLeft - portoL.clientWidth / 2 + 24, behavior: 'smooth' }); } }
   const H = scene.clientHeight, vw = innerWidth, p1 = MOBILE ? vw * .50 : Math.max(H * .56, vw * .225), p2 = MOBILE ? vw * .34 : vw * .15, ga = MOBILE ? vw * .85 : vw * .46;
   LOOKS.forEach((l, i) => {
     const d = i - pX, a = Math.abs(d), vis = d < 1 ? d > -1.02 : d < 2.9; l.f.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;

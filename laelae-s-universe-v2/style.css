@@ -84,7 +84,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .aa-b::after{content:"‹ ›";position:absolute;left:50%;bottom:calc(var(--ih)*.23);translate:-50% 50%;width:68px;height:68px;border-radius:50%;background:var(--encre);color:var(--or2);font:600 30px/62px Figtree,sans-serif;text-align:center;letter-spacing:2px;box-shadow:0 10px 26px rgba(60,30,0,.42)}
 .aa-l{position:absolute;bottom:23%;left:var(--x);padding:10px 20px;border-radius:99px;font-weight:650;font-size:17px;background:var(--creme);color:var(--encre);pointer-events:none;white-space:nowrap}
 .aa-l.g{translate:calc(-100% - 46px) 50%;opacity:var(--og,1)}.aa-l.d{translate:46px 50%;opacity:var(--od,1)}
-.aa-p input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.aa-p input{position:absolute;left:0;bottom:0;width:100%;height:40px;margin:0;opacity:0;pointer-events:none}
+.aa-g{position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.aa-h{position:absolute;left:var(--x);bottom:calc(var(--ih)*.23);width:104px;height:104px;border-radius:50%;translate:-50% 50%;touch-action:none}
+.aa-b::after{transition:scale .2s}.aa-p.tenu .aa-b::after{scale:1.14}
 .aa-p:focus-within .aa-b::after{outline:4px solid var(--creme);outline-offset:3px}
 
 /* styles et prix */
@@ -139,11 +142,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* portfolio : un défilé en studio, sans cadre ; les coiffures attendent dans l'ombre et s'avancent dans la lumière */
 .porto{position:relative;background:#1A0E07;color:var(--creme)}
-.porto-e{--H:90vh;position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;background:radial-gradient(64vw 96vh at 58% 34%,#E3AE6A 0,#C98A46 26%,#8E5526 54%,#472410 80%,#1A0E07 108%);border-radius:inherit}
+.porto-e{--H:90vh;position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(64vw 96vh at 58% 34%,#E3AE6A 0,#C98A46 26%,#8E5526 54%,#472410 80%,#1A0E07 108%);border-radius:inherit}
 .porto .titre{position:absolute;left:var(--marge);top:13vh;width:min(30vw,520px);z-index:30;font-size:clamp(40px,4.4vw,80px);color:#FFF6E6}
 .scene{position:absolute;left:58%;bottom:0;width:0;height:var(--H);perspective:1700px;perspective-origin:0 60%;z-index:10;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .look{position:absolute;left:0;bottom:0;margin:0;transform-origin:50% 100%;will-change:transform,opacity;visibility:hidden}
-.look img{display:block;width:100%;height:100%;max-width:none}
+.look img{-webkit-user-drag:none;pointer-events:none;display:block;width:100%;height:100%;max-width:none}
 .porto-o{position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(180deg,rgba(26,14,7,0) 52%,rgba(26,14,7,.62) 80%,#1A0E07 100%),linear-gradient(90deg,rgba(26,14,7,.80) 0,rgba(26,14,7,.35) 24%,rgba(26,14,7,0) 42%)}
 .porto-t{position:absolute;left:var(--marge);bottom:15vh;width:min(38vw,640px);z-index:30}
 .porto-n{position:relative;min-height:clamp(150px,20vh,230px);margin-bottom:22px;display:grid;align-items:end}
@@ -156,6 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .porto-l img{width:100%;height:100%;object-fit:cover}
 .porto-l button[aria-selected=true]{opacity:1;translate:0 -6px;box-shadow:0 0 0 2.5px var(--or2)}
 @media(hover:hover){.porto-l button:hover{opacity:1}}
+@media(min-width:821px) and (max-width:1200px){.scene{left:64%}.porto-n h3{font-size:4.6vw}}
 
 /* visage */
 .visage{position:relative;background:var(--tan);color:#1C1108;overflow:clip;height:min(61.25vw,112vh);min-height:640px}
@@ -283,7 +287,7 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
   .manif{grid-template-columns:minmax(0,1fr);min-height:176vh;align-items:start;padding:14vh var(--marge) 20vh}.manif canvas{top:66vh;height:calc(100% - 66vh);bottom:0}
   .manif blockquote{font-size:clamp(33px,9vw,46px)}
   .aa{display:block;min-height:0;padding:14vh var(--marge) 0;background:radial-gradient(120vw 70vh at 60% 74%,#F7D79E 0,#E7B974 50%,#CB8F4B 100%)}.aa-t{width:auto;z-index:1}.aa .titre{font-size:23vw}.aa-t>p{margin-top:16px;font-size:18px}.aa .actions{margin-top:22px}.aa-f{margin-top:22px}.aa-f dd{font-size:8.6vw}
-  .aa-p{--ih:133.33vw;position:relative;height:auto;width:calc(100% + 2*var(--marge));margin:-9vh calc(-1*var(--marge)) 0;pointer-events:none}.aa-p input{pointer-events:auto;top:18%;height:82%}
+  .aa-p{--ih:133.33vw;position:relative;height:auto;width:calc(100% + 2*var(--marge));margin:-9vh calc(-1*var(--marge)) 0;pointer-events:none}.aa-g{pointer-events:auto;top:16%}.aa-h{bottom:calc(var(--ih)*.28)}
   .aa-b{top:0}.aa-b::after,.aa-l{bottom:calc(var(--ih)*.28)}.aa-b::after{width:58px;height:58px;line-height:52px;font-size:26px}.aa-l{font-size:16px;padding:9px 16px}.aa-l.g{translate:calc(-100% - 38px) 50%}.aa-l.d{translate:38px 50%}
   .styles{grid-template-columns:minmax(0,1fr);padding:14vh var(--marge) 17vh;gap:34px}.styles .titre{font-size:14vw}
   .vitrine{position:sticky;top:0;z-index:3;margin:0 calc(-1*var(--marge));padding:10px var(--marge);background:var(--nuit)}.vit-p{height:auto;aspect-ratio:1.12;border-radius:26px}.vit-p img{object-position:50% 22%}.vit-n{left:calc(var(--marge) + 12px);bottom:22px;font-size:15px;padding:9px 16px}
@@ -304,7 +308,7 @@ dialog::backdrop{background:rgba(8,5,2,.86)}
   .compose-c canvas{-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
   .compose .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.compose .btn{width:100%}
   #compBoite{order:3;width:auto;margin:12px var(--marge) 0;padding:14px 18px}
-  .porto-e{--H:min(66svh,132vw);background:radial-gradient(120vw 66vh at 50% 38%,#E3AE6A 0,#C98A46 30%,#8E5526 58%,#472410 84%,#1A0E07 110%)}
+  .porto-e{--H:min(60svh,132vw);background:radial-gradient(120vw 66vh at 50% 38%,#E3AE6A 0,#C98A46 30%,#8E5526 58%,#472410 84%,#1A0E07 110%)}
   .porto .titre{top:9svh;width:auto;right:var(--marge);font-size:11vw}
   .scene{left:47%;bottom:19svh}
   .porto-o{background:linear-gradient(180deg,rgba(26,14,7,0) 50%,rgba(26,14,7,.70) 68%,#1A0E07 81%)}
