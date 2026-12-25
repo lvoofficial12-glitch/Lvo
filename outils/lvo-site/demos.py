@@ -9,6 +9,9 @@ for f in('archivo-latin-wght-normal','bodoni','bodoni-i','isans','outfit-latin-w
 for f in('brod2','pisc3'): shutil.copy(R+f'm100/img/{f}.webp',D+'img/')
 # three.js : une seule copie pour tout le site
 k=open(D+'lib/k3.js',encoding='utf8').read().replace("'./three.min.js'","'../../vendor/three.min.js'");open(D+'lib/k3.js','w',encoding='utf8').write(k)
+# CALME : l'animation reste active, sauf avec ?calme
+for f in ('base.js','k3.js'):
+    x=open(D+'lib/'+f,encoding='utf8').read();n=re.subn(r"(self\.)?matchMedia\([\"'\x60]\(prefers-reduced-motion: ?reduce\)[\"'\x60]\)\.matches","/[?&]calme/.test(location.search)",x);print(f,n[1]);open(D+'lib/'+f,'w',encoding='utf8').write(n[0])
 def cut(s,a,b,inc=False):
     i=s.index(a);j=s.index(b,i);return s[i:j+(len(b) if inc else 0)]
 COMMON='''<style>html,body{height:100%;overflow:hidden}.top nav,.bm{display:none!important}.top .mk{font-size:13px;opacity:.8}.top .w{min-height:68px}</style>'''

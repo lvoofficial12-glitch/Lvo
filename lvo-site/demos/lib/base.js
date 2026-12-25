@@ -39,7 +39,7 @@
 ;
 /* ===== trousse LVO ===== */
 // Trousse commune LVO : défilement, apparitions, horaires, formulaire, visionneuse.
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RM=/[?&]calme/.test(location.search);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 gsap.registerPlugin(ScrollTrigger,SplitText);
 history.scrollRestoration='manual';

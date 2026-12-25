@@ -4,7 +4,7 @@ export {THREE};
 // photo détourée -> solide avec épaisseur
 export function photoSolid(c,map,{h=4,depth=.18,side='#a5522f',bevel=.05,rough=.45,mat=null}={}){const s=new THREE.Shape(c.pts.map(p=>new THREE.Vector2((p[0]-.5)*h*c.ar,(.5-p[1])*h)));const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:4,curveSegments:1,steps:1});g.translate(0,0,-depth/2);const P=g.attributes.position,U=g.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,P.getX(i)/(h*c.ar)+.5,P.getY(i)/h+.5);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;return new THREE.Mesh(g,[mat||new THREE.MeshStandardMaterial({map,roughness:rough,metalness:0}),new THREE.MeshStandardMaterial({color:side,roughness:.75})])}
 export const tex=(k,srgb=true)=>{const t=new THREE.TextureLoader().load(self.TEX[k]);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
-export const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const RM=/[?&]calme/.test(location.search);
 export function stage(cv,{fov=35,z=10,env=null,shadow=false}={}){
   const box=cv.parentElement;let r;
   try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){box.classList.add('no3d');document.documentElement.classList.add('no3d');self.K3={info:'repli photo'};return null}
