@@ -1,0 +1,1 @@
+python3 build.py $1; node one.js $1 1440 900 "$2" "$4"; cp /tmp/one.jpg a.jpg; node one.js $1 390 800 "$3" "$4"; convert /tmp/one.jpg -trim -resize 1920x b.jpg; convert a.jpg -trim b.jpg -append -resize 1500x v-$1.jpg
