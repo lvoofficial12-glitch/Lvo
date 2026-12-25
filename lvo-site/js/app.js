@@ -108,8 +108,8 @@
   }
   /* ===== ouverture : le mur de sites, puis une tuile qui vole jusqu'à l'atelier ===== */
   const cm = $('.mur'); let mur = null;
-  if (cm) { const vue = ouv && $('.vue', ouv), I = Math.max(0, ['resto', 'beaute', 'paysage', 'reno'].indexOf(S.met)); let k = 0;
-    const etat = () => { if (!ouv) { const b = cm.parentElement.getBoundingClientRect(); return { k: 0, r: null, vu: b.bottom > 0 }; } const r = vue.getBoundingClientRect(), but = Math.max(1, r.top + scrollY - Math.max(84, (innerHeight - r.height) * .55)); k = RM ? (scrollY > innerHeight * .4 ? 1 : 0) : cl((scrollY - innerHeight * .04) / (but * .97 - innerHeight * .04)); ouv.style.setProperty('--cad', seg(k, .7, .94)); return { k, r: { x: r.left, y: r.top, w: r.width, h: r.height }, vu: k < 1 }; };
+  if (cm) { const vue = ouv && $('.vue', ouv), I = Math.max(0, ['resto', 'beaute', 'paysage', 'reno'].indexOf(S.met)); let k = 0, cad0 = '';
+    const etat = () => { if (!ouv) { const b = cm.parentElement.getBoundingClientRect(); return { k: 0, r: null, vu: b.bottom > 0 }; } const r = vue.getBoundingClientRect(), but = Math.max(1, r.top + scrollY - Math.max(84, (innerHeight - r.height) * .55)); k = RM ? (scrollY > innerHeight * .4 ? 1 : 0) : cl((scrollY - innerHeight * .04) / (but * .97 - innerHeight * .04)); { const c = seg(k, .7, .94).toFixed(3); if (c !== cad0) { cad0 = c; ouv.style.setProperty('--cad', c); } } return { k, r: { x: r.left, y: r.top, w: r.width, h: r.height }, vu: k < 1 }; };
     try { mur = MUR(cm, { fixe: !!ouv, etat, vol: ouv ? I : -1, calme: RM, souris: FIN, perdu: () => { ouv?.classList.remove('vol'); root.classList.add('nomur'); } }); } catch (x) { console.error(x); }
     if (mur && ouv) ouv.classList.add('vol'); else if (!mur) { cm.remove(); root.classList.add('nomur'); }
     if (!ouv) { if (mur && !RM) setTimeout(() => S.touche && S.nom && mur.nom(S.nom, true), 1800); else if (S.touche && S.nom) mur?.nom(S.nom); }

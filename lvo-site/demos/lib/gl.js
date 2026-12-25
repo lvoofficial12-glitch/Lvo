@@ -6,7 +6,7 @@ float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;
 vec2 cover(vec2 v,vec2 R,vec2 S,vec2 f,float z){float a=R.x/R.y,b=S.x/S.y;vec2 s=a>b?vec2(1.,b/a):vec2(a/b,1.);s/=z;return f+(v-.5)*s+(clamp(f,s*.5,1.-s*.5)-f);}
 `;
 const GLM=(c,{frag,tex={},u={},sims=[],dpr=1.5,tick,fps=60}={})=>{const box=c.parentElement,ko=()=>{box.classList.add('nogl');document.documentElement.classList.add('nogl');return null};
- let g;try{g=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'})}catch(e){}if(!g)return ko();
+ let g;try{g=c.getContext('webgl2',{desynchronized:/ (Electron|Claude)\//.test(navigator.userAgent),alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'})}catch(e){}if(!g)return ko();
  if(sims.length&&!g.getExtension('EXT_color_buffer_float')&&!g.getExtension('EXT_color_buffer_half_float'))return ko();g.getExtension('OES_texture_float_linear');
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)&&!g.isContextLost())console.error('shader',g.getShaderInfoLog(o));return o};
  const V='#version 300 es\nout vec2 v;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);v=p*.5+.5;gl_Position=vec4(p,0,1);}';
