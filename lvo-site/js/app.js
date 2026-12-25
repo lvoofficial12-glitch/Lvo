@@ -1,0 +1,153 @@
+// LVO · comportement du site
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, FIN = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const { S, MET, COL, STY, nomDe, t, B } = AP, root = document.documentElement;
+  const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (p, a, b) => cl((p - a) / (b - a)), ez = x => x * x * (3 - 2 * x), dort = ms => new Promise(r => setTimeout(r, ms));
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const P = (e, cb, o = {}) => { const f = s => cb(s.progress, s); return ScrollTrigger.create({ trigger: e, start: o.start || 'top top', end: o.end || 'bottom bottom', onUpdate: f, onRefresh: f }); };
+
+  /* défilement doux, sur ordinateur seulement */
+  let lenis = null;
+  if (!RM && FIN) { lenis = new Lenis({ lerp: .12, anchors: { offset: -80 } }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(x => lenis.raf(x * 1000)); gsap.ticker.lagSmoothing(0); }
+  const va = (e, o = -80) => lenis ? lenis.scrollTo(e, { offset: o }) : scrollTo({ top: e.getBoundingClientRect().top + scrollY + o, behavior: RM ? 'auto' : 'smooth' });
+
+  /* rideau bleu entre les pages */
+  const rid = $('.rid');
+  const sort = () => { try { sessionStorage.removeItem('lvo-rideau'); } catch {} gsap.set(rid, { visibility: 'visible' }); gsap.to(rid, { yPercent: -101, duration: .6, ease: 'power3.inOut', delay: .08, onStart: () => { gsap.set(rid, { y: 0, yPercent: 0 }); root.classList.remove('arrive'); }, onComplete: () => gsap.set(rid, { yPercent: 0, y: 0, clearProps: 'all' }) }); };
+  if (root.classList.contains('arrive')) sort();
+  addEventListener('pageshow', e => { if (e.persisted) { gsap.set(rid, { clearProps: 'all' }); root.classList.remove('arrive'); } });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || RM || e.metaKey || e.ctrlKey || e.shiftKey || e.button || a.target || a.origin !== location.origin || /^(tel|mailto):/.test(a.getAttribute('href')) || a.pathname === location.pathname) return;
+    e.preventDefault(); try { sessionStorage.setItem('lvo-rideau', '1'); } catch {}
+    gsap.fromTo(rid, { y: 0, yPercent: 101, visibility: 'visible' }, { yPercent: 0, duration: .45, ease: 'power3.inOut', onComplete: () => location.href = a.href });
+  });
+
+  /* titres : ajustés à la largeur, puis ouverts de 62 à 125 */
+  const H = $$('.h1,.h2').filter(h => $('.ln', h));
+  const large = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+  const ajuste = () => H.forEach(h => { h.style.fontSize = ''; const L = $$('.ln', h).filter(l => l.offsetParent), sv = L.map(l => l.style.getPropertyValue('--wd')); L.forEach(l => { l.style.fontSize = ''; l.style.setProperty('--wd', 125); }); const ps = h.classList.contains('acc') && innerWidth < 701, cs = getComputedStyle(h), cp = getComputedStyle(h.parentElement), w = ps || h.parentElement.classList.contains('w') || h.parentElement.classList.contains('te') || !h.closest('.ec') ? h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : h.clientWidth - 2 * parseFloat(cs.paddingLeft);
+    if (ps) L.forEach(l => { l.style.fontSize = 20 * w / large(l) * .965 + 'px'; });
+    else { let m = 0; const enLigne = L[1] && getComputedStyle(L[0]).display === 'inline-block'; L.forEach(l => { if (getComputedStyle(l).whiteSpace === 'nowrap') m = Math.max(m, large(l)); }); if (enLigne) m = L.reduce((a, l) => a + large(l), 0) * 1.06; if (m > w) h.style.fontSize = parseFloat(cs.fontSize) * w / m * .985 + 'px'; }
+    L.forEach((l, i) => sv[i] ? l.style.setProperty('--wd', sv[i]) : l.style.removeProperty('--wd')); });
+  const ouvre = () => H.forEach(h => { const L = $$('.ln', h).filter(l => l.offsetParent); if (h.hasAttribute('data-now')) gsap.fromTo(L, { '--wd': 62, opacity: 0 }, { '--wd': 125, opacity: 1, duration: 1.15, stagger: .09, ease: 'expo.out', delay: root.classList.contains('arrive') ? .45 : .05 }); else gsap.fromTo(L, { '--wd': 64 }, { '--wd': 125, stagger: .12, ease: 'none', scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 46%', scrub: .5 } }); });
+  document.fonts.load('900 60px Archivo').catch(() => {}).then(() => { ajuste(); if (!RM) ouvre(); ScrollTrigger.refresh(); });
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; ajuste(); } });
+  if (!RM) $$('.qui .du').forEach(d => gsap.fromTo($$('.ln', d), { '--wd': 62 }, { '--wd': i => i ? 104 : 125, ease: 'none', scrollTrigger: { trigger: d, start: 'top 95%', end: 'bottom 55%', scrub: .4 } }));
+
+  /* menu */
+  const top = $('.top'), mo = $('.mo'), mn = $('.mn'); let ly = scrollY;
+  const bouge = () => { const y = scrollY; top.classList.toggle('plein', y > 30); if (Math.abs(y - ly) > 6) { top.classList.toggle('cache', y > ly && y > 260); ly = y; } }; addEventListener('scroll', bouge, { passive: true }); bouge();
+  const menu = o => { mo.classList.toggle('on', o); mn.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) { $('.x', mo).focus(); if (!RM) gsap.fromTo($$('a.g', mo), { '--w': 62, y: 26, opacity: 0, fontVariationSettings: "'wdth' 62" }, { y: 0, opacity: 1, fontVariationSettings: "'wdth' 118", duration: .7, stagger: .05, ease: 'expo.out', delay: .12 }); } else mn.focus({ preventScroll: true }); };
+  mn.onclick = () => menu(true); $('.x', mo).onclick = () => menu(false); mo.addEventListener('click', e => e.target.closest('a') && (document.body.style.overflow = '', mo.classList.remove('on')));
+  mo.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); if (e.key === 'Tab') { const f = $$('a,button', mo), a = f[0], z = f.at(-1); if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+
+  /* curseur du visiteur : le troisième dans l'atelier, après Zack et Elias */
+  if (FIN && !RM) { const m = $('.moi'), b = $('b', m); root.classList.add('cc');
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const x = e.target, txt = x.closest?.('input:not([type=checkbox],[type=radio],[type=file]),textarea,iframe,dialog'); m.classList.toggle('on', !txt); m.style.transform = `translate3d(${e.clientX - 3}px,${e.clientY - 2}px,0)`; const d = x.closest?.('[data-cur]'); m.classList.toggle('dit', !!d); if (d && b.textContent !== d.dataset.cur) b.textContent = d.dataset.cur; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => m.classList.remove('on')); $$('iframe').forEach(f => f.addEventListener('pointerenter', () => m.classList.remove('on'))); }
+
+  /* ===== atelier d'aperçu ===== */
+  const cad = $('.cadre');
+  if (cad) {
+    const vue = $('.vue', cad), pv = AP.monte($('.pv', vue)), nom = $('#nom'), pl = $('.bar p', cad), autre = $('.aut'), C = {};
+    for (const [k, l, c, tx] of [['z', 'Zack', '#1F35F0', '#fff'], ['e', 'Elias', '#FF6A2B', '#0A0F24']]) { const d = document.createElement('div'); d.className = 'cur'; d.style.cssText = `--k:${c};--t:${tx}`; d.innerHTML = `<svg viewBox="0 0 24 26" aria-hidden="true"><path d="M2 2l19 9-8.500 2.600L8.600 22z" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><b>${l}</b>`; const s = document.createElement('div'); s.className = 'sel'; s.style.setProperty('--k', c); vue.append(s, d); C[k] = { d, s, x: 0, y: 0 }; }
+    const place = () => { const w = vue.clientWidth, h = vue.clientHeight; gsap.set(C.z.d, { x: w * .82, y: h * .78, opacity: RM ? 0 : 1 }); gsap.set(C.e.d, { x: w * .3, y: h * .86, opacity: RM ? 0 : 1 }); }; place();
+    const boite = q => { const e = $(q, pv); if (!e) return null; const r = e.getBoundingClientRect(), v = vue.getBoundingClientRect(); return { x: r.left - v.left, y: r.top - v.top, w: r.width, h: r.height }; };
+    const barre = () => { pl.innerHTML = `<span>${S.touche ? t('Votre aperçu', 'Your preview') : t('Exemple', 'Example')} : </span>`.replace(' :', AP.EN ? ':' : '\u00a0:'); pl.append(nomDe(S)); };
+    const charge = m => Promise.race([Promise.all([$('img', pv)?.src.includes('-s') ? `${m}0-s` : `${m}0`].map(f => { const i = new Image; i.src = `${B}img/p/${f}.webp`; return i.decode().catch(() => {}); })), dort(1200)]);
+    let file = 0, tl = null;
+    const montage = async o => { const n = ++file, plein = ('met' in o && o.met !== S.met) || ('s' in o && o.s !== S.s), Q = ['.hh .im', '.ti', '.hh .ct', '.lgn', '.su'];
+      if (o.met) await charge(o.met); if (n !== file) return; $('.in', pv)?.classList.remove('go'); cad.classList.remove('lu'); if (tl) tl.progress(1);
+      if (!plein || RM) { AP.set(o); barre(); if (!RM) { const b = boite('logo' in o ? '.lgn' : '.hh .ct'); if (b) { tl = gsap.timeline(); saisit(tl, 'e', b, b, 0); } } return; }
+      const av = Q.map(boite), vx = $('.in', pv).cloneNode(true); vx.style.cssText = 'position:absolute;inset:0;z-index:9;background:' + getComputedStyle(pv).backgroundColor; const sty = pv.dataset.s, k = pv.style.getPropertyValue('--c'), on = pv.style.getPropertyValue('--on');
+      AP.set(o, pv); barre(); AP.peint(pv); const ap = Q.map(boite);
+      // l'ancien site reste dessous le temps que les curseurs arrivent
+      const h = document.createElement('div'); h.className = 'pv'; h.dataset.s = sty; h.style.cssText = `position:absolute;top:0;left:${pv.offsetLeft}px;height:100%;z-index:9;width:${pv.offsetWidth}px;transition:none`; h.style.setProperty('--c', k); h.style.setProperty('--on', on); h.append(vx); vue.append(h);
+      tl = gsap.timeline({ onComplete: () => h.remove() }); tl.to(h, { opacity: 0, duration: .3, ease: 'none' }, .36);
+      const Qu = ['z', 'e', 'z', 'e'];
+      ap.forEach((r, i) => { const f = av[i], e = $(Q[i], pv); if (!r || !f || !e) return; const T = [.34, .5, 1.12, 1.24, .8][i]; let dx = f.x - r.x, dy = f.y - r.y; if (Math.hypot(dx, dy) < 12) { dx = i % 2 ? -46 : 60; dy = i % 2 ? 40 : 34; }
+        tl.fromTo(e, { x: dx, y: dy, opacity: i ? 0 : .5 }, { x: 0, y: 0, opacity: 1, duration: .72, ease: 'power3.inOut', clearProps: 'transform,opacity' }, T);
+        if (i < 4) saisit(tl, Qu[i], { ...r, x: r.x + dx, y: r.y + dy }, r, T); });
+      tl.from($$('.sv>div', pv), { y: 40, opacity: 0, duration: .6, stagger: .08, ease: 'power3.out', clearProps: 'all' }, 1.1); };
+    // un curseur va chercher un bloc et le dépose
+    const saisit = (l, q, f, r, T) => { const { d, s } = C[q], w = vue.clientWidth, H = vue.clientHeight, px = b => cl(b.x + b.w * .82, 16, w - 84), py = b => cl(b.y + b.h * .84, 16, H - 58), g = 5;
+      l.to(d, { x: px(f), y: py(f), duration: Math.min(.34, T || .34), ease: 'power2.out' }, Math.max(0, T - .34)).to(d, { x: px(r), y: py(r), duration: .72, ease: 'power3.inOut' }, T || .34);
+      l.fromTo(s, { x: f.x - g, y: f.y - g, width: f.w + g * 2, height: f.h + g * 2, opacity: 0 }, { opacity: 1, duration: .12 }, T || .3).to(s, { x: r.x - g, y: r.y - g, duration: .72, ease: 'power3.inOut' }, T || .34).to(s, { opacity: 0, duration: .25 }, (T || .34) + .8); };
+
+    /* réglages */
+    const met = $('#met'), col = $('#col'), sty = $('#sty');
+    met.innerHTML = Object.entries(MET).map(([k, m]) => `<button type="button" data-k="${k}">${m.n}</button>`).join(''); col.innerHTML = COL.map(([c, n]) => `<button type="button" data-k="${c}" aria-label="${n}"><i style="--k:${c}"></i></button>`).join(''); sty.innerHTML = STY.map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join('');
+    AP.onchange(s => { for (const [g, v] of [[met, s.met], [col, s.c], [sty, s.s]]) $$('button', g).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === v)); autre.hidden = !(s.met === 'autre' && s.touche); $$('[data-nom]').forEach(e => e.textContent = s.touche && s.nom ? s.nom : e.dataset.nom); });
+    const ps = $('.ps', cad);
+    let auto = !S.touche && !RM, vu = true, fini = null;
+    const prend = () => { if (S.touche) return; S.touche = true; auto = false; ps.hidden = true; if (document.activeElement !== nom || nom.dataset.demo) nom.value = ''; delete nom.dataset.demo; AP.nom(''); barre(); };
+    nom.addEventListener('focus', () => { if (!S.touche) { S.touche = true; auto = false; ps.hidden = true; nom.value = ''; delete nom.dataset.demo; AP.nom(''); barre(); } });
+    nom.addEventListener('input', () => { AP.nom(nom.value.trim()); barre(); if (!RM) { const b = boite('.lgn'); if (b && b.w) gsap.to(C.z.d, { x: cl(b.x + b.w + 4, 0, vue.clientWidth - 80), y: b.y + b.h * .5, duration: .25, overwrite: true }); } });
+    nom.addEventListener('keydown', e => { if (e.key === 'Enter') { nom.blur(); if (innerWidth < 941) va(cad, -84); } });
+    met.onclick = e => { const b = e.target.closest('button'); if (!b) return; prend(); const m = MET[b.dataset.k]; montage({ met: b.dataset.k, c: m.c, s: m.s }); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' }); if (b.dataset.k === 'autre') $('input', autre).focus({ preventScroll: true }); };
+    col.onclick = e => { const b = e.target.closest('button'); if (b) { prend(); montage({ c: b.dataset.k }); } };
+    sty.onclick = e => { const b = e.target.closest('button'); if (b) { prend(); montage({ s: b.dataset.k }); } };
+    $('input', autre).addEventListener('input', e => { AP.set({ autre: e.target.value.trim().slice(0, 40) }); });
+    const lf = $('#logo'), li = $('.lo small'); lf.addEventListener('change', () => { const f = lf.files[0]; if (!f) return; if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type) || f.size > 6e6) { li.textContent = t('Choisissez une image PNG, JPG, WebP ou SVG de moins de 6 Mo.', 'Choose a PNG, JPG, WebP or SVG image under 6 MB.'); return; } prend(); if (S.logo) URL.revokeObjectURL(S.logo); montage({ logo: URL.createObjectURL(f) }); li.textContent = t('Votre logo reste dans votre navigateur.', 'Your logo stays in your browser.'); $('.lo label').firstChild.textContent = t('Changer de logo', 'Change logo'); });
+    $$('.sg button', cad).forEach((b, i) => b.onclick = () => { vue.classList.toggle('tel', !!i); $$('.sg button', cad).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('.voir', cad).onclick = () => { const i = $('.in', pv); prendSansVider(); i.classList.add('go'); i.setAttribute('data-lenis-prevent', ''); cad.classList.add('lu'); i.scrollTo({ top: vue.clientHeight * .72, behavior: RM ? 'auto' : 'smooth' }); };
+    const prendSansVider = () => { auto = false; ps.hidden = true; };
+    ps.onclick = () => { auto = !auto; ps.textContent = auto ? t('Arrêter', 'Pause') : t('Reprendre', 'Play'); if (auto) joue(); };
+    if (S.touche) { nom.value = S.nom; ps.hidden = true; } else if (RM) ps.hidden = true;
+    barre();
+    new IntersectionObserver((E) => { const e = E.at(-1); vu = e.isIntersecting; }, { threshold: .15 }).observe(cad);
+    const tape = async x => { nom.dataset.demo = 1; for (let i = 1; i <= x.length; i++) { if (!auto) return; nom.value = x.slice(0, i); AP.nom(nom.value); await dort(46); } barre(); };
+    const joue = async () => { if (fini) return; fini = 1; const K = ['resto', 'beaute', 'paysage', 'reno']; let i = K.indexOf(S.met); await dort(700);
+      while (auto) { while (auto && (!vu || document.hidden)) await dort(400); if (!auto) break; const k = K[i % 4], m = MET[k]; if (S.met !== k || S.s !== m.s) { nom.value = ''; S.nom = ''; await montage({ met: k, c: m.c, s: m.s, nom: '' }); if (!auto) break; await dort(1000); } await tape(m.ex); if (!auto) break; for (let q = 0; q < 26 && auto; q++) await dort(100); i++; }
+      if (!S.touche) barre(); fini = null; };
+    if (auto) { S.nom = ''; root.classList.contains('arrive') ? setTimeout(joue, 700) : joue(); }
+  }
+  /* autres cadres qui montrent l'aperçu */
+  $$('.pv').forEach(v => v.childElementCount || AP.monte(v));
+  $$('[data-nom]').length && !cad && AP.onchange(s => $$('[data-nom]').forEach(e => e.textContent = s.touche && s.nom ? s.nom : e.dataset.nom));
+
+  /* ===== un site, tous les écrans ===== */
+  const ec = $('.ec'); if (ec) { const cou = $('.cou', ec), tel = $('.tl', ec), po = $('.po', ec), A = $('.cou .pv', ec), T = $('.tl .pv', ec), rol = (v, p) => { const i = $('.in', v); if (i) i.scrollTop = p * (i.scrollHeight - i.clientHeight); };
+    P(ec, p => { const a = RM ? 1 : ez(seg(p, 0, .3)), b = RM ? 1 : ez(seg(p, .16, .42)); cou.style.transform = `rotateX(${-88 * (1 - a)}deg)`; cou.style.opacity = a < .02 ? 0 : 1; po.style.transform = `rotateY(${(1 - seg(p, .3, .95)) * -13 * a + 4 * a}deg) scale(${.9 + .1 * a})`; tel.style.transform = `translate3d(0,${(1 - b) * 130}%,70px) rotate(${(1 - b) * 14}deg)`; tel.style.opacity = b < .02 ? 0 : 1; rol(A, seg(p, .34, .96)); rol(T, seg(p, .42, .98)); }); }
+
+  /* ===== démonstrations ===== */
+  const es = $('.es'); let choisitDemo = () => {}; if (es) { const fr = $('.fr', es), im = $('img', fr), bs = $$('.pu button', es); let cur = null;
+    choisitDemo = k => { const b = bs.find(x => x.dataset.k === k); if (!b || cur === k) return; cur = k; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); im.src = `${B}img/r/${k}-${innerWidth < 700 ? 'm' : 'd'}1.webp`; $('iframe', fr)?.remove(); const f = document.createElement('iframe'); f.title = b.textContent; const q = new URLSearchParams; if (AP.EN) q.set('lang', 'en'); if (S.touche && S.nom) q.set('nom', S.nom); f.src = `${B}demos/${k}/?${q}`; f.onload = () => f.classList.add('pr'); fr.append(f); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' }); };
+    bs.forEach(b => b.onclick = () => choisitDemo(b.dataset.k)); const io = new IntersectionObserver((E) => { const e = E.at(-1); if (e.isIntersecting && !cur) choisitDemo(bs[0].dataset.k); }, { rootMargin: '300px' }); io.observe(fr);
+    AP.onchange(() => { const f = $('iframe', fr); if (f && cur === 'broderie' && S.touche && S.nom) f.contentWindow?.postMessage({ nom: S.nom }, location.origin); }); }
+  $$('[data-demo]').forEach(b => b.addEventListener('click', () => { if (!es) return; va($('.pu', es), -92); setTimeout(() => choisitDemo(b.dataset.demo), 60); }));
+  const dg = $('dialog'); $$('[data-site]').forEach(b => b.addEventListener('click', () => { $('b', dg).textContent = b.dataset.titre; const f = $('iframe', dg); f.src = b.dataset.site; f.title = b.dataset.titre; dg.showModal(); lenis?.stop(); })); dg?.addEventListener('close', () => { $('iframe', dg).src = 'about:blank'; lenis?.start(); }); dg && ($('button', dg).onclick = () => dg.close());
+
+  /* ===== du croquis au site ===== */
+  const et = $('.et'); if (et) { const L = $$('li', et), no = $('.no', et), ph = $$('.no p', et), fil = $('.pv.fil', et), vr = $('.pv.vrai', et), av = $('.avi', et), tr = $('.trait', et); fil.classList.add('fil'); let k0 = -1, notif = false; AP.onchange(s => { const m = MET[s.met]; $$('.no .r', et).forEach((e, i) => e.textContent = m.r[i]); $('[data-av]', et).textContent = m.av; });
+    P(et, p => { const x = p * 4.0001, k = Math.min(3, Math.floor(x)); if (k !== k0) { k0 = k; L.forEach((l, i) => l.classList.toggle('on', i === k)); } L.forEach((l, i) => l.style.setProperty('--p', cl(x - i))); ph.forEach((e, i) => { const q = seg(x, .06 + i * .16, .2 + i * .16); e.style.opacity = RM ? 1 : q; e.style.transform = RM ? '' : `translateY(${(1 - q) * 18}px)`; });
+      const a = ez(seg(x, .98, 1.4)), b = seg(x, 2.02, 2.85); no.style.clipPath = `inset(0 0 ${a * 100}% 0)`; vr.style.clipPath = `inset(0 ${100 - b * 100}% 0 0)`; if (tr) { tr.style.left = b * 100 + '%'; tr.style.opacity = b > 0 && b < 1 ? 1 : 0; }
+      for (const v of [fil, vr]) { const i = $('.in', v); if (i) i.scrollTop = seg(x, 1.5, 3.5) * (i.scrollHeight - i.clientHeight) * .55; }
+      const n = x > 3.3; if (n !== notif) { notif = n; gsap.to(av, { opacity: n ? 1 : 0, y: n ? 0 : -46, duration: RM ? 0 : .5, ease: n ? 'back.out(1.5)' : 'power2.in' }); } }); }
+  if (innerWidth < 941 || !FIN) { const o = new IntersectionObserver(E => E.forEach(e => $('h3', e.target).style.setProperty('--wd', e.isIntersecting ? 112 : 70)), { rootMargin: '-32% 0px -38% 0px' }); $$('.ser li').forEach(l => { $('h3', l).style.setProperty('--wd', 70); o.observe(l); }); }
+  $$('.tr li').forEach((l, i) => RM || gsap.from(l, { y: 36, opacity: 0, duration: .8, delay: i * .09, ease: 'power3.out', scrollTrigger: { trigger: l.parentElement, start: 'top 86%' } }));
+
+  /* ===== soumission ===== */
+  const fo = $('.fo'); if (fo) {
+    AP.onchange(s => { const a = fo.elements; if (s.touche) { if (!a.entreprise.dataset.m) a.entreprise.value = s.nom; } $('#resu').textContent = s.touche ? [MET[s.met].n === t('Autre', 'Other') && s.autre ? s.autre : MET[s.met].n, STY.find(x => x[0] === s.s)[1], COL.find(x => x[0] === s.c)?.[1]].filter(Boolean).join(', ') : t('Un exemple. Faites le vôtre à l’accueil.', 'An example. Make yours on the home page.'); });
+    fo.elements.entreprise.addEventListener('input', e => { e.target.dataset.m = 1; S.touche = true; AP.nom(e.target.value.trim()); });
+    const er = (i, m) => { const z = $('#er-' + i.name); i.setAttribute('aria-invalid', !!m); z.textContent = m; return !m; }, V = { nom: v => v.trim() ? '' : t('Écrivez votre nom.', 'Enter your name.'), courriel: v => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : t('Écrivez un courriel valide, par exemple vous@entreprise.ca.', 'Enter a valid email, for example you@company.ca.') };
+    Object.keys(V).forEach(k => fo.elements[k].addEventListener('blur', e => (e.target.value || e.target.getAttribute('aria-invalid') === 'true') && er(e.target, V[k](e.target.value))));
+    fo.addEventListener('submit', async e => { e.preventDefault(); const bad = Object.keys(V).filter(k => !er(fo.elements[k], V[k](fo.elements[k].value))); if (bad.length) { fo.elements[bad[0]].focus(); return; }
+      const d = new FormData(fo), g = (k, l) => { const v = d.getAll(k).filter(Boolean).join(', '); return v && `${l}${AP.EN ? '' : ' '}: ${v}`; };
+      const txt = [g('nom', t('Nom', 'Name')), g('entreprise', t('Entreprise', 'Company')), g('courriel', t('Courriel', 'Email')), g('telephone', t('Téléphone', 'Phone')), g('page', t('Page actuelle', 'Current page')), g('besoin', t('Fonctions voulues', 'Features')), g('quand', t('Échéancier', 'Timeline')), g('budget', 'Budget'), S.touche && `${t('Aperçu choisi ', 'Chosen preview')}: ${$('#resu').textContent}`, g('message', 'Message')].filter(Boolean).join('\n');
+      // LVO_ENVOI(données, texte) sera branché à la mise en ligne. Sans lui, le visiteur envoie lui-même le courriel préparé.
+      let ok = false; if (typeof self.LVO_ENVOI === 'function') { const b = $('.b[type=submit]', fo); b.disabled = true; try { ok = await self.LVO_ENVOI(Object.fromEntries(d), txt); } catch {} b.disabled = false; }
+      const v = $('.env', fo); $('h3', v).textContent = ok ? t('C’est envoyé.', 'Sent.') : t('Votre demande est prête à partir.', 'Your request is ready to go.'); $('.exp', v).textContent = ok ? t('On vous répond en 24 heures.', 'We’ll reply within 24 hours.') : t('Dernière étape : envoyez-nous ce message par courriel.', 'Last step: send us this message by email.'); $('pre', v).textContent = txt; $('.bs', v).hidden = ok; $('.ml', v).href = `mailto:lvo.official12@gmail.com?subject=${encodeURIComponent(t('Demande de maquette', 'Mockup request') + (d.get('entreprise') ? ` : ${d.get('entreprise')}` : ''))}&body=${encodeURIComponent(txt)}`; fo.classList.add('fait'); v.tabIndex = -1; v.focus({ preventScroll: true }); lenis?.resize(); requestAnimationFrame(() => { va(fo, -100); ScrollTrigger.refresh(); }); });
+    $('.cp', fo).onclick = async e => { try { await navigator.clipboard.writeText($('.env pre', fo).textContent); e.target.textContent = t('Copié', 'Copied'); } catch { e.target.textContent = t('Sélectionnez le texte', 'Select the text'); } }; $('.md', fo).onclick = () => { fo.classList.remove('fait'); fo.elements.nom.focus(); };
+  }
+
+  /* barre du pouce : après l'accueil, jamais devant le formulaire */
+  const po = $('.pouce'); if (po) { let a = false, f = false; const m = () => po.classList.toggle('on', a && !f); addEventListener('scroll', () => { const n = scrollY > innerHeight * 1.1; if (n !== a) { a = n; m(); } }, { passive: true }); const z = $('#soumission') || $('.app'); if (z) new IntersectionObserver((E) => { const e = E.at(-1); f = e.isIntersecting; m(); }).observe(z); }
+
+  /* 3D : chargée seulement à l'approche */
+  const re = $('.re'); if (re) new IntersectionObserver((E, o) => { const e = E.at(-1); if (!e.isIntersecting) return; o.disconnect(); import('./appareils.js').then(m => m.lance(re, { RM, P })).catch(x => { console.error(x); root.classList.add('no3d'); ScrollTrigger.refresh(); }); }, { rootMargin: '1400px' }).observe(re);
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
