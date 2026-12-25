@@ -12,10 +12,6 @@ k=open(D+'lib/k3.js',encoding='utf8').read().replace("'./three.min.js'","'../../
 # CALME : l'animation reste active, sauf avec ?calme
 for f in ('base.js','k3.js'):
     x=open(D+'lib/'+f,encoding='utf8').read();n=re.subn(r"(self\.)?matchMedia\([\"'\x60]\(prefers-reduced-motion: ?reduce\)[\"'\x60]\)\.matches","/[?&]calme/.test(location.search)",x);print(f,n[1]);open(D+'lib/'+f,'w',encoding='utf8').write(n[0])
-# le navigateur intégré de Claude présente mal le WebGL sans « desynchronized »
-DS="desynchronized:/ (Electron|Claude)\\//.test(navigator.userAgent)"
-for f,o,n in (('gl.js',"getContext('webgl2',{alpha:true,","getContext('webgl2',{"+DS+",alpha:true,"),('k3.js',"WebGLRenderer({canvas:cv,alpha:true,","WebGLRenderer({canvas:cv,context:/ (Electron|Claude)\\//.test(navigator.userAgent)?cv.getContext('webgl2',{alpha:true,antialias:true,desynchronized:true})||undefined:undefined,alpha:true,")):
-    x=open(D+'lib/'+f,encoding='utf8').read();print(f,x.count(o));open(D+'lib/'+f,'w',encoding='utf8').write(x.replace(o,n))
 def cut(s,a,b,inc=False):
     i=s.index(a);j=s.index(b,i);return s[i:j+(len(b) if inc else 0)]
 COMMON='''<style>html,body{height:100%;overflow:hidden}.top nav,.bm{display:none!important}.top .mk{font-size:13px;opacity:.8}.top .w{min-height:68px}</style>'''

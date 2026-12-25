@@ -7,7 +7,7 @@ export const tex=(k,srgb=true)=>{const t=new THREE.TextureLoader().load(self.TEX
 export const RM=/[?&]calme/.test(location.search);
 export function stage(cv,{fov=35,z=10,env=null,shadow=false}={}){
   const box=cv.parentElement;let r;
-  try{r=new THREE.WebGLRenderer({canvas:cv,context:/ (Electron|Claude)\//.test(navigator.userAgent)?cv.getContext('webgl2',{alpha:true,antialias:true,desynchronized:true})||undefined:undefined,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){box.classList.add('no3d');document.documentElement.classList.add('no3d');self.K3={info:'repli photo'};return null}
+  try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){box.classList.add('no3d');document.documentElement.classList.add('no3d');self.K3={info:'repli photo'};return null}
   r.debug.onShaderError=(gl,p,v,f)=>{console.error('shader',gl.getShaderInfoLog(v),gl.getShaderInfoLog(f));box.classList.add('no3d')};
   r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.setClearAlpha(0);
   if(shadow){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap}

@@ -9,7 +9,7 @@ const ecran = () => new T.ShaderMaterial({ uniforms: { A: { value: null }, n: { 
 
 export function lance(sec, { RM, P }) {
   const cv = sec.querySelector('canvas'), col = sec.querySelector('.col'), D = JSON.parse(sec.dataset.p), N = D.length, base = document.documentElement.dataset.base || '';
-  let r; try { r = new T.WebGLRenderer({ canvas: cv, context: / (Electron|Claude)\//.test(navigator.userAgent) ? cv.getContext('webgl2', { alpha: true, antialias: true, depth: true, desynchronized: true }) || undefined : undefined, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch { document.documentElement.classList.add('no3d'); ScrollTrigger.refresh(); return; }
+  let r; try { r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch { document.documentElement.classList.add('no3d'); ScrollTrigger.refresh(); return; }
   r.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.75 : 2)); r.toneMapping = T.ACESFilmicToneMapping; r.setClearAlpha(0); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('no3d'); ScrollTrigger.refresh(); });
   const sc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 100);
   { const s = new T.Scene(); s.background = new T.Color('#a9b0c2'); for (const [c, i, x, y, z, w, h] of [['#fff', 7, -7, 6, 6, 5, 7], ['#fff', 5, 8, 3, 4, 2, 9], ['#fff', 4.5, 0, 9, -3, 16, 7], ['#ffe3d2', 2.4, 3, -6, 6, 9, 1.4]]) { const m = new T.Mesh(new T.BoxGeometry(w, h, .2), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); } const g = new T.PMREMGenerator(r); sc.environment = g.fromScene(s, .035).texture; g.dispose(); }

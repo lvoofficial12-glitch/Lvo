@@ -17,7 +17,7 @@ void main(){u=a;vec2 q=a-.5;float c=cos(fl),n=sin(fl);vec3 p=vec3(q.x*Z.x*c,q.y*
 void main(){vec3 c=texture2D(I,vec2(u.x,(1.-u.y)*cr)).rgb;vec2 q=abs(u-.5)*px-px*.5+px.x*mix(.035,.014,k);float r=px.x*mix(.035,.014,k);float z=length(max(q,0.))-r;float m=1.-smoothstep(-1.2,.6,z);
 float o=mix(pr>.5?smoothstep(-.06,.34,s.y):smoothstep(.02,.42,s.x+max(s.y-.25,0.)*.75),1.,smoothstep(.1,.36,k));float f=smoothstep(5.5,12.5,d)*(1.-k)*.8;c=mix(c,bl,f);c*=mix(.55+.45*l,1.,k);c+=(1.-k)*.10*smoothstep(.16,.0,abs(u.x*.8+u.y*.5-ec));float A=m*al*o;gl_FragColor=vec4(c*A,A);}`;
   self.MUR = (cv, o) => {
-    const gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, desynchronized: / (Electron|Claude)\//.test(navigator.userAgent) }); if (!gl) return null;
+    const gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(x); return x; };
     const pg = gl.createProgram(); gl.attachShader(pg, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pg); gl.useProgram(pg);
     const U = {}; for (const n of ['P', 'T', 'Z', 'F', 'R', 'fl', 'vi', 'k', 'br', 'C', 'al', 'cr', 'pr', 'ec', 'px', 'bl', 'sy']) U[n] = gl.getUniformLocation(pg, n);
