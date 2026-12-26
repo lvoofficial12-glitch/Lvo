@@ -6,7 +6,7 @@ def panneaux(k):
     M={}
     n=e|(i==2)&~e
     capot=e&(np.abs(x)<.79)&(z>.655)&(y>-2.32)
-    pc=e&~capot&(y<-1.93)&(z<.645)
+    pc=e&~capot&(y<-1.93)&(z<=.655)
     M['capot']=capot|(i==2); M['parechocs']=pc|((i==7)&~e&(y<-1.75)); M['ailes']=(e&~capot&~pc)|((i==5)&(np.abs(x)>.93))
     M['retros']=i==3; M['portes']=i==4; M['toit']=(i==5)&(np.abs(x)<=.93); M['arriere']=i==6; M['bas']=(i==7)&~e&(y>=-1.75)
     return M,x,y
