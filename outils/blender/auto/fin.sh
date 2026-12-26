@@ -1,0 +1,2 @@
+cd /home/claude/r3d/auto; python3 tex.py; python3 part.py; cd /home/claude/w11; node -e "
+const p=require('puppeteer-core');(async()=>{const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--no-proxy-server']});const g=await b.newPage();await g.setViewport({width:1200,height:630});await g.goto('http://127.0.0.1:8766/_part.html',{waitUntil:'networkidle0'});await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:'/home/claude/lvo/spec-mtl/partage.jpg',type:'jpeg',quality:86});await b.close()})()"; rm -f /home/claude/lvo/_part.*
