@@ -336,7 +336,7 @@ html{scroll-behavior:auto}
 /* sections : ombres légères, lumière fixe */
 .bd2,.dec,.re,.es,.et,.sv4,.qui,.faq,.so,.pied{box-shadow:none}.qui,.so,.app,.pg.blue:not(.pm){background:radial-gradient(90% 90% at 12% 8%,#4B61FF,#4B61FF00 70%) var(--blue)}.dec .col{background:radial-gradient(90% 90% at 80% 20%,#4457FF,#4457FF00 70%)}.pied{background:radial-gradient(70% 80% at 90% 100%,#FF6A2B66,#FF6A2B00 70%) var(--ink)}
 /* réalisations */
-.re article{will-change:transform;contain:paint}.re .ob{will-change:transform}.ord{transform:perspective(1700px) rotateY(-9deg) rotateX(2deg);box-shadow:0 30px 60px -28px #000b}.tel2{transform:perspective(1700px) rotateY(-9deg);box-shadow:0 24px 44px -18px #000c}@media(max-width:940px){.ord,.tel2{transform:none}}
+.re article{will-change:transform;contain:paint}.re .ob{will-change:transform;perspective:none}.ord{transform:none;box-shadow:0 30px 60px -28px #000b}.tel2{transform:none;box-shadow:0 24px 44px -18px #000c}@media(max-width:940px){.ord,.tel2{transform:none}}
 /* modèle et trait */
 .gr i{box-shadow:0 8px 18px -10px #0008}.dec .v2 .ln{opacity:0;transform:translate3d(0,50px,0);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}.dec .v2 .ln:nth-child(2){transition-delay:.08s}.dec .v2 .ln:nth-child(3){transition-delay:.16s}.dec .v2.la .ln{opacity:1;transform:none}.plume path{transition:stroke-dashoffset .2s}.la .plume path{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s .5s ease-in-out}.dec .cur{display:none}
 /* services */
