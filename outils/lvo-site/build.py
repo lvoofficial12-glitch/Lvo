@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '22'
+V = '23'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -53,15 +53,15 @@ def pied(i, ec=True):
 <footer class="pied"><div class="w"><div class="g"><p>{_('Des sites web dessinés à Sherbrooke, pour tout le Québec.', 'Websites designed in Sherbrooke, for all of Québec.')}</p><div><a href="{lien(1)}">{_('Réalisations', 'Work')}</a><a href="{lien(2)}">Services</a><a href="{lien(3)}">{_('Qui on est', 'About')}</a><a href="{lien(4)}">{_('Soumission', 'Quote')}</a></div><div><a href="tel:{TEL}">{TELH}</a><a href="mailto:{MAIL}">{_('Nous écrire', 'Email us')}</a><a href="https://www.instagram.com/lvo.official12/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="bd">{'' if L else '<div class="gg">' + ''.join(f'<a href="{a}.html">{b}</a>' for a, b in GOOGLE) + '</div>'}<span>© 2026 LVO Création Web S.E.N.C. NEQ {NEQ}</span><a href="{lien(5)}">{_('Confidentialité', 'Privacy')}</a></div><div class="ge" aria-hidden="true">{LOGO}</div></div></footer>
 <div class="pouce"><a class="b s" href="tel:{TEL}">{_('Appeler', 'Call')}</a><a class="b" href="{'#soumission' if i in (0, 4) else lien(4)}">{_('Ma maquette gratuite', 'My free mockup')}</a></div>
-<div class="rid" aria-hidden="true">{LOGO}</div><div class="moi" aria-hidden="true"><svg viewBox="0 0 24 26"><path d="M2 2l19 9-8.500 2.600L8.600 22z" fill="#0A0F24" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><b></b></div>
+<div class="rid" aria-hidden="true">{LOGO}</div>
 <dialog aria-label="{_('Aperçu du site', 'Site preview')}"><div class="bar"><p><b></b></p><button type="button">{_('Fermer', 'Close')}</button></div><iframe title="" src="about:blank"></iframe></dialog>
-<script src="{base}vendor/gsap.min.js"></script><script src="{base}vendor/ScrollTrigger.min.js"></script><script src="{base}vendor/lenis.min.js"></script><script src="{base}sites/x/metiers.js?v={V}"></script><script src="{base}js/apercu.js?v={V}"></script>{f'<script src="{base}js/mur.js?v={V}"></script>' if i in (0, 1) else ""}<script src="{base}js/app.js?v={V}"></script></body></html>'''
+<script src="{base}sites/x/metiers.js?v={V}"></script><script src="{base}js/apercu.js?v={V}"></script><script src="{base}js/app.js?v={V}"></script></body></html>'''
 
 def atelier():
-    return f'''<div class="ouv"><div class="fd" aria-hidden="true"></div><canvas class="mur" aria-hidden="true"></canvas>
-<section class="hero"><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
+    return f'''<div class="ouv">
+<section class="hero"><video class="murv" data-auto data-d="{B()}vid/mur-d.mp4" data-m="{B()}vid/mur-m.mp4" data-pd="{B()}vid/mur-d.jpg" data-pm="{B()}vid/mur-m.jpg" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
 <form class="ent"><label for="nom0">{_('Écrivez votre métier. On bâtit un site devant vous.', 'Type your trade. We build a site in front of you.')}</label><div class="ch0"><input id="nom0" type="text" maxlength="40" autocomplete="organization-title" spellcheck="false" placeholder="{_('Votre métier', 'Your trade')}"><button class="b" type="submit">{_('Bâtir', 'Build it')}{fl}</button></div></form></div></section>
-<section class="ate" id="atelier"><div class="w"><div class="atop"><h2 class="h2">{_('<span class="ln">Votre métier,</span><span class="ln">votre site.</span>', '<span class="ln">Your trade,</span><span class="ln">your site.</span>')}</h2>
+<section class="ate" id="atelier"><div class="fd" aria-hidden="true"></div><div class="w"><div class="atop"><h2 class="h2">{_('<span class="ln">Votre métier,</span><span class="ln">votre site.</span>', '<span class="ln">Your trade,</span><span class="ln">your site.</span>')}</h2>
 <div class="cde"><form class="metf"><label class="vh" for="metier">{_('Votre métier', 'Your trade')}</label><input id="metier" type="text" maxlength="40" spellcheck="false" autocomplete="organization-title" placeholder="{_('Plombier, barbier…', 'Plumber, barber…')}"><button class="b" type="submit">{_('Bâtir le site', 'Build the site')}{fl}</button></form><div class="pu" id="met" role="group" aria-label="{_('Métiers', 'Trades')}"></div><p class="dit" role="status"></p></div></div>
 <div class="scn2" data-vue="tel"><div class="cadre ordi"><div class="bar"><p></p><div class="sg" role="group" aria-label="{_('Écran', 'Screen')}"><button type="button" aria-pressed="false">{_('Ordinateur', 'Desktop')}</button><button type="button" aria-pressed="true">{_('Téléphone', 'Phone')}</button></div><button class="voir" type="button">{_('Ouvrir en grand', 'Open full size')}</button></div><div class="ecr"></div></div><div class="phone"><div class="ecr"></div></div></div>
 <div class="pist"><button class="jeu" type="button" aria-label="{_('Mettre en pause', 'Pause')}" aria-pressed="false"></button><input type="range" min="0" max="1000" value="0" aria-label="{_('Position dans la page', 'Position in the page')}"><button class="hasard" type="button">{_('Un autre métier au hasard', 'Surprise me')}</button><a class="b" href="#soumission">{_('Je veux le mien', 'I want mine')}{fl}</a></div></div></section></div>'''
@@ -74,7 +74,7 @@ def bande():
 
 def decla():
     return f'''<section class="blue dec"><div class="decp"><div class="col"><div class="w v2"><h2 class="h2">{_(ln('Le vôtre est', 'dessiné', 'pour vous.'), ln('Yours is', 'drawn', 'for you.'))}</h2><svg class="plume" viewBox="0 0 900 120" fill="none" aria-hidden="true"><path pathLength="1" d="M8 78C120 20 214 12 236 46s-60 62-44 24S330 6 420 30s20 74 0 52 90-70 190-58 96 60 40 58 60-54 240-44"/></svg></div>
-<div class="gr" aria-hidden="true">{'<i></i>' * 15}</div><p class="h2 v1"><span class="ln">{_('Un modèle,', 'A template,')}</span><br><span class="ln">{_('tout le monde l’a.', 'everyone has it.')}</span></p></div></div>
+<div class="gr" aria-hidden="true">{'<i></i>' * 12}</div><p class="h2 v1"><span class="ln">{_('Un modèle,', 'A template,')}</span><br><span class="ln">{_('tout le monde l’a.', 'everyone has it.')}</span></p></div></div>
 <div class="w"><ul class="tr"><li><b>{_('Maquette gratuite', 'Free mockup')}</b>{_('Vous voyez votre site avant de décider quoi que ce soit.', 'You see your site before deciding anything.')}</li><li><b>{_('Sans engagement', 'No commitment')}</b>{_('Elle ne vous plaît pas? Vous ne nous devez rien.', 'Don’t like it? You owe us nothing.')}</li><li><b>{_('Réponse en 24 heures', 'Reply within 24 hours')}</b>{_('De Sherbrooke, pour tout le Québec.', 'From Sherbrooke, for all of Québec.')}</li></ul></div></section>'''
 
 def realisations(N=6, suite=False):
@@ -123,7 +123,7 @@ def faq():
       (_('Et l’hébergement?', 'What about hosting?'), _('On s’en occupe. Vous n’avez rien à installer ni à gérer.', 'We take care of it. There’s nothing for you to install or manage.')),
       (_('Est-ce que je peux faire changer des choses après?', 'Can I have things changed later?'), _('Oui. Écrivez-nous ce que vous voulez changer. On vous dit tout de suite si c’est compris ou s’il y a un prix.', 'Yes. Tell us what you want changed. We’ll say right away whether it’s included or has a price.')),
       (_('Combien ça coûte?', 'How much does it cost?'), _('Chaque projet a son prix. La soumission et la maquette sont gratuites, et le montant est clair avant qu’on commence.', 'Every project has its own price. The quote and the mockup are free, and the amount is clear before we start.'))]
-    return f'''<section class="faq"><div class="w"><div class="fg"><h2 class="h2">{_(ln('Vos questions,', 'nos réponses.'), ln('You ask,', 'we answer.'))}</h2><div class="pq" aria-hidden="true">{'<b>?</b>' * 12}</div></div><div>{''.join(f'<details name="q"{" open" if not n else ""}><summary>{q}</summary><p>{a}</p></details>' for n, (q, a) in enumerate(Q))}</div></div></section>'''
+    return f'''<section class="faq"><div class="w"><div class="fg"><h2 class="h2">{_(ln('Vos questions,', 'nos réponses.'), ln('You ask,', 'we answer.'))}</h2><div class="pq" aria-hidden="true"><b>?</b></div></div><div>{''.join(f'<details name="q"{" open" if not n else ""}><summary>{q}</summary><p>{a}</p></details>' for n, (q, a) in enumerate(Q))}</div></div></section>'''
 
 def form(h1=False):
     ch = lambda n, X, ty: '<div class="ch">' + ''.join(f'<label><input type="{ty}" name="{n}" value="{x}"><span>{x}</span></label>' for x in X) + '</div>'
@@ -159,7 +159,8 @@ def page(i, titre, desc, corps):
     if not L: s = re.sub(r'<script[\s\S]*?</script>|<[^>]+>|[^<]+', tx, s)
     p = os.path.join(R, 'en' if L else '', slug(i)); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf8').write(s)
 
-def pghero(a, lead, c='', mur=False): return f'<section class="pg {c}">{"<canvas class=mur aria-hidden=true></canvas>" if mur else ""}<div class="w"><h1 class="h1" data-now>{a}</h1><p class="lead">{lead}</p></div></section>'
+def murv(): return f'<video class="murv" data-auto data-d="{B()}vid/mur-d.mp4" data-m="{B()}vid/mur-m.mp4" data-pd="{B()}vid/mur-d.jpg" data-pm="{B()}vid/mur-m.jpg" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>'
+def pghero(a, lead, c='', mur=False): return f'<section class="pg {c}{" pm" if mur else ""}">{murv() if mur else ""}<div class="w"><h1 class="h1" data-now>{a}</h1><p class="lead">{lead}</p></div></section>'
 def appel(a): return f'<section class="blue app"><div class="w"><h2 class="h2">{a}</h2><a class="b" href="{lien(4)}">{_("Demander ma soumission", "Request my quote")}{fl}</a></div></section>'
 
 def tout():
