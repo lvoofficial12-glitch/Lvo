@@ -19,8 +19,9 @@
   /* défilement doux, sur ordinateur seulement */
   let lenis = null;
   if (!RM && FIN) { // pavé tactile : le défilement du système est déjà doux, on n'y touche pas; molette : on l'adoucit
-    let tact = 0, dw = 0; const pave = ({ event: e }) => { if (!e.type.includes('wheel')) return true; const n = performance.now(), a = Math.abs(e.deltaY); if (e.ctrlKey || e.deltaX || (e.deltaMode === 0 && a && (a < 40 || a % 1) && a !== 100 && a % 120)) tact = n; dw = n; return n - tact > 400; };
-    lenis = new Lenis({ lerp: .11, anchors: { offset: -80 }, virtualScroll: pave }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(x => lenis.raf(x * 1000)); gsap.ticker.lagSmoothing(0); }
+    let tact = 0; const pave = ({ event: e }) => { if (!e.type.includes('wheel')) return true; const n = performance.now(), d = Math.abs(e.wheelDeltaY ?? 120), souris = e.deltaMode === 1 || (d >= 120 && d % 120 === 0); if (!souris && Math.abs(e.deltaY) < 50) tact = n; return souris || n - tact > 300; };
+    // Windows avec « effets d'animation » désactivés : sans respectReducedMotion:false, la page saute de 100 px à chaque cran
+    lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, respectReducedMotion: false, anchors: { offset: -80 }, virtualScroll: pave }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(x => lenis.raf(x * 1000)); gsap.ticker.lagSmoothing(0); }
   const va = (e, o = -80) => lenis ? lenis.scrollTo(e, { offset: o }) : scrollTo({ top: e.getBoundingClientRect().top + scrollY + o, behavior: RM ? 'auto' : 'smooth' });
 
   /* une scène 3D se construit pendant une pause du défilement, une seule à la fois; sinon juste avant d'apparaître */
