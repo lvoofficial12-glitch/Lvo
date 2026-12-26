@@ -15,7 +15,7 @@
   const clair = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b > .3; };
   const S = { nom: '', met: 'resto', autre: '', c: MET.resto.c, s: MET.resto.s, logo: '', touche: false };
   try { const m = JSON.parse(sessionStorage.getItem('lvo-apercu')); if (m && MET[m.met]) Object.assign(S, m, { logo: '' }); } catch {}
-  const VUES = new Set(), nomDe = s => s.nom || (s.touche ? t('Votre entreprise', 'Your business') : MET[s.met].ex);
+  const VUES = new Set(), VU = new Set(), SALE = new Set(), IO = new IntersectionObserver(E => E.forEach(e => { const v = e.target; v.classList.toggle('vu', e.isIntersecting); if (e.isIntersecting) { VU.add(v); if (SALE.delete(v)) peint(v); } else VU.delete(v); }), { rootMargin: '60% 0px' }), rend = v => VU.has(v) || v.hasAttribute('data-net') ? peint(v) : SALE.add(v), nomDe = s => s.nom || (s.touche ? t('Votre entreprise', 'Your business') : MET[s.met].ex);
   const im = (m, i, big) => `<div class="im"><img src="${B}img/p/${m}${i}${i === 0 && !big ? '-s' : ''}.webp" alt="" decoding="async"></div>`;
   const html = (s, big) => { const m = MET[s.met], n = esc(nomDe(s)), su = s.met === 'autre' ? esc(s.autre ? t(`${s.autre} : un service près de chez vous.`, `${s.autre}: a service close to home.`) : t('Un service sérieux, près de chez vous.', 'Reliable service, close to home.')) : m.su;
     return `<div class="in"><div class="pn"><b class="lgn">${s.logo ? `<img src="${s.logo}" alt="">` : n}</b>${m.lk.map(x => `<span class="lk">${x}</span>`).join('')}<span class="ct">${m.ct}</span></div><div class="hh">${im(s.met, 0, big)}<div class="tx"><div class="ti">${m.ti}</div><p class="su">${su}</p><span class="ct">${m.ct}</span></div></div><div class="sv">${m.sv.map(x => `<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div><div class="ga">${[1, 2, 3, 4].map(i => im(s.met, i)).join('')}</div><div class="ab">${m.ab}</div><div class="pf"><b>${n}</b><p><span>${t('Votre adresse', 'Your address')}</span><span>${t('Votre téléphone', 'Your phone')}</span><span>${t('Vos heures', 'Your hours')}</span></p></div></div>`; };
@@ -26,10 +26,10 @@
   const suite = [];
   self.AP = {
     MET, COL, STY, S, nomDe, t, EN, B, clair,
-    monte: (v) => { VUES.add(v); v.classList.add('pv'); v.setAttribute('aria-hidden', 'true'); peint(v); if (v.dataset.fixe) fixe(v); return v; },
+    monte: (v) => { VUES.add(v); v.classList.add('pv'); v.setAttribute('aria-hidden', 'true'); peint(v); if (v.dataset.fixe) fixe(v); IO.observe(v); return v; },
     // change l'état et repeint tous les cadres, sauf celui que le montage s'occupe d'animer
-    set: (o, sauf) => { Object.assign(S, o); VUES.forEach(v => v !== sauf && peint(v)); if (S.touche) garde(); suite.forEach(f => f(S)); },
+    set: (o, sauf) => { Object.assign(S, o); VUES.forEach(v => v !== sauf && rend(v)); if (S.touche) garde(); suite.forEach(f => f(S)); },
     peint, onchange: f => { suite.push(f); f(S); },
-    nom: (n) => { S.nom = n; const x = nomDe(S); VUES.forEach(v => { const a = v.querySelector('.lgn'), b = v.querySelector('.pf b'); if (a && !S.logo) a.textContent = x; if (b) b.textContent = x; }); if (S.touche) garde(); suite.forEach(f => f(S)); }
+    nom: (n) => { S.nom = n; const x = nomDe(S); VUES.forEach(v => { if (!VU.has(v)) return SALE.add(v); const a = v.querySelector('.lgn'), b = v.querySelector('.pf b'); if (a && !S.logo) a.textContent = x; if (b) b.textContent = x; }); if (S.touche) garde(); suite.forEach(f => f(S)); }
   };
 })();

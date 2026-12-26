@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '8'
+V = '9'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 L = 0
 def _(f, e): return e if L else f
@@ -14,13 +14,14 @@ LOGO = '<svg viewBox="0 0 132 40" fill="currentColor" aria-hidden="true"><path d
 ln = lambda *x: ''.join(f'<span class="ln">{a}</span>' for a in x)
 fl = '<i aria-hidden="true"></i>'
 
+DM = lambda: _('Démonstration', 'Demo')
 PROJ = lambda: [
- dict(k='pema', bg='#E9DCD1', tc='#0A0F24', d=4, m=4, n='Pema Skin', ty=_('Projet client', 'Client project'), p=_('Facialiste à Montréal. Un site doux, avec la carte des soins et la réservation en ligne.', 'Facialist in Montréal. A soft site, with the treatment menu and online booking.')),
- dict(k='broderie', bg='#25365A', tc='#fff', d=2, m=2, n='Point Levé', ty=_('Démonstration', 'Demo'), p=_('Le client écrit son nom et le voit brodé, fil par fil, avant de commander.', 'Customers type their name and see it stitched, thread by thread, before ordering.')),
- dict(k='velours', bg='#0D4A3A', tc='#fff', d=2, m=2, n='Capiton', ty=_('Démonstration', 'Demo'), p=_('Un velours qui s’enfonce sous le doigt et qui change de couleur.', 'Velvet that sinks under your finger and changes colour.')),
- dict(k='piscine', bg='#0B6C8C', tc='#fff', d=1, m=1, n='Azurel', ty=_('Démonstration', 'Demo'), p=_('De l’eau qui réagit à la main, avec de vraies vagues par-dessus le titre.', 'Water that answers your hand, with real waves over the title.')),
- dict(k='affutage', bg='#E4E8EB', tc='#0A0F24', d=2, m=2, n='Fil Net', ty=_('Démonstration', 'Demo'), p=_('On tranche le titre d’un geste. Le service est compris avant la première phrase.', 'Slash the title in one move. You get the service before the first sentence.')),
- dict(k='lutherie', bg='#79D9C8', tc='#0A0F24', d=1, m=1, n='Atelier Sillet', ty=_('Démonstration', 'Demo'), p=_('Une guitare qu’on gratte, puis qu’on accorde, avec le son.', 'A guitar you strum, then tune, with sound.'))]
+ dict(k='fumoir', bg='#F2B632', tc='#2B1009', d=3, m=3, n='Bien fumé', ty=DM(), p=_('On tranche la viande, on choisit sa portion, et le sandwich se monte devant soi.', 'Slice the meat, pick your portion, and the sandwich builds itself in front of you.')),
+ dict(k='auto', bg='#15120B', tc='#F3EFE7', d=2, m=2, n='Noir miroir', ty=DM(), p=_('Une auto en 3D dont la laque accroche la lumière. On en fait le tour du bout du doigt.', 'A 3D car whose paint catches the light. Walk around it with one finger.')),
+ dict(k='vinyle', bg='#FFD400', tc='#15110C', d=1, m=1, n='Face B', ty=DM(), p=_('Le disque tourne, on l’attrape, on le freine. La musique suit la main.', 'The record spins, you grab it, you slow it down. The music follows your hand.')),
+ dict(k='route', bg='#0E141C', tc='#fff', d=1, m=1, n='Route de nuit', ty=DM(), p=_('Un camion en panne dans le noir. C’est le visiteur qui tient la lampe.', 'A truck stuck in the dark. The visitor holds the flashlight.')),
+ dict(k='cloche', bg='#0E4A46', tc='#fff', d=1, m=1, n='C’est servi', ty=DM(), p=_('Une cloche d’argent qu’on soulève, et la table apparaît dessous.', 'Lift the silver lid and the feast appears underneath.')),
+ dict(k='cornet', bg='#8CC8E4', tc='#13233B', d=1, m=1, n='Trempé', ty=DM(), p=_('Vanille, torsade, chocolat ou cerise : le cornet se trempe en direct.', 'Vanilla, twist, chocolate or cherry: the cone gets dipped live.'))]
 
 def tete(i, titre, desc):
     base = B(); u = URL + ('en/' if L else '') + ('' if i == 0 else slug(i)); fr = URL + ('' if i == 0 else SL[i][0] + '.html'); en = URL + 'en/' + ('' if i == 0 else SL[i][1] + '.html')
@@ -34,7 +35,7 @@ def tete(i, titre, desc):
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="fr-CA" href="{fr}"><link rel="alternate" hreflang="en-CA" href="{en}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LVO"><meta property="og:title" content="{titre}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{u}"><meta property="og:image" content="{URL}img/partage{_('', '-en')}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}img/icone.svg" type="image/svg+xml"><link rel="preload" href="{base}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{base}css/site.css?v={V}">
-<script>try{{if(sessionStorage.getItem('lvo-rideau'))document.documentElement.classList.add('arrive');if(localStorage.getItem('lvo-calme')||/[?&]calme/.test(location.search))document.documentElement.classList.add('calme')}}catch(e){{}}</script></head>
+<script>try{{if(sessionStorage.getItem('lvo-rideau'))document.documentElement.classList.add('arrive');if(/[?&]calme/.test(location.search))document.documentElement.classList.add('calme')}}catch(e){{}}</script></head>
 <body><a class="saut" href="#contenu">{_('Aller au contenu', 'Skip to content')}</a>
 <header class="top{" inv" if i != 5 else ""}"><div class="w"><a class="logo" href="{lien(0)}" aria-label="{_('LVO, accueil', 'LVO, home')}">{LOGO}</a><nav aria-label="{_('Principal', 'Main')}">{nav}</nav>{lg}<a class="b" href="{lien(4)}">{_('Demander une soumission', 'Get a quote')}</a><button class="mn" type="button" aria-label="{_('Ouvrir le menu', 'Open menu')}" aria-expanded="false"><span></span></button></div></header>
 <div class="mo" role="dialog" aria-modal="true" aria-label="Menu"><button class="x" type="button">{_('Fermer', 'Close')}</button><div>{mob}</div><div class="pi"><a href="tel:{TEL}">{TELH}</a><a href="mailto:{MAIL}">{MAIL}</a>{lg.replace(' class="lg"', '')}</div></div>
@@ -44,9 +45,8 @@ def pied(i, ec=True):
     base = B()
     return f'''</main>
 <footer class="pied"><div class="w"><div class="g"><p>{_('Des sites web dessinés à Sherbrooke, pour tout le Québec.', 'Websites designed in Sherbrooke, for all of Québec.')}</p><div><a href="{lien(1)}">{_('Réalisations', 'Work')}</a><a href="{lien(2)}">Services</a><a href="{lien(3)}">{_('Qui on est', 'About')}</a><a href="{lien(4)}">{_('Soumission', 'Quote')}</a></div><div><a href="tel:{TEL}">{TELH}</a><a href="mailto:{MAIL}">{_('Nous écrire', 'Email us')}</a><a href="https://www.instagram.com/lvo.official12/" target="_blank" rel="noopener">Instagram</a></div></div>
-<div class="bd"><span>© 2026 LVO Création Web S.E.N.C.</span><a href="{lien(5)}">{_('Confidentialité', 'Privacy')}</a><button class="cal" type="button"></button></div><div class="ge" aria-hidden="true">{LOGO}</div></div></footer>
+<div class="bd"><span>© 2026 LVO Création Web S.E.N.C.</span><a href="{lien(5)}">{_('Confidentialité', 'Privacy')}</a></div><div class="ge" aria-hidden="true">{LOGO}</div></div></footer>
 <div class="pouce"><a class="b s" href="tel:{TEL}">{_('Appeler', 'Call')}</a><a class="b" href="{'#soumission' if i in (0, 4) else lien(4)}">{_('Ma maquette gratuite', 'My free mockup')}</a></div>
-<button class="calp" type="button" hidden></button>
 <div class="rid" aria-hidden="true">{LOGO}</div><div class="moi" aria-hidden="true"><svg viewBox="0 0 24 26"><path d="M2 2l19 9-8.500 2.600L8.600 22z" fill="#0A0F24" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><b></b></div>
 <dialog aria-label="{_('Aperçu du site', 'Site preview')}"><div class="bar"><p><b></b></p><button type="button">{_('Fermer', 'Close')}</button></div><iframe title="" src="about:blank"></iframe></dialog>
 <script src="{base}vendor/gsap.min.js"></script><script src="{base}vendor/ScrollTrigger.min.js"></script><script src="{base}vendor/lenis.min.js"></script><script src="{base}js/apercu.js?v={V}"></script>{f'<script src="{base}js/mur.js?v={V}"></script>' if i in (0, 1) else ""}<script src="{base}js/app.js?v={V}"></script></body></html>'''
@@ -79,14 +79,14 @@ def decla():
 def realisations(h=2):
     J = PROJ(); d = html.escape(json.dumps([{k: x[k] for k in ('k', 'bg', 'tc', 'd', 'm')} for x in J]), quote=True); a = ''
     for x in J:
-        bt = f'<button class="b" type="button" data-site="{B()}../pema-skin/" data-titre="Pema Skin">{_("Parcourir le site", "Browse the site")}{fl}</button>' if x['k'] == 'pema' else f'<button class="b" type="button" data-demo="{x["k"]}">{_("Y toucher", "Try it")}{fl}</button>'
+        bt = f'<button class="b" type="button" data-demo="{x["k"]}">{_("Y toucher", "Try it")}{fl}</button>'
         a += f'<article><div class="sec"><img src="{B()}img/r/{x["k"]}-d1.webp" alt="" loading="lazy"><img src="{B()}img/r/{x["k"]}-m1.webp" alt="" loading="lazy"></div><span class="ty">{x["ty"]}</span><h3 class="h3">{x["n"]}</h3><p>{x["p"]}</p>{bt}</article>'
     return f'''<section class="re" id="realisations" style="--n:{len(J)}" data-p="{d}"><div class="col"><canvas aria-hidden="true"></canvas><div class="hd"><div class="w"><h2 class="h2">{_('Réalisations', 'Our work')}</h2></div></div><div class="fic"><div class="w">{a}</div></div><div class="som" role="group" aria-label="{_('Projets', 'Projects')}">{''.join(f'<button type="button" aria-label="{x["n"]}">{x["n"]}</button>' for x in J)}</div></div></section>'''
 
 def essayez():
-    K = [('broderie', _('Broderie', 'Embroidery')), ('piscine', _('Eau', 'Water')), ('velours', _('Velours', 'Velvet')), ('affutage', _('Coupe', 'Blade')), ('lutherie', _('Guitare', 'Guitar'))]
-    return f'''<section class="es" id="essayez"><div class="w"><div class="te"><h2 class="h2">{_(ln('Touchez,', 'c’est fait pour ça.'), ln('Go on,', 'touch it.'))}</h2><p class="lead">{_('Cinq scènes que nous avons créées pour des métiers d’ici. Avec la souris ou le doigt.', 'Five scenes we built for local trades. Use your mouse or your finger.')}</p></div>
-<div class="pu" role="group" aria-label="{_('Démonstrations', 'Demos')}">{''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{n}</button>' for k, n in K)}</div><div class="fr"><img src="{B()}img/r/broderie-d1.webp" alt="" loading="lazy"></div></div></section>'''
+    K = [('fumoir', _('Brisket', 'Brisket')), ('vinyle', _('Vinyle', 'Vinyl')), ('cornet', _('Cornet', 'Cone')), ('auto', _('Auto', 'Car')), ('route', _('Camion', 'Truck')), ('cloche', _('Cloche', 'Lid')), ('broderie', _('Votre nom brodé', 'Your name, stitched'))]
+    return f'''<section class="es" id="essayez"><div class="w"><div class="te"><h2 class="h2">{_(ln('Touchez,', 'c’est fait pour ça.'), ln('Go on,', 'touch it.'))}</h2><p class="lead">{_('Tranchez, trempez, tournez. Sept scènes faites pour la souris et le doigt.', 'Slice, dip, spin. Seven scenes made for your mouse and your finger.')}</p></div>
+<div class="pu" role="group" aria-label="{_('Démonstrations', 'Demos')}">{''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{n}</button>' for k, n in K)}</div><div class="fr"><img src="{B()}img/r/fumoir-d1.webp" alt="" loading="lazy"></div></div></section>'''
 
 def etapes():
     E = [(_('On s’appelle', 'We talk'), _('Vos services, vos clients, ce que vous aimez et ce que vous ne voulez surtout pas.', 'Your services, your customers, what you like and what you really don’t want.')),
@@ -95,7 +95,7 @@ def etapes():
          (_('Votre site est en ligne', 'Your site goes live'), _('Les demandes arrivent chez vous, et on reste là pour la suite.', 'Requests come to you, and we stay for what’s next.'))]
     N = [(0, _('Vous faites quoi, au juste?', 'What do you do, exactly?')), (1, _('Du bon café, et des déjeuners.', 'Good coffee, and breakfast.')), (0, _('Et vos clients, ils cherchent quoi?', 'And what do your customers look for?')), (1, _('Le menu, les heures, une table.', 'The menu, the hours, a table.'))]
     return f'''<section class="et"><div class="col"><div class="w"><div><h2 class="h2">{_(ln('Du premier appel', 'au premier client.'), ln('From first call', 'to first customer.'))}</h2><ol>{''.join(f'<li><h3>{a}</h3><p><span>{b}</span></p></li>' for a, b in E)}</ol></div>
-<div class="fe" aria-hidden="true"><div class="pv fil" data-fixe="940"></div><div class="pv vrai" data-gros data-fixe="940"></div><i class="trait" style="position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--or);z-index:3;opacity:0"></i><div class="no">{''.join(f'<p class="{"r" if r else ""}">{x}</p>' for r, x in N)}</div><div class="avi" style="opacity:0"><svg viewBox="0 0 38 38" fill="currentColor"><rect width="38" height="38" rx="11"/><path d="M10 14l9 7 9-7M10 13h18v13H10z" fill="none" stroke="#fff" stroke-width="2.400" stroke-linejoin="round"/></svg><span><b>{_('Nouvelle demande', 'New request')}</b><span data-av></span></span></div></div></div></div></section>'''
+<div class="fe" aria-hidden="true"><div class="pv fil" data-fixe="940"></div><div class="pv vrai" data-gros data-fixe="940"></div><i class="trait" style="position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--or);z-index:3;opacity:0"></i><div class="ecl"><i></i><i></i><i></i><i></i></div><div class="no"><span class="ond">{'<b></b>' * 22}</span>{''.join(f'<p class="{"r" if r else ""}">{x}</p>' for r, x in N)}</div><div class="avi" style="opacity:0"><svg viewBox="0 0 38 38" fill="currentColor"><rect width="38" height="38" rx="11"/><path d="M10 14l9 7 9-7M10 13h18v13H10z" fill="none" stroke="#fff" stroke-width="2.400" stroke-linejoin="round"/></svg><span><b>{_('Nouvelle demande', 'New request')}</b><span data-av></span></span></div></div></div></div></section>'''
 
 SERV = lambda: [('creation', _('Création', 'New site'), _('Un site sur mesure, dessiné à partir de votre métier et de vos clients.', 'A custom site, drawn from your trade and your customers.')),
   ('refonte', _('Refonte', 'Redesign'), _('Votre vieux site repensé, sans perdre ce qui fonctionne déjà.', 'Your old site rethought, without losing what already works.')),
@@ -122,7 +122,7 @@ def faq():
       (_('Et l’hébergement?', 'What about hosting?'), _('On s’en occupe. Vous n’avez rien à installer ni à gérer.', 'We take care of it. There’s nothing for you to install or manage.')),
       (_('Est-ce que je peux faire changer des choses après?', 'Can I have things changed later?'), _('Oui. Écrivez-nous ce que vous voulez changer. On vous dit tout de suite si c’est compris ou s’il y a un prix.', 'Yes. Tell us what you want changed. We’ll say right away whether it’s included or has a price.')),
       (_('Combien ça coûte?', 'How much does it cost?'), _('Chaque projet a son prix. La soumission et la maquette sont gratuites, et le montant est clair avant qu’on commence.', 'Every project has its own price. The quote and the mockup are free, and the amount is clear before we start.'))]
-    return f'''<section class="faq"><div class="w"><h2 class="h2">{_(ln('Vos questions,', 'nos réponses.'), ln('You ask,', 'we answer.'))}</h2><div>{''.join(f'<details name="q"{" open" if not n else ""}><summary>{q}</summary><p>{a}</p></details>' for n, (q, a) in enumerate(Q))}</div></div></section>'''
+    return f'''<section class="faq"><div class="w"><div class="fg"><h2 class="h2">{_(ln('Vos questions,', 'nos réponses.'), ln('You ask,', 'we answer.'))}</h2><div class="pq" aria-hidden="true">{'<b>?</b>' * 12}</div></div><div>{''.join(f'<details name="q"{" open" if not n else ""}><summary>{q}</summary><p>{a}</p></details>' for n, (q, a) in enumerate(Q))}</div></div></section>'''
 
 def form(h1=False):
     ch = lambda n, X, ty: '<div class="ch">' + ''.join(f'<label><input type="{ty}" name="{n}" value="{x}"><span>{x}</span></label>' for x in X) + '</div>'
@@ -162,8 +162,8 @@ def appel(a): return f'<section class="blue app"><div class="w"><h2 class="h2">{
 def tout():
     page(0, _('LVO · Création de sites web à Sherbrooke', 'LVO · Web design in Sherbrooke'), _('Écrivez le nom de votre entreprise et voyez votre futur site apparaître. Sites web sur mesure, maquette gratuite et sans engagement.', 'Type your business name and see your future site appear. Custom websites, free mockup, no commitment.'),
          atelier() + ecrans() + bande() + decla() + realisations() + essayez() + etapes() + services() + duo() + faq() + form())
-    page(1, _('Réalisations · LVO', 'Work · LVO'), _('Des sites web qui se touchent : projets de clients et démonstrations créés par LVO, à Sherbrooke.', 'Websites you can touch: client projects and demos made by LVO in Sherbrooke.'),
-         pghero(_(ln('Des sites', 'qu’on retient.'), ln('Sites people', 'remember.')), _('Un vrai projet, puis cinq démonstrations que nous avons inventées pour montrer ce qui est possible.', 'One real project, then five demos we invented to show what’s possible.'), 'blue', True) + realisations() + essayez() + appel(_(ln('Et le vôtre,', 'il ferait quoi?'), ln('And yours,', 'what would it do?'))))
+    page(1, _('Réalisations · LVO', 'Work · LVO'), _('Des sites web qui se touchent : des démonstrations créées par LVO, à Sherbrooke.', 'Websites you can touch: demos made by LVO in Sherbrooke.'),
+         pghero(_(ln('Des sites', 'qu’on retient.'), ln('Sites people', 'remember.')), _('Six démonstrations que nous avons inventées pour montrer ce qui est possible.', 'Six demos we invented to show what’s possible.'), 'blue', True) + realisations() + essayez() + appel(_(ln('Et le vôtre,', 'il ferait quoi?'), ln('And yours,', 'what would it do?'))))
     D = [('creation', 0, _(ln('Création', 'de site'), ln('New', 'website')), _('On part de votre métier. Chaque site a son idée, ses couleurs et sa façon de bouger.', 'We start from your trade. Every site has its own idea, colours and way of moving.'), _(['Design sur mesure, jamais un modèle rempli', 'Textes écrits avec vous', 'Version téléphone pensée à part', 'Formulaire, réservation ou boutique selon vos besoins', 'Mise en ligne et nom de domaine'], ['Custom design, never a filled-in template', 'Copy written with you', 'Phone version designed on its own', 'Form, booking or store, as you need', 'Launch and domain name'])),
       ('refonte', 1, _(ln('Refonte'), ln('Redesign')), _('Votre site a vieilli, il est lent ou il ne vous ressemble plus. On garde le bon, on refait le reste.', 'Your site has aged, it’s slow or it no longer looks like you. We keep the good and redo the rest.'), _(['Tour complet de votre site actuel', 'Vos pages utiles conservées', 'Nouveau design, sur téléphone et ordinateur', 'Vos anciennes adresses redirigées'], ['Full review of your current site', 'Your useful pages kept', 'New design, on phone and desktop', 'Your old addresses redirected'])),
       ('google', 0, _(ln('Fiche Google'), ln('Google profile')), _('C’est souvent la première chose qu’on voit de vous. On la monte, puis on la garde vivante.', 'It’s often the first thing people see of you. We set it up, then keep it alive.'), _(['Mise en place complète de votre fiche', 'Publications chaque semaine', 'Photos et heures à jour', 'Suivi des avis', 'Un rapport par mois'], ['Full setup of your profile', 'Posts every week', 'Photos and hours up to date', 'Review follow-up', 'A report every month'])),
