@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '26'
+V = '27'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -17,11 +17,11 @@ fl = '<i aria-hidden="true"></i>'
 
 DM = lambda: _('Démonstration', 'Demo')
 PROJ = lambda: [
- dict(k='electricien', bg='#FFE100', tc='#0A0B10', n='Voltia', ty=_('Électricien', 'Electrician'), p=_('La pièce est sombre. La lumière suit votre main.', 'The room is dark. The light follows your hand.')),
+ dict(k='fleuriste', bg='#FF4D6D', tc='#2B0310', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Un bouquet qui grandit jusqu’à remplir l’écran.', 'A bouquet that grows until it fills the screen.')),
+ dict(k='resto', bg='#1A0B06', tc='#fff', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('L’air tremble au-dessus du feu, comme en cuisine.', 'The air shimmers above the fire, just like in the kitchen.')),
+ dict(k='glace', bg='#8ED6F0', tc='#0F2742', n='Givrette', ty=_('Crèmerie', 'Ice cream shop'), p=_('Des couleurs de sorbet, et un mot plein de crème glacée.', 'Sherbet colors, and a word filled with ice cream.')),
  dict(k='tresses', bg='#F08A10', tc='#1A0B03', n='Couronne', ty=_('Tresses et coiffures', 'Braids and hair'), p=_('Des cartes géantes qui s’empilent, et un mot qu’on traverse.', 'Giant cards that stack, and a word you fly through.')),
  dict(k='neige', bg='#0B57D0', tc='#fff', n='Blanc Matin', ty=_('Déneigement', 'Snow removal'), p=_('Il neige sur la page, et la charrue passe quand même.', 'It snows on the page, and the plow comes anyway.')),
- dict(k='resto', bg='#1A0B06', tc='#fff', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('L’air tremble au-dessus du feu, comme en cuisine.', 'The air shimmers above the fire, just like in the kitchen.')),
- dict(k='fleuriste', bg='#FF4D6D', tc='#2B0310', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Un bouquet qui grandit jusqu’à remplir l’écran.', 'A bouquet that grows until it fills the screen.')),
  dict(k='design', bg='#D8D2C8', tc='#1B1916', n='Nordet', ty=_('Design d’intérieur', 'Interior design'), p=_('Des panneaux qui s’ouvrent comme des portes, une pièce à la fois.', 'Panels that open like doors, one room at a time.'))]
 GOOGLE = [('creation-site-web-sherbrooke', 'Création de site web à Sherbrooke'), ('site-web-restaurant', 'Site web pour restaurant'), ('site-web-salon-coiffure', 'Site web pour salon de coiffure'), ('site-web-paysagiste', 'Site web pour paysagiste'), ('site-web-construction', 'Site web pour entrepreneur en construction')]
 
@@ -48,10 +48,11 @@ def tete(i, titre, desc, seul=None):
 <main id="contenu">'''
 
 def chargement():
-    G = [['paysagiste', 'patisserie', 'garage'], ['tresses', 'construction', 'spa'], ['resto', 'neige', 'fleuriste']]
+    G = [['paysagiste', 'patisserie', 'garage', 'burger'], ['tresses', 'construction', 'spa', 'toilettage'], ['resto', 'neige', 'fleuriste', 'glace']]
     P = [(35, 'M0 0h14v28h21v12H0z'), (50, 'M0 0h15.5L25 24.5 34.500 0H50L33.500 40h-17z'), (48, 'M12 0h24a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H12A12 12 0 0 1 0 28V12A12 12 0 0 1 12 0Zm5 12.500a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3Z')]
     im = lambda g: ''.join(f'<img src="{B()}img/x/{k}-t.webp" width="480" height="611" alt="">' for k in g * 2)
-    return '<div class="cha" aria-hidden="true">' + ''.join(f'<div class="pan"><div class="bnd">{im(g)}</div><div class="co"></div><div class="pl"><svg viewBox="0 0 {w} 40"><path fill-rule="evenodd" d="M-400-400h900v900h-900z{d}"/></svg></div></div>' for g, (w, d) in zip(G, P)) + f'<p class="pc"><span>{_("Votre visite se prépare", "Getting your visit ready")}</span><b>0</b></p></div>'
+    M = _(['un resto', 'une fleuriste', 'un plombier', 'un garage', 'un salon', 'vous.'], ['a restaurant', 'a florist', 'a plumber', 'a garage', 'a salon', 'you.'])
+    return '<div class="cha" aria-hidden="true">' + ''.join(f'<div class="tra" style="--i:{i}"></div><div class="pan" style="--i:{i}"><div class="bnd">{im(g)}</div><div class="co"></div><div class="pl"><svg viewBox="0 0 {w} 40"><path fill-rule="evenodd" d="M-400-400h900v900h-900z{d}"/></svg></div></div>' for i, (g, (w, d)) in enumerate(zip(G, P))) + f'<p class="pc"><span class="pour">{_("Un site pour", "A site for")} <span class="mot"><span>{"".join(f"<i>{m}</i>" for m in M)}</span></span></span><b>0</b></p><div class="fl5"></div></div>'
 
 def pied(i, ec=True):
     base = B()
@@ -79,8 +80,10 @@ def bande():
     return f'''<section class="bd2"><h2 class="vh">{_('Pour les entreprises d’ici', 'For local businesses')}</h2><div class="rg2" data-d="-1">{rg(A, 0) * 2}</div><div class="rg2" data-d="1">{rg(C, 4) * 2}</div></section>'''
 
 def decla():
-    return f'''<section class="blue dec"><div class="decp"><div class="col"><div class="w v2"><h2 class="h2">{_(ln('Le vôtre est', 'dessiné', 'pour vous.'), ln('Yours is', 'drawn', 'for you.'))}</h2><svg class="plume" viewBox="0 0 900 120" fill="none" aria-hidden="true"><path pathLength="1" d="M8 78C120 20 214 12 236 46s-60 62-44 24S330 6 420 30s20 74 0 52 90-70 190-58 96 60 40 58 60-54 240-44"/></svg></div>
-<div class="gr" aria-hidden="true">{'<i></i>' * 15}</div><p class="h2 v1"><span class="ln">{_('Un modèle,', 'A template,')}</span><br><span class="ln">{_('tout le monde l’a.', 'everyone has it.')}</span></p></div></div>
+    K = ['toiture', 'fleuriste', 'garage', 'patisserie', 'paysagiste', 'burger', 'tresses', 'spa', 'glace', 'neige', 'resto', 'toilettage', 'construction', 'pizzeria', 'barbier']
+    tu = lambda i, k: f'<span class="tu" style="--d:{(abs(i % 5 - 2) + abs(i // 5 - 1)) * 90 + (i * 37 % 5) * 28}ms"><i></i><img src="{B()}img/x/{k}-t.webp" width="480" height="611" alt="" loading="lazy"></span>'
+    cols = ''.join('<div class="cg">' + ''.join(tu(l * 5 + c, K[l * 5 + c]) for l in range(3)) + '</div>' for c in range(5))
+    return f'''<section class="blue dec"><div class="mg"><div class="gr2" aria-hidden="true">{cols}</div><p class="mv m1"><span>{_('Un modèle,', 'A template,')}</span><span>{_('tout le monde l’a.', 'everyone has it.')}</span></p><h2 class="mv m2" aria-label="{_('Le vôtre est dessiné pour vous.', 'Yours is drawn for you.')}"><span>{_('Le vôtre est', 'Yours is')}</span><span>{_('dessiné', 'drawn')}</span><span>{_('pour vous.', 'for you.')}</span></h2></div>
 <div class="w"><ul class="tr"><li><b>{_('Maquette gratuite', 'Free mockup')}</b>{_('Vous voyez votre site avant de décider quoi que ce soit.', 'You see your site before deciding anything.')}</li><li><b>{_('Sans engagement', 'No commitment')}</b>{_('Elle ne vous plaît pas? Vous ne nous devez rien.', 'Don’t like it? You owe us nothing.')}</li><li><b>{_('Réponse en 24 heures', 'Reply within 24 hours')}</b>{_('De Sherbrooke, pour tout le Québec.', 'From Sherbrooke, for all of Québec.')}</li></ul></div></section>'''
 
 def realisations(N=6, suite=False):
@@ -111,10 +114,9 @@ def scene(k):
     if k == 'google': return f'''<div class="scn s3"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="600" fill="#E4EAF7"/><path d="M-20 430C160 380 210 520 400 470S640 330 830 390V620H-20Z" fill="#A9C6F2"/><path d="M470 30h210v150H470z" fill="#BFDDBF"/><g class="ru" stroke="#fff" stroke-width="20" fill="none"><path pathLength="1" d="M-20 130C200 90 420 190 830 120"/><path pathLength="1" d="M-20 300C220 260 440 330 830 260"/><path pathLength="1" d="M170 -20C150 180 230 300 180 620"/><path pathLength="1" d="M400 -20C420 160 380 320 430 620"/><path pathLength="1" d="M700 -20C660 200 720 360 690 620"/></g></svg><span class="epi"><svg viewBox="0 0 60 78" aria-hidden="true"><path d="M30 0a30 30 0 0 1 30 30c0 20-22 32-30 48C22 62 0 50 0 30A30 30 0 0 1 30 0Z" fill="#FF6A2B"/><circle cx="30" cy="30" r="11" fill="#fff"/></svg></span><div class="fig"><b>{_('Votre entreprise', 'Your business')}</b><p><em>{_('Ouvert', 'Open')}</em> {_('jusqu’à 17 h', 'until 5 p.m.')}</p><div><img src="{B()}sites/img/br-poisson-s.webp" alt="" loading="lazy"><img src="{B()}sites/img/br-verres-s.webp" alt="" loading="lazy"><img src="{B()}sites/img/br-steak-s.webp" alt="" loading="lazy"></div></div></div>'''
     return f'''<div class="scn s4"><div class="ban">{_('24 décembre : on ferme à 15 h', 'December 24: we close at 3 p.m.')}</div><img class="cap" data-cap data-def="tresses" src="{B()}img/x/tresses-d.webp" alt="" loading="lazy"><p class="bul a">{_('On ferme à 15 h le 24. Vous pouvez l’écrire sur le site?', 'We close at 3 on the 24th. Can you put it on the site?')}</p><p class="bul b2">{_('C’est fait.', 'Done.')}</p></div>'''
 def services(h=2, X=None):
-    q = 'h1' if h == 1 else 'h2'
-    cartes = ''.join(f'<article class="kt k{j}" id="{k}"><div><h3 class="h2"><span class="ln">{n}</span></h3><p class="lead">{p}</p>{"<ul>" + "".join(f"<li>{x}</li>" for x in X[k]) + "</ul>" if X else ""}</div>{scene(k)}</article>' for j, (k, n, p) in enumerate(SERV()))
-    tt = '' if h == 1 else f'<h2 class="h2">{_(ln("Ce qu’on fait", "pour vous."), ln("What we do", "for you."))}</h2>'
-    return f'''<section class="sv4"><div class="w">{tt}{cartes}</div></section>'''
+    C = ''.join(f'<article class="srv k{j}{" on" if not j else ""}"><h3><button type="button" aria-expanded="{"true" if not j else "false"}">{n}</button></h3><div class="dp"><div><p>{p}</p>{"<ul>" + "".join(f"<li>{x}</li>" for x in X[k]) + "</ul>" if X else ""}</div></div><div class="pn"><div class="pi2">{scene(k)}</div></div></article>' for j, (k, n, p) in enumerate(SERV()))
+    tt = f'<h2 class="vh">Services</h2>' if h == 1 else f'<h2 class="h2">{_(ln("Ce qu’on fait", "pour vous."), ln("What we do", "for you."))}</h2>'
+    return f'''<section class="sv5{" pl5" if X else ""}">{"".join(f'<span class="anc" id="{k}" style="--a:{j}"></span>' for j, (k, n, p) in enumerate(SERV()))}<div class="col"><div class="w">{tt}{C}</div></div></section>'''
 
 def fiable():
     X = [(_('Vous parlez à qui le fait', 'You talk to the maker'), _('Pas de vendeur, pas de sous-traitant. Zack ou Elias, du premier appel à la mise en ligne.', 'No salesperson, no subcontractor. Zack or Elias, from the first call to launch.')), (_('Une entreprise enregistrée', 'A registered company'), _(f'LVO Création Web S.E.N.C., au Registraire des entreprises du Québec. NEQ {NEQ}.', f'LVO Création Web S.E.N.C., in Québec’s business registry. NEQ {NEQ}.')), (_('Rien à payer pour voir', 'Nothing to pay to see it'), _('La maquette vient en premier. Vous décidez après.', 'The mockup comes first. You decide after.'))]

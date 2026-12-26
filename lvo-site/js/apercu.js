@@ -6,7 +6,7 @@
   const trouve = s => { const x = ' ' + bas(s); if (x.length < 3) return null; let b = [0, null]; for (const { m, q } of K) for (const w of q) if (w && x.includes(' ' + w) && w.length > b[0]) b = [w.length, m]; if (!b[1]) for (const { m, q } of K) if (m.k !== 'autre' && q.some(w => w.startsWith(x.slice(1)) && x.length > 3)) return m; return b[1]; };
   const proche = s => { const x = bas(s); if (!x) return []; const a = L.filter((m, i) => m.k !== 'autre' && [bas(m.n), bas(m.en), ...K[i].q].some(w => (' ' + w).includes(' ' + x))); const f = trouve(s); return [...new Set([f, ...a].filter(m => m && m.k !== 'autre'))].slice(0, 7); };
   const lum = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
-  const S = { met: 'electricien', dit: '', touche: false }; try { const m = JSON.parse(sessionStorage.getItem('lvo-metier')); if (m && par(m.met)) Object.assign(S, m); } catch {}
+  const S = { met: 'paysagiste', dit: '', touche: false }; try { const m = JSON.parse(sessionStorage.getItem('lvo-metier')); if (m && par(m.met)) Object.assign(S, m); } catch {}
   const suite = [], garde = () => { try { sessionStorage.setItem('lvo-metier', JSON.stringify(S)); } catch {} };
   self.AP = { S, t, EN, B, L, par, trouve, proche, clair: h => lum(h) > .3, nom: m => EN ? m.en : m.n, m: () => par(S.met), titre: () => S.met === 'autre' && S.dit ? S.dit : (EN ? par(S.met).en : par(S.met).n),
     // couleur de la section : l'accent du site, sauf s'il est presque blanc ou presque noir

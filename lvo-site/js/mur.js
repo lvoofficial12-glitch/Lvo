@@ -7,7 +7,7 @@
 void main(){u=a;vec2 q=a-.5;float c=cos(fl),n=sin(fl);vec3 p=vec3(q.x*Z.x*c,q.y*Z.y,-q.x*Z.x*n);p+=P;p.z+=p.x*p.x*.045*br-vi*cos(p.y*.55)*.9;p=R*p+T;float w=max(-p.z,.02);vec2 e=vec2(p.x*F.x,p.y*F.y)/w;s=e;e.y+=sy;vec2 g=C.xy+q*C.zw;float W=mix(w,1.,k);d=w;l=c;gl_Position=vec4(mix(e,g,k)*W,0.,W);if(-p.z<.15&&k<.5)gl_Position=vec4(9.,9.,9.,1.);}`;
   const FS = `precision highp float;varying vec2 u,s;varying float d,l;uniform sampler2D I;uniform float al,k,cr,cx,pr,ec;uniform vec2 px;uniform vec3 bl;
 void main(){vec3 c=texture2D(I,vec2(.5+(u.x-.5)*cx,(1.-u.y)*cr)).rgb;vec2 q=abs(u-.5)*px-px*.5+px.x*mix(.035,.014,k);float r=px.x*mix(.035,.014,k);float z=length(max(q,0.))-r;float m=1.-smoothstep(-1.2,.6,z);
-float o=mix(pr>.5?smoothstep(-.06,.34,s.y):smoothstep(.02,.42,s.x+max(s.y-.25,0.)*.75),1.,smoothstep(.1,.36,k));float f=smoothstep(5.5,12.5,d)*(1.-k)*.8;c=mix(c,bl,f);c*=mix(.55+.45*l,1.,k);c+=(1.-k)*.10*smoothstep(.16,.0,abs(u.x*.8+u.y*.5-ec));float A=m*al*o;gl_FragColor=vec4(c*A,A);}`;
+float o=mix(pr>.5?smoothstep(-.06,.34,s.y):smoothstep(.02,.42,s.x+max(s.y-.42,0.)*.7),1.,smoothstep(.1,.36,k));float f=smoothstep(5.5,12.5,d)*(1.-k)*.8;c=mix(c,bl,f);c*=mix(.55+.45*l,1.,k);c+=(1.-k)*.10*smoothstep(.16,.0,abs(u.x*.8+u.y*.5-ec));float A=m*al*o;gl_FragColor=vec4(c*A,A);}`;
   self.MUR = (cv, o) => {
     const gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(x); return x; };
