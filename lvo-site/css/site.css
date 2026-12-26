@@ -384,4 +384,5 @@ dialog{width:100vw;height:100dvh;border-radius:0}}
 .at2{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;align-self:end}.at2 .hasard{order:2}@media(max-width:940px){.at2{margin-top:26px}.at2 .b{width:100%}}
 .s4 .ban,.bul.b2{background:var(--blue);color:#fff}.k1 .pi2{background:#DCE5FF}.k2 .pi2{background:#EEF2FB}.faq{background:#DCE5FF}.faq .lum{--lu:#fff;--lb:#8FA8FF;--lo:.5}.et .lum{--lu:#fff;--lb:#8FA8FF;--lo:.3}.pied .lum{--lb:#6E8BFF;--lo:.45}
 .re .tx .b:not(.o){background:var(--t)!important;color:var(--f)!important}@media(hover:hover){.re .tx .b:not(.o):hover{background:#fff!important;color:#0A0F24!important}}
+@media(max-width:1240px){.re .hd small{display:none}}
 .calme *,.calme *:before,.calme *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}

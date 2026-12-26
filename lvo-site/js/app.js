@@ -11,7 +11,7 @@
   const lent = () => root.classList.contains('lent');
   // volet : montre une partie d'un élément sans clip-path, avec deux glissements opposés (aucune repeinture)
   const volet = e => { const d = document.createElement('div'); d.className = 'vol2'; d.append(...e.childNodes); e.append(d); e.style.clipPath = 'none'; e.style.overflow = 'hidden'; return (x, y) => { e.style.transform = `translate3d(${x}%,${y}%,0)`; d.style.transform = `translate3d(${-x}%,${-y}%,0)`; }; };
-  const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg', src: film(k, e) + '.mp4' }); v.setAttribute('aria-hidden', 'true'); return v; };
+  const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=12', src: film(k, e) + '.mp4?f=12' }); v.setAttribute('aria-hidden', 'true'); return v; };
 
   /* écran de chargement : prépare tout, puis s'ouvre */
   let ouvert; const entree = new Promise(x => ouvert = x), PREP = [], prepare = (n, p) => PREP.push([n, p]);

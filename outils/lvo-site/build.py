@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '34'
+V = '35'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -88,7 +88,7 @@ def decla():
 
 def realisations(N=6, suite=False):
     J = PROJ()[:N]; a = ''; b = B()
-    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4" poster="{b}vid/{k}-{t}.jpg" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
+    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4?f=12" poster="{b}vid/{k}-{t}.jpg?f=12" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
     for j, x in enumerate(J):
         plus = f'<a class="b o" href="{lien(1)}">{_("Voir les six", "See all six")}</a>' if suite and j == N - 1 else ''
         a += f'<article style="background:{x["bg"]};color:{x["tc"]};--f:{x["bg"]};--t:{x["tc"]}" data-t="{x["tc"]}"><div class="tx"><span class="ty">{x["ty"]}</span><h3 class="h3">{x["n"]}</h3><p>{x["p"]}</p><div class="bs"><button class="b" type="button" data-visite="{x["k"]}" data-nom="{x["n"]}">{_("Visiter le site", "Visit the site")}{fl}</button>{plus}</div></div><div class="ob" aria-hidden="true"><div class="ord"><div class="cx">{vd(x["k"], "d")}</div></div><div class="tel2"><div class="cx">{vd(x["k"], "m")}</div></div></div></article>'
