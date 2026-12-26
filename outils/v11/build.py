@@ -28,6 +28,6 @@ for f in sorted(glob.glob(S+'*.html')):
 <link rel="icon" href="data:image/svg+xml,{m["ico"].replace("#","%23").replace("<","%3C").replace(">","%3E").replace(chr(34),chr(39))}">{pre}
 <link rel="stylesheet" href="../m100/kit.css"><style>{ff}{css}</style></head>
 <body id="top">{top}<main>{body}</main>{ft}{bm}
-<script src="../m100/base.js"></script><script src="../m100/kit.js"></script>{gl}
+<script src="../m100/base.js"></script><script src="../m100/kit.js"></script>{'<script src="../m100/kit2.js"></script>' if m.get('k2') else ''}{gl}
 <script{" type=module" if m.get("three") else ""}>{js}</script></body></html>'''
   os.makedirs(R+slug,exist_ok=True);open(R+slug+'/index.html','w').write(out);print(slug,len(out)//1024,'Ko')
