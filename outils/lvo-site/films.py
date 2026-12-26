@@ -11,7 +11,7 @@ MX=int(sys.argv[2]) if len(sys.argv)>2 else 0
 H="(()=>{let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);return ++n};self.__pas=(ms,y)=>{scrollTo(0,y);self.__t+=ms;const a=q;q=[];a.forEach(f=>f(self.__t))}})()"
 # la chorégraphie : on s'arrête là où chaque section est belle, puis on glisse vers la suivante. [position, secondes d'arrêt]
 ARR="""(()=>{const H=innerHeight,R=[[0,2.5]],b=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}},c=(o,p)=>o.t+(o.h-H)*p,l=(o,p)=>o.t-H+(o.h+H)*p;let o;
-if(o=b('.pi'))for(const i of [0,1,3])R.push([o.t+i*H,.85]);if(o=b('.hz'))for(const p of [.3,.86])R.push([c(o,p),.75]);if(o=b('.vo'))for(const i of [0,1,3])R.push([c(o,(i+.1)/3.3),.8]);if(o=b('.tr'))R.push([c(o,.13),.55],[c(o,.86),.7]);if(o=b('.cl'))R.push([l(o,.5),.7]);if(o=b('.fi'))R.push([c(o,.97),1.9]);
+if(o=b('.li5'))for(const i of [0,1.12,2.12,3.12])R.push([c(o,i/3.45),.8]);if(o=b('.ph'))R.push([o.t+o.h/2-H/2+H*.17,.5]);if(o=b('.hz'))for(const p of [.3,.86])R.push([c(o,p),.75]);if(o=b('.vo'))for(const i of [0,1,3])R.push([c(o,(i+.1)/3.3),.8]);if(o=b('.tr'))R.push([c(o,.13),.55],[c(o,.86),.7]);if(o=b('.cl'))R.push([l(o,.5),.7]);if(o=b('.fi'))R.push([c(o,.97),1.9]);
 return R.sort((a,b)=>a[0]-b[0]).map(a=>[Math.max(0,Math.min(a[0],document.documentElement.scrollHeight-H)),a[1]])})()"""
 def plan(A,h):
     Y=[];im=[]
@@ -24,7 +24,7 @@ def plan(A,h):
         for i in range(k): Y.append(y);im.append(n>0 and i>26)
     return Y,im
 async def film(b,k,t):
-    o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok2/{k}-{t}';os.makedirs('/home/claude/work/ok2',exist_ok=True)
+    o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok3/{k}-{t}';os.makedirs('/home/claude/work/ok3',exist_ok=True)
     if os.path.exists(ok) and not MX: return
     M=t=='m';w,h,z=(390,844,1.25) if M else (1280,800,1);c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
     await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/sites/x/?ap&gl&m={k}&nom={quote(P.get(k,"Votre entreprise"))}');await g.wait_for_timeout(2000)

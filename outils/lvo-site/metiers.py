@@ -3,7 +3,7 @@ import os, sys, json, shutil
 from PIL import Image
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')) + '/'; X = R + 'lvo-site/sites/x/'
 PRE = {'a': 'm40/img/', 'b': 'm30/img/', 'c': 'm90/img/', 's': 'lvo-site/sites/img/', 'b5': 'm50/img/'}
-FT = {'Alfa': 'alfa', 'Gloock': 'gloock-latin-400-normal', 'Bodo': 'bodoni', 'Marc': 'marcellus-latin-400-normal', 'Syne': 'syne-latin-wght-normal', 'Unb': 'unbounded-latin-wght-normal'}
+FT = {}
 def src(p):
     a, _, b = p.rpartition(':'); d = R + (PRE[a] if a else 'm100/img/') + b
     for e in ('.webp', '.jpg'):

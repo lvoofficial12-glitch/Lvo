@@ -9,12 +9,10 @@ async def f():
             async def s():
                 nonlocal n;await g.screenshot(path=f'{O}{t}{n}.jpg',type='jpeg',quality=82);n+=1
             I=lambda:g.evaluate("[...document.querySelectorAll('.scn2 video')].map(v=>[v.src.split('/').pop(),+v.currentTime.toFixed(1),v.paused])")
-            await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/');await g.wait_for_timeout(3000);await s()
+            await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/');await g.wait_for_timeout(9000);await s()
             await g.fill('#nom0','plombier');await g.click('.ent .b');await g.wait_for_timeout(5000);print(t,await I());await s()
             await g.fill('#metier','resto');await g.wait_for_timeout(1500);await s();await g.wait_for_timeout(2500);print(t,await I());await s()
             await g.fill('#metier','Astrologue');await g.keyboard.press('Enter');await g.wait_for_timeout(2500);await s()
-            await g.evaluate("(()=>{const r=document.querySelector('.pist input');r.value=600;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))})()");await g.wait_for_timeout(1200);print(t,'curseur',await I())
-            await g.click('.jeu');await g.wait_for_timeout(400);print(t,'pause',await I());await g.click('.jeu')
             if M: await g.click('.sg button:first-child');await g.wait_for_timeout(3000);print('ordi',await I());await s()
             await g.click('.voir');await g.wait_for_timeout(5000);await s();await g.click('dialog button')
             await g.evaluate("document.querySelector('.fo').scrollIntoView()");await g.wait_for_timeout(900);await g.click('[data-va="1"]:visible');await g.wait_for_timeout(300);print('er',await g.inner_text('#er-nom'))

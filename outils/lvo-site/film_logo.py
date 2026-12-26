@@ -3,7 +3,7 @@ import sys, base64; sys.path.insert(0,'/home/claude/work')
 from cap import *
 import subprocess
 O='/home/claude/lvo/lvo-site/vid/';F=60
-PG='<!DOCTYPE html><body style="margin:0;background:#0A0F24;overflow:hidden"><div id="c" style="position:fixed;inset:0"></div><script>let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);return ++n};performance.now=()=>self.__t;self.__pas=ms=>{self.__t+=ms;const a=q;q=[];a.forEach(f=>f(self.__t))}</script><style>canvas{position:absolute;inset:0;width:100%;height:100%}</style><script type="module">import("/lvo-site/js/logo3d.js").then(m=>{m.lance(document.getElementById("c"),1);self.ok=1})</script></body>'
+PG='<!DOCTYPE html><body style="margin:0;background:#07080D;overflow:hidden"><div id="c" style="position:fixed;inset:0"></div><script>let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);return ++n};performance.now=()=>self.__t;self.__pas=ms=>{self.__t+=ms;const a=q;q=[];a.forEach(f=>f(self.__t))}</script><style>canvas{position:absolute;inset:0;width:100%;height:100%}</style><script type="module">import("/lvo-site/js/logo3d.js").then(m=>{m.lance(document.getElementById("c"),1);self.ok=1})</script></body>'
 open('/home/claude/lvo/lvo-site/_logo.html','w').write(PG)
 async def f():
     async with async_playwright() as p:

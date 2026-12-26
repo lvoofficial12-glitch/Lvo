@@ -3,7 +3,7 @@ import sys, base64; sys.path.insert(0,'/home/claude/work')
 from cap import *
 import subprocess
 O='/home/claude/lvo/lvo-site/vid/';F=60;D=12;X=1.5
-PG='<!DOCTYPE html><html data-base="/lvo-site/"><body style="margin:0;background:#1F35F0;overflow:hidden"><canvas id="c" style="position:fixed;left:0;top:0"></canvas><script>let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);return ++n};performance.now=()=>self.__t;self.__pas=ms=>{self.__t+=ms;const a=q;q=[];a.forEach(f=>f(self.__t))}</script><script src="/lvo-site/js/mur.js"></script><script>self.m=MUR(document.getElementById("c"),{fixe:false,etat:()=>({k:0,r:null,vu:true}),vol:-1,site:"",calme:false,souris:false})</script></body></html>'
+PG='<!DOCTYPE html><html data-base="/lvo-site/"><body style="margin:0;background:#0A0C13;overflow:hidden"><canvas id="c" style="position:fixed;left:0;top:0"></canvas><script>let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);return ++n};performance.now=()=>self.__t;self.__pas=ms=>{self.__t+=ms;const a=q;q=[];a.forEach(f=>f(self.__t))}</script><script src="/lvo-site/js/mur.js"></script><script>self.m=MUR(document.getElementById("c"),{fixe:false,etat:()=>({k:0,r:null,vu:true}),vol:-1,site:"",calme:false,souris:false})</script></body></html>'
 open('/home/claude/lvo/lvo-site/_mur.html','w').write(PG)
 async def f():
     async with async_playwright() as p:
