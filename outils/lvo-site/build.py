@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '9'
+V = '10'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 L = 0
 def _(f, e): return e if L else f
