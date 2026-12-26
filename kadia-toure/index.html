@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon de tresses à Montréal | Kadia Touré</title>
+<meta name="claude:search" content="Site de rendez-vous d’un studio de tresses, salon fictif de démonstration. La photo d’accueil se tresse en rubans sous nos yeux, la carte des prix montre chaque coiffure, et une horloge tressée calcule l’heure d’arrivée et de fin avant de réserver. Rouge vif, bordeaux et gris studio, en français.">
+<meta name="description" content="Knotless, bohème, cornrows, twists et coiffures de mariage à Montréal. Choisis ta tresseuse, vois à quelle heure tu finis et réserve en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c4161c">
+<meta property="og:title" content="Kadia Touré, studio de tresses à Montréal"><meta property="og:description" content="Vois à quelle heure tu finis, puis réserve."><meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/kadia-toure/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://lvoofficial12-glitch.github.io/Lvo/kadia-toure/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c4161c'/%3E%3Cpath d='M18 12v40M46 12 20 34l27 18' fill='none' stroke='%23fff' stroke-width='10'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Kadia Touré","description":"Studio de tresses sur rendez-vous à Montréal","telephone":"+1-514-555-0162","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"},"openingHours":["Mo-Fr 08:00-20:00","Sa 08:00-20:00"],"priceRange":"65 $ - 380 $"}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="nav" id="nav">
+  <a class="marque" href="#accueil">Kadia Touré</a>
+  <nav aria-label="Menu principal"><a href="#carte">Prix</a><a href="#looks">Photos</a><a href="#equipe">Équipe</a><a href="#regles">Règles</a><a href="#infos">Heures et lieu</a></nav>
+  <span class="statut" id="statut"></span>
+  <a class="btn blanc" href="#rdv">Réserver</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden><a href="#carte">Prix</a><a href="#looks">Photos</a><a href="#equipe">Équipe</a><a href="#regles">Règles</a><a href="#infos">Heures et lieu</a><a href="#rdv">Réserver</a></div>
+
+<main id="contenu">
+<section class="hero" id="accueil">
+  <div class="hero-g">
+    <h1><span class="geant" id="g1" aria-hidden="true">Kadia</span><span class="geant" id="g2" aria-hidden="true">Touré</span><span class="sr">Kadia Touré, </span><span class="h1-s">Studio de tresses à Montréal</span></h1>
+    <p class="chapo hr">Trois tresseuses, du lundi au samedi. Tu choisis ta coiffure et tu sais tout de suite à quelle heure tu finis.</p>
+    <div class="hero-act hr"><a class="btn blanc grand" href="#rdv">Réserver ma place</a><a class="btn lien" href="tel:+15145550162">514 555-0162</a></div>
+  </div>
+  <div class="hero-d" id="heroD">
+    <img id="heroImg" src="img/envol.webp" alt="Femme en veste de denim, longues tresses bordeaux qui s’envolent" fetchpriority="high" width="1100" height="1651">
+    <canvas id="toile" aria-hidden="true"></canvas>
+    <div class="vues" id="vues" role="group" aria-label="Changer de coiffure"></div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="carte-in">
+    <div class="carte-t"><h2 class="t">La carte</h2><p>Mèches comprises. Prix pour une grosseur moyenne, au milieu du dos.</p>
+      <div class="carte-ph" id="cartePh" aria-hidden="true"></div></div>
+    <ul class="lignes" id="lignes"></ul>
+  </div>
+</section>
+
+<section class="rdv" id="rdv">
+  <div class="rdv-in">
+    <div class="horl-col">
+      <h2 class="t">Ta journée, tressée d’avance</h2>
+      <div class="horl"><canvas id="horloge" role="img" aria-label="Horloge qui montre la durée du rendez-vous"></canvas><div class="horl-c"><span id="hDe">9 h</span><i></i><span id="hA">14 h</span></div></div>
+      <p class="horl-p" id="horlP" aria-live="polite"></p>
+    </div>
+    <div class="form-col">
+      <div id="monRdv" class="monrdv" hidden></div>
+      <form id="form" novalidate>
+        <div class="bloc" data-b="0">
+          <fieldset><legend>Coiffure</legend><div class="sel" id="cStyle"></div></fieldset>
+          <fieldset id="fGros"><legend>Grosseur</legend><div class="seg" id="cGros"></div></fieldset>
+          <fieldset id="fLong"><legend>Longueur</legend><div class="seg" id="cLong"></div></fieldset>
+          <fieldset><legend>En plus</legend><div class="puces" id="cAjout"></div></fieldset>
+          <fieldset><legend>Avec qui</legend><div class="seg" id="cQui"></div></fieldset>
+        </div>
+        <div class="bloc" data-b="1" hidden>
+          <p class="proch" id="proch"></p>
+          <div class="cal" id="cal"></div>
+          <div class="heures-c" id="heuresC" aria-live="polite"></div>
+          <p class="note">Disponibilités d’exemple pour cette maquette.</p>
+        </div>
+        <div class="bloc" data-b="2" hidden>
+          <div class="champs">
+            <label for="fPrenom">Prénom<input id="fPrenom" name="prenom" autocomplete="given-name" required maxlength="40"></label>
+            <label for="fTel">Cellulaire<input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="514 555-0100"></label>
+            <label for="fNote" class="large">Un détail pour ta tresseuse (facultatif)<textarea id="fNote" name="note" rows="3" maxlength="400" placeholder="Couleur de mèches, motif, cuir chevelu sensible…"></textarea></label>
+          </div>
+          <label class="coche" for="fOk"><input type="checkbox" id="fOk" required><span>J’accepte le dépôt de 40&nbsp;$ et les <a href="#regles">règles du studio</a>.</span></label>
+          <p class="note">Tes renseignements servent seulement à gérer ton rendez-vous. <button type="button" class="txt" data-ouvre="loi">Confidentialité</button></p>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="total"><button type="button" class="btn lien" id="retour">Retour</button><div class="total-p"><strong id="prix"></strong><span id="resume"></span></div><button type="submit" class="btn rouge grand" id="suite">Voir les dates</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="looks" id="looks">
+  <h2 class="t">Sorties du studio</h2>
+  <div class="rangs" id="rangs"></div>
+</section>
+
+<section class="equipe" id="equipe">
+  <img src="img/atelier.webp" alt="Une tresseuse concentrée coiffe un client assis, une collègue observe" loading="lazy" width="1100" height="734">
+  <div class="equipe-t"><h2 class="t">Trois paires de mains</h2>
+    <ul id="gens"></ul></div>
+</section>
+
+<section class="regles" id="regles">
+  <div class="regles-h"><h2 class="t">Si tu es en retard</h2><p>Glisse le curseur. Une tresse de cinq heures ne se rattrape pas, alors on est clairs.</p></div>
+  <div class="retard"><div class="retard-n"><span id="rNum">0</span><small>min</small></div>
+    <input type="range" id="rRange" min="0" max="45" step="5" value="0" aria-label="Minutes de retard">
+    <p id="rTxt" aria-live="polite"></p></div>
+  <div class="regles-l"><div><h3>Dépôt de 40&nbsp;$</h3><p>Par virement, dans les 24 heures. Il est déduit de ton total.</p></div><div><h3>Changement gratuit</h3><p>Jusqu’à 48 heures avant. Après, le dépôt reste au studio.</p></div><div><h3>Cheveux prêts</h3><p>Lavés, secs, démêlés, sans produit. Sinon, ajoute la préparation à 35&nbsp;$.</p></div><div><h3>Retouche offerte</h3><p>Une tresse se défait dans les sept jours&nbsp;? On la reprend sans frais.</p></div></div>
+</section>
+
+<section class="soin">
+  <h2 class="t">Après, chez toi</h2>
+  <div class="soin-g" id="soin"></div>
+</section>
+
+<section class="avis"><h2 class="t">Avis Google</h2><p>Emplacements réservés aux vrais avis du studio. Rien n’est inventé ici.</p><div class="avis-g"><div><b>★★★★★</b><span>Avis d’une cliente bohème</span></div><div><b>★★★★★</b><span>Avis d’un client cornrows</span></div><div><b>★★★★★</b><span>Avis d’une mariée</span></div></div></section>
+
+<section class="infos" id="infos">
+  <div class="infos-g"><h2 class="t">On t’attend ici</h2><p>Quartier Villeray, à Montréal, à quelques pas du métro. L’adresse exacte arrive par texto après ton dépôt.</p>
+    <dl><div><dt>Stationnement</dt><dd>Dans la rue</dd></div><div><dt>Paiement</dt><dd>Débit, crédit, comptant, virement</dd></div><div><dt>Accès</dt><dd>De plain-pied, sans marche</dd></div><div><dt>Pendant la pose</dt><dd>Écran, prises, pause repas</dd></div></dl><a class="btn rouge" href="tel:+15145550162">Appeler le 514 555-0162</a></div>
+  <div class="barres" id="barres" role="table" aria-label="Heures d’ouverture"></div>
+</section>
+
+<section class="faq"><h2 class="t">Bon à savoir</h2><div class="faq-l">
+  <details name="q"><summary>Pourquoi choisir la grosseur avant la date ?</summary><p>Parce qu’elle change tout. Une petite grosseur prend jusqu’à deux heures de plus. On te montre seulement les journées où ta coiffure rentre au complet.</p></details>
+  <details name="q"><summary>Est-ce que je peux garder la même tresseuse ?</summary><p>Oui. Choisis son nom dans la réservation. Si tu n’as pas de préférence, tu verras plus de places libres.</p></details>
+  <details name="q"><summary>Vous coiffez les hommes et les enfants ?</summary><p>Oui, à partir de quatre ans. Les cornrows prennent entre une et trois heures selon le motif.</p></details>
+  <details name="q"><summary>Je me marie, comment ça marche ?</summary><p>Réserve d’abord un essai de deux heures. On fixe ensuite ensemble l’heure du jour J, au studio ou chez toi à Montréal.</p></details>
+  <details name="q"><summary>Est-ce que je peux arriver avec mes anciennes tresses ?</summary><p>Oui, ajoute le retrait à ta réservation. Compte environ une heure de plus.</p></details>
+</div></section>
+
+<section class="fin"><div class="fin-m"><span id="f1" aria-hidden="true">Kadia</span><span id="f2" aria-hidden="true">Touré</span></div><a class="btn blanc grand" href="#rdv">Réserver ma place</a></section>
+</main>
+<footer class="pied"><div><strong>Kadia Touré</strong><span>Studio de tresses à Montréal</span><a href="tel:+15145550162">514 555-0162</a></div><div><span>Lundi au samedi, 8 h à 20 h</span><span>Dimanche fermé</span></div><div><button type="button" class="txt" data-ouvre="loi">Politique de confidentialité</button><span>Maquette préparée par LVO. Studio, équipe, prix et coordonnées fictifs. Photos&nbsp;: Unsplash.</span></div></footer>
+<div class="barre" id="barre"><a href="tel:+15145550162">Appeler</a><a href="#rdv">Réserver</a></div>
+<dialog id="visio" aria-label="Photo en grand"><button type="button" class="v-x" data-ferme aria-label="Fermer">×</button><button type="button" class="v-n" id="vP" aria-label="Photo précédente">‹</button><figure><img id="vI" src="img/boheme.webp" alt=""><figcaption id="vC"></figcaption></figure><button type="button" class="v-n" id="vS" aria-label="Photo suivante">›</button></dialog>
+<dialog id="loi" class="texte" aria-labelledby="loiT"><h2 id="loiT">Politique de confidentialité</h2><p>Le studio recueille ton prénom, ton numéro de cellulaire et tes notes. Ces renseignements servent à confirmer, rappeler et gérer ton rendez-vous.</p><p>Ils ne sont ni vendus ni partagés. Ils sont conservés au maximum deux ans après ta dernière visite, puis effacés.</p><p>Tu peux demander de les voir, de les corriger ou de les effacer. Responsable de la protection des renseignements personnels&nbsp;: Kadia Touré, 514 555-0162.</p><p>Dans cette maquette, rien n’est envoyé&nbsp;: tout reste dans ton navigateur.</p><button type="button" class="btn rouge" data-ferme>Fermer</button></dialog>
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/SplitText.min.js"></script><script src="lib/lenis.min.js"></script>
+<script src="moteur.js"></script><script src="horloge.js"></script><script src="site.js"></script><script type="module" src="hero.js"></script>
+</body></html>

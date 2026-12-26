@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tresses africaines à Sherbrooke | Maïka Florestal</title>
+<meta name="claude:search" content="Site de rendez-vous d’une tresseuse, salon fictif de démonstration. On change la couleur des tresses en direct sur la photo d’accueil, on choisit une coiffure, une grosseur et une longueur, on voit le prix et la durée, puis on réserve une date. Bleu ciel et caramel, grandes photos, en français.">
+<meta name="description" content="Knotless, box braids, twists et cornrows à Sherbrooke. Choisis ta coiffure, ta couleur et ta date, vois ton prix tout de suite et réserve en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a5b6c3">
+<meta property="og:title" content="Maïka Florestal, tresses africaines à Sherbrooke">
+<meta property="og:description" content="Choisis ta couleur, vois ton prix, réserve ta date.">
+<meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/maika-florestal/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://lvoofficial12-glitch.github.io/Lvo/maika-florestal/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238f5526'/%3E%3Cpath d='M16 46V20l16 16 16-16v26' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Maïka Florestal","description":"Tresses africaines sur rendez-vous à Sherbrooke","telephone":"+1-819-555-0137","address":{"@type":"PostalAddress","addressLocality":"Sherbrooke","addressRegion":"QC","addressCountry":"CA"},"openingHours":["Tu-Fr 09:00-19:00","Sa 08:00-18:00"],"priceRange":"60 $ - 330 $"}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="nav" id="nav">
+  <a class="marque" href="#accueil">Maïka Florestal</a>
+  <nav aria-label="Menu principal"><a href="#coiffures">Coiffures</a><a href="#porter">Les porter</a><a href="#avant">Avant de venir</a><a href="#entretien">Entretien</a><a href="#infos">Heures et lieu</a></nav>
+  <span class="statut" id="statut"></span>
+  <a class="btn plein" href="#rdv">Réserver</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="#coiffures">Coiffures</a><a href="#porter">Les porter</a><a href="#avant">Avant de venir</a><a href="#entretien">Entretien</a><a href="#infos">Heures et lieu</a><a href="#rdv">Réserver</a>
+</div>
+
+<main id="contenu">
+<section class="hero" id="accueil">
+  <div class="scene" id="scene">
+    <picture><source media="(max-width:899px)" srcset="img/hero-m.webp"><img id="heroImg" src="img/hero.webp" alt="Femme de trois quarts, longues tresses caramel tombant sur l’épaule, main baguée posée sur les tresses" fetchpriority="high" width="2720" height="1920"></picture>
+    <canvas id="toile" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-txt">
+    <h1 id="h1">Tes tresses, ta couleur.</h1>
+    <p class="chapo hr">Knotless, box braids, twists et cornrows à Sherbrooke. Essaie une couleur sur la photo, puis réserve ta date en deux minutes.</p>
+    <div class="nuancier hr" role="radiogroup" aria-label="Essayer une couleur de mèches" id="nuancier"></div>
+    <p class="nomcoul hr"><strong id="ncNom">Caramel</strong> <span id="ncNo">mèche n° 30</span></p>
+    <div class="hero-act hr"><a class="btn plein grand" id="ctaHero" href="#rdv">Réserver en caramel</a><a class="btn lien" href="tel:+18195550137">819 555-0137</a></div>
+  </div>
+</section>
+
+<section class="coiffures" id="coiffures">
+  <div class="tete"><h2 class="t">Six coiffures, un prix clair</h2><p>Les mèches sont comprises. Le prix change selon la grosseur et la longueur, et tu le vois avant de réserver.</p></div>
+  <div class="eventail" id="eventail"></div>
+</section>
+
+<section class="porter" id="porter">
+  <div class="porter-in">
+    <div class="porter-g">
+      <h2 class="t">Une pose, quatre façons de la porter</h2>
+      <div class="mots" role="tablist" aria-label="Façons de porter les tresses" id="mots"></div>
+      <p class="mot-desc" id="motDesc" aria-live="polite"></p>
+    </div>
+    <div class="cadre" id="cadre"></div>
+  </div>
+</section>
+
+<section class="rdv" id="rdv">
+  <div class="tete"><h2 class="t">Réserve ta chaise</h2><p>Une cliente à la fois. Tu choisis ta coiffure, je te montre seulement les journées où j’ai assez de temps pour bien la faire.</p></div>
+  <div id="monRdv" class="monrdv" hidden></div>
+  <div class="rdv-in" id="rdvIn">
+    <form id="form" novalidate>
+      <ol class="fil" id="fil"><li><button type="button" data-e="0">Coiffure</button></li><li><button type="button" data-e="1">Date</button></li><li><button type="button" data-e="2">Coordonnées</button></li></ol>
+      <div class="etape" data-e="0">
+        <fieldset><legend>Quelle coiffure ?</legend><div class="choix-s" id="cStyle"></div></fieldset>
+        <fieldset id="fGros"><legend>La grosseur des tresses</legend><div class="pilules" id="cGros"></div></fieldset>
+        <fieldset id="fLong"><legend>La longueur</legend><div class="pilules" id="cLong"></div></fieldset>
+        <fieldset id="fCoul"><legend>La couleur <span id="cCoulNom"></span></legend><div class="nuancier petit" id="cCoul"></div></fieldset>
+        <fieldset><legend>Autre chose ?</legend><div class="pilules" id="cAjout"></div></fieldset>
+      </div>
+      <div class="etape" data-e="1" hidden>
+        <p class="proch" id="proch"></p>
+        <div class="deux"><div class="cal" id="cal"></div><div class="heures-c" id="heuresC" aria-live="polite"></div></div>
+        <p class="note">Disponibilités d’exemple pour cette maquette.</p>
+      </div>
+      <div class="etape" data-e="2" hidden>
+        <div class="champs">
+          <label for="fPrenom">Prénom<input id="fPrenom" name="prenom" autocomplete="given-name" required maxlength="40"></label>
+          <label for="fTel">Cellulaire<input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="819 555-0100"></label>
+          <label for="fCourriel" class="large">Courriel (facultatif)<input id="fCourriel" name="courriel" type="email" autocomplete="email"></label>
+          <label for="fNote" class="large">Un détail à me dire ? (facultatif)<textarea id="fNote" name="note" rows="3" maxlength="400" placeholder="Cuir chevelu sensible, photo d’inspiration, enfant…"></textarea></label>
+        </div>
+        <label class="coche" for="fOk"><input type="checkbox" id="fOk" required><span>J’accepte le dépôt de 30&nbsp;$ et les <a href="#regles">règles du salon</a>.</span></label>
+        <p class="note">Tes renseignements servent seulement à gérer ton rendez-vous. <button type="button" class="txt" data-ouvre="loi">Confidentialité</button></p>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="pied-f"><button type="button" class="btn lien" id="retour">Retour</button><span class="mini" id="mini"></span><button type="submit" class="btn plein grand" id="suite">Choisir ma date</button></div>
+    </form>
+    <aside class="billet" aria-label="Résumé du rendez-vous">
+      <div class="billet-photo"><img id="bImg" src="img/knotless.webp" alt=""></div>
+      <div class="billet-c"><h3 id="bNom"></h3><p id="bDet"></p>
+      <dl><div><dt>Durée</dt><dd id="bDur"></dd></div><div><dt>Date</dt><dd id="bDate"></dd></div><div><dt>Dépôt</dt><dd>30 $ par virement</dd></div></dl>
+      <p class="prix"><span id="bPrix"></span><small>mèches comprises</small></p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="avant" id="avant">
+  <div class="avant-in">
+    <div class="avant-g"><h2 class="t">Prête pour ton rendez-vous ?</h2>
+      <p>Coche ce qui est fait. Des cheveux bien préparés, c’est jusqu’à une heure de moins sur la chaise.</p>
+      <ul class="liste" id="liste"></ul></div>
+    <div class="jauge" aria-hidden="true"><img class="jauge-f" src="img/box.webp" alt="" loading="lazy"><img class="jauge-v" id="jaugeV" src="img/box.webp" alt="" loading="lazy"><p id="jaugeT"></p></div>
+  </div>
+  <div class="regles" id="regles">
+    <h3>Les règles, en clair</h3>
+    <div class="regles-g">
+      <div><strong>30 $</strong><p>de dépôt pour bloquer ta place. Il est déduit du prix final.</p></div>
+      <div><strong>48 h</strong><p>pour déplacer ou annuler sans perdre ton dépôt.</p></div>
+      <div><strong>15 min</strong><p>de retard, ça passe. Après 30 minutes, on doit reporter.</p></div>
+      <div><strong>+ 1</strong><p>personne peut t’accompagner. La salle d’attente est petite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="entretien" id="entretien">
+  <div class="ent-in">
+    <img src="img/repos.webp" alt="Femme assise, yeux fermés, tête posée sur le genou, tresses caramel attachées" loading="lazy" width="1100" height="1650">
+    <div class="ent-t"><h2 class="t">Garde-les belles pendant 8 semaines</h2>
+      <div class="ent-num"><span id="eNum">0</span><small id="eUni">jour de la pose</small></div>
+      <input type="range" id="eRange" min="0" max="8" step="1" value="0" aria-label="Semaine après la pose">
+      <div class="ent-rep" aria-hidden="true"><span>Pose</span><span>4 semaines</span><span>8 semaines</span></div>
+      <h3 id="eTitre" aria-live="polite"></h3><p id="eTexte"></p><p class="ent-date" id="eDate"></p></div>
+  </div>
+</section>
+
+<section class="mains">
+  <div class="mains-ph"><img src="img/mains1.webp" alt="Gros plan de doigts qui croisent trois mèches" loading="lazy" width="1100" height="1375"><img src="img/mains2.webp" alt="Mains baguées qui tressent une mèche fine" loading="lazy" width="1100" height="1375"><img src="img/mains3.webp" alt="Mains qui posent des tresses serrées près du crâne" loading="lazy" width="1100" height="1375"></div>
+  <div class="mains-t"><h2 class="t">Ça ne doit pas faire mal</h2><p>Je commence chaque tresse avec tes cheveux et j’ajoute la mèche petit à petit. Rien ne tire sur la racine, et tu peux attacher tes tresses le soir même.</p><p>Si une tresse tire, dis-le&nbsp;: je la refais sur place.</p><a class="btn contour" href="#rdv">Voir les dates libres</a></div>
+</section>
+
+<section class="avis">
+  <h2 class="t">Ce qu’elles en disent</h2>
+  <p class="avis-n">Emplacements réservés aux vrais avis Google du salon. Rien n’est inventé ici.</p>
+  <div class="avis-g"><article><div class="et" aria-hidden="true">★★★★★</div><p>Avis Google d’une cliente en knotless</p><span>Prénom, date de l’avis</span></article><article><div class="et" aria-hidden="true">★★★★★</div><p>Avis Google d’une maman pour sa fille</p><span>Prénom, date de l’avis</span></article><article><div class="et" aria-hidden="true">★★★★★</div><p>Avis Google d’une cliente qui revient aux 8 semaines</p><span>Prénom, date de l’avis</span></article></div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="infos-in">
+    <div><h2 class="t">Où et quand</h2><p class="adr">Secteur centre-ville, Sherbrooke. L’adresse exacte arrive par texto avec ta confirmation.</p>
+      <ul class="pratique"><li><strong>Stationnement</strong> gratuit dans la rue</li><li><strong>Autobus</strong> à trois minutes à pied</li><li><strong>Paiement</strong> comptant, débit ou virement</li><li><strong>Sur place</strong> Wi-Fi, prises et thé à volonté</li></ul>
+      <p><a class="btn contour" href="tel:+18195550137">Appeler le 819 555-0137</a></p></div>
+    <table class="semaine" id="semaine"><caption>Heures d’ouverture</caption><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="faq"><h2 class="t">Les questions qu’on me pose</h2><div class="faq-l">
+  <details name="q"><summary>Knotless ou box braids ?</summary><p>La box braid commence par un petit nœud à la racine&nbsp;: elle est plus rapide à poser et moins chère. La knotless commence avec tes cheveux, sans nœud&nbsp;: elle est plus souple et plus douce pour le cuir chevelu.</p></details>
+  <details name="q"><summary>Mes cheveux sont courts, est-ce possible ?</summary><p>Il faut environ cinq centimètres pour que la tresse tienne bien. En cas de doute, écris-le dans la note de ta réservation et je te réponds avant ton dépôt.</p></details>
+  <details name="q"><summary>Est-ce que j’apporte mes mèches ?</summary><p>Non, elles sont comprises dans le prix, dans les six couleurs du site. Si tu veux une couleur spéciale, tu peux apporter la tienne.</p></details>
+  <details name="q"><summary>Est-ce que tu coiffes les enfants ?</summary><p>Oui, à partir de cinq ans. Choisis les cornrows ou des tresses grosses&nbsp;: c’est plus court à faire et plus facile pour rester assis.</p></details>
+  <details name="q"><summary>Comment fonctionne le dépôt ?</summary><p>Tu envoies 30&nbsp;$ par virement Interac dans les 24&nbsp;heures. Ta place est bloquée et le montant est déduit de ton total.</p></details>
+</div></section>
+
+<section class="fin"><h2 id="finT">Maïka</h2><div class="fin-b"><p>Ta prochaine tête t’attend.</p><a class="btn clair grand" href="#rdv">Réserver ma date</a></div></section>
+</main>
+<footer class="pied">
+  <div><strong>Maïka Florestal</strong><span>Tresses africaines à Sherbrooke</span><a href="tel:+18195550137">819 555-0137</a></div>
+  <div><span>Mardi au vendredi, 9 h à 19 h</span><span>Samedi, 8 h à 18 h</span></div>
+  <div><button type="button" class="txt" data-ouvre="loi">Politique de confidentialité</button><span>Maquette préparée par LVO. Salon, prix et coordonnées fictifs. Photos&nbsp;: Unsplash.</span></div>
+</footer>
+<div class="barre" id="barre"><a href="tel:+18195550137">Appeler</a><a href="#rdv">Réserver</a></div>
+
+<dialog id="loi" aria-labelledby="loiT"><h2 id="loiT">Politique de confidentialité</h2>
+<p>Le salon recueille ton prénom, ton numéro de cellulaire et, si tu le donnes, ton courriel et tes notes. Ces renseignements servent à confirmer, rappeler et gérer ton rendez-vous.</p>
+<p>Ils ne sont ni vendus ni partagés. Ils sont conservés au maximum deux ans après ta dernière visite, puis effacés.</p>
+<p>Tu peux demander de les voir, de les corriger ou de les effacer. Responsable de la protection des renseignements personnels&nbsp;: Maïka Florestal, 819 555-0137.</p>
+<p>Dans cette maquette, rien n’est envoyé&nbsp;: tout reste dans ton navigateur.</p>
+<button type="button" class="btn plein" data-ferme>Fermer</button></dialog>
+
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/SplitText.min.js"></script><script src="lib/lenis.min.js"></script>
+<script src="moteur.js"></script><script src="site.js"></script><script type="module" src="hero.js"></script>
+</body>
+</html>
