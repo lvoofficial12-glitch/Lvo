@@ -10,7 +10,7 @@
   const suite = [], garde = () => { try { sessionStorage.setItem('lvo-metier', JSON.stringify(S)); } catch {} };
   self.AP = { S, t, EN, B, L, par, trouve, proche, clair: h => lum(h) > .3, nom: m => EN ? m.en : m.n, m: () => par(S.met), titre: () => S.met === 'autre' && S.dit ? S.dit : (EN ? par(S.met).en : par(S.met).n),
     // couleur de la section : l'accent du site, sauf s'il est presque blanc ou presque noir
-    coul: () => '#0A0C13',
+    coul: () => '#1F35F0',
     set: o => { Object.assign(S, o); if (S.touche) garde(); suite.forEach(f => f(S)); }, onchange: f => { suite.push(f); f(S); },
     url: (k, ap, nom) => { const q = new URLSearchParams({ m: k }); if (ap) q.set('ap', 1); if (nom) q.set('nom', nom); if (k === 'autre' && S.dit) q.set('t', S.dit); if (document.documentElement.classList.contains('calme')) q.set('calme', 1); return `${B}sites/x/?${q}`; } };
 })();

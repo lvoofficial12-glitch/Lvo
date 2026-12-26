@@ -5,6 +5,7 @@ import subprocess
 from urllib.parse import quote
 R='/home/claude/lvo/lvo-site/';FPS=60
 P={'electricien':'Voltia','tresses':'Couronne','neige':'Blanc Matin','resto':'Braise','fleuriste':'Pivoine','design':'Nordet','glace':'Givrette'}
+HQ=set('fleuriste resto design tresses neige glace paysagiste toilettage construction electricien plomberie coiffure garage toiture cafe spa photo patisserie barbier massage'.split())
 T=[l.split('|')[0] for l in open('/home/claude/lvo/outils/lvo-site/metiers.txt') if l[0]!='#' and l.strip()]
 K=sys.argv[1].split(',') if len(sys.argv)>1 and sys.argv[1] else T
 MX=int(sys.argv[2]) if len(sys.argv)>2 else 0
@@ -24,18 +25,18 @@ def plan(A,h):
         for i in range(k): Y.append(y);im.append(n>0 and i>26)
     return Y,im
 async def film(b,k,t):
-    o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok3/{k}-{t}';os.makedirs('/home/claude/work/ok3',exist_ok=True)
+    o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok4/{k}-{t}';os.makedirs('/home/claude/work/ok4',exist_ok=True)
     if os.path.exists(ok) and not MX: return
-    M=t=='m';w,h,z=(390,844,1.25) if M else (1280,800,1);c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
+    M=t=='m';w,h,z=(390,844,1.6 if k in HQ else 1.25) if M else (1280,800,1.25 if k in HQ else 1);c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
     await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/sites/x/?ap&gl&m={k}&nom={quote(P.get(k,"Votre entreprise"))}');await g.wait_for_timeout(2000)
     for _ in range(40):
         if await g.evaluate("document.documentElement.classList.contains('pr')&&[...document.images].every(i=>i.complete)"): break
         await g.wait_for_timeout(200)
     Y,fixe=plan(await g.evaluate(ARR),h);N=MX or len(Y);cd=await c.new_cdp_session(g);r=b''
-    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',str(FPS),'-i','-','-vf','format=yuv420p,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','veryfast','-crf','27' if k in P else '29','-g','120','-movflags','+faststart',o+'.tmp.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',str(FPS),'-i','-','-vf','format=yuv420p,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','veryfast','-crf','22' if k in HQ else '27','-g','120','-movflags','+faststart',o+'.tmp.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
     for i in range(N):
         await g.evaluate(f'__pas({1000/FPS},{Y[i]})')
-        if not fixe[i] or not r: r=base64.b64decode((await cd.send('Page.captureScreenshot',{'format':'jpeg','quality':88,'optimizeForSpeed':True}))['data'])
+        if not fixe[i] or not r: r=base64.b64decode((await cd.send('Page.captureScreenshot',{'format':'jpeg','quality':94,'optimizeForSpeed':True}))['data'])
         ff.stdin.write(r)
         if i==int(2.2*FPS): open(o+'.jpg','wb').write(r)
     ff.stdin.close();ff.wait();os.replace(o+'.tmp.mp4',o+'.mp4');open(ok,'w').close();print(k,t,round(N/FPS,1),'s de film',round(time.time()-t0),'s de travail',os.path.getsize(o+'.mp4')//1000,'ko',flush=True);await c.close()
