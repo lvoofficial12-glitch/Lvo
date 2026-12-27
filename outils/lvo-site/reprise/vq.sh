@@ -1,0 +1,1 @@
+K=$1; cd /home/claude/work; rm -f /tmp/vm-*; timeout 560 python3 vm.py ${K// /,} ${2:-d} 2>/dev/null | grep -v "débord 0"; for k in $K; do montage /tmp/vm-$k-*.jpg -tile 9x -geometry ${3:-215x}+2+2 /tmp/r-$k.jpg; done; convert $(for k in $K; do echo /tmp/r-$k.jpg; done) -append /tmp/a.jpg
