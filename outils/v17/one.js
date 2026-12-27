@@ -1,0 +1,4 @@
+// accueil a plusieurs instants : node one.js W H prefix t1,t2 slugs
+const pp=require('puppeteer-core');const[W,H,P,T,...S]=process.argv.slice(2);const z=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await pp.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--no-proxy-server','--use-angle=swiftshader','--enable-unsafe-swiftshader','--force-prefers-no-reduced-motion']});
+for(const s of S){const p=await b.newPage();p.on('pageerror',e=>console.log(s,'JS',e.message));p.on('requestfailed',r=>console.log(s,'KO',r.url()));p.on('response',r=>r.status()>399&&console.log(s,r.status(),r.url()));await p.setViewport({width:+W,height:+H,isMobile:W<800,hasTouch:W<800});await p.goto('http://127.0.0.1:8790/'+s+'/',{waitUntil:'load'});let l=0,k=0;for(const t of T.split(',')){await z(t-l);l=+t;await p.screenshot({path:`sh/${P}_${s}_${k++}.jpg`,type:'jpeg',quality:70})}await p.close()}await b.close()})()
