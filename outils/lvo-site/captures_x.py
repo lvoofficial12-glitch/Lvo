@@ -7,7 +7,7 @@ R='/home/claude/lvo/';O=R+'lvo-site/img/x/'
 import re
 ARR=re.search(r'ARR="""(.*?)"""',open(R+'outils/lvo-site/films.py').read(),re.S).group(1)
 K=[l.split('|')[0] for l in open(R+'outils/lvo-site/metiers.txt') if l[0]!='#' and l.strip()]
-SM=set('fleuriste resto design tresses neige glace paysagiste toilettage'.split())
+SM=set(K)
 BANDE='bande' in sys.argv
 if len(sys.argv)>1 and not BANDE: K=sys.argv[1].split(',')
 async def f():

@@ -14,7 +14,7 @@ H="(()=>{let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);ret
 ARR="""(()=>{const H=innerHeight,R=[[0,2.5]],b=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}},c=(o,p)=>o.t+(o.h-H)*p,l=(o,p)=>o.t-H+(o.h+H)*p;let o;
 if(o=b('.li5'))for(const i of [0,1.12,2.12,3.12])R.push([c(o,i/3.45),.8]);if(o=b('.ph'))R.push([o.t+o.h/2-H/2+H*.17,.5]);if(o=b('.hz'))for(const p of [.3,.86])R.push([c(o,p),.75]);if(o=b('.vo'))for(const i of [0,1,3])R.push([c(o,(i+.1)/3.3),.8]);if(o=b('.tr'))R.push([c(o,.13),.55],[c(o,.86),.7]);if(o=b('.cl'))R.push([l(o,.5),.7]);if(o=b('.fi'))R.push([c(o,.97),1.9]);
 return R.sort((a,b)=>a[0]-b[0]).map(a=>[Math.max(0,Math.min(a[0],document.documentElement.scrollHeight-H)),a[1]])})()"""
-SM=set('fleuriste resto design tresses neige glace paysagiste toilettage'.split()) # sites sur mesure (maquettes.py)
+SM=set(K) # sites sur mesure (maquettes.py)
 def plan(A,h):
     Y=[];im=[]
     for n,(y,p) in enumerate(A):
