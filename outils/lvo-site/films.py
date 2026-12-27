@@ -28,7 +28,7 @@ def plan(A,h):
 async def film(b,k,t):
     o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok5/{k}-{t}';os.makedirs('/home/claude/work/ok5',exist_ok=True)
     if os.path.exists(ok) and not MX: return
-    M=t=='m';w,h,z=(390,844,1.8 if k in HQ else 1.25) if M else ((1600,1000,1) if k in HQ else (1280,800,1));c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
+    M=t=='m';w,h,z=(390,844,1.8 if k in HQ else 1.25) if M else (1400,1134,1) if k=='apres' else ((1600,1000,1) if k in HQ else (1280,800,1));c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
     await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/sites/'+(f'm/{k}.html?ap' if k in SM else f'x/?ap&gl&m={k}&nom={quote(P.get(k,"Votre entreprise"))}'));await g.wait_for_timeout(2000)
     for _ in range(40):
         if await g.evaluate("document.documentElement.classList.contains('pr')&&[...document.images].every(i=>i.complete)"): break
@@ -49,6 +49,6 @@ async def f():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A)
         for k in K:
-            for t in 'dm': await film(b,k,t)
+            for t in ('d' if k=='apres' else 'dm'): await film(b,k,t)
         await b.close()
 asyncio.run(f())
