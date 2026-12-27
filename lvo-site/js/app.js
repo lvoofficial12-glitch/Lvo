@@ -11,7 +11,7 @@
   const lent = () => root.classList.contains('lent');
   // volet : montre une partie d'un élément sans clip-path, avec deux glissements opposés (aucune repeinture)
   const volet = e => { const d = document.createElement('div'); d.className = 'vol2'; d.append(...e.childNodes); e.append(d); e.style.clipPath = 'none'; e.style.overflow = 'hidden'; return (x, y) => { e.style.transform = `translate3d(${x}%,${y}%,0)`; d.style.transform = `translate3d(${-x}%,${-y}%,0)`; }; };
-  const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=12', src: film(k, e) + '.mp4?f=12' }); v.setAttribute('aria-hidden', 'true'); return v; };
+  const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=13', src: film(k, e) + '.mp4?f=13' }); v.style.background = `url("${v.poster}") 50% 0/cover`; v.setAttribute('aria-hidden', 'true'); return v; };
 
   /* écran de chargement : prépare tout, puis s'ouvre */
   let ouvert; const entree = new Promise(x => ouvert = x), PREP = [], prepare = (n, p) => PREP.push([n, p]);
@@ -122,19 +122,24 @@
   const vue = (e, s, fn) => new IntersectionObserver(E => fn(E.at(-1).intersectionRatio >= s, E.at(-1).isIntersecting), { threshold: [0, s] }).observe(e);
 
   /* le mur de modèles se retourne et devient des sites, tous différents */
-  const mg = $('.mg'); if (mg) { let tm = 0; if (RM) mg.classList.add('la'); else vue(mg, .5, (ok, la) => { mg.classList.toggle('vit', la); if (ok && !tm) tm = setTimeout(() => mg.classList.add('la'), 1100); if (!la) { clearTimeout(tm); tm = 0; mg.classList.remove('la'); } }); }
+  const mg = $('.mg'); if (mg) { let tm = 0; if (RM) mg.classList.add('la'); else vue(mg, .82, (ok, la) => { mg.classList.toggle('vit', la); if (ok && !tm) tm = setTimeout(() => mg.classList.add('la'), 1500); if (!la) { clearTimeout(tm); tm = 0; mg.classList.remove('la'); } }); }
 
   /* captures et téléphones qui suivent le métier choisi */
   $$('img[data-cap]').forEach(e => { let k0 = ''; AP.onchange(s => { const k = (!s.touche && e.dataset.def) || s.met; if (k !== k0) { k0 = k; e.src = `${B}img/x/${k}-d.webp`; } }); });
   $$('[data-vif]').forEach(b => { let v = null, k = '', on = false; const dit = () => { if (!on) { v?.pause(); return; } if (k !== S.met) { const av = v; k = S.met; v = nouvVid(k, 'm'); v.loop = true; b.append(v); v.oncanplay = () => av?.remove(); } if (!RM) v.play().catch(() => {}); }; new IntersectionObserver(E => { on = E.at(-1).isIntersecting; dit(); }, { rootMargin: '25% 0px' }).observe(b); AP.onchange(dit); });
 
-  /* ===== réalisations : un site à la fois, en grand ===== */
-  const re = $('.re'); if (re) { const A = $$('article', re), n = A.length, V = A.map(a => $$('video', a)), bs = $$('.som button', re); let k = 0, dans = false, jt = 0; A.forEach(a => { const d = document.createElement('div'); d.className = 'ri'; d.append(...a.childNodes); a.append(d); });
-    const charge = i => V[i]?.forEach(v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } }), joue = (att = 0) => { clearTimeout(jt); V.forEach((L, i) => { if (!(dans && i === k)) L.forEach(v => v.paused || v.pause()); }); if (!dans || RM) return; charge(k); jt = setTimeout(() => { V[k].forEach(v => v.play().catch(() => {})); V.forEach((L, i) => i !== k && L.forEach(v => { if (v.readyState && v.currentTime) v.currentTime = 0; })); setTimeout(() => charge(k + 1), 600); }, att); };
-    entree.then(() => setTimeout(() => charge(0), 3500)); new IntersectionObserver(E => { dans = E.at(-1).isIntersecting; joue(); }, { rootMargin: '20% 0px' }).observe(re);
-    const va2 = etapes(re, n, (j, av) => { k = j; A.forEach((a, i) => { a.classList.toggle('av', i > j); a.classList.toggle('ap', i < j); }); bs.forEach((b, i) => b.setAttribute('aria-current', i === j)); re.style.setProperty('--tc', A[j].dataset.t); joue(av >= 0 ? 950 : 0); });
-    bs.forEach((b, i) => b.onclick = () => va2(i)); requestAnimationFrame(() => requestAnimationFrame(() => re.classList.add('pret')));
-    if (FIN && !RM) { const O = $$('.ob', re), F = O.map(o => [gsap.quickTo(o, 'x', { duration: .9, ease: 'power3' }), gsap.quickTo(o, 'y', { duration: .9, ease: 'power3' })]); re.addEventListener('pointermove', e => { const f = F[k]; f[0]((e.clientX / innerWidth - .5) * -22); f[1]((e.clientY / innerHeight - .5) * -14); }, { passive: true }); } }
+  /* ===== réalisations : des panneaux qui glissent l'un par-dessus l'autre avec la page, sans déclencheur ===== */
+  const rz = $('.rz'); if (rz) { const pi = $('.pile', rz), A = $$('article', pi), R = A.map(a => $('.ri', a)), O = A.map(a => $('.ob', a)), V = A.map(a => $$('video', a)), n = A.length; let H = 1, pas = 1, k = -1, pres = false, dernier = '';
+    V.flat().forEach(v => { v.style.background = `url("${v.poster}") 50% 0/cover`; });
+    const charge = i => V[i]?.forEach(v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } });
+    const mesure = () => { H = A[0].offsetHeight; pas = n > 1 ? H + parseFloat(getComputedStyle(A[1]).marginTop) : H; dernier = ''; };
+    const place = () => { const y = pi.getBoundingClientRect().top, T = A.map((_, i) => Math.max(0, y + i * pas) / H), fin = Math.min(0, y + pi.offsetHeight - H) / H, cle = y.toFixed(1); if (cle === dernier) return; dernier = cle;
+      if (y > innerHeight * 1.6 || fin < -1.1) { if (k !== -1) { k = -1; V.flat().forEach(v => v.pause()); } return; }
+      let j = -2; T.forEach((t, i) => { if (t < .5) j = i; }); charge(Math.max(0, j));
+      A.forEach((a, i) => { const s = i < n - 1 ? T[i + 1] : 1, c = s <= .002; if (a.c !== c) { a.c = c; R[i].style.visibility = c ? 'hidden' : ''; if (c) V[i].forEach(v => { if (v.readyState && v.currentTime) v.currentTime = 0; }); }
+        if (innerWidth > 940 && !RM && !c) { const q = 1 - Math.min(1, s), u = Math.min(1, T[i]); R[i].style.transform = lent() ? '' : `translate3d(0,${-q * 5}%,0) scale(${1 - q * .07})`; if (!lent()) O[i].style.transform = `translate3d(0,${u * 16}%,0)`; } });
+      if (j !== k) { k = j; A.forEach((a, i) => a.classList.toggle('vu', i <= j)); if (j >= 0) charge(j + 1); V.forEach((L, i) => i !== j && L.forEach(v => v.pause())); if (j >= 0 && !RM) { const L = V[j]; charge(j); Promise.all(L.map(v => v.readyState > 2 ? 0 : new Promise(f => { v.addEventListener('canplay', f, { once: true }); v.addEventListener('error', f, { once: true }); }))).then(() => k === j && L.forEach(v => v.play().catch(() => {}))); } } };
+    mesure(); new ResizeObserver(() => { mesure(); place(); }).observe(pi); addEventListener('scroll', place, { passive: true }); entree.then(() => { setTimeout(() => charge(0), 2500); place(); }); }
   const dg = $('dialog'); $$('[data-visite]').forEach(b => b.addEventListener('click', () => visite(b.dataset.visite, b.dataset.nom))); dg?.addEventListener('close', () => { $('iframe', dg).src = 'about:blank'; lenis?.start(); }); dg && ($('button', dg).onclick = () => dg.close());
 
   /* ===== du croquis au site ===== */
@@ -153,7 +158,6 @@
     vue($('.col', s5), .45, ok => { la = ok; scenes(); }); N.forEach(s => vue(s, .45, (ok, v) => { if (gr() || (s.classList.contains('la') ? v : !ok)) return; s.classList.toggle('la', ok); s.dispatchEvent(new Event(ok ? 'entre' : 'sort')); })); if (RM) N.forEach(s => s.classList.add('la'));
     requestAnimationFrame(() => requestAnimationFrame(() => s5.classList.add('pret'))); }
   /* point d'interrogation en relief, téléphone de la soumission */
-  const pq = $('.pq'); if (pq) { const B2 = $$('b', pq), n = B2.length; B2.forEach((b, i) => b.style.transform = `translateZ(${(i - n / 2) * 7}px)`); if (!RM) gsap.fromTo(pq, { rotateY: -62, rotateX: 14 }, { rotateY: 42, rotateX: -8, ease: 'none', scrollTrigger: { trigger: '.faq', start: 'top 90%', end: 'bottom 20%', scrub: .6 } }); }
   const tt = $('.apv .tt'); if (tt && !RM) { gsap.set(tt, { transformPerspective: 1100 }); gsap.fromTo(tt, { rotateY: -38, rotateX: 12, y: 90 }, { rotateY: FIN ? -10 : 0, rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: tt, start: 'top 100%', end: 'top 36%', scrub: .5 } }); if (FIN) { const ry = gsap.quickTo(tt, 'rotationY', { duration: .8, ease: 'power2' }), rx = gsap.quickTo(tt, 'rotationX', { duration: .8, ease: 'power2' }); $('.so').addEventListener('pointermove', e => { if (tt.getBoundingClientRect().top > innerHeight * .4) return; const b = tt.getBoundingClientRect(); ry(cl((e.clientX - b.left - b.width / 2) / innerWidth, -1) * 34); rx(cl((e.clientY - b.top - b.height / 2) / innerHeight, -1) * -20); }); } gsap.from('.fo .pas,.fo .etp:not([hidden])>*', { y: 46, opacity: 0, duration: .8, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '.fo', start: 'top 80%' }, clearProps: 'all' }); }
   const ge = $('.pied .ge'); if (ge && !RM) { const go = () => { if (!lent()) return import('./logo3d.js?v=12').then(m => m.lance(ge)); const v = nouvVid('logo', innerWidth < 941 ? 'm' : 'd'); v.preload = 'metadata'; v.oncanplay = () => ge.classList.add('d3'); v.onended = () => { v.currentTime = 3; v.play(); }; ge.prepend(v); let la = false; new IntersectionObserver(E => { const e = E.at(-1); if (e.intersectionRatio > .3 || (la && e.isIntersecting)) { la = true; v.play().catch(() => {}); } else if (!e.isIntersecting) v.pause(); }, { threshold: [0, .3] }).observe(ge); }; prepare(2, Promise.allSettled(PREP.map(x => x[1])).then(go)); }
 
