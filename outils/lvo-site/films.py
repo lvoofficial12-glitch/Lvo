@@ -14,6 +14,7 @@ H="(()=>{let q=[],n=0;self.__t=1000;self.requestAnimationFrame=f=>{q.push(f);ret
 ARR="""(()=>{const H=innerHeight,R=[[0,2.5]],b=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}},c=(o,p)=>o.t+(o.h-H)*p,l=(o,p)=>o.t-H+(o.h+H)*p;let o;
 if(o=b('.li5'))for(const i of [0,1.12,2.12,3.12])R.push([c(o,i/3.45),.8]);if(o=b('.ph'))R.push([o.t+o.h/2-H/2+H*.17,.5]);if(o=b('.hz'))for(const p of [.3,.86])R.push([c(o,p),.75]);if(o=b('.vo'))for(const i of [0,1,3])R.push([c(o,(i+.1)/3.3),.8]);if(o=b('.tr'))R.push([c(o,.13),.55],[c(o,.86),.7]);if(o=b('.cl'))R.push([l(o,.5),.7]);if(o=b('.fi'))R.push([c(o,.97),1.9]);
 return R.sort((a,b)=>a[0]-b[0]).map(a=>[Math.max(0,Math.min(a[0],document.documentElement.scrollHeight-H)),a[1]])})()"""
+SM=set('fleuriste resto design tresses neige glace paysagiste toilettage'.split()) # sites sur mesure (maquettes.py)
 def plan(A,h):
     Y=[];im=[]
     for n,(y,p) in enumerate(A):
@@ -28,14 +29,16 @@ async def film(b,k,t):
     o=f'{R}vid/{k}-{t}';ok=f'/home/claude/work/ok5/{k}-{t}';os.makedirs('/home/claude/work/ok5',exist_ok=True)
     if os.path.exists(ok) and not MX: return
     M=t=='m';w,h,z=(390,844,1.8 if k in HQ else 1.25) if M else ((1600,1000,1) if k in HQ else (1280,800,1));c=await b.new_context(viewport={'width':w,'height':h},is_mobile=M,has_touch=M,device_scale_factor=z);await c.add_init_script(H);g=await c.new_page();g.on('pageerror',lambda e:print(k,e,flush=True));t0=time.time()
-    await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/sites/x/?ap&gl&m={k}&nom={quote(P.get(k,"Votre entreprise"))}');await g.wait_for_timeout(2000)
+    await g.goto(f'http://127.0.0.1:{PORT}/lvo-site/sites/'+(f'm/{k}.html?ap' if k in SM else f'x/?ap&gl&m={k}&nom={quote(P.get(k,"Votre entreprise"))}'));await g.wait_for_timeout(2000)
     for _ in range(40):
         if await g.evaluate("document.documentElement.classList.contains('pr')&&[...document.images].every(i=>i.complete)"): break
         await g.wait_for_timeout(200)
-    Y,fixe=plan(await g.evaluate(ARR),h);N=MX or len(Y);cd=await c.new_cdp_session(g);r=b'';CL={}
+    Y,fixe=plan(await g.evaluate('ARRETS()' if k in SM else ARR),h)
+    if k in SM: fixe=[False]*len(Y)
+    N=MX or len(Y);cd=await c.new_cdp_session(g);r=b'';CL={}
     import io;from PIL import Image as Im;L0=Im.open(io.BytesIO(base64.b64decode((await cd.send('Page.captureScreenshot',{'format':'jpeg'}))['data']))).size[0]
     if L0<w*z-2: CL={'clip':{'x':0,'y':0,'width':w,'height':h,'scale':z}}
-    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',str(FPS),'-i','-','-vf','format=yuv420p,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','veryfast','-crf','22' if k in HQ else '27','-g','120','-movflags','+faststart',o+'.tmp.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',str(FPS),'-i','-','-vf','format=yuv420p,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','veryfast','-crf','19' if k in HQ else '27','-g','120','-movflags','+faststart',o+'.tmp.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
     for i in range(N):
         await g.evaluate(f'__pas({1000/FPS},{Y[i]})')
         if not fixe[i] or not r: r=base64.b64decode((await cd.send('Page.captureScreenshot',{'format':'jpeg','quality':94,'optimizeForSpeed':True,**({'clip':{**CL['clip'],'y':round(await g.evaluate('scrollY'))}} if CL else {})}))['data'])

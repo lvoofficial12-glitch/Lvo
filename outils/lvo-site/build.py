@@ -2,7 +2,7 @@
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '36'
+V = '37'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -17,12 +17,12 @@ fl = '<i aria-hidden="true"></i>'
 
 DM = lambda: _('Démonstration', 'Demo')
 PROJ = lambda: [
- dict(k='fleuriste', bg='#22342B', tc='#F4EDE4', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Un vert profond qui laisse toute la couleur aux fleurs.', 'A deep green that leaves all the color to the flowers.')),
- dict(k='resto', bg='#1D1511', tc='#F6EBDD', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('L’air tremble au-dessus du feu, comme en cuisine.', 'The air shimmers above the fire, just like in the kitchen.')),
- dict(k='design', bg='#CFC8BC', tc='#1B1916', n='Nordet', ty=_('Design d’intérieur', 'Interior design'), p=_('Des panneaux qui s’ouvrent comme des portes, une pièce à la fois.', 'Panels that open like doors, one room at a time.')),
- dict(k='tresses', bg='#2B211A', tc='#F5EBDF', n='Couronne', ty=_('Tresses et coiffures', 'Braids and hair'), p=_('Un portrait par style, en plein écran.', 'One portrait per style, full screen.')),
- dict(k='neige', bg='#D3DCE6', tc='#0D1828', n='Blanc Matin', ty=_('Déneigement', 'Snow removal'), p=_('Il neige sur la page, et la charrue passe quand même.', 'It snows on the page, and the plow comes anyway.')),
- dict(k='glace', bg='#1F3A42', tc='#E9EFF0', n='Givrette', ty=_('Crèmerie', 'Ice cream shop'), p=_('Un menu d’été présenté comme une grande table.', 'A summer menu presented like fine dining.'))]
+ dict(k='fleuriste', bg='#17392B', tc='#F9DCE4', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Les photos s’ouvrent en éventail, comme un bouquet qu’on compose.', 'Photos fan open like a bouquet being made.')),
+ dict(k='resto', bg='#EBDCC8', tc='#170A05', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('Le nom brûle à l’écran, et la carte tourne dans l’assiette.', 'The name burns on screen, and the menu turns on the plate.')),
+ dict(k='design', bg='#1C1F1C', tc='#E3E5E0', n='Nordet', ty=_('Design d’intérieur', 'Interior design'), p=_('Des panneaux qui coulissent comme des portes, une pièce à la fois.', 'Panels that slide like doors, one room at a time.')),
+ dict(k='tresses', bg='#2B1350', tc='#E4DAFF', n='Couronne', ty=_('Tresses et coiffures', 'Braids and hair'), p=_('Une couleur et un portrait par coiffure.', 'One color and one portrait per style.')),
+ dict(k='neige', bg='#CFDDEB', tc='#0A1A33', n='Blanc Matin', ty=_('Déneigement', 'Snow removal'), p=_('La nuit défile à l’horloge, puis le tracteur dégage la page.', 'The night runs on the clock, then the tractor clears the page.')),
+ dict(k='glace', bg='#6E1238', tc='#FFE1EB', n='Givrette', ty=_('Crèmerie', 'Ice cream shop'), p=_('Tout l’écran change de saveur.', 'The whole screen changes flavour.'))]
 GOOGLE = [('creation-site-web-sherbrooke', 'Création de site web à Sherbrooke'), ('site-web-restaurant', 'Site web pour restaurant'), ('site-web-salon-coiffure', 'Site web pour salon de coiffure'), ('site-web-paysagiste', 'Site web pour paysagiste'), ('site-web-construction', 'Site web pour entrepreneur en construction')]
 
 LD = lambda u: json.dumps({'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'LVO Création Web', 'url': URL, 'telephone': TEL, 'email': MAIL, 'image': URL + 'img/partage.jpg', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Sherbrooke', 'addressRegion': 'QC', 'addressCountry': 'CA'}, 'areaServed': {'@type': 'AdministrativeArea', 'name': 'Québec'}, 'founder': [{'@type': 'Person', 'name': 'Zack Pothier'}, {'@type': 'Person', 'name': 'Elias Bensemlali St-Laurent'}], 'sameAs': ['https://www.instagram.com/lvo.official12/']}, ensure_ascii=False)
@@ -81,14 +81,14 @@ def bande():
 
 def decla():
     K = ['toiture', 'fleuriste', 'garage', 'patisserie', 'paysagiste', 'burger', 'tresses', 'spa', 'glace', 'neige', 'resto', 'toilettage', 'construction', 'pizzeria', 'barbier']
-    tu = lambda i, k: f'<span class="tu" style="--d:{(abs(i % 5 - 2) + abs(i // 5 - 1)) * 90 + (i * 37 % 5) * 28}ms"><img class="mo" src="{B()}img/x/modele-t.webp" srcset="{B()}img/x/modele-t.webp 480w, {B()}img/x/modele-h.webp 800w" sizes="(max-width:940px) 40vw, 23vw" width="480" height="611" alt="" loading="lazy"><img src="{B()}img/x/{k}-t.webp" srcset="{B()}img/x/{k}-t.webp 480w, {B()}img/x/{k}-h.webp 800w" sizes="(max-width:940px) 40vw, 23vw" width="480" height="611" alt="" loading="lazy"></span>'
+    tu = lambda i, k: f'<span class="tu" style="--d:{(abs(i % 5 - 2) + abs(i // 5 - 1)) * 90 + (i * 37 % 5) * 28}ms"><img class="gab" src="{B()}img/x/modele-t.webp" srcset="{B()}img/x/modele-t.webp 480w, {B()}img/x/modele-h.webp 800w" sizes="(max-width:940px) 40vw, 23vw" width="480" height="611" alt="" loading="lazy"><img src="{B()}img/x/{k}-t.webp" srcset="{B()}img/x/{k}-t.webp 480w, {B()}img/x/{k}-h.webp 800w" sizes="(max-width:940px) 40vw, 23vw" width="480" height="611" alt="" loading="lazy"></span>'
     cols = ''.join('<div class="cg">' + ''.join(tu(l * 5 + c, K[l * 5 + c]) for l in range(3)) + '</div>' for c in range(5))
     return f'''<section class="blue dec"><div class="mg"><div class="gr2" aria-hidden="true">{cols}</div><p class="mv m1"><span>{_('Un modèle,', 'A template,')}</span><span>{_('tout le monde l’a.', 'everyone has it.')}</span></p><h2 class="mv m2" aria-label="{_('Le vôtre est dessiné pour vous.', 'Yours is drawn for you.')}"><span>{_('Le vôtre est', 'Yours is')}</span><span>{_('dessiné', 'drawn')}</span><span>{_('pour vous.', 'for you.')}</span></h2></div>
 <div class="w"><ul class="tr"><li><b>{_('Maquette gratuite', 'Free mockup')}</b>{_('Vous voyez votre site avant de décider quoi que ce soit.', 'You see your site before deciding anything.')}</li><li><b>{_('Sans engagement', 'No commitment')}</b>{_('Elle ne vous plaît pas? Vous ne nous devez rien.', 'Don’t like it? You owe us nothing.')}</li><li><b>{_('Réponse en 24 heures', 'Reply within 24 hours')}</b>{_('De Sherbrooke, pour tout le Québec.', 'From Sherbrooke, for all of Québec.')}</li></ul></div></section>'''
 
 def realisations(N=6, suite=False):
     J = PROJ()[:N]; a = ''; b = B()
-    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4?f=13" poster="{b}vid/{k}-{t}.jpg?f=13" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
+    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4?f=14" poster="{b}vid/{k}-{t}.jpg?f=14" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
     for j, x in enumerate(J):
         a += f'<article style="--f:{x["bg"]};--t:{x["tc"]};z-index:{j + 1}"><div class="ri"><div class="tx"><span class="ty">{x["ty"]}</span><h3 class="h3">{x["n"]}</h3><p>{x["p"]}</p><button class="b" type="button" data-visite="{x["k"]}" data-nom="{x["n"]}">{_("Visiter le site", "Visit the site")}{fl}</button></div><div class="ob" aria-hidden="true"><div class="ord"><div class="cx">{vd(x["k"], "d")}</div></div><div class="tel2"><div class="cx">{vd(x["k"], "m")}</div></div></div></div></article>'
     t = f'<div class="w rzh"><h2 class="h2">{_("Réalisations", "Our work")}</h2><div><p>{_("Des démonstrations créées par LVO. Chaque site se visite au complet.", "Demos made by LVO, in French. You can visit every site in full.")}</p><a class="b" href="{lien(1)}">{_("Voir les six", "See all six")}{fl}</a></div></div>' if suite else f'<h2 class="vh">{_("Réalisations", "Our work")}</h2>'
