@@ -1,0 +1,6 @@
+/* Lecture d'un site public : signaux d'âge, courriel publié, faits. */
+(async()=>{const H=document.documentElement.innerHTML,J=t=>t.replace(/\s+/g,' ').trim(),B=J(document.body.innerText);
+const R=/[\w.-]+@[\w-]+\.[a-z.]{2,6}/gi;let em=(H.match(R)||[]),o='',sol=/sollicit/i.test(H);
+const L=[...new Set([...document.querySelectorAll('a[href]')].filter(a=>a.host==location.host&&!/confident|cookie|temoin|panier|cart|\.(pdf|jpg|png)/i.test(a.href)&&/contact|joindre|propos|histoire|entreprise|about|qui-som|equipe|coordonn/i.test(a.href+a.innerText)).map(a=>a.href.split('#')[0]))].filter(u=>u!=location.href).slice(0,3);
+for(const u of L){try{const t=await(await fetch(u)).text();em=em.concat(t.match(R)||[]);sol=sol||/sollicit/i.test(t);const d=new DOMParser().parseFromString(t,'text/html');d.querySelectorAll('script,style,nav,header,footer,noscript,form').forEach(e=>e.remove());o+='\n#'+u.replace(location.origin,'').slice(0,50)+': '+J(d.body.textContent).slice(0,600)}catch(e){}}
+return '['+[location.host,document.querySelector('meta[name=viewport]')?'mobile':'PAS-MOBILE',((document.querySelector('meta[name=generator]')||{}).content||'').slice(0,30),(B.match(/(©|copyright).{0,40}/i)||[])[0],[...new Set(em)].filter(e=>!/sentry|wix|\.(png|jpg|webp|js|x)|exemple|example|domain/i.test(e)).slice(0,5).join(' '),'SOL:'+sol].join(' | ')+']\n'+B.slice(0,700)+o})()
