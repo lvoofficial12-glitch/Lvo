@@ -2,8 +2,8 @@
 from playwright.sync_api import sync_playwright as P
 import os,subprocess
 R=os.path.abspath(os.path.dirname(__file__)+'/../../lvo-site')
-D='radial-gradient(34% 46% at 77% 50%,#17C3DC8c,#1F6BF066 46%,#1F35F000 78%),radial-gradient(40% 44% at 104% -4%,#17C3DC80,#17C3DC00 76%),radial-gradient(86% 104% at 0% 100%,#040A2A 8%,#040A2A00 76%),linear-gradient(100deg,#070E40e6,#0A1470c4 38%,#0719589e 62%,#040A2Ab8)'
-M='radial-gradient(80% 34% at 50% 27%,#17C3DC73,#17C3DC00 76%),linear-gradient(0deg,#040A2A 6%,#0B1690d9 42%,#07195899 66%,#040A2A99)'
+D='radial-gradient(44% 62% at 78% 52%,#06103Fb3,#06103F00 74%),linear-gradient(90deg,#060C38 6%,#0A1470e0 34%,#0F1FA800 60%),radial-gradient(70% 60% at 0% 100%,#040A2A,#040A2A00 76%)'
+M='radial-gradient(70% 34% at 50% 28%,#06103F8c,#06103F00 78%),linear-gradient(0deg,#040A2A 5%,#0A1470f2 34%,#0F1FA800 62%)'
 for t,w,h,G,pos in(('d',1600,900,D,'-22vw 80%/66vw'),('m',430,860,M,'-60vw 90%/150vw')):
     open(R+'/_o.html','w').write(f'<style>body{{margin:0}}div,i{{position:absolute;inset:0;background:{G}}}i{{background:url(img/m/l.svg) {pos} auto no-repeat;opacity:.34}}</style><div><i></i></div>')
     with P() as p:

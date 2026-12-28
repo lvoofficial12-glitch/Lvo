@@ -3,7 +3,7 @@ import os
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '43'
+V = '44'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -77,7 +77,7 @@ def teintes():
     T.update(P);return json.dumps(T,separators=(',',':'))
 def atelier():
     return f'''<script>self.TEINTE={teintes()}</script><div class="ouv"><div class="fd" aria-hidden="true"></div><canvas class="mur" aria-hidden="true"></canvas>
-<section class="hero"><div class="nuit0" aria-hidden="true"></div>{mf("ray", "l")}<div class="ved" aria-hidden="true"><div class="ann"><img src="{B()}img/m/anneau-a.webp" width="1500" height="1300" alt=""><img src="{B()}img/m/anneau-b.webp" width="1500" height="1300" alt=""></div></div><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
+<section class="hero"><div class="nuit0" aria-hidden="true"></div>{mf("ray", "l")}<div class="ved" aria-hidden="true"></div><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
 <form class="ent"><label for="nom0">{_('Écrivez votre métier. On bâtit un site devant vous.', 'Type your trade. We build a site in front of you.')}</label><div class="ch0"><input id="nom0" type="text" maxlength="40" autocomplete="organization-title" spellcheck="false" placeholder="{_('Votre métier', 'Your trade')}"><button class="b" type="submit">{_('Bâtir', 'Build it')}{fl}</button></div><div class="vite" role="group" aria-label="{_('Exemples de métiers', 'Example trades')}">{''.join(f'<button type="button">{x}</button>' for x in _(['Plombier', 'Restaurant', 'Coiffure', 'Garage', 'Paysagiste'], ['Plumber', 'Restaurant', 'Hair salon', 'Garage', 'Landscaper']))}</div></form></div></section>
 <section class="ate" id="atelier">{mf("v", "pts")}<div class="w"><div class="atop"><h2 class="h2">{_('<span class="ln">Votre métier,</span><span class="ln">votre site.</span>', '<span class="ln">Your trade,</span><span class="ln">your site.</span>')}</h2>
 <div class="cde"><form class="metf"><label class="vh" for="metier">{_('Votre métier', 'Your trade')}</label><input id="metier" type="text" maxlength="40" spellcheck="false" autocomplete="organization-title" placeholder="{_('Plombier, barbier…', 'Plumber, barber…')}"><button class="b" type="submit">{_('Bâtir le site', 'Build the site')}{fl}</button></form><div class="pu" id="met" role="group" aria-label="{_('Métiers', 'Trades')}"></div><p class="dit" role="status"></p></div></div>
