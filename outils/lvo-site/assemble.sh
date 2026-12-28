@@ -5,3 +5,4 @@ d='lvo-site/css/site.css';t=open(d).read();s=''.join(open(f'outils/lvo-site/{f}'
 open(d,'w').write(t[:t.index('/* ===== version 12')]+s+t[t.index('.calme *,'):])
 P
 python3 outils/lvo-site/build.py
+python3 outils/lvo-site/cine.py # après build : build importe maquettes.py, qui réécrit l’ancien paysagiste

@@ -11,7 +11,7 @@
   const lent = () => root.classList.contains('lent');
   // volet : montre une partie d'un élément sans clip-path, avec deux glissements opposés (aucune repeinture)
   const volet = e => { const d = document.createElement('div'); d.className = 'vol2'; d.append(...e.childNodes); e.append(d); e.style.clipPath = 'none'; e.style.overflow = 'hidden'; return (x, y) => { e.style.transform = `translate3d(${x}%,${y}%,0)`; d.style.transform = `translate3d(${-x}%,${-y}%,0)`; }; };
-  const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=' + (k === 'murt' ? 18 : 17), src: film(k, e) + '.mp4?f=' + (k === 'murt' ? 18 : 17) }); v.style.background = `url("${v.poster}") 50% 0/cover`; v.setAttribute('aria-hidden', 'true'); return v; };
+  const NEUF = new Set('murt paysagiste electricien boulangerie garage spa coiffure toiture cafe barbier plomberie photo'.split(' ')), VV = k => NEUF.has(k) ? 19 : 17; const film = (k, e) => `${B}vid/${k}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=' + VV(k), src: film(k, e) + '.mp4?f=' + VV(k) }); v.style.background = `url("${v.poster}") 50% 0/cover`; v.setAttribute('aria-hidden', 'true'); return v; };
 
   /* écran de chargement : prépare tout, puis s'ouvre */
   let ouvert; const entree = new Promise(x => ouvert = x), PREP = [], prepare = (n, p) => PREP.push([n, p]);
@@ -72,7 +72,7 @@
     document.documentElement.addEventListener('pointerleave', () => m.classList.remove('on')); $$('iframe').forEach(f => f.addEventListener('pointerenter', () => m.classList.remove('on'))); }
 
   /* ===== atelier : un métier, un site complet qui défile sur ordinateur et téléphone ===== */
-  const cad = $('.cadre'), ouv = $('.ouv'), OR = location.origin, TOUR = ['paysagiste', 'glace', 'resto', 'toilettage', 'construction', 'fleuriste', 'tresses', 'neige', 'electricien', 'design'];
+  const cad = $('.cadre'), ouv = $('.ouv'), OR = location.origin, TOUR = ['paysagiste', 'electricien', 'boulangerie', 'garage', 'spa', 'coiffure', 'toiture', 'cafe', 'barbier', 'plomberie', 'photo'];
   const visite = (k, nom) => { const dg = $('dialog'), f = $('iframe', dg); $('b', dg).textContent = nom || AP.nom(AP.par(k)); f.src = AP.url(k, false, nom); f.title = t('Site de démonstration', 'Demo site'); dg.showModal(); lenis?.stop(); };
   const ATE = {}; if (cad) {
     const E = [{ b: $('.ordi .ecr'), e: 'd', f: null }, { b: $('.phone .ecr'), e: 'm', f: null }], zone = $('.scn2'), sai = $('#metier'), nm = $('.bar p', cad), sug = $('#met'), cur = document.createElement('div'); let seul = innerWidth < 941 ? 1 : -1, n = 0, auto = !S.touche, vu = false, play = true, pris = 0;
