@@ -54,7 +54,7 @@ s('bain','gaia-mosaics',['Gaia Mosaics'],'Verre, miroir et vaisselle d’autrefo
 S['resto']=S.pop('restaurant')
 GARDE={'fleuriste','resto','design','tresses','neige','glace'}  # sites des Réalisations : intouchables
 # photos remplacées quand celles du client ne vont plus avec le métier : ancien numéro => fichier de sites/x/img
-IM=dict(toiture='8853521=29114658 39626992=8853521 36922169=b-maison-3 39144595=9586506 39775746=36884223',boulangerie='1207513=8633662 38696966=27564591 35423546=5662362')
+IM=dict(bain='28773083=7018379 29287725=14495939 34392388=14495939 14859095=37734660 40886604=7045908 5399945=7045908',toiture='8853521=29114658 39626992=8853521 36922169=b-maison-3 39144595=9586506 39775746=36884223',boulangerie='1207513=8633662 38696966=27564591 35423546=5662362')
 CSS={'usinage':'#plaque,a[href="#plaque"]{display:none!important}'}
 # lieux, personnes et marques à ne jamais laisser
 MOT=r'Afropol|Gatineau|Ottawa|Montréal|Laval\b|Lévis|Longueuil|LeMoyne|Trois-Rivi|Drummond|Saint-Pam|Saint-Hub|Sainte-Marg|Lantier|Austin|Sherbrooke|Brossard|Saint-Dom|Saint-Hya|Outaouais|Bellami|RBQ \d|boulevard|\brue [A-Z]|chemin [A-Z]|Isabelle|Iryna|Nancy|Diane|Sébast|Alexandre|David|Benoit|Jasen|Jocelyn|Claudel|Stephan|Félix|Michel|Yvan|Luc\b|Kathryne|Doroth|Svetlana|Marilyne|Priscille|Maahes|Tanguay|Penot|Geneviève|Mélanie|Robert|Google|WhatsApp|Instagram|\d{3}[ \u00a0-]\d{3}-\d{4}|@[a-z]|Pages Jaunes|bottin|depuis (19|20)\d\d'
@@ -78,8 +78,9 @@ def fait(k):
     h=T+b+js;h=re.sub(r'\.\./(m\d+|lib)/',r'../../../\1/',h);h=h.replace(f'../{src}/',f'../../../{src}/')
     for x in IM.get(k,'').split():
         a,c=x.split('=');h=re.sub(r'\.\./\.\./\.\./m120/img/'+a+r'(-s)?\.webp',(f'../../../m120/img/{c}.webp' if os.path.exists(R+f'm120/img/{c}.webp') else f'../x/img/{c}.webp'),h)
-    h=re.sub(r"(X\.gl\(A,[^\[]*?\[)([^\]]*)\]",lambda m:m[1]+re.sub(r"'([\w-]+)'",r"'../../../../m120/img/\1'",m[2])+']',h)
+    if 'm120/x.js' in h: h=re.sub(r"(X\.gl\(A,[^\[]*?\[)([^\]]*)\]",lambda m:m[1]+re.sub(r"'([\w-]+)'",r"'../../../../m120/img/\1'",m[2])+']',h)
     h=h.replace('</style>','.bar{grid-template-columns:1fr!important}.bar a{white-space:nowrap;grid-column:1/-1}'+CSS.get(k,'')+'</style>',1)
+    if k=='bain': h=h.replace("['28773083']","['../../lvo-site/sites/x/img/7018379']")
     loc=set(re.findall(r'(?:src|href)="((?!\.\./|#|https?:|data:|tel:|mailto:)[^"]+)"',h))
     if loc: pb.append('fichiers locaux : '+' '.join(list(loc)[:6]))
     t=re.sub(r'<style.*?</style>','',h,flags=re.S);r=[t[max(0,m.start()-30):m.end()+25].replace('\n',' ') for m in re.finditer(MOT,t)]

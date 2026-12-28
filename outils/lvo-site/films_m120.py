@@ -17,6 +17,7 @@ INFO="""()=>{const H=innerHeight,r=e=>{const b=e.getBoundingClientRect();return{
 const ra=[...h.querySelectorAll('input[type=range]')].find(vis),sl=[...h.querySelectorAll('[role=slider]')].find(e=>r(e).w>8),tn=h.querySelector('.tn'),bu=[...h.querySelectorAll('button')].filter(b=>vis(b)&&!/Recommencer/.test(b.textContent)),cb=h.querySelector('canvas[role=button]');
 if(ra){o.t='range';o.r=r(ra);o.v=(ra.value-ra.min)/(ra.max-ra.min)}else if(sl){const b=r(sl),p=r(sl.parentElement),k=sl.querySelector(':scope>b,.li>span,circle.po,.po')||sl.querySelector('span')||sl;o.t=sl.classList.contains('ca')?'cercle':b.w>b.h*3||sl.matches('.li')||sl.matches('.lg')&&!sl.querySelector('button')&&sl.tagName=='DIV'?'vert':'horiz';o.r=o.t=='cercle'?b:o.t=='vert'?p:r(h);o.k=r(k)}else if(tn){o.t='tenir';o.r=r(tn)}else if(bu.length){o.t='clics';o.L=bu.slice(0,12).map(r)}else if(cb){o.t='clics';o.L=[r(cb)]}else{o.t='rien';o.r=r(h)}
 o.c=getComputedStyle(h).cursor;o.S=[...document.querySelectorAll('main>section,main .pin-spacer')].filter(e=>!e.closest('.pin-spacer')||e.matches('.pin-spacer')).map(e=>{const s=e.matches('section')?e:e.querySelector('section')||e,b=e.getBoundingClientRect();return{y:b.top+scrollY,h:b.height,id:s.id,c:s.className}});o.H=document.documentElement.scrollHeight;return o}"""
+PRE=dict(renovation=1.25,excavation=.4,menage=1.1,toiture=1.15) # l'entrée est le spectacle : le film commence pendant
 ea=lambda u:4*u**3 if u<.5 else 1-(-2*u+2)**3/2
 async def film(b,k,t):
     ok=f'{OK}{k}-{t}';o=f'{R}vid/{k}-{t}'
@@ -29,7 +30,7 @@ async def film(b,k,t):
         if await g.evaluate("[...document.images].every(i=>i.complete)"): break
     await g.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>document.fonts.ready).then(()=>1)")
     # titres et objets de l'accueil déjà en place à la première image
-    for i in range(int(6.2*FPS/2)): await g.evaluate(f'__pas({DT*2},null)')
+    for i in range(int(PRE.get(k,6.2)*FPS/2)): await g.evaluate(f'__pas({DT*2},null)')
     await g.evaluate(CUR,M);I=await g.evaluate(INFO);cd=await c.new_cdp_session(g)
     clip={}
     if M:
@@ -58,8 +59,14 @@ async def film(b,k,t):
     async def desc(y,s):
         y0=S['y'];N=round(s*FPS)
         for i in range(1,N+1): S['y']=y0+(y-y0)*ea(i/N);await im()
-    T=I['t'];await att(.35);await mt(1,.15)
-    if T=='range':
+    T=I['t']
+    if k in PRE: T='entree'
+    await att(.35 if T!='entree' else 3.4)
+    if T!='entree': await mt(1,.15)
+    if T=='entree': pass
+    elif k=='massage':
+        for a,b_ in ((.62,.72),(.46,.62)) if not M else ((.6,.5),(.4,.42)): await va(w*a,h*b_,.7);await bas();await att(.85);await haut();await att(.35)
+    elif T=='range':
         r=I['r'];m=min(32,r['h']/2) if k=='plomberie' else 12;X=lambda v:r['x']+m+(r['w']-2*m)*v;Y=r['y']+r['h']/2
         await va(X(I['v']),Y,.6);await bas();L=[1.02] if k=='plomberie' else [.03,.97,.55] if I['v']>.5 else [.97,.3,.7]
         for v in L: await va(X(v),Y,1.15);await att(.15)
@@ -75,6 +82,10 @@ async def film(b,k,t):
         r=I['r'];await va(r['x']+r['w']/2,r['y']+r['h']/2,.6);await bas();await att(3);await haut();await att(.4)
     elif T=='clics':
         L=I['L'];J=[1,2,3] if len(L)>3 else [1,2] if len(L)==3 else [1,0,1] if len(L)==2 else [0]
+        if k in('macon','camping'): J=[0,0]
+        if k=='bar':
+            await va(L[0]['x']+L[0]['w']/2,L[0]['y']+L[0]['h']/2,.6);await bas();await att(2.8);await haut();await att(.6);J=[]
+        if k=='gym': J=[1]
         if k=='electricien': J=[0,1,2,0,1,2]
         if k=='patisserie': J=[0,2,4,1]
         if k=='garage': J=[0] if M else [0,1,2]
@@ -82,7 +93,7 @@ async def film(b,k,t):
             for _ in range(2): await va(L[0]['x']+L[0]['w']/2,L[0]['y']+L[0]['h']/2,.5);await bas();await att(.9);await haut();await att(.6)
             J=[]
         for j in [j for j in J if j<len(L)]: await clic(L[j]);await att(.3 if len(J)>4 else .75)
-        if len(J)==1: await att(1.2)
+        if len(J)==1: await att(3 if k=='gym' else 1.2)
     elif I['S'][0]['h']<h*1.35:
         await va(w*.08,h*.5,.8);await va(w*.92,h*.36,1.3);await va(w*.5,h*.6,.9)
     await mt(0,.2);A=I['H'];SE=[s for s in I['S'][1:] if s['id']!='questions'];hh=62 if M else 70
