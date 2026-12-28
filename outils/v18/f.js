@@ -1,0 +1,7 @@
+/* Faits d'un site public : texte propre à chaque page (sans le menu). */
+(async()=>{const J=t=>t.replace(/\s+/g,' ').trim();const seg=d=>{d.querySelectorAll('script,style,noscript,svg,form,iframe').forEach(e=>e.remove());return [...d.querySelectorAll('h1,h2,h3,h4,p,li,td')].map(e=>J(e.textContent)).filter(t=>t.length>2&&t.length<700)};
+const get=async u=>new DOMParser().parseFromString(await(await fetch(u)).text(),'text/html');
+const h=seg(new DOMParser().parseFromString(document.documentElement.outerHTML,'text/html'));const seen=new Set();let o='ACCUEIL: '+h.filter(t=>t.length>25&&!/cookie|t[ée]moin|consent/i.test(t)&&!seen.has(t)&&seen.add(t)).join(' / ').slice(0,900);h.forEach(t=>seen.add(t));
+const L=[...new Set([...document.querySelectorAll('a[href]')].filter(a=>a.host==location.host&&!/confident|cookie|temoin|panier|cart|login|\.(pdf|jpg|png)|#$/i.test(a.href)&&/histor|propos|story|propriet|tarif|activit|forfait|salles|fromages|services|horaire|info|entreprise|raft|equit|glissad|chambre|repar|atelier|savoir/i.test(a.href+' '+a.innerText)).map(a=>a.href.split('#')[0]))].filter(u=>u!=location.href).slice(0,7);
+const D=await Promise.all(L.map(u=>get(u).catch(()=>null)));
+D.forEach((d,i)=>{if(!d)return;const t=seg(d).filter(x=>!seen.has(x)&&x.length>8&&seen.add(x)).join(' / ');if(t)o+='\n#'+decodeURI(L[i]).replace(location.origin,'').slice(0,45)+': '+t.slice(0,850)});return o.slice(0,4600)})()
