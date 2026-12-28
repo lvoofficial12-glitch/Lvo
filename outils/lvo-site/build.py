@@ -3,7 +3,7 @@ import os
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '45'
+V = '46'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -103,7 +103,7 @@ def realisations(N=6, suite=False):
     for j, x in enumerate(J):
         a += f'<article style="--f:{x["bg"]};--t:{x["tc"]};z-index:{j + 1}"><div class="ri"><div class="tx"><span class="ty">{x["ty"]}</span><h3 class="h3">{x["n"]}</h3><p>{x["p"]}</p><button class="b" type="button" data-visite="{x["k"]}" data-nom="{x["n"]}">{_("Visiter le site", "Visit the site")}{fl}</button></div><div class="ob" aria-hidden="true"><div class="ord"><div class="cx">{vd(x["k"], "d")}</div></div><div class="tel2"><div class="cx">{vd(x["k"], "m")}</div></div></div></div></article>'
     t = f'<div class="w rzh"><h2 class="h2">{_("Réalisations", "Our work")}</h2><div><p>{_("Des démonstrations créées par LVO. Chaque site se visite au complet.", "Demos made by LVO, in French. You can visit every site in full.")}</p><a class="b" href="{lien(1)}">{_("Voir les six", "See all six")}{fl}</a></div></div>' if suite else f'<h2 class="vh">{_("Réalisations", "Our work")}</h2>'
-    return f'''<section class="rz{'' if suite else ' seul'}" id="realisations">{mf("lvo") if suite else ""}{t}<div class="pile">{a}</div></section>'''
+    return f'''<section class="rz{'' if suite else ' seul'}" id="realisations">{mf("lvo") if suite else ""}{t}<div class="pile" style="--f1:{J[0]["bg"]}">{a}</div></section>'''
 
 FIL = '<svg viewBox="0 0 100 184" preserveAspectRatio="xMidYMin slice" fill="none" stroke="#7D8BBD" stroke-width=".35"><path fill="#fff" stroke="none" d="M0 0h100v184H0z"/><path d="M4 5h12M58 5h7M69 5h7M4 13h92v42H4zM4 13l92 42M96 13L4 55M4 78h28v24H4zM36 78h28v24H36zM68 78h28v24H68zM4 78l28 24M36 78l28 24M68 78l28 24M4 107h20M36 107h20M68 107h20M4 122h44v34H4zM4 122l44 34M54 128h38M54 133h34M54 138h36M0 164h100M4 172h24M70 172h26"/><path stroke-width="4" stroke="#98A5D3" d="M9 40h40M4 66h46"/><rect x="80" y="2.500" width="16" height="5" rx="1" stroke="#1F35F0" stroke-width=".6"/><rect x="9" y="46" width="16" height="5" rx="1" fill="#fff" stroke="#1F35F0" stroke-width=".6"/></svg>'
 def etapes():
@@ -168,7 +168,7 @@ def form(h1=False):
 <div><label class="l" for="f-msg">{_('Autre chose à nous dire?', 'Anything else?')}{op}</label><textarea id="f-msg" name="message"></textarea></div>
 <div class="nv"><button class="b s" type="button" data-va="1">{_('Retour', 'Back')}</button><button class="b" type="submit">{_('Demander ma soumission', 'Request my quote')}{fl}</button></div><small>{_('Vos renseignements servent seulement à répondre à votre demande.', 'Your information is only used to answer your request.')} <a href="{lien(5)}">{_('Confidentialité', 'Privacy')}</a></small></div>
 <div class="env" role="status"><h3 class="h3"></h3><p class="exp" style="margin-top:12px;font-size:18px"></p><pre></pre><div class="bs"><a class="b ml" href="#">{_('Ouvrir mon courriel', 'Open my email')}{fl}</a><button class="b s cp" type="button">{_('Copier le texte', 'Copy the text')}</button><button class="b s md" type="button">{_('Modifier', 'Edit')}</button></div></div></form>
-<aside class="apv"><div class="tt" aria-hidden="true"><div class="cx" data-vif></div></div><p><span id="resu"></span>{'' if h1 is False else ''}<br><a href="{'#atelier' if not h1 else lien(0)}">{_('Changer de métier', 'Change the trade')}</a></p></aside></div></div></section>'''
+<aside class="apv"><div class="tt" aria-hidden="true"><div class="cx" data-vif></div></div><div class="chm"><label for="f-met">{_('Voir le site d’un autre métier', 'See another trade’s site')}</label><select id="f-met" name="metier-apercu" autocomplete="off"></select></div><p class="vh" id="resu" role="status"></p></aside></div></div></section>'''
 
 def page(i, titre, desc, corps):
     s = tete(i, titre, desc) + corps + pied(i)

@@ -8,9 +8,11 @@
   const lum = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const S = { met: 'paysagiste', dit: '', touche: false }; try { const m = JSON.parse(sessionStorage.getItem('lvo-metier')); if (m && par(m.met)) Object.assign(S, m); } catch {}
   const suite = [], garde = () => { try { sessionStorage.setItem('lvo-metier', JSON.stringify(S)); } catch {} };
-  self.AP = { S, t, EN, B, L, par, trouve, proche, clair: h => lum(h) > .3, nom: m => EN ? m.en : m.n, m: () => par(S.met), titre: () => S.met === 'autre' && S.dit ? S.dit : (EN ? par(S.met).en : par(S.met).n),
+  // ces cinq métiers ont déjà un site dans les réalisations : l'aperçu en montre un autre
+  const ALT = { resto: 'resto2', fleuriste: 'fleuriste2', neige: 'neige2' };
+  self.AP = { f: k => ALT[k] || k, S, t, EN, B, L, par, trouve, proche, clair: h => lum(h) > .3, nom: m => EN ? m.en : m.n, m: () => par(S.met), titre: () => S.met === 'autre' && S.dit ? S.dit : (EN ? par(S.met).en : par(S.met).n),
     // couleur de la section : l'accent du site, sauf s'il est presque blanc ou presque noir
     coul: () => '#1F35F0',
     set: o => { Object.assign(S, o); if (S.touche) garde(); suite.forEach(f => f(S)); }, onchange: f => { suite.push(f); f(S); },
-    url: (k, ap, nom) => { const z = new URLSearchParams(); if (ap) z.set('ap', 1); if (k === 'autre' && S.dit) z.set('t', S.dit); return `${B}sites/m/${k}.html${z.size ? '?' + z : ''}`; } };
+    url: (k, ap, nom) => { const z = new URLSearchParams(); if (ap) z.set('ap', 1); if (k === 'autre' && S.dit) z.set('t', S.dit); return `${B}sites/m/${nom ? k : ALT[k] || k}.html${z.size ? '?' + z : ''}`; } };
 })();
