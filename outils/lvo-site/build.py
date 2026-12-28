@@ -1,8 +1,9 @@
+import os
 # LVO · génère les pages du site (français à la racine, anglais dans en/). Usage : python3 outils/lvo-site/build.py
 import json, os, re, html
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../lvo-site'))
 URL = 'https://lvoofficial12-glitch.github.io/Lvo/lvo-site/'
-V = '39'
+V = '40'
 TEL, TELH, MAIL = '+18736624871', '873 662-4871', 'lvo.official12@gmail.com'
 NEQ = '3382883414'
 L = 0
@@ -17,8 +18,8 @@ fl = '<i aria-hidden="true"></i>'
 
 DM = lambda: _('Démonstration', 'Demo')
 PROJ = lambda: [
- dict(k='fleuriste', bg='#17392B', tc='#F9DCE4', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Les photos s’ouvrent en éventail, comme un bouquet qu’on compose.', 'Photos fan open like a bouquet being made.')),
- dict(k='resto', bg='#EBDCC8', tc='#170A05', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('Le nom brûle à l’écran, et la carte tourne dans l’assiette.', 'The name burns on screen, and the menu turns on the plate.')),
+ dict(k='fleuriste', bg='#17392B', tc='#F9DCE4', n='Pivoine', ty=_('Fleuriste', 'Florist'), p=_('Un bouquet se compose fleur par fleur pendant qu’on défile.', 'A bouquet comes together flower by flower as you scroll.')),
+ dict(k='resto', bg='#EBDCC8', tc='#170A05', n='Braise', ty=_('Restaurant', 'Restaurant'), p=_('Le nom s’embrase, puis chaque plat apparaît en brûlant le précédent.', 'The name catches fire, then each dish burns through the last.')),
  dict(k='design', bg='#1C1F1C', tc='#E3E5E0', n='Nordet', ty=_('Design d’intérieur', 'Interior design'), p=_('Des panneaux qui coulissent comme des portes, une pièce à la fois.', 'Panels that slide like doors, one room at a time.')),
  dict(k='tresses', bg='#2B1350', tc='#E4DAFF', n='Couronne', ty=_('Tresses et coiffures', 'Braids and hair'), p=_('Une couleur et un portrait par coiffure.', 'One color and one portrait per style.')),
  dict(k='neige', bg='#CFDDEB', tc='#0A1A33', n='Blanc Matin', ty=_('Déneigement', 'Snow removal'), p=_('La nuit défile à l’horloge, puis le tracteur dégage la page.', 'The night runs on the clock, then the tractor clears the page.')),
@@ -64,9 +65,16 @@ def pied(i, ec=True):
 <dialog aria-label="{_('Aperçu du site', 'Site preview')}"><div class="bar"><p><b></b></p><button type="button">{_('Fermer', 'Close')}</button></div><iframe title="" src="about:blank"></iframe></dialog>
 <script src="{base}vendor/gsap.min.js"></script><script src="{base}vendor/ScrollTrigger.min.js"></script><script src="{base}vendor/lenis.min.js"></script><script src="{base}sites/x/metiers.js?v={V}"></script><script src="{base}js/apercu.js?v={V}"></script>{f'<script src="{base}js/mur.js?v={V}"></script>' if i in (0, 1) else ""}<script src="{base}js/app.js?v={V}"></script></body></html>'''
 
+def teintes():
+    import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    import scenes
+    T=dict(fleuriste='#FF8FB0',resto='#FF5A1F',design='#C9D2CB',tresses='#B79BFF',neige='#9FD0FF',glace='#FF7FB0',paysagiste='#B6DE5A',toilettage='#FFC93C');P=dict(electricien='#FFC93C',boulangerie='#FFC46B',barbier='#E0463A')
+    for l in scenes.C.split('\n'):
+        a=l.split('|');c=a[7].split();f=lambda h:sum(int(h[i:i+2],16) for i in(1,3,5)) if len(h)==7 else 765;T[a[0]]=max(c[0],c[2],c[4],key=lambda h:(max(int(h[i:i+2],16) for i in(1,3,5))-min(int(h[i:i+2],16) for i in(1,3,5))) if len(h)==7 else 0)
+    T.update(P);return json.dumps(T,separators=(',',':'))
 def atelier():
-    return f'''<div class="ouv"><div class="fd" aria-hidden="true"></div><canvas class="mur" aria-hidden="true"></canvas>
-<section class="hero"><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
+    return f'''<script>self.TEINTE={teintes()}</script><div class="ouv"><div class="fd" aria-hidden="true"></div><canvas class="mur" aria-hidden="true"></canvas>
+<section class="hero"><div class="nuit0" aria-hidden="true"></div><div class="ved" aria-hidden="true"></div><div class="w"><h1 class="h1" data-now aria-label="{_('Dominez votre marché.', 'Own your market.')}">{_(ln('Dominez', 'votre', 'marché.'), ln('Own', 'your', 'market.'))}</h1>
 <form class="ent"><label for="nom0">{_('Écrivez votre métier. On bâtit un site devant vous.', 'Type your trade. We build a site in front of you.')}</label><div class="ch0"><input id="nom0" type="text" maxlength="40" autocomplete="organization-title" spellcheck="false" placeholder="{_('Votre métier', 'Your trade')}"><button class="b" type="submit">{_('Bâtir', 'Build it')}{fl}</button></div></form></div></section>
 <section class="ate" id="atelier"><div class="w"><div class="atop"><h2 class="h2">{_('<span class="ln">Votre métier,</span><span class="ln">votre site.</span>', '<span class="ln">Your trade,</span><span class="ln">your site.</span>')}</h2>
 <div class="cde"><form class="metf"><label class="vh" for="metier">{_('Votre métier', 'Your trade')}</label><input id="metier" type="text" maxlength="40" spellcheck="false" autocomplete="organization-title" placeholder="{_('Plombier, barbier…', 'Plumber, barber…')}"><button class="b" type="submit">{_('Bâtir le site', 'Build the site')}{fl}</button></form><div class="pu" id="met" role="group" aria-label="{_('Métiers', 'Trades')}"></div><p class="dit" role="status"></p></div></div>
@@ -88,7 +96,7 @@ def decla():
 
 def realisations(N=6, suite=False):
     J = PROJ()[:N]; a = ''; b = B()
-    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4?f=16" poster="{b}vid/{k}-{t}.jpg?f=16" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
+    vd = lambda k, t: f'<video data-src="{b}vid/{k}-{t}.mp4?f=17" poster="{b}vid/{k}-{t}.jpg?f=17" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>'
     for j, x in enumerate(J):
         a += f'<article style="--f:{x["bg"]};--t:{x["tc"]};z-index:{j + 1}"><div class="ri"><div class="tx"><span class="ty">{x["ty"]}</span><h3 class="h3">{x["n"]}</h3><p>{x["p"]}</p><button class="b" type="button" data-visite="{x["k"]}" data-nom="{x["n"]}">{_("Visiter le site", "Visit the site")}{fl}</button></div><div class="ob" aria-hidden="true"><div class="ord"><div class="cx">{vd(x["k"], "d")}</div></div><div class="tel2"><div class="cx">{vd(x["k"], "m")}</div></div></div></div></article>'
     t = f'<div class="w rzh"><h2 class="h2">{_("Réalisations", "Our work")}</h2><div><p>{_("Des démonstrations créées par LVO. Chaque site se visite au complet.", "Demos made by LVO, in French. You can visit every site in full.")}</p><a class="b" href="{lien(1)}">{_("Voir les six", "See all six")}{fl}</a></div></div>' if suite else f'<h2 class="vh">{_("Réalisations", "Our work")}</h2>'
@@ -110,7 +118,7 @@ SERV = lambda: [('creation', _('Création', 'New site'), _('Un site sur mesure, 
   ('suivi', _('Suivi', 'Follow-up'), _('Une photo à changer, une page à ajouter? Vous nous écrivez, on le fait.', 'A photo to swap, a page to add? Write to us, we do it.'))]
 def scene(k):
     if k == 'creation': return '<div class="scn s1">' + '<i></i>' * 6 + '</div>'
-    if k == 'refonte': return f'''<div class="scn s2"><div class="neuf"><video data-src="{B()}vid/apres-d.mp4?f=16" poster="{B()}vid/apres-d.jpg?f=16" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="vieux"><div class="vx"><h4>★ {_('Bienvenue sur notre site!!!', 'Welcome to our website!!!')} ★</h4><p class="men"><u>{_('Accueil', 'Home')}</u> | <u>{_('Nos services', 'Our services')}</u> | <u>Photos</u> | <u>{_('Contactez-nous', 'Contact us')}</u></p><p class="defi">{_('Construction et rénovation, estimation gratuite, appelez-nous!!!', 'Construction and renovation, free estimate, call us!!!')}</p><table><tr><td><img src="{B()}sites/x/img/s-no-soir-s.webp" alt="" loading="lazy"><br><small>{_('Maison (cliquez pour agrandir)', 'House (click to enlarge)')}</small></td><td><b>{_('Nos services', 'Our services')}</b><br>- {_('Maisons neuves', 'New homes')}<br>- {_('Agrandissement', 'Extensions')}<br>- {_('Toiture', 'Roofing')}<br><br>{_('Site en construction. Téléphonez aux heures de bureau.', 'Site under construction. Call during office hours.')}</td></tr></table><p>{_('Dernière mise à jour : 2009', 'Last updated: 2009')}<br>{_('Optimisé pour un écran 800 x 600', 'Best viewed at 800 x 600')}</p></div></div><i class="lame"></i><span class="etq e1">{_('Avant', 'Before')}</span><span class="etq e2">{_('Après', 'After')}</span><input type="range" min="0" max="100" value="100" aria-label="{_('Comparer l’ancien et le nouveau site', 'Compare the old and new site')}"></div>'''
+    if k == 'refonte': return f'''<div class="scn s2"><div class="neuf"><video data-src="{B()}vid/apres-d.mp4?f=17" poster="{B()}vid/apres-d.jpg?f=17" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="vieux"><div class="vx"><h4>★ {_('Bienvenue sur notre site!!!', 'Welcome to our website!!!')} ★</h4><p class="men"><u>{_('Accueil', 'Home')}</u> | <u>{_('Nos services', 'Our services')}</u> | <u>Photos</u> | <u>{_('Contactez-nous', 'Contact us')}</u></p><p class="defi">{_('Construction et rénovation, estimation gratuite, appelez-nous!!!', 'Construction and renovation, free estimate, call us!!!')}</p><table><tr><td><img src="{B()}sites/x/img/s-no-soir-s.webp" alt="" loading="lazy"><br><small>{_('Maison (cliquez pour agrandir)', 'House (click to enlarge)')}</small></td><td><b>{_('Nos services', 'Our services')}</b><br>- {_('Maisons neuves', 'New homes')}<br>- {_('Agrandissement', 'Extensions')}<br>- {_('Toiture', 'Roofing')}<br><br>{_('Site en construction. Téléphonez aux heures de bureau.', 'Site under construction. Call during office hours.')}</td></tr></table><p>{_('Dernière mise à jour : 2009', 'Last updated: 2009')}<br>{_('Optimisé pour un écran 800 x 600', 'Best viewed at 800 x 600')}</p></div></div><i class="lame"></i><span class="etq e1">{_('Avant', 'Before')}</span><span class="etq e2">{_('Après', 'After')}</span><input type="range" min="0" max="100" value="100" aria-label="{_('Comparer l’ancien et le nouveau site', 'Compare the old and new site')}"></div>'''
     if k == 'google': return f'''<div class="scn s3"><img class="crt" src="{B()}img/carte.svg" alt="" loading="lazy"><span class="epi"><svg viewBox="0 0 60 78" aria-hidden="true"><path d="M30 0a30 30 0 0 1 30 30c0 20-22 32-30 48C22 62 0 50 0 30A30 30 0 0 1 30 0Z" fill="#1F35F0"/><circle cx="30" cy="30" r="11" fill="#fff"/></svg></span><div class="fig"><b>{_('Votre entreprise', 'Your business')}</b><p><em>{_('Ouvert', 'Open')}</em> {_('jusqu’à 17 h', 'until 5 p.m.')}</p><div><img src="{B()}sites/img/br-poisson-s.webp" alt="" loading="lazy"><img src="{B()}sites/img/br-verres-s.webp" alt="" loading="lazy"><img src="{B()}sites/img/br-steak-s.webp" alt="" loading="lazy"></div><p class="act"><span>{_('Itinéraire', 'Directions')}</span><span>{_('Appeler', 'Call')}</span><span>{_('Site web', 'Website')}</span></p></div></div>'''
     return f'''<div class="scn s4"><div class="ban">{_('24 décembre : on ferme à 15 h', 'December 24: we close at 3 p.m.')}</div><img class="cap" data-cap data-def="tresses" src="{B()}img/x/tresses-d.webp" alt="" loading="lazy"><p class="bul a">{_('On ferme à 15 h le 24. Vous pouvez l’écrire sur le site?', 'We close at 3 on the 24th. Can you put it on the site?')}</p><p class="bul b2">{_('C’est fait.', 'Done.')}</p></div>'''
 def services(h=2, X=None):
