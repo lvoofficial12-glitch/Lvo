@@ -17,7 +17,7 @@ INFO="""()=>{const H=innerHeight,r=e=>{const b=e.getBoundingClientRect();return{
 const ra=[...h.querySelectorAll('input[type=range]')].find(vis),sl=[...h.querySelectorAll('[role=slider]')].find(e=>r(e).w>8),tn=h.querySelector('.tn'),bu=[...h.querySelectorAll('button')].filter(b=>vis(b)&&!/Recommencer/.test(b.textContent)),cb=h.querySelector('canvas[role=button]');
 if(ra){o.t='range';o.r=r(ra);o.v=(ra.value-ra.min)/(ra.max-ra.min)}else if(sl){const b=r(sl),p=r(sl.parentElement),k=sl.querySelector(':scope>b,.li>span,circle.po,.po')||sl.querySelector('span')||sl;o.t=sl.classList.contains('ca')?'cercle':b.w>b.h*3||sl.matches('.li')||sl.matches('.lg')&&!sl.querySelector('button')&&sl.tagName=='DIV'?'vert':'horiz';o.r=o.t=='cercle'?b:o.t=='vert'?p:r(h);o.k=r(k)}else if(tn){o.t='tenir';o.r=r(tn)}else if(bu.length){o.t='clics';o.L=bu.slice(0,12).map(r)}else if(cb){o.t='clics';o.L=[r(cb)]}else{o.t='rien';o.r=r(h)}
 o.c=getComputedStyle(h).cursor;o.S=[...document.querySelectorAll('main>section,main .pin-spacer')].filter(e=>!e.closest('.pin-spacer')||e.matches('.pin-spacer')).map(e=>{const s=e.matches('section')?e:e.querySelector('section')||e,b=e.getBoundingClientRect();return{y:b.top+scrollY,h:b.height,id:s.id,c:s.className}});o.H=document.documentElement.scrollHeight;return o}"""
-PRE=dict(renovation=1.25,excavation=.4,menage=1.1,toiture=1.15) # l'entrée est le spectacle : le film commence pendant
+PRE=dict(renovation=1.25,excavation=.72,menage=1.1,toiture=1.15) # l'entrée est le spectacle : le film commence pendant
 ea=lambda u:4*u**3 if u<.5 else 1-(-2*u+2)**3/2
 async def film(b,k,t):
     ok=f'{OK}{k}-{t}';o=f'{R}vid/{k}-{t}'

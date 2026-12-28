@@ -9,7 +9,7 @@
   const S = { met: 'paysagiste', dit: '', touche: false }; try { const m = JSON.parse(sessionStorage.getItem('lvo-metier')); if (m && par(m.met)) Object.assign(S, m); } catch {}
   const suite = [], garde = () => { try { sessionStorage.setItem('lvo-metier', JSON.stringify(S)); } catch {} };
   // ces cinq métiers ont déjà un site dans les réalisations : l'aperçu en montre un autre
-  const ALT = { resto: 'resto2', fleuriste: 'fleuriste2', neige: 'neige2' };
+  const ALT = { resto: 'resto2', fleuriste: 'fleuriste2', neige: 'neige2', glace: 'glace2', design: 'design2' };
   self.AP = { f: k => ALT[k] || k, S, t, EN, B, L, par, trouve, proche, clair: h => lum(h) > .3, nom: m => EN ? m.en : m.n, m: () => par(S.met), titre: () => S.met === 'autre' && S.dit ? S.dit : (EN ? par(S.met).en : par(S.met).n),
     // couleur de la section : l'accent du site, sauf s'il est presque blanc ou presque noir
     coul: () => '#1F35F0',
