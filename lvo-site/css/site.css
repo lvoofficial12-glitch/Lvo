@@ -519,4 +519,6 @@ dialog{width:100vw;height:100dvh;border-radius:0}}
 @media(max-width:940px){.hero .w{height:100svh;justify-content:flex-end;padding:0 0 calc(26px + 7svh)}.hero .h1{font-size:min(15.6vw,13svh);line-height:.88}.nuit0{background:linear-gradient(0deg,#03061C00 0,#03061Cd9 9%,#03061Cd9 38%,#03061C66 58%,#03061C00 76%),linear-gradient(180deg,#03061Cb3 0,#03061C00 16%)}.pan4 img{width:44vw}.pan4 .v0{left:4vw;top:11svh}.pan4 .v1{left:-16vw;top:43svh}.pan4 .v2{right:4vw;top:15svh}.pan4 .v3{right:-14vw;top:47svh}}
 .pg.blue:has(:is(.mur,.murv)):after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,#1F34EF 0,#1F34EF00 26%),radial-gradient(74% 90% at 16% 72%,#03061Cd9 0,#03061Cb0 40%,#03061C40 72%,#03061C00 100%),linear-gradient(180deg,#03061Cb3 0,#03061C00 22%)}.pg.blue:has(:is(.mur,.murv)) .mf{display:none}.nomur .pg:has(.murv):before{display:none}
 .nomur .ouv:before{height:100svh}
+.lent .hero .h1{filter:none}.lent .pan4 img{box-shadow:none}.lent .hero .vite button{box-shadow:none}
+.nuit0{-webkit-mask-image:none;mask-image:none}.nomur .ouv:before{display:none}.nomur .hero{background:linear-gradient(0deg,#1F35F0,#1F35F0)}
 .calme *,.calme *:before,.calme *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}

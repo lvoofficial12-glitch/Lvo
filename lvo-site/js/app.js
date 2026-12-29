@@ -11,7 +11,7 @@
   const lent = () => root.classList.contains('lent');
   // volet : montre une partie d'un élément sans clip-path, avec deux glissements opposés (aucune repeinture)
   const volet = e => { const d = document.createElement('div'); d.className = 'vol2'; d.append(...e.childNodes); e.append(d); e.style.clipPath = 'none'; e.style.overflow = 'hidden'; return (x, y) => { e.style.transform = `translate3d(${x}%,${y}%,0)`; d.style.transform = `translate3d(${-x}%,${-y}%,0)`; }; };
-  const VV = k => k === 'logo' || k === 'apres' || k === 'tresses' ? 17 : 23; const film = (k, e) => `${B}vid/${AP.f(k)}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=' + VV(k), src: film(k, e) + '.mp4?f=' + VV(k) }); v.style.background = `url("${v.poster}") 50% 0/cover`; v.setAttribute('aria-hidden', 'true'); return v; };
+  const VV = k => k === 'logo' || k === 'apres' || k === 'tresses' ? 17 : 24; const film = (k, e) => `${B}vid/${AP.f(k)}-${e}`, nouvVid = (k, e) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, poster: film(k, e) + '.jpg?f=' + VV(k), src: film(k, e) + '.mp4?f=' + VV(k) }); v.style.background = `url("${v.poster}") 50% 0/cover`; v.setAttribute('aria-hidden', 'true'); return v; };
 
   /* écran de chargement : prépare tout, puis s'ouvre */
   let ouvert; const entree = new Promise(x => ouvert = x), PREP = [], prepare = (n, p) => PREP.push([n, p]);
