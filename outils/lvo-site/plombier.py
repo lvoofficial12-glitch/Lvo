@@ -1,3 +1,4 @@
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from passages import pose
 # site du plombier : l'eau monte dans la salle de bain jusqu'à ce qu'on ferme la valve (gabarit m120)
 R='/home/claude/lvo/lvo-site/sites/m/plomberie.html';I='../x/img/'
 im=lambda n,w,h,c='',a='',e='loading=lazy':f'<img class="{c}" src="{I}{n}.webp" width="{w}" height="{h}" alt="{a}" {e} decoding="async">'
@@ -32,4 +33,4 @@ H=f'''<!DOCTYPE html>
 <footer class="ft"><div class="w"><p class="gr">Votre entreprise</p><div class="ro"><a href="../../soumission.html" target="_top">Je veux un site comme ça</a></div><p class="no">Démonstration créée par LVO : textes inventés, photos libres de droits.</p></div></footer>
 <div class="bar"><a href="#demande" data-ac="Appeler un plombier">Appeler un plombier</a></div>
 <script src="../../../m120/v.js"></script><script src="../../../m120/x.js"></script><script>{J}</script><script src="../../../m120/a.js"></script></body></html>'''
-open(R,'w',encoding='utf8').write(H)
+open(R,'w',encoding='utf8').write(pose('plomberie',H))

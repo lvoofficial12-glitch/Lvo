@@ -9,7 +9,7 @@ ARR=re.search(r'ARR="""(.*?)"""',open(R+'outils/lvo-site/films.py').read(),re.S)
 K=[l.split('|')[0] for l in open(R+'outils/lvo-site/metiers.txt') if l[0]!='#' and l.strip()]
 SM=set(K);A2={'resto','fleuriste','neige','glace','design'}
 BANDE='bande' in sys.argv
-if len(sys.argv)>1 and not BANDE: K=sys.argv[1].split(',')
+if len(sys.argv)>1 and not BANDE: K=[k for k in sys.argv[1].split(',')]
 async def f():
     async with async_playwright() as p:
         for k in K:
@@ -26,5 +26,12 @@ async def f():
                 await g.wait_for_timeout(2600);X.append(await pr(g))
             im=Image.new('RGB',(1280,3200));[im.paste(x,(0,i*800)) for i,x in enumerate(X)];im.save(f'{O}{k}-d.webp',quality=80,method=5)
             g=await ouvre(390,844,True,1.6);(await pr(g)).save(f'{O}{k}-p.webp',quality=78,method=5)
-            g=await ouvre(900,1146);z=await pr(g);z.resize((480,611),Image.LANCZOS).save(f'{O}{k}-t.webp',quality=82,method=5);z.resize((800,1018),Image.LANCZOS).save(f'{O}{k}-h.webp',quality=84,method=5);await b.close();print(k,flush=True)
+            g=await ouvre(900,1146);Z=await g.evaluate("[...document.querySelectorAll('main>section,main .pin-spacer>section')].slice(1).filter(e=>!/questions/.test(e.id)&&e.offsetHeight>400).map(e=>e.getBoundingClientRect().top+scrollY-(/m2|f2/.test(e.className)?0:40))")
+            Z=[0]+([Z[0],Z[len(Z)//2],Z[-1]] if len(Z)>2 else (Z+Z+Z)[:3])
+            for n,y in enumerate(Z):
+                if n:
+                    for q in (3,2,1,0): await g.evaluate(f'scrollTo(0,{y}-{q}*200)');await g.wait_for_timeout(120)
+                    await g.wait_for_timeout(2600)
+                z=await pr(g);u='' if not n else str(n+1);z.resize((480,611),Image.LANCZOS).save(f'{O}{k}-t{u}.webp',quality=80,method=5);z.resize((800,1018),Image.LANCZOS).save(f'{O}{k}-h{u}.webp',quality=82,method=5)
+            await b.close();print(k,flush=True)
 asyncio.run(f());print('captures ok')

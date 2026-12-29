@@ -1,3 +1,4 @@
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from passages import pose
 # sites bâtis neufs (gabarit m120) pour les métiers sans maquette de client : un objet du métier qu'on manipule, puis un vrai site.
 # neufs.py [clés] -> lvo-site/sites/m/<clé>.html
 import sys
@@ -143,6 +144,6 @@ def fait(k):
 <footer class="ft"><div class="w"><p class="gr">Votre entreprise</p><div class="ro"><a href="../../soumission.html" target="_top">Je veux un site comme ça</a></div><p class="no">Démonstration créée par LVO : textes inventés, photos libres de droits.</p></div></footer>
 <div class="bar"><a href="#demande" data-ac="{z[4]}">{z[4]}</a></div>
 <script src="../../../m120/v.js"></script><script src="../../../m120/x.js"></script><script>window.page=A=>{{{gl}{js}}}</script><script src="../../../m120/a.js"></script></body></html>'''
-    open(R+k+'.html','w',encoding='utf8').write(H);print(k)
+    open(R+k+'.html','w',encoding='utf8').write(pose(k,H));print(k)
 if __name__=='__main__':
     for k in (sys.argv[1].split(',') if len(sys.argv)>1 else D): fait(k)

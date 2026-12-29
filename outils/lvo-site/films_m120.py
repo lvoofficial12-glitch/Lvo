@@ -102,7 +102,7 @@ async def film(b,k,t):
     for s in SE:
         y=s['y']-(0 if s['h']<=h*1.02 or 'm2' in s['c'] else hh*.6);y=max(0,min(y,A-h))
         if s['h']<h*.75: y=max(0,min(s['y']+s['h']/2-h/2,A-h))
-        if y>S['y']+40: await desc(y,min(1.45,.62+.36*(y-S['y'])/h));await att(.5)
+        if y>S['y']+40: await desc(y,min(1.75,.85+.42*(y-S['y'])/h));await att(.5)
         if s['id']=='outil':
             B=await g.evaluate("()=>{const e=document.querySelector('#outil'),v=b=>{const r=b.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight-60&&r.width>8?{x:r.left,y:r.top,w:r.width,h:r.height}:null};return[...e.querySelectorAll('.op')].map(o=>v(o.children[1]||o.children[0])).filter(Boolean).slice(0,2)}")
             if B:
@@ -110,6 +110,7 @@ async def film(b,k,t):
                 for r in B: await clic(r);await att(.35)
                 await mt(0,.15)
         if s['h']>h*1.45: await desc(min(s['y']+(s['h']-h)*(.62 if M else .8),A-h),min(1.9,.5+.5*(s['h']-h)/h));await att(.35)
+    await att(1.1)
     if ES:
         a,b_=P[0].size;c_=12 if M else 6;Q=Image.new('RGB',(a*c_,b_*-(-len(P)//c_)));[Q.paste(x,(i%c_*a,i//c_*b_)) for i,x in enumerate(P)];Q.save(f'/tmp/essai-{k}-{t}.jpg',quality=80);print(k,t,T,round(n[0]/60,1),'s',flush=True);await c.close();return
     ff.stdin.close();await asyncio.to_thread(ff.wait);d=n[0]/60
