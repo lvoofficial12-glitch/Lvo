@@ -1,0 +1,3 @@
+cd /home/claude/r3d; export BB=-9.5,9.5,-9,13,2.4,10.8 OMP_NUM_THREADS=2; B="./volc80 pfe0 16 1440 810 1600 900 720"; V="PLAT=1 ./volc80 pel 16 1440 810 1600 900 720"; I=lunet/img
+./add "$B 0 720 1" "$V 0 720 1" 4320000 | ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1600x900 -r 60 -i - -filter_complex "[0]split[a][b];[b]scale=960:-2[t]" -map "[a]" -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -g 120 -movflags +faststart -an tmpv/eclate.mp4 -map "[t]" -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -g 120 -movflags +faststart -an tmpv/eclate-tel.mp4
+ffmpeg -y -loglevel error -i tmpv/eclate.mp4 -frames:v 1 -q:v 4 $I/eclate.jpg; mv tmpv/eclate.mp4 tmpv/eclate-tel.mp4 $I/; echo fini > enceclate.ok
