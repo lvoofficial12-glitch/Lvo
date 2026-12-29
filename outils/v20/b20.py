@@ -8,4 +8,8 @@ NBC=lambda t:re.sub(r'>[^<]+<',lambda m:re.sub(r'(?<=\d) (?=\d{3}\b)','\u00a0',m
 for P in PG:
     P['hero']=NBC(P['hero']);P['b']=[NBC(x) for x in P['b']]
     if len(sys.argv)<2 or P['slug'] in sys.argv[1:]: page(P)
+VIE={'edna-sourdough':'farine','goldn-mobile-bar':'lumiere','cafe-caramel-tr':'caramel','jj-market':'contrejour','ot-nadine':'maille','bazar-vintage-mtl':'tele','cercle-prive-mtl':'rond','cremerie-retro':'neon','fleur-doranger-mtl':'zellige','brh-accessoires':'eau'}
+for P in PG:
+    f=R+P['slug']+'/index.html';k=P.get('vie') or VIE.get(P['slug']);h=open(f).read()
+    if k and 'vie.js' not in h: open(f,'w').write(h.replace('<body id="haut"',f'<body id="haut" data-vie="{k}"').replace('<script src="../m120/a.js">','<script src="../m120/vie.js"></script><script src="../m120/a.js">'))
 json.dump([{k:P.get(k,'') for k in('slug','nom','ig','msg')} for P in PG],open('pages.json','w'),ensure_ascii=False);print(len(PG))
