@@ -29,3 +29,4 @@
 .nomur .ouv:before{height:100svh}
 .lent .hero .h1{filter:none}.lent .pan4 img{box-shadow:none}.lent .hero .vite button{box-shadow:none}
 .nuit0{-webkit-mask-image:none;mask-image:none}.nomur .ouv:before{display:none}.nomur .hero{background:linear-gradient(0deg,#1F35F0,#1F35F0)}
+.hero .vite [aria-pressed=true]{background:#fff;color:var(--ink)}@media(hover:hover){.hero .vite button:hover{background:#fff;color:var(--ink)}}
