@@ -91,3 +91,5 @@ form .ch{padding:14px 16px;background:color-mix(in srgb,var(--ac) 20%,transparen
 .s6 article:last-child:nth-child(4n+1){grid-column:1/-1}
 
 .vt::before{content:"";position:fixed;inset:0 0 auto;height:120px;background:linear-gradient(rgb(0 0 0/.62),transparent);z-index:-1;pointer-events:none;transition:opacity .4s}.vt.on::before,.vt.ov::before{opacity:0}
+.bar{opacity:.999}
+@media(min-width:861px){.s6 article:last-child:nth-child(4n+3){grid-column:1/-1}}
