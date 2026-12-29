@@ -1,11 +1,15 @@
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],D=document,B=D.body;
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches&&!/force/.test(location.search),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,small=innerWidth<=860;
+let md='';try{md=localStorage.getItem('mouvement')||''}catch(e){}
+const pref=matchMedia('(prefers-reduced-motion:reduce)').matches,red=/calme/.test(location.search)||(pref&&md==='non'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,small=innerWidth<=860;
+if(red)D.documentElement.classList.add('calme');
+/* l'appareil demande moins de mouvement : on laisse le choix, bien visible */
+if(pref){const b=D.createElement('button');b.type='button';b.className='mvt';b.innerHTML=red?'&#9654;':'&#10074;&#10074;';b.title=red?'Remettre les animations':'Arrêter les animations';b.setAttribute('aria-label',b.title);b.onclick=()=>{try{localStorage.setItem('mouvement',red?'oui':'non')}catch(e){}location.reload()};B.append(b)}
 gsap.registerPlugin(ScrollTrigger,SplitText);ScrollTrigger.config({ignoreMobileResize:true});
 let len;if(!red){len=new Lenis({lerp:.11});len.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>len.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const go=e=>{const el=typeof e==='string'?$(e):e;if(!el)return;len?len.scrollTo(el,{offset:-60,duration:1.2}):el.scrollIntoView()};
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();go(t)}}));
-const A={$,$$,red,fine,small,gsap,ST:ScrollTrigger,len,go,sel:new Map,
+const A={$,$$,red,fine,small,gsap,ST:ScrollTrigger,len,go,sel:new Map,boucle:(...a)=>{if(!red&&window.VIE)window.VIE.boucle(...a)},
  /* entrée des titres : une par site */
  titre(el,o={}){const k=o.k||B.dataset.t,s=new SplitText(el,{type:k==='rise'||k==='pose'?'lines,words':'words',wordsClass:'sw',linesClass:'ln'});const w=s.words,d=o.delay||0,tr=o.now?{}:{scrollTrigger:{trigger:el,start:'top 86%',once:true}};
   const F={rise:()=>{s.lines.forEach(l=>{l.style.overflow='clip';l.style.overflowClipMargin='.16em'});gsap.from(w,{yPercent:118,duration:1.1,ease:'expo.out',stagger:.045,delay:d,...tr})},
@@ -40,7 +44,7 @@ A.init=()=>{
   $$('.s3 .ph img,.g3 .ph img').forEach(i=>gsap.fromTo(i,{yPercent:-13},{yPercent:0,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
   $$('.m2 .bg').forEach(i=>gsap.fromTo(i,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
   const V={up:{clipPath:'inset(100% 0 0 0)'},left:{clipPath:'inset(0 100% 0 0)'},iris:{clipPath:'inset(18% 18% 18% 18%)'},down:{clipPath:'inset(0 0 100% 0)'}}[B.dataset.v]||{clipPath:'inset(100% 0 0 0)'};
-  $$('.s3 .ph,.s4 .ph,.m3 .ph,.p3 .ph,.g1 .ph,.p4 .ph').forEach(p=>gsap.fromTo(p,V,{clipPath:'inset(0% 0% 0% 0%)',duration:1.25,ease:'power3.inOut',clearProps:'clipPath',scrollTrigger:{trigger:p.parentNode,start:'top 82%',once:true}}));
+  $$(B.dataset.vie?'.p4 .ph':'.s3 .ph,.s4 .ph,.m3 .ph,.p3 .ph,.g1 .ph,.p4 .ph').forEach(p=>gsap.fromTo(p,V,{clipPath:'inset(0% 0% 0% 0%)',duration:1.25,ease:'power3.inOut',clearProps:'clipPath',scrollTrigger:{trigger:p.parentNode,start:'top 82%',once:true}}));
   $$('.g1 .ph').forEach((p,i)=>gsap.fromTo(p,{y:i%2?70:20},{y:i%2?-70:-20,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}}));
   $$('.p1').forEach(p=>gsap.to($('.f',p),{scaleY:1,ease:'none',scrollTrigger:{trigger:p,start:'top 65%',end:'bottom 60%',scrub:true}}));
   $$('.p2 li').forEach((l,i,a)=>{if(i<a.length-1)gsap.to(l,{scale:.93,ease:'none',scrollTrigger:{trigger:a[i+1],start:'top bottom',end:'top 20%',scrub:true}})});
@@ -67,7 +71,7 @@ A.init=()=>{
  const hr=$('.h'),top=$('.top'),bar=$('.bar'),dm=$('#demande');const sc=()=>{const hb=hr.getBoundingClientRect().bottom;top.classList.toggle('on',hb<90);top.classList.toggle('ov',hb>=90&&scrollY>40);const r=dm.getBoundingClientRect();bar.classList.toggle('off',r.top<innerHeight*.7&&r.bottom>0)};addEventListener('scroll',sc,{passive:true});sc();
  $$('.tm').forEach(t=>{const u=()=>t.textContent=new Intl.DateTimeFormat('fr-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',second:t.dataset.s?'2-digit':undefined,hourCycle:'h23'}).format(new Date);u();setInterval(u,1000)});
 };
-let done=0;const start=()=>{if(done)return;done=1;fit();try{window.page&&window.page(A)}catch(e){console.error(e)}A.init();fit();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;fit()}});setTimeout(()=>{fit();ScrollTrigger.refresh()},400)};
+let done=0;const start=()=>{if(done)return;done=1;fit();try{window.page&&window.page(A)}catch(e){console.error(e)}A.init();if(B.dataset.vie&&window.VIE)try{VIE.init(A)}catch(e){console.error(e)}fit();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;fit()}});setTimeout(()=>{fit();ScrollTrigger.refresh()},400)};
 Promise.race([D.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(start);
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
