@@ -1,7 +1,11 @@
 const $=i=>document.getElementById(i),A=$('vA'),B=$('vB');let calme=false,etat='coule',gouttes=0,avant=0,son=null,ripl=[];
 const TOUR=3,TB=63/60,IMP=34/60,tel=innerWidth<=820&&innerHeight>innerWidth?'-tel':'';
-A.src=`img/coule${tel}.mp4`;B.src=`img/fin${tel}.mp4`;A.play().catch(()=>{});
-const titre=t=>{let i=0;$('t').setAttribute('aria-label',t);$('t').innerHTML=t.split(' ').map(m=>`<span aria-hidden="true">${[...m].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ')};titre('Ça goutte encore?');
+/* l'image s'affiche d'abord; la video arrive apres, sans retarder la page */
+const ext=B.canPlayType('video/webm; codecs="vp9"')==='probably'?'webm':'mp4';
+A.addEventListener('playing',()=>A.classList.add('on'),{once:true});
+const charge=()=>{A.src=`img/coule${tel}.${ext}`;A.preload='auto';if(!calme)A.play().catch(()=>{});A.addEventListener('canplaythrough',()=>{B.src=`img/fin${tel}.${ext}`;B.preload='auto'},{once:true})};
+if(document.readyState==='complete')setTimeout(charge,60);else addEventListener('load',()=>setTimeout(charge,60));
+const titre=t=>{let i=0;$('t').setAttribute('aria-label',t);$('t').innerHTML=t.split(' ').map(m=>`<span aria-hidden="true">${[...m].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ')};
 /* le ploc : une bulle d'air qui sonne, synthetisee */
 const ploc=()=>{if(!son)return;const t=son.currentTime+.02,o=son.createOscillator(),g=son.createGain();o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(1750,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+.16);o.connect(g).connect(son.destination);o.start(t);o.stop(t+.2)};
 $('son').onclick=e=>{if(son){son.close();son=null}else{son=new(window.AudioContext||webkitAudioContext)();ploc()}e.target.setAttribute('aria-pressed',!!son);e.target.textContent=son?'Couper le son':'Entendre la goutte'};
@@ -33,9 +37,20 @@ if(gl&&gl.getExtension('OES_texture_float')&&gl.getExtension('OES_texture_float_
   const pas=d=>{gl.useProgram(sim);gl.bindFramebuffer(gl.FRAMEBUFFER,P[1-k].f);gl.viewport(0,0,N,N);gl.bindTexture(gl.TEXTURE_2D,P[k].t);gl.uniform3f(U(sim,'d'),d?d[0]:0,d?d[1]:0,d?.55:0);gl.drawArrays(gl.TRIANGLES,0,3);k=1-k};
   const trame=t=>{if(!voit)return;requestAnimationFrame(trame);if(calme&&!ripl.length&&t-der>4000)return;const g=+$('gpm').value;if(!calme&&t>prochain){ripl.push([.5+Math.random()*.03,.60]);prochain=t+Math.max(340,60000/g)}if(ripl.length)der=t;pas(ripl.shift());pas();
    const w=Math.round(ca.clientWidth*Math.min(2,devicePixelRatio)),h=Math.round(ca.clientHeight*Math.min(2,devicePixelRatio));if(ca.width!==w||ca.height!==h){ca.width=w;ca.height=h}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.useProgram(vue);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,I);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,P[k].t);gl.uniform1i(U(vue,'a'),0);gl.uniform1i(U(vue,'i'),1);const r=(w/h)/(im.width/im.height);gl.uniform2f(U(vue,'k'),Math.min(1,r),Math.min(1,1/r));gl.uniform1f(U(vue,'bord'),window.BORD||.61);gl.drawArrays(gl.TRIANGLES,0,3)};
-  new IntersectionObserver(([e])=>{const v=voit;voit=e.isIntersecting;if(voit&&!v)requestAnimationFrame(trame)}).observe(ca)};im.src='img/large.jpg'}
+  new IntersectionObserver(([e])=>{const v=voit;voit=e.isIntersecting;if(voit&&!v)requestAnimationFrame(trame)}).observe(ca)};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();im.src='img/large.webp'}},{rootMargin:'500px'}).observe(ca)}
 /* causes : une seule ouverte, l'image suit */
 const D=[...document.querySelectorAll('details')],IM=[...document.querySelectorAll('.causes img')];D.forEach(d=>d.addEventListener('toggle',()=>{if(d.open){D.forEach(x=>x!==d&&(x.open=false));IM.forEach((i,k)=>i.classList.toggle('on',k==d.dataset.k))}}));
-$('fo').onsubmit=async e=>{e.preventDefault();const f=e.target,t=`Bonjour, ici ${f.nom.value} (${f.tel.value}). ${f.quoi.value||'J’ai une fuite à faire réparer.'}`;try{await navigator.clipboard.writeText(t);$('dit').textContent='Copié. Collez-le dans un courriel ou un texto.'}catch{$('dit').textContent=t}};
+/* formulaire : on verifie en quittant le champ, jamais pendant qu'on ecrit; l'erreur part des que c'est corrige */
+const F=$('fo'),chiffres=v=>v.replace(/\D/g,'').replace(/^1(?=\d{10})/,''),REGLE={nom:v=>v.trim()?'':'Écrivez votre nom, pour qu’on sache qui rappeler.',tel:v=>{const n=chiffres(v).length;return n===10?'':n?`Il faut 10 chiffres, il y en a ${n}.`:'Écrivez votre numéro, pour qu’on puisse vous rappeler.'},quoi:v=>v.trim()?'':'Dites en quelques mots ce qui coule.'};
+const juge=k=>{const c=F[k],e=REGLE[k](c.value);c.setAttribute('aria-invalid',!!e);c.parentElement.classList.toggle('faux',!!e);c.parentElement.classList.toggle('bon2',!e);$('e-'+k).textContent=e;return!e};
+Object.keys(REGLE).forEach(k=>{const c=F[k];c.addEventListener('blur',()=>{if(k==='tel'){const n=chiffres(c.value);if(n.length===10)c.value=`${n.slice(0,3)}\u00a0${n.slice(3,6)}-${n.slice(6)}`}if(c.value.trim())juge(k)});c.addEventListener('input',()=>{if(c.getAttribute('aria-invalid')==='true'&&!REGLE[k](c.value))juge(k)})});
+/* ce qui est ecrit n'est pas perdu si on quitte la page (dans cet onglet seulement) */
+const garde=()=>{try{sessionStorage.setItem('accalmie',JSON.stringify([...F.elements].filter(e=>e.name).map(e=>[e.name,e.value])))}catch{}};F.addEventListener('input',garde);try{JSON.parse(sessionStorage.getItem('accalmie')||'[]').forEach(([n,v])=>{if(F[n]&&v)F[n].value=v})}catch{}
+$('villes').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('villes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));F.ville.value=b.textContent;$('zr').textContent=`${b.textContent}, c’est noté dans votre demande.`;garde()};
+F.onsubmit=e=>{e.preventDefault();const ko=Object.keys(REGLE).filter(k=>!juge(k));if(ko.length){F[ko[0]].focus();return}const t=`Bonjour, ici ${F.nom.value.trim()}, au ${F.tel.value}.\n${F.quoi.value.trim()}${F.ville.value.trim()?`\nJe suis à ${F.ville.value.trim()}.`:''}`;$('rn').textContent=F.nom.value.trim().split(' ')[0];$('rt').textContent=t;$('sms').href='sms:+18195550142?&body='+encodeURIComponent(t);F.hidden=true;$('recu').hidden=false;$('dit').textContent='';$('recu').focus()};
+$('cop').onclick=async()=>{try{await navigator.clipboard.writeText($('rt').textContent);$('dit').textContent='Copié. Collez-le dans un courriel ou un texto.'}catch{$('dit').textContent='La copie est bloquée ici : sélectionnez le texte au-dessus.'}};
+$('mod').onclick=()=>{$('recu').hidden=true;F.hidden=false;F.nom.focus()};
+/* barre au pouce : apres l'accueil, et jamais par-dessus le formulaire */
+{let h=true,f=false;const m=()=>$('pouce').classList.toggle('la',!h&&!f);new IntersectionObserver(([e])=>{h=e.isIntersecting;m()}).observe(document.querySelector('.accueil'));new IntersectionObserver(([e])=>{f=e.isIntersecting;m()}).observe(document.querySelector('.bon'))}
 calc();
 new IntersectionObserver(([e])=>$('arret').classList.toggle('cache',e.isIntersecting),{threshold:.25}).observe(document.querySelector('.bon'));
