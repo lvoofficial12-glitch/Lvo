@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const L={ch:{},
 im(a,f){Promise.all(a.map(u=>new Promise(o=>{const i=new Image;i.onload=()=>o(i);i.onerror=()=>o(0);i.src=u}))).then(x=>x.every(Boolean)&&f(x))},
-di(s,A,k){const f=i=>{const e=$(s+' .re');e.innerHTML='<h3></h3><p></p>';$('h3',e).textContent=A[i][0];$('p',e).textContent=A[i][1];if(k)L.choix(k,A[i][2]||A[i][0])};L.pick(s,f);f(0)},
+di(s,A,k){const f=(i,b)=>{const e=$(s+' .re');e.innerHTML='<h3></h3><p></p>';$('h3',e).textContent=A[i][0];$('p',e).textContent=A[i][1];if(k&&b)L.choix(k,A[i][2]||A[i][0])};L.pick(s,f);f(0)},
 rg(s,f){const e=$(s);e.oninput=()=>{e.dataset.t=1;f(+e.value)};f(+e.value);return e},
 deux(U,q=.9){const d=$('#demande'),c=document.createElement('canvas');c.setAttribute('aria-hidden','true');d.prepend(c);const[f,V,t]=L.sc;return L.gl(c,f,{...V,...U},t,q)},
 gl(cv,frag,U,tex=[],q=1.25){L.sc=[frag,JSON.parse(JSON.stringify(U)),tex];const g=cv.getContext('webgl',{alpha:false,antialias:false});if(!g){cv.remove();return{u:U,up(){},snap(){},brut(){}}}
