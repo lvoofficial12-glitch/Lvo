@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poissonnerie au Bic, Rimouski | Poissonnerie Doucet et fils</title>
+<meta name="description" content="Crabe des neiges, homard, crevettes et poisson fumé maison, vendus par une famille de pêcheurs depuis 1974. 2734, route 132 Est, Rimouski. 418 736-4518.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1c2c">
+<meta property="og:title" content="Poissonnerie Doucet et fils, Rimouski"><meta property="og:description" content="Le bateau est à nous. Le crabe est à vous."><meta property="og:image" content="https://lvoofficial12-glitch.github.io/Lvo/poissonnerie-doucet/img/partage.jpg"><meta property="og:url" content="https://lvoofficial12-glitch.github.io/Lvo/poissonnerie-doucet/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8102e'/%3E%3Cpath d='M6 17h20l-4 8H11z' fill='%23fff'/%3E%3Cpath d='M15 6v9M11 11h9' stroke='%23ffc629' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/kit.css"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Poissonnerie Doucet et fils inc.","description":"Poissonnerie familiale de pêcheurs, vente au détail et en gros","foundingDate":"1974","telephone":"+1-418-736-4518","email":"poissonneriedoucet@gmail.com","image":"https://lvoofficial12-glitch.github.io/Lvo/poissonnerie-doucet/img/partage.jpg","address":{"@type":"PostalAddress","streetAddress":"2734, route 132 Est","addressLocality":"Rimouski","addressRegion":"QC","postalCode":"G0L 1B0","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.377624,"longitude":-68.698217},"sameAs":["https://www.facebook.com/poissonnerie.doucet/"]}</script>
+</head>
+<body>
+<a class="saut" href="#arrivages">Aller au contenu</a>
+<header id="haut">
+  <a class="marque" href="#accueil" aria-label="Poissonnerie Doucet, accueil"><small>Poissonnerie</small><b>Doucet</b></a>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="#arrivages">Arrivages</a><a href="#maison">Fait ici</a><a href="#famille">La famille</a><a href="#glaciere">Commander</a><a href="#trouver">Nous trouver</a>
+    <span class="lvo">Maquette préparée par LVO</span>
+  </nav>
+  <a class="tel" href="tel:+14187364518">418 736-4518</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main>
+<section id="accueil">
+  <canvas id="mer" aria-hidden="true"></canvas>
+  <img id="repli" src="img/ptit-doucet.webp" alt="Le P'tit Doucet, le bateau de la famille, au quai dans les glaces" hidden>
+  <div class="acc-txt">
+    <h1 aria-label="Le bateau est à nous. Le crabe est à vous."><span aria-hidden="true"><span class="l">Le bateau</span><span class="l">est à nous.</span><span class="l j">Le crabe</span><span class="l j">est à vous.</span></span></h1>
+    <p class="chapo">Poissonnerie d’une famille de pêcheurs au Bic, à Rimouski, depuis 1974.</p>
+    <div class="btns"><a class="btn" href="#glaciere">Remplir ma glacière</a><a class="btn vide" href="#arrivages">Voir les arrivages</a></div>
+  </div>
+  <div class="quai" role="group" aria-label="Voir ce qui arrive au quai selon le mois">
+    <div class="mois" id="mois">
+      <button data-m="mars" aria-pressed="true">Mars</button><button data-m="avril" aria-pressed="false">Avril</button><button data-m="mai" aria-pressed="false">Mai</button><button data-m="juillet" aria-pressed="false">Juillet</button><button data-m="decembre" aria-pressed="false">Décembre</button>
+    </div>
+    <p id="moisTxt" aria-live="polite"><b>Crabe des neiges</b><span>L’an passé, les premiers crabes vivants sont arrivés le 31 mars.</span></p>
+  </div>
+</section>
+
+<section id="arrivages">
+  <div class="tete"><h2 data-titre>Qu’est-ce qui arrive au quai ?</h2><p>Les dates sont celles de la saison 2026. La mer et le ministère décident du reste : un coup de fil et on vous le dit.</p></div>
+  <div class="arr" id="arr">
+    <article class="on"><button aria-expanded="true"><span class="nom">Crabe des neiges</span><span class="dat">31 mars</span></button><div class="ouv"><div><img src="img/crabe-vivant.webp" alt="Crabe des neiges vivant, vu de face" width="1300" height="975"><p>Vivant dès le retour du bateau, cuit le lendemain matin. Le crabe imparfait, vendu en vrac, coûte 15 % de moins. <a href="#glaciere" data-ajout="crabe">Le mettre dans ma demande</a></p></div></div></article>
+    <article><button aria-expanded="false"><span class="nom">Crevettes fraîches</span><span class="dat">10 avril</span></button><div class="ouv"><div><img src="img/crevettes.webp" alt="Crevettes nordiques décortiquées" loading="lazy" width="825" height="1100"><p>De la crevette du Québec. Les jours où elle rentre, elle ne fait pas la soirée : passez tôt. <a href="#glaciere" data-ajout="crevettes">La mettre dans ma demande</a></p></div></div></article>
+    <article><button aria-expanded="false"><span class="nom">Homard</span><span class="dat">29 avril</span></button><div class="ouv"><div><img src="img/homards-main.webp" alt="Deux employées de la poissonnerie tiennent chacune un homard" loading="lazy" width="1000" height="1013"><p>Vivant dans le vivier de la boutique, ou cuit. La saison finit vers la fin de juillet. <a href="#glaciere" data-ajout="homard">Le mettre dans ma demande</a></p></div></div></article>
+    <article><button aria-expanded="false"><span class="nom">Bourgots</span><span class="dat">18 juillet</span></button><div class="ouv"><div><img src="img/bourgots-gros.webp" alt="Bourgots dans leur coquille" loading="lazy" width="554" height="1200"><p>Dans la saumure d’abord, dans le vinaigre la semaine d’après. Quantité limitée, et ça part vite. <a href="#glaciere" data-ajout="bourgots">Les mettre dans ma demande</a></p></div></div></article>
+  </div>
+</section>
+
+<section id="cuisson">
+  <div class="cu-img"><img class="viv" src="img/homard-vivant.webp" alt="Homard bleu vivant tenu à deux mains" loading="lazy"><img class="cui" src="img/homard-cuit.webp" alt="Homards cuits, bien orangés" loading="lazy"><canvas id="bouillon" aria-hidden="true"></canvas></div>
+  <div class="cu-txt">
+    <h2 data-titre>Vivant ou cuit ?</h2>
+    <div class="bascule" role="group" aria-label="Vivant ou cuit"><button data-c="0" aria-pressed="true">Vivant</button><button data-c="1" aria-pressed="false">Cuit</button><i></i></div>
+    <dl class="prix"><div><dt>Homard</dt><dd><b id="pH">16,70</b> $ la livre</dd></div><div><dt>Crabe</dt><dd><b id="pC">11,50</b> $ la livre</dd></div><div class="vrac"><dt>Crabe cuit en vrac</dt><dd><b>18,75</b> $ la livre</dd></div></dl>
+    <p class="note">Prix affichés à la poissonnerie le 29 avril 2026. Ceux de la prochaine saison sont à confirmer.</p>
+  </div>
+</section>
+
+<section id="maison">
+  <div class="ma-t"><h2 data-titre>Fumé, mariné et cuisiné ici.</h2><p>Le fumoir est au bois et les plats sont préparés maison. Voici les prix du bon de commande des Fêtes 2026.</p></div>
+  <div class="tresse" id="tresse" role="img" aria-label="Darnes de saumon placées en tresse"></div>
+  <ul class="etal">
+    <li class="g"><img src="img/coquilles.webp" alt="Coquilles, lasagne aux fruits de mer et crab cakes" loading="lazy"><span class="etq">Coquille aux fruits de mer <b>10,99 $</b></span></li>
+    <li><img src="img/fletan-fume.webp" alt="Flétan fumé en morceaux dorés" loading="lazy"><span class="etq">Flétan fumé <b>sorti du fumoir</b></span></li>
+    <li><img src="img/salade-bourgots.webp" alt="Salade de bourgots au citron" loading="lazy"><span class="etq">Salade de bourgots <b>en saison</b></span></li>
+    <li><img src="img/bourgots.webp" alt="Bourgots devant une peinture du bateau" loading="lazy"><span class="etq">Bourgots marinés, 375 ml <b>15,50 $</b></span></li>
+  </ul>
+  <ul class="liste"><li>Saumon fumé maison <b>91,16 $/kg</b></li><li>Truite fumée <b>84,40 $/kg</b></li><li>Grande lasagne, 4 personnes <b>41,99 $</b></li><li>Grand sea pie, 4 personnes <b>43,99 $</b></li><li>Pizza aux fruits de mer <b>21,99 $</b></li><li>Soupe de poissons <b>13,99 $</b></li></ul>
+</section>
+
+<section id="famille">
+  <div class="fa-ciel"><img src="img/brunante.webp" alt="Les deux bateaux rouges de la famille au mouillage, au coucher du soleil" loading="lazy"><h2 data-titre>Deux bateaux rouges,<br>un même nom.</h2></div>
+  <div class="fa-c">
+    <p class="gros">Le P’tit Doucet part au crabe dès que la glace le permet. Le Junior D. prend l’eau en juillet. Au comptoir, c’est la même famille qui vous sert.</p>
+    <div class="planche" id="planche">
+      <figure><img data-zoom src="img/ptit-doucet-hiver.webp" alt="Le P'tit Doucet sur sa remorque, en hiver" loading="lazy"></figure>
+      <figure><img data-zoom src="img/equipe.webp" alt="L'équipe du comptoir, en bottes jaunes" loading="lazy"></figure>
+      <figure class="lg"><img data-zoom src="img/visite.webp" alt="La famille à bord du bateau pendant la Fête de la mer" loading="lazy"></figure>
+      <figure><img data-zoom src="img/vivier.webp" alt="Le vivier de crabes et de homards de la boutique" loading="lazy"></figure>
+      <figure class="lg"><img data-zoom src="img/fete-mer.webp" alt="Des visiteurs au quai devant le crabier" loading="lazy"></figure>
+      <figure><img data-zoom src="img/junior-d.webp" alt="Le Junior D. avant sa mise à l'eau" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="glaciere">
+  <div class="gl-t"><h2 data-titre>Remplissez votre glacière.</h2><p>Le bon de commande papier, sans l’imprimer ni le poster. Choisissez, l’addition se fait toute seule, et la famille vous rappelle pour confirmer.</p></div>
+  <div class="gl-g">
+    <div class="gl-l">
+      <div class="onglets" role="tablist" aria-label="Catégories"></div>
+      <ul id="produits"></ul>
+    </div>
+    <form id="fGlace" class="gl-d">
+      <div class="boite" id="boite" aria-hidden="true"><div class="couv"></div><div class="int"></div><div class="corps"><span>Poissonnerie <b>Doucet</b></span></div></div>
+      <div class="add" aria-live="polite"><p id="vide">Votre glacière est vide. Touchez le + d’un produit.</p><ul id="choix"></ul><p class="tot" id="tot" hidden><span>Estimation</span><b></b></p><p class="nt" id="nt" hidden></p></div>
+      <div class="champs">
+        <label class="champ"><span>Nom</span><input name="nom" autocomplete="name" required><em>Écrivez votre nom.</em></label>
+        <label class="champ"><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" required pattern="[0-9 ()+\-.]{10,}"><em>Écrivez un numéro à 10 chiffres.</em></label>
+        <label class="champ lg"><span>Jour de passage souhaité</span><input name="jour" placeholder="Ex. : samedi matin"></label>
+        <label class="champ lg"><span>Autre demande</span><textarea name="note" rows="2"></textarea></label>
+      </div>
+      <button class="btn" type="submit">Préparer ma commande</button>
+      <p class="loi">Vos renseignements servent seulement à préparer votre commande. <a href="#" data-loi>Confidentialité</a></p>
+      <div class="suite" data-suite tabindex="-1" hidden><p><b>Votre commande est prête.</b> Rien n’est encore envoyé : choisissez comment la transmettre.</p><textarea readonly rows="7" aria-label="Votre commande"></textarea><div class="btns"><a class="btn" data-mail href="#">L’envoyer par courriel</a><button type="button" class="btn vide" data-copie>Copier le message</button></div></div>
+    </form>
+  </div>
+</section>
+
+<section id="avis">
+  <p class="note-g"><b>4,7</b><span>sur 5<br>168 avis Google</span></p>
+  <div class="av" id="av">
+    <blockquote class="on"><p>Nous sommes partis de St-Jérôme pour aller se chercher du crabe (…), le personnel nous a tout emballé dans nos glacières. (…) Nous referons la route l’an prochain sans aucun doute !</p><cite>Amélie Villeneuve</cite></blockquote>
+    <blockquote><p>(…) À leur poissonnerie, on a eu un excellent service du grand père. La truite fumée dans leur fumoir au bois est délicieuse et la mousse au homard aussi.</p><cite>Louise Morin</cite></blockquote>
+    <blockquote><p>Des gens super accueillants et jovials, des produits locaux et délicieux ! (…) Merci pour la belle expérience !</p><cite>Jason Larrivée</cite></blockquote>
+    <blockquote><p>Des belles crevettes nordiques fraîches directement du bateau. Homard frais. (…) Des pétoncles de grosse taille.</p><cite>Sébastien Kfoury</cite></blockquote>
+  </div>
+  <div class="av-b"><button id="avP" aria-label="Avis précédent">‹</button><button id="avS" aria-label="Avis suivant">›</button><span id="avN">1 / 4</span></div>
+</section>
+
+<section id="fetes">
+  <div class="nuit"><img src="img/fetes.webp" alt="Le bateau de la poissonnerie illuminé dans la neige" loading="lazy"><div class="voile"></div></div>
+  <div class="fe-t"><h2 data-titre>En décembre, on rallume.</h2><p>La poissonnerie ferme à la mi-octobre et rouvre pour les Fêtes. En 2026, c’était les 20 et 21 décembre, avec les commandes prises jusqu’au 10.</p><button class="btn" id="lum" aria-pressed="false">Allumer le bateau</button></div>
+</section>
+
+<section id="trouver">
+  <div class="tr-c">
+    <h2 data-titre>Sur la 132, côté Bic.</h2>
+    <p class="adr">2734, route 132 Est<br>Rimouski (Québec) G0L 1B0</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=48.377624,-68.698217" target="_blank" rel="noopener">Itinéraire</a><a class="btn vide" href="tel:+14187364518">418 736-4518</a></div>
+    <svg class="carte" viewBox="0 0 640 400" role="img" aria-label="Carte simplifiée : la poissonnerie est sur la route 132, au sud-ouest de Rimouski, dans le secteur du Bic"><rect width="640" height="400" rx="26" fill="var(--eau)"/><path d="M0 312C70 300 96 262 150 268s62 26 104-2 88-22 122-62 82-40 118-84 78-62 146-84V374a26 26 0 0 1-26 26H26a26 26 0 0 1-26-26Z" fill="var(--terre)"/><path d="M0 356C110 340 210 330 300 290S470 190 520 160s70-44 120-62" fill="none" stroke="#fff" stroke-width="9"/><path d="M0 356C110 340 210 330 300 290S470 190 520 160s70-44 120-62" fill="none" stroke="var(--rouge)" stroke-width="3.5" stroke-dasharray="14 9"/><g font-family="Figtree" font-weight="700" font-size="19" fill="var(--ink)"><text x="60" y="92" font-size="24" opacity=".75">Fleuve Saint-Laurent</text><circle cx="522" cy="160" r="8" fill="var(--ink)"/><text x="502" y="200">Rimouski</text><text x="395" y="286" font-size="16" opacity=".8">route 132</text></g><g transform="translate(228 316)"><path d="M0 0C-26-32-30-42-30-54a30 30 0 1 1 60 0c0 12-4 22-30 54Z" fill="var(--rouge)"/><path d="M-15-54h30l-6 12H-9Z" fill="#fff"/><path d="M0-72v14" stroke="var(--acc)" stroke-width="4"/></g><text x="150" y="362" font-family="Figtree" font-weight="800" font-size="21" fill="var(--ink)">Poissonnerie Doucet</text></svg>
+  </div>
+  <div class="tr-f">
+    <h3>Quand êtes-vous ouverts ?</h3>
+    <ul class="hor"><li class="now"><span>En ce moment</span><b>Fermé pour l’hiver</b></li><li><span>Ouverture 2026</span><b>23 mars</b></li><li><span>Été (juillet 2026)</span><b>9 h à 17 h 30</b></li><li><span>Fin de saison (dès la fin août 2025)</span><b>9 h à 17 h</b></li><li><span>Fermeture</span><b>vers le 15 octobre</b></li></ul>
+    <p class="note">Horaire tiré de vos publications. Celui de 2027 est à confirmer.</p>
+    <div class="faq">
+      <details><summary>Puis-je réserver mon crabe ?</summary><p>Oui, par téléphone. En 2026, aucune réservation n’était prise avant le 5 avril : au début de la saison, il y en a pour tout le monde.</p></details>
+      <details><summary>Est-ce que ça voyage bien ?</summary><p>Apportez votre glacière. L’équipe emballe le tout pour la route : des clients viennent de Saint-Jérôme.</p></details>
+      <details><summary>Vendez-vous en gros ?</summary><p>Oui, la poissonnerie fait le gros et le détail. Appelez pour une grande quantité.</p></details>
+      <details><summary>Y a-t-il un rabais à la quantité ?</summary><p>À Pâques 2026, le rabais du capitaine était de 5 % à partir de 10 crabes vivants ou de 20 sections cuites. À confirmer pour 2027.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <a class="geant" href="tel:+14187364518" aria-label="Appeler le 418 736-4518">418 736-4518</a>
+  <div class="pied"><p><b>Poissonnerie Doucet et fils inc.</b><br>2734, route 132 Est, Rimouski (Québec) G0L 1B0</p><p><a href="mailto:poissonneriedoucet@gmail.com">poissonneriedoucet@gmail.com</a><br><a href="https://www.facebook.com/poissonnerie.doucet/" target="_blank" rel="noopener">Facebook</a> · <a href="#" data-loi>Confidentialité</a></p><p class="lvo">Maquette préparée par LVO, Sherbrooke.<br>Photos : page Facebook de la poissonnerie.</p></div>
+</footer>
+<div class="barre"><a href="tel:+14187364518">Appeler</a><a href="#glaciere">Commander</a></div>
+<dialog class="k-loi" aria-labelledby="loiT"><h2 id="loiT">Confidentialité</h2><p>Le formulaire demande votre nom, votre téléphone et votre commande. Ces renseignements servent seulement à préparer la commande et à vous rappeler.</p><p>Ils ne sont ni vendus ni partagés. Vous pouvez demander à les voir, à les corriger ou à les faire effacer à poissonneriedoucet@gmail.com ou au 418 736-4518.</p><p>Responsable des renseignements personnels : <b>nom à confirmer avec la famille Doucet</b>.</p><p>Cette maquette n’utilise aucun témoin de suivi et n’envoie rien.</p><button class="btn">Fermer</button></dialog>
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/SplitText.min.js"></script><script src="lib/lenis.min.js"></script><script src="lib/kit.js"></script>
+<script src="page.js"></script><script src="lib/scene.js" async onload="window.sceneOk&&sceneOk()"></script>
+</body>
+</html>
