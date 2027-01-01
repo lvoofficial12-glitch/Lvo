@@ -13,8 +13,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preload" href="fonts/titre.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/affiche.webp" as="image" media="(min-aspect-ratio: 105/100)">
-<link rel="preload" href="img/affiche-haut.webp" as="image" media="(max-aspect-ratio: 105/100)">
+<link rel="preload" as="image" imagesrcset="img/affiche-m.webp 1180w, img/affiche.webp 1890w" imagesizes="(max-width:600px) 130vw, 126vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Boutique Le 63","description":"Vêtements, casques et accessoires de moto, neufs et vintage","image":"img/partage.jpg","telephone":"+1-514-844-4434","email":"boutiquele63@gmail.com","address":{"@type":"PostalAddress","streetAddress":"63, avenue du Mont-Royal Est","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H2T 1N6","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":45.52085,"longitude":-73.58591},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday"],"opens":"11:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"13:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://www.instagram.com/boutiquele63/","https://www.facebook.com/boutiquele63/"]}</script>
 </head>
@@ -34,7 +33,8 @@
 <main>
 <section class="visite" id="accueil" aria-label="Visite de la boutique">
   <div class="plan" id="plan">
-    <picture class="affiche"><source media="(max-aspect-ratio: 105/100)" srcset="img/affiche-haut.webp"><img src="img/affiche.webp" alt="La façade vert menthe du 63, avenue du Mont-Royal Est, avec une Harley noire stationnée devant" fetchpriority="high"></picture>
+    <div class="affiche"><img id="affiche" src="img/affiche.webp" srcset="img/affiche-m.webp 1180w, img/affiche.webp 1890w" sizes="(max-width:600px) 130vw, 126vw" width="1890" height="1575" alt="La façade vert menthe du 63, avenue du Mont-Royal Est, avec une Harley noire stationnée devant" fetchpriority="high"></div>
+    <script>(function(){function cadre(W,H){const a=W/H,haut=a<1.05;let w,h,cx,cy;if(haut)h=Math.min(2085,1058/(1-.47)),w=h*a,cx=w<1100?1120-w/2:1436-w/2,cy=1076-h/2;else{h=1060;for(let i=0;i<6;i++)h=1080-(22-92*h/H);h=Math.min(Math.max(h,2e3/a),2500/a),w=h*a,cx=1436-w/2;const haute=22-92*h/H;cy=Math.min(1080-h/2,Math.max(haute+h/2,(a>2.1?990:a>1.9?1046:1078)-h/2))}return{a,haut,w,h,cx,cy,k:W/w,x:p=>(p-(cx-w/2))*W/w,y:p=>(p-(cy-h/2))*W/w,px:c=>cx-w/2+c*w/W,py:c=>cy-h/2+c*w/W}}window.__poser=function(){var p=document.getElementById("plan"),i=document.getElementById("affiche"),v=cadre(p.clientWidth,p.clientHeight);i.style.left=v.x(-1080)+"px",i.style.top=v.y(-1020)+"px",i.style.width=2520*v.k+"px"},__poser();})()</script>
     <canvas id="scene" aria-hidden="true"></canvas>
     <h1 id="titre"><span class="l">C’est</span> <span class="l">icitte</span> <span class="l">le 63.</span></h1>
     <div class="accroche" id="accroche">
