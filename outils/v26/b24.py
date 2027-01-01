@@ -12,7 +12,7 @@ PR='const pr=(L,i)=>L.forEach((b,j)=>b.setAttribute("aria-pressed",i==j));'
 _pg=page
 def page(P):
     _pg(P);f=R+P['slug']+'/index.html';h=open(f).read();u=P['fb'];h=h.replace(f'https://www.instagram.com/{P["ig"]}/',u.replace('&','&amp;')).replace('@'+P['ig'],'Facebook').replace('>Instagram<','>Facebook<');assert 'instagram' not in h.lower(),(P['slug'],h.lower().index('instagram'));open(f,'w').write(h)
-FF.update(Saira=('saira-stencil-one-latin-400-normal','400'),BigS=('big-shoulders-display-latin-wght-normal','100 900'))
+FF.update(Corb=('corben-latin-700-normal','700'),Righ=('righteous-latin-400-normal','400'),Lob=('lobster-two-latin-700-normal','700'),Pat=('patua-one-latin-400-normal','400'),Kro=('krona-one-latin-400-normal','400'),Any=('anybody-latin-wght-normal','100 900'),Saira=('saira-stencil-one-latin-400-normal','400'),BigS=('big-shoulders-display-latin-wght-normal','100 900'))
 for f in sorted(glob.glob('y*.py')): exec(open(f).read())
 for P in PG:
     P['v'].setdefault('sc','0 0 0')
