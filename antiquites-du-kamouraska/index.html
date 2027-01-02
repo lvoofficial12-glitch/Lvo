@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antiquaire à Rivière-Ouelle, achat et vente | Antiquités du Kamouraska</title>
+<meta name="description" content="Meubles antiques, objets de collection, jouets, radios et vaisselle. Achat, vente et restauration au 115, route 132 à Rivière-Ouelle, dans le Kamouraska.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Antiquités du Kamouraska, Rivière-Ouelle">
+<meta property="og:description" content="Un pas en avant, un siècle en arrière. Achat, vente et restauration d’antiquités au 115, route 132.">
+<meta property="og:image" content="img/partage.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA">
+<meta name="theme-color" content="#17506b">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/scaphandre.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","additionalType":"https://www.wikidata.org/wiki/Q1361388","name":"Antiquités du Kamouraska","description":"Achat, vente et restauration. Meubles antiques, décorations et objets de collection","image":"img/partage.jpg","telephone":"+1-418-551-0691","email":"dionneserge@hotmail.ca","address":{"@type":"PostalAddress","streetAddress":"115, route 132","addressLocality":"Rivière-Ouelle","addressRegion":"QC","postalCode":"G0L 2C0","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":47.4301142,"longitude":-70.0155272},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"16:00"}],"sameAs":["https://www.facebook.com/profile.php?id=100035244866174"]}</script>
+</head>
+<body>
+<a class="saut" href="#composez">Aller au contenu</a>
+<header class="tete" id="tete">
+  <a class="marque" href="#accueil"><span>Antiquités</span> <span>du Kamouraska</span></a>
+  <nav class="liens" id="liens" aria-label="Menu principal">
+    <a href="#composez">Le magasin</a><a href="#services">Achat et vente</a><a href="#photos">Photos</a><a href="#avis">Avis</a><a href="#route">Nous trouver</a>
+    <span class="lvo">Maquette proposée par LVO</span>
+  </nav>
+  <a class="statut" id="statut" href="#heures"><i></i><b>Heures</b></a>
+  <a class="bt petit" href="tel:+14185510691"><span class="long">418 551-0691</span><span class="court">Appeler</span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="liens" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</header>
+<main>
+<section class="allee" id="accueil" aria-label="Un siècle en arrière">
+  <div class="plan" id="plan">
+    <img class="affiche" id="affiche" src="img/scaphandre.webp" width="562" height="774" alt="Un vrai casque de scaphandrier en cuivre, en vente au magasin" fetchpriority="high">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero" id="hero">
+      <h1><span class="l">Un pas</span> <span class="l">en avant,</span> <span class="l">un siècle</span> <span class="l">en arrière.</span></h1>
+      <p>Antiquaire à Rivière-Ouelle, dans le Kamouraska. Achat, vente et restauration.</p>
+      <div class="rang"><button class="bt grand" id="pas">Faire un pas</button><a class="bt vide" href="#route">Nous trouver</a></div>
+    </div>
+    <div class="compteur" id="compteur" aria-hidden="true"><div><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span></div></div>
+    <article class="objet" data-t=".30"><h2>Cheval de bois</h2><p>Fabriqué par M. Raymond Lavoie. C’est écrit sur son étiquette, no&nbsp;115.</p></article>
+    <article class="objet" data-t=".62"><h2>Radio Philco</h2><p>Saumon, avec son gros cadran. Étiquette no&nbsp;112.</p></article>
+    <article class="objet" data-t="1"><h2>Gramophone Amphion</h2><p>Vous voilà un siècle en arrière. Le disque est déjà sur le plateau.</p><a class="bt" href="#composez">Voir le reste du magasin</a></article>
+    <span class="lvo coin">Maquette proposée par LVO</span><a class="passer" id="passer" href="#composez">Passer</a>
+  </div>
+</section>
+
+<section class="composez" id="composez">
+  <div class="tx"><h2>Composez un numéro.</h2><p>Dix rayons, dix trous dans le cadran. Choisissez un chiffre, il fait le reste.</p></div>
+  <div class="tel"><canvas id="cadran" role="img" aria-label="Cadran de téléphone à roulette"></canvas></div>
+  <ol class="rayons" id="rayons"></ol>
+  <figure class="vue" id="vue"><div class="cadre" id="cadre"><img src="img/c-radios.webp" width="900" height="1200" fetchpriority="low" alt="Vieilles radios et téléphones à roulette sur des tablettes noires"></div><figcaption aria-live="polite"><h3 id="v-nom">Radios et téléphones</h3><p id="v-desc"></p><a class="bt" id="v-go" href="#demande">Demander ce qu’il y a</a></figcaption></figure>
+</section>
+
+<section class="services" id="services">
+  <h2 class="sr">Achat, vente et restauration</h2>
+  <ul>
+    <li><a href="#demande" data-mode="0"><b>Vente</b><span>Des meubles, des décorations et des objets de collection, étiquetés un par un.</span><i>Je cherche quelque chose</i></a></li>
+    <li><a href="#demande" data-mode="1"><b>Achat</b><span>Vous videz une maison ou un grenier&nbsp;? Décrivez ce que vous avez.</span><i>J’ai quelque chose à vendre</i></a></li>
+    <li><a href="#demande" data-mode="2"><b>Restauration</b><span>Un meuble de famille qui a fait son temps peut en refaire un autre.</span><i>J’ai un meuble à restaurer</i></a></li>
+  </ul>
+</section>
+
+<section class="photos" id="photos">
+  <div class="tx"><h2>Prenez votre temps.</h2><p>Chaque tablette cache une autre tablette.</p></div>
+  <div class="cols" id="cols">
+    <div class="col"><img src="img/m-lampes.webp" alt="Lampes à l’huile et hérons de bois"><img src="img/m-singer.webp" alt="Machine à coudre Singer noire sur un comptoir"><img src="img/m-vase.webp" alt="Vases de verre soufflé rouge et jaune"></div>
+    <div class="col"><img src="img/m-armoire.webp" alt="Armoire bleue avec vaisselle de grès et lampes"><img src="img/m-autos.webp" alt="Tablettes remplies de petites autos de collection"><img src="img/m-lustre.webp" alt="Lustre en laiton à globes de verre"></div>
+    <div class="col"><img src="img/m-bateau.webp" alt="Grand voilier de bois à trois mâts"><img src="img/m-tele.webp" alt="Vieux téléviseur, coq et lampe"><img src="img/m-coke.webp" alt="Enseignes et canettes d’huile anciennes"></div>
+    <div class="col"><img src="img/m-mannequin.webp" alt="Mannequin de couture dans une allée"><img src="img/m-vaisselle.webp" alt="Tablettes de vaisselle et canards de bois"><img src="img/m-cheval.webp" alt="Cheval de bois attelé sur un meuble"></div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <blockquote class="gros"><p>«&nbsp;Mi&nbsp;brocante, mi&nbsp;antiquité, mi&nbsp;musée.&nbsp;»</p><cite>J R, avis Google</cite></blockquote>
+  <div class="suite"><p class="score"><b>4,7</b> sur 5, avec 79 avis Google</p>
+    <blockquote><p>«&nbsp;Les articles sont très bien présentés, classés et étiquetés. De belles découvertes à prix doux.&nbsp;»</p><cite>Roxanne Leclerc</cite></blockquote>
+    <blockquote><p>«&nbsp;Ils ont une superbe section pour les jouets. J’ai déjà hâte de revenir&nbsp;!&nbsp;»</p><cite>Jacie Gourmande</cite></blockquote></div>
+</section>
+
+<section class="route" id="route">
+  <div class="collant">
+    <div class="paysage" id="paysage"><h2>C’est sur la 132.</h2>
+      <span class="panneau p1" style="left:46vw">La Pocatière</span><span class="panneau p2" style="left:92vw">Rivière-Ouelle</span>
+      <div class="magasin"><img src="img/facade.webp" width="1440" height="1072" loading="lazy" decoding="async" alt="La bâtisse rouge d’Antiquités du Kamouraska, avec sa grande enseigne blanche"><span class="panneau">115, route 132</span></div>
+      <div class="chemin" aria-hidden="true"></div>
+    </div>
+    <img class="auto" id="auto" src="img/auto.webp" width="357" height="164" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<section class="infos" id="heures">
+  <div><h2>Passez nous voir.</h2><p>115, route 132<br>Rivière-Ouelle, G0L 2C0</p><p><a href="tel:+14185510691">418 551-0691</a><br><a href="mailto:dionneserge@hotmail.ca">dionneserge@hotmail.ca</a></p><a class="bt" href="https://www.google.com/maps/dir/?api=1&destination=Antiquit%C3%A9s+du+Kamouraska+115+route+132+Rivi%C3%A8re-Ouelle" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></div>
+  <dl id="h"><div data-j="1"><dt>Lundi</dt><dd>9 h 30 à 16 h 30</dd></div><div data-j="2"><dt>Mardi</dt><dd>Fermé</dd></div><div data-j="3"><dt>Mercredi</dt><dd>9 h 30 à 16 h 30</dd></div><div data-j="4"><dt>Jeudi</dt><dd>9 h 30 à 16 h 30</dd></div><div data-j="5"><dt>Vendredi</dt><dd>9 h 30 à 16 h 30</dd></div><div data-j="6"><dt>Samedi</dt><dd>9 h 30 à 16 h 30</dd></div><div data-j="0"><dt>Dimanche</dt><dd>10 h à 16 h</dd></div></dl>
+</section>
+
+<section class="demande" id="demande">
+  <div class="tx"><h2 id="d-titre">Vous cherchez quoi&nbsp;?</h2><p id="d-texte">Dites-le-nous, on regarde sur les tablettes et on vous rappelle.</p><img src="img/telephone.webp" width="304" height="306" alt="Téléphone rouge à roulette" loading="lazy" decoding="async"></div>
+  <form id="form" novalidate>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Votre demande"><button type="button" role="radio" aria-checked="true">Je cherche</button><button type="button" role="radio" aria-checked="false">Je vends</button><button type="button" role="radio" aria-checked="false">Je fais restaurer</button></div>
+    <label><span id="l-quoi">L’objet que vous cherchez</span><textarea id="quoi" rows="3"></textarea></label>
+    <label class="fich" id="fich" hidden>Une photo, si vous en avez une<input type="file" id="photo" accept="image/*"></label>
+    <div class="duo"><label>Votre nom<input id="nom" autocomplete="name" required></label><label>Téléphone ou courriel<input id="joindre" autocomplete="tel" required></label></div>
+    <button class="bt grand" type="submit">Envoyer ma demande</button>
+    <p class="note" id="retour" role="status">Maquette : le formulaire fonctionne, mais rien n’est envoyé pour l’instant. <button type="button" class="lien" data-loi>Vie privée</button></p>
+  </form>
+</section>
+
+<section class="faq" id="faq"><h2>Bon à savoir.</h2><div>
+  <details open><summary>Achetez-vous des objets&nbsp;?</summary><p>Oui, l’achat fait partie du métier. Décrivez ce que vous avez dans le formulaire, avec une photo si possible.</p></details>
+  <details><summary>Est-ce que les prix sont affichés&nbsp;?</summary><p>Oui, les articles sont étiquetés. Pour un objet vu en photo, appelez avant de faire la route : il a peut-être déjà trouvé preneur.</p></details>
+  <details><summary>Quel jour êtes-vous fermés&nbsp;?</summary><p>Le mardi. Les autres jours, on ouvre le matin et on ferme en fin d’après-midi.</p></details>
+  <details><summary>C’est loin de Kamouraska&nbsp;?</summary><p>Non, Rivière-Ouelle est un peu plus à l’ouest, sur la même route 132.</p></details>
+</div></section>
+</main>
+<footer><p class="geant">Un siècle <span>en arrière.</span></p><div class="pied"><span>Antiquités du Kamouraska, Rivière-Ouelle</span><a href="https://www.facebook.com/profile.php?id=100035244866174" target="_blank" rel="noopener">Facebook</a><button class="lien" type="button" data-loi>Vie privée</button><span class="lvo">Maquette proposée par LVO</span></div></footer>
+<dialog id="vie"><h2>Vie privée</h2><p>Votre nom, votre téléphone ou votre courriel et votre photo servent seulement à répondre à votre demande. Ils ne sont ni vendus ni partagés, et ils sont effacés quand c’est réglé.</p><p>Responsable des renseignements personnels : à confirmer par le magasin. Pour voir, corriger ou faire effacer vos informations : <a href="mailto:dionneserge@hotmail.ca">dionneserge@hotmail.ca</a>. Le site n’utilise aucun témoin de suivi.</p><form method="dialog"><button class="bt">Fermer</button></form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
